@@ -21,7 +21,7 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
   <main class="pg" id="playground" data-base={url()} data-engine={url("wasm/shadcn_slint_playground.js")}>
     <div class="pg-bar">
       <h1 class="pg-title">Playground</h1>
-      <label class="pg-field">
+      <label class="pg-field" data-llms-skip>
         <span>Ejemplo</span>
         <select id="pg-example">
           {groups.map((g) => (
@@ -29,7 +29,7 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
           ))}
         </select>
       </label>
-      <label class="pg-field">
+      <label class="pg-field" data-llms-skip>
         <span>Color base</span>
         <select id="pg-base">
           <option value="neutral">Neutral</option>
@@ -44,7 +44,7 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
       </div>
     </div>
 
-    <div class="pg-split">
+    <div class="pg-split" data-llms-skip>
       <section class="pg-editor" aria-label="Código">
         <div class="pg-head">
           <code>ui/app.slint</code>
@@ -69,8 +69,7 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
     </div>
 
     <p class="pg-note">
-      Los <code>import</code> se resuelven contra los ficheros del registro, como si tuvieras <code>theme/</code>, <code>components/</code> y <code>blocks/</code> copiados en tu carpeta <code>ui/</code>.
-      <code>//! fill</code> hace que la demo ocupe todo el hueco y <code>//! top</code> la alinea arriba.
+      Los <code>import</code> se resuelven contra los ficheros del registro, como si tuvieras <code>theme/</code>, <code>components/</code> y <code>blocks/</code> copiados en tu carpeta <code>ui/</code>. <code>//! fill</code> hace que la demo ocupe todo el hueco y <code>//! top</code> la alinea arriba.
       El motor es el intérprete de <a href="https://slint.dev">Slint</a> compilado a WebAssembly y se distribuye con licencia GPL-3.0 (<a href={url("wasm/LICENCIAS.html")}>licencias del motor y sus dependencias</a>); su código está en <a href={`${repo}/tree/main/playground`}><code>playground/</code></a> y en las crates fijadas en su <code>Cargo.lock</code>.
     </p>
     <details class="pg-note">
@@ -124,7 +123,8 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
     flex: 1; min-width: 0; padding-right: 12px; border: 0; outline: none; resize: none; white-space: pre; overflow: auto;
     background: transparent; color: var(--foreground); tab-size: 4; font-variant-ligatures: none;
   }
-  .pg-code:focus-within { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--foreground) 25%, transparent); }
+  /* Anillos de foco al 60 % del texto: más de 3:1 sobre el fondo en los dos temas. */
+  .pg-code:focus-within { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--foreground) 60%, transparent); }
   .pg-diag { flex: none; max-height: 30%; overflow: auto; border-top: 1px solid var(--border); padding: 8px 12px; font-size: 13px; }
   .pg-status { margin: 0; color: var(--muted-foreground); }
   /* Rojo y ámbar con contraste 4.5:1 sobre el fondo de cada tema. */
@@ -145,7 +145,7 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
   .pg-diag :global(code) { background: none; padding: 0; color: var(--muted-foreground); }
   .pg-stage { position: relative; flex: 1; min-height: 0; overflow: auto; background: var(--preview-bg); }
   .pg-stage :global(canvas) { display: block; outline: none; }
-  .pg-stage :global(canvas:focus-visible) { outline: 2px solid color-mix(in srgb, var(--foreground) 35%, transparent); outline-offset: -2px; }
+  .pg-stage :global(canvas:focus-visible) { outline: 2px solid color-mix(in srgb, var(--foreground) 60%, transparent); outline-offset: -2px; }
   .pg-placeholder[hidden] { display: none; }
   .pg-placeholder { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; color: var(--muted-foreground); font-size: 14px; }
   .pg-note { font-size: 13px; color: var(--muted-foreground); margin: 12px 2px 0; }

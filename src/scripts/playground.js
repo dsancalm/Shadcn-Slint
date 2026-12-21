@@ -213,12 +213,14 @@ export async function createPlayground(root) {
   stage.addEventListener(
     "wheel",
     (e) => {
-      const canX = e.deltaX < 0 ? stage.scrollLeft > 0 : e.deltaX > 0 && stage.scrollLeft + stage.clientWidth < stage.scrollWidth;
-      const canY = e.deltaY < 0 ? stage.scrollTop > 0 : e.deltaY > 0 && stage.scrollTop + stage.clientHeight < stage.scrollHeight;
+      // Mayús + rueda vertical desplaza en horizontal, como en el resto de la página.
+      const [dx, dy] = e.shiftKey && !e.deltaX ? [e.deltaY, 0] : [e.deltaX, e.deltaY];
+      const canX = dx < 0 ? stage.scrollLeft > 0 : dx > 0 && stage.scrollLeft + stage.clientWidth < stage.scrollWidth;
+      const canY = dy < 0 ? stage.scrollTop > 0 : dy > 0 && stage.scrollTop + stage.clientHeight < stage.scrollHeight;
       if (!canX && !canY) return;
       e.preventDefault();
       e.stopPropagation();
-      stage.scrollBy(e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX, e.shiftKey && !e.deltaX ? 0 : e.deltaY);
+      stage.scrollBy(dx, dy);
     },
     { capture: true, passive: false },
   );

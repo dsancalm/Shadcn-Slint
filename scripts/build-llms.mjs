@@ -48,6 +48,8 @@ function simplify(node) {
     // What assistive tech skips (decorative copies, icons) or only works with JS.
     if (p.ariaHidden === "true" || ["button", "script", "style", "svg", "dialog", "nav"].includes(child.tagName)) return [];
     if (cls(child).includes("crumbs") || cls(child).includes("only-light")) return [];
+    // Controles que solo funcionan en el navegador (p. ej. el editor del playground).
+    if (p.dataLlmsSkip !== undefined) return [];
     if (child.tagName === "img" && !p.alt) return []; // decorative
     // A link named by aria-label (around a decorative image) keeps that name.
     if (child.tagName === "a" && p.ariaLabel) child.children = [{ type: "text", value: p.ariaLabel }];
@@ -149,7 +151,7 @@ const llms = [
   ...section("Bloques", blocks.map((b) => entry(itemPath(b), b.title))),
 ];
 const rest = docs.filter((d) => d.path && !listed.has(d.path));
-if (rest.length) llms.push(...section("Otras páginas", rest.map((d) => entry(d.path, d.title))));
+if (rest.length) llms.push(...section("Otras páginas", rest.map((d) => entry(d.path, d.title.replace(` · ${siteName}`, "")))));
 llms.push("## Ficheros para máquinas", "", ...machineFiles.map(([f, label]) => `- [${label}](${abs(f)})`), "");
 for (const p of listed) if (!docByPath[p]) problems.push(`llms.txt enlaza a una página que no existe: ${p}`);
 writeFileSync(path.join(DIST, "llms.txt"), llms.join("\n"));
