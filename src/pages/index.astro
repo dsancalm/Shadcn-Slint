@@ -1,48 +1,198 @@
 ---
 import Base from "../layouts/Base.astro";
 import CodeBlock from "../components/CodeBlock.astro";
+import Thumb from "../components/Thumb.astro";
 import { url } from "../lib/url.mjs";
-import { components, uiComponents, blocks, version } from "../lib/registry.mjs";
-import { previewSize } from "../lib/previews.mjs";
+import { byName, uiComponents, blocks, version, itemPath, installedPath } from "../lib/registry.mjs";
 
-const featured = ["card", "data-table", "command", "calendar", "select", "dialog", "tabs", "accordion"]
-  .map((n) => components.find((c) => c.name === n)).filter(Boolean);
+const pick = (names: string[]) => names.map((n) => byName[n]).filter(Boolean);
+const featured = pick(["card", "data-table", "command", "calendar", "select", "dialog", "tabs", "accordion"]);
+const featuredBlocks = pick(["dashboard", "login", "pricing", "settings"]);
+const half = Math.ceil(uiComponents.length / 2);
+const rows = [uiComponents.slice(0, half), uiComponents.slice(half)];
+const headline = "Componentes bonitos para tus apps Slint".split(" ");
+const add = (name: string) => `npx slintcn@latest add ${name}`;
 ---
 <Base title="slintcn/ui">
-  <section class="hero">
-    <a class="announce" href={url("docs/components/")}>✨ {uiComponents.length} componentes y {blocks.length} bloques · slintcn v{version}</a>
-    <h1>Componentes bonitos para tus apps Slint</h1>
-    <p>Una colección de componentes nativos para <a href="https://slint.dev">Slint</a> al estilo shadcn/ui. Copia, pega y hazlos tuyos: el código vive en tu repo, no en una dependencia.</p>
-    <div class="btn-row">
-      <a class="btn primary" href={url("docs/installation/")}>Empezar</a>
-      <a class="btn" href={url("docs/components/")}>Ver componentes</a>
+  <div class="landing-top">
+    <section class="hero">
+      <a class="announce" href={url("docs/components/")}>
+        {uiComponents.length} componentes y {blocks.length} bloques · slintcn v{version}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+      </a>
+      <h1>{headline.map((word, i) => <><span class="word" style={`--i:${i}`}>{word}</span>{" "}</>)}</h1>
+      <p>Una colección de componentes nativos para <a href="https://slint.dev">Slint</a> al estilo shadcn/ui. Copia, pega y hazlos tuyos: el código vive en tu repo, no en una dependencia.</p>
+      <div class="btn-row">
+        <a class="btn primary" href={url("docs/installation/")}>
+          Empezar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </a>
+        <a class="btn" href={url("docs/components/")}>Ver componentes</a>
+      </div>
+    </section>
+
+    <section class="stage" data-stage aria-label="Demostración: añade un componente y mira su render">
+      <div class="stage-frame">
+        <div class="stage-bar">
+          <span class="prompt" aria-hidden="true">$</span>
+          <code class="stage-cmd">npx slintcn@latest add <span data-stage-name>{featured[0].name}</span><span class="caret" aria-hidden="true"></span></code>
+          <button class="copy-btn" type="button" data-copy={add(featured[0].name)}>Copiar</button>
+        </div>
+        <div class="stage-view">
+          {featured.map((c: any, i) => (
+            <a class:list={["stage-shot", { active: i === 0 }]} href={url(itemPath(c))} aria-label={`Ver ${c.title}`}>
+              <Thumb name={c.name} title={c.title} />
+            </a>
+          ))}
+        </div>
+        <div class="stage-foot">
+          <div class="stage-chips">
+            {featured.map((c: any, i) => (
+              <button type="button" aria-pressed={i === 0 ? "true" : "false"} data-name={c.name} data-path={installedPath(c.files[0].path)}>{c.title}</button>
+            ))}
+          </div>
+          <code class="stage-path">{installedPath(featured[0].files[0].path)}</code>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section>
+    <div class="landing-section" style="padding-bottom:0">
+      <div class="section-head">
+        <div>
+          <h2>{uiComponents.length} componentes, pintados por Slint</h2>
+          <p>Cada miniatura es el componente renderizado con el motor de Slint, no una maqueta en HTML. Pulsa cualquiera para ver su código y su API.</p>
+        </div>
+        <a class="btn" href={url("docs/components/")}>Ver todos</a>
+      </div>
+    </div>
+    <div class="marquee" data-marquee>
+      {rows.map((row, r) => (
+        <div class:list={["marquee-track", { rev: r === 1 }]}>
+          {[false, true].map((copy) => row.map((c: any) => (
+            <a class="card-link tile" href={url(itemPath(c))} aria-hidden={copy ? "true" : undefined} tabindex={copy ? -1 : undefined}>
+              <div class="thumb"><Thumb name={c.name} title={c.title} /></div>
+              <div class="body"><strong>{c.title}</strong></div>
+            </a>
+          )))}
+        </div>
+      ))}
     </div>
   </section>
-  <div class="landing-cmd">
-    <CodeBlock lang="bash" code={"npx slintcn@latest init\nnpx slintcn@latest add button card input dialog"} />
-  </div>
+
   <section class="landing-section">
-    <div class="grid">
-      {featured.map((c: any) => {
-        const size = previewSize(c.name);
-        return (
-          <a class="card-link" href={url(`docs/components/${c.name}/`)}>
-            <div class="thumb">
-              {size ? (
-                <>
-                  <img class="only-dark" src={url(`previews/${c.name}-dark.png`)} alt={c.title} loading="lazy" />
-                  <img class="only-light" src={url(`previews/${c.name}-light.png`)} alt={c.title} loading="lazy" />
-                </>
-              ) : <span>{c.title}</span>}
-            </div>
-            <div class="body"><strong>{c.title}</strong><span>{c.description}</span></div>
-          </a>
-        );
-      })}
+    <div class="section-head">
+      <div>
+        <h2>Bloques: pantallas completas</h2>
+        <p>Login, precios, dashboard, ajustes… Hechos con los mismos componentes: instálalos y edita los datos de ejemplo.</p>
+      </div>
+      <a class="btn" href={url("docs/blocks/")}>Ver los {blocks.length} bloques</a>
     </div>
-    <div class="btn-row" style="margin-top:32px">
-      <a class="btn" href={url("docs/components/")}>Ver los {uiComponents.length} componentes →</a>
-      <a class="btn" href={url("docs/blocks/")}>Ver los bloques →</a>
+    <div class="bento">
+      {featuredBlocks.map((b: any) => (
+        <a class="card-link" href={url(itemPath(b))}>
+          <div class="thumb"><Thumb name={b.name} title={b.title} /></div>
+          <div class="body"><strong>{b.title}</strong><span>{b.description}</span></div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="landing-section narrow">
+    <div class="section-head">
+      <div>
+        <h2>Del comando a tu app en tres pasos</h2>
+        <p>El CLI escribe los ficheros en tu proyecto y a partir de ahí son tuyos.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>Inicializa el proyecto</h3>
+        <p>Crea <code>slintcn.json</code> e instala el tema en <code>ui/slintcn/theme/</code>.</p>
+        <CodeBlock lang="bash" code="npx slintcn@latest init" />
+      </div>
+      <div class="step">
+        <h3>Añade componentes</h3>
+        <p>Las dependencias entre componentes se instalan solas.</p>
+        <CodeBlock lang="bash" code={add("button card input dialog")} />
+      </div>
+      <div class="step">
+        <h3>Impórtalos en tu <code>.slint</code></h3>
+        <CodeBlock code={'import { Button } from "slintcn/components/button.slint";'} />
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:40px">
+      <a class="btn primary" href={url("docs/installation/")}>Guía de instalación</a>
+      <a class="btn" href={url("docs/theming/")}>Tema y colores</a>
     </div>
   </section>
 </Base>
+
+<script>
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Rows and loops rest while they are off screen.
+  const idle = new IntersectionObserver((entries) => {
+    for (const e of entries) e.target.toggleAttribute("data-idle", !e.isIntersecting);
+  });
+  document.querySelectorAll("[data-marquee], [data-stage]").forEach((el) => idle.observe(el));
+
+  // Stage: the command types the next component's name and its render lands.
+  const stage = document.querySelector<HTMLElement>("[data-stage]")!;
+  const chips = [...stage.querySelectorAll<HTMLButtonElement>(".stage-chips button")];
+  const shots = stage.querySelectorAll<HTMLElement>(".stage-shot");
+  const nameEl = stage.querySelector<HTMLElement>("[data-stage-name]")!;
+  const pathEl = stage.querySelector<HTMLElement>(".stage-path")!;
+  const copyBtn = stage.querySelector<HTMLButtonElement>(".copy-btn")!;
+  const DWELL = 3200;
+  stage.style.setProperty("--dwell", `${DWELL}ms`);
+
+  let current = 0;
+  let run = 0; // bumping it cancels the loop in flight
+  let timer = 0;
+  const wait = (ms: number) => new Promise<void>((done) => (timer = window.setTimeout(done, ms)));
+
+  const show = (i: number) => {
+    current = i;
+    const { name, path } = chips[i].dataset;
+    chips.forEach((c, j) => c.setAttribute("aria-pressed", String(j === i)));
+    const box = chips[i].parentElement!; // keep the current chip in view on narrow screens
+    box.scrollTo({ left: chips[i].offsetLeft - (box.clientWidth - chips[i].offsetWidth) / 2, behavior: calm ? "auto" : "smooth" });
+    shots.forEach((s, j) => s.classList.toggle("active", j === i));
+    nameEl.textContent = name!;
+    pathEl.textContent = path!;
+    copyBtn.dataset.copy = `npx slintcn@latest add ${name}`;
+  };
+  const play = async () => {
+    const id = ++run;
+    stage.classList.add("playing");
+    while (true) {
+      await wait(DWELL);
+      const next = (current + 1) % chips.length;
+      const name = chips[next].dataset.name!;
+      while (id === run && nameEl.textContent) { nameEl.textContent = nameEl.textContent.slice(0, -1); await wait(22); }
+      for (const ch of name) { if (id !== run) break; nameEl.textContent += ch; await wait(55); }
+      if (id !== run) return;
+      show(next);
+    }
+  };
+  const stop = () => { run++; clearTimeout(timer); stage.classList.remove("playing"); };
+
+  // It only plays while nobody is using it and it is on screen.
+  let busy = false;
+  const update = () => {
+    stop();
+    if (calm || busy || document.hidden || stage.hasAttribute("data-idle")) return show(current);
+    play();
+  };
+  const frame = stage.querySelector(".stage-frame")!;
+  frame.addEventListener("pointerenter", () => { busy = true; update(); });
+  frame.addEventListener("pointerleave", () => { busy = false; update(); });
+  frame.addEventListener("focusin", () => { busy = true; update(); });
+  frame.addEventListener("focusout", () => { busy = false; update(); });
+  document.addEventListener("visibilitychange", update);
+  new MutationObserver(update).observe(stage, { attributes: true, attributeFilter: ["data-idle"] });
+  chips.forEach((chip, i) => chip.addEventListener("click", () => { stop(); show(i); }));
+  update();
+</script>
