@@ -1,0 +1,23 @@
+//! size: 520x260
+import { Marker, MarkerIcon, MarkerContent, MarkerVariant } from "components/marker.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component MarkerDemo inherits VerticalLayout {
+    spacing: 24px;
+    alignment: center;
+    width: 384px;
+
+    Marker {
+        MarkerIcon { source: IconPaths.clock; }
+        MarkerContent { text: "Conversación archivada hace 2 días"; }
+    }
+    Marker {
+        variant: MarkerVariant.separator;
+        MarkerContent { text: "Hoy"; }
+    }
+    Marker {
+        variant: MarkerVariant.border;
+        MarkerIcon { source: IconPaths.check-circle; }
+        MarkerContent { text: "Tarea completada por Laura"; }
+    }
+}

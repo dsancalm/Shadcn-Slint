@@ -1299,6 +1299,461 @@
         "icon-paths"
       ],
       "a11y": null
+    },
+    "kbd": {
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Tecla de teclado y grupo de teclas para mostrar atajos, con texto o icono.",
+      "category": "typography",
+      "files": [
+        "components/kbd.slint"
+      ],
+      "requires": [
+        "theme",
+        "icon"
+      ],
+      "a11y": {
+        "focusable": false,
+        "keyboard": [],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
+    },
+    "spinner": {
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Indicador de carga que gira de forma continua; acepta tamaño, color y etiqueta para lectores de pantalla.",
+      "category": "feedback",
+      "files": [
+        "components/spinner.slint"
+      ],
+      "requires": [
+        "theme",
+        "icon"
+      ],
+      "a11y": {
+        "focusable": false,
+        "keyboard": [],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
+    },
+    "native-select": {
+      "type": "registry:ui",
+      "title": "Native Select",
+      "description": "Select con el aspecto del nativo de shadcn: disparador con chevron, tamaños default y sm, opciones desactivadas y grupos de opciones en una lista desplegable.",
+      "category": "form",
+      "files": [
+        "components/native-select.slint"
+      ],
+      "requires": [
+        "theme",
+        "focus-ring",
+        "icon"
+      ],
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Enter",
+          "Space",
+          "Arrow keys",
+          "Home",
+          "End",
+          "Escape"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": true
+      }
+    },
+    "field": {
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Piezas para formularios: Field y HorizontalField con FieldLabel, FieldDescription y FieldError, agrupados en FieldGroup y FieldSet con FieldLegend, FieldContent, FieldTitle y FieldSeparator; la etiqueta admite estilo tarjeta.",
+      "category": "form",
+      "files": [
+        "components/field.slint"
+      ],
+      "requires": [
+        "theme",
+        "label",
+        "separator"
+      ],
+      "a11y": {
+        "focusable": false,
+        "keyboard": [],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
+    },
+    "input-group": {
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "Campo de texto de una línea o multilínea con complementos (iconos, textos y botones) a los lados, encima o debajo; el borde y el anillo de foco envuelven todo el grupo.",
+      "category": "form",
+      "files": [
+        "components/input-group.slint"
+      ],
+      "requires": [
+        "theme",
+        "focus-ring",
+        "icon",
+        "button"
+      ],
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "text entry",
+          "Enter",
+          "Space"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
+    },
+    "item": {
+      "type": "registry:ui",
+      "title": "Item",
+      "description": "Fila de contenido con media, título, descripción y acciones; variantes default, outline y muted, tamaños default y sm, y modo clicable con foco de teclado.",
+      "category": "display",
+      "files": [
+        "components/item.slint"
+      ],
+      "requires": [
+        "theme",
+        "focus-ring",
+        "icon",
+        "separator"
+      ],
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Enter",
+          "Space"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
+    },
+    "input-otp": {
+      "type": "registry:ui",
+      "title": "Input OTP",
+      "description": "Campo para códigos de un solo uso con una casilla por carácter, grupos con separador, modo solo dígitos y casilla activa con anillo y cursor.",
+      "category": "form",
+      "files": [
+        "components/input-otp.slint"
+      ],
+      "requires": [
+        "theme",
+        "icon"
+      ],
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "text entry",
+          "Backspace"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
+    },
+    "drawer": {
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Panel que entra desde un borde de la ventana (abajo, arriba, izquierda o derecha) sobre una capa oscura, con asa, cabecera, pie y cierre con Escape, clic fuera o arrastre.",
+      "category": "overlay",
+      "files": [
+        "components/drawer.slint"
+      ],
+      "requires": [
+        "theme"
+      ],
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Escape",
+          "Tab"
+        ],
+        "focusTrap": true,
+        "escapeDismiss": true
+      }
+    },
+    "resizable": {
+      "type": "registry:ui",
+      "title": "Resizable",
+      "description": "Grupo de paneles redimensionables en horizontal o vertical, con tamaños por defecto, mínimos y máximos, y asas que se arrastran o se mueven con el teclado.",
+      "category": "layout",
+      "files": [
+        "components/resizable.slint"
+      ],
+      "requires": [
+        "theme",
+        "focus-ring",
+        "icon"
+      ],
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Arrow keys",
+          "Home",
+          "End"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
+    },
+    "carousel": {
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Carrusel de diapositivas horizontal o vertical con botones anterior/siguiente, flechas del teclado, arrastre y desplazamiento animado.",
+      "category": "display",
+      "files": [
+        "components/carousel.slint"
+      ],
+      "requires": [
+        "theme",
+        "focus-ring",
+        "button",
+        "icon"
+      ],
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Arrow keys",
+          "Enter",
+          "Space"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
+    },
+    "chart": {
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Gráficos de barras, líneas y áreas dibujados con Path a partir de series de datos (ChartSeries), con rejilla, ejes, tooltip al pasar el ratón o con las flechas (ChartTooltip) y leyenda (ChartLegend) en los colores Theme.chart-1…5.",
+      "category": "data",
+      "files": [
+        "components/chart.slint"
+      ],
+      "requires": [
+        "theme",
+        "focus-ring"
+      ],
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Arrow keys",
+          "Home",
+          "End"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
+    },
+    "sonner": {
+      "type": "registry:ui",
+      "title": "Sonner",
+      "description": "Pila de notificaciones al estilo sonner (default, success, info, warning, error, loading) con título, descripción, acción y posición, alimentada por un modelo.",
+      "category": "feedback",
+      "files": [
+        "components/sonner.slint"
+      ],
+      "requires": [
+        "theme",
+        "focus-ring",
+        "icon"
+      ],
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Enter",
+          "Space"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
+    },
+    "code-block": {
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "Bloque de código monoespaciado con cabecera y título, botón de copiar que muestra un check, números de línea, líneas resaltadas o de diff (añadida/eliminada), tramos coloreados, pie y variantes default/destructive en tamaños default/sm.",
+      "category": "display",
+      "files": [
+        "components/code-block.slint"
+      ],
+      "requires": [
+        "theme",
+        "focus-ring",
+        "icon"
+      ],
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Enter",
+          "Space",
+          "Arrow keys",
+          "Home",
+          "End"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
+    },
+    "marker": {
+      "type": "registry:ui",
+      "title": "Marker",
+      "description": "Marcador atenuado con icono opcional para señalar fechas o eventos en un flujo; variantes default, separator y border.",
+      "category": "display",
+      "files": [
+        "components/marker.slint"
+      ],
+      "requires": [
+        "theme",
+        "icon"
+      ],
+      "a11y": {
+        "focusable": false,
+        "keyboard": [],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
+    },
+    "message": {
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "Mensaje de chat: MessageGroup, Message alineado a inicio o fin con avatar de iniciales (MessageAvatar), y MessageContent con MessageHeader y MessageFooter.",
+      "category": "display",
+      "files": [
+        "components/message.slint"
+      ],
+      "requires": [
+        "theme"
+      ],
+      "a11y": {
+        "focusable": false,
+        "keyboard": [],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
+    },
+    "bubble": {
+      "type": "registry:ui",
+      "title": "Bubble",
+      "description": "Burbuja de chat con variantes default, secondary, muted, tinted, outline, ghost y destructive, alineación inicio/fin, ancho máximo del 80 % y píldora de reacciones (BubbleReactions).",
+      "category": "display",
+      "files": [
+        "components/bubble.slint"
+      ],
+      "requires": [
+        "theme",
+        "icon"
+      ],
+      "a11y": {
+        "focusable": false,
+        "keyboard": [],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
+    },
+    "attachment": {
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "Archivo adjunto con icono o miniatura, título y descripción, tamaños default/sm/xs, orientación horizontal o vertical, estados idle/uploading/processing/error/done, acciones (AttachmentAction) y fila desplazable (AttachmentGroup).",
+      "category": "media",
+      "files": [
+        "components/attachment.slint"
+      ],
+      "requires": [
+        "theme",
+        "focus-ring",
+        "icon"
+      ],
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Enter",
+          "Space"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
+    },
+    "message-scroller": {
+      "type": "registry:ui",
+      "title": "Message Scroller",
+      "description": "Vista de conversación que se queda pegada al final cuando llegan mensajes y muestra un botón flotante «ir al final» cuando el usuario sube; MessageScrollerItem envuelve cada mensaje.",
+      "category": "layout",
+      "files": [
+        "components/message-scroller.slint"
+      ],
+      "requires": [
+        "theme",
+        "focus-ring",
+        "button",
+        "icon"
+      ],
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Arrow keys",
+          "Page Up",
+          "Page Down",
+          "Space",
+          "Home",
+          "End"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
+    },
+    "trace": {
+      "type": "registry:ui",
+      "title": "Trace",
+      "description": "Registro de pasos de un proceso o agente: líneas con icono, título y descripción, estados running (brillo animado y spinner), error y pending, líneas pulsables y pasos plegables (TraceCollapsible).",
+      "category": "feedback",
+      "files": [
+        "components/trace.slint"
+      ],
+      "requires": [
+        "theme",
+        "focus-ring",
+        "icon",
+        "spinner"
+      ],
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Enter",
+          "Space"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
+    },
+    "questionnaire": {
+      "type": "registry:ui",
+      "title": "Questionnaire",
+      "description": "Cuestionario paso a paso con progreso, preguntas de respuesta única o múltiple con descripciones y atajos de teclado, respuesta libre, mensaje de error y acciones Anterior/Omitir/Siguiente/Enviar; el estado vive en tus propiedades.",
+      "category": "form",
+      "files": [
+        "components/questionnaire.slint"
+      ],
+      "requires": [
+        "theme",
+        "focus-ring",
+        "icon",
+        "button"
+      ],
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Arrow keys",
+          "Space",
+          "Enter",
+          "text entry"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
     }
   }
 }

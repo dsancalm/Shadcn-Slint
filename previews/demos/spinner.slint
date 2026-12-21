@@ -1,0 +1,31 @@
+//! size: 480x200
+import { Spinner } from "components/spinner.slint";
+import { Item, ItemMedia, ItemContent, ItemTitle, ItemVariant } from "components/item.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component SpinnerDemo inherits VerticalLayout {
+    spacing: 16px;
+    alignment: center;
+    width: 320px;
+
+    Item {
+        variant: ItemVariant.muted;
+        ItemMedia {
+            Spinner { label: "Cargando"; }
+        }
+        ItemContent {
+            ItemTitle { text: "Procesando el pago…"; }
+        }
+        ItemContent {
+            horizontal-stretch: 0;
+            Text { text: "100,00 €"; color: Theme.foreground; font-size: Theme.text-sm; }
+        }
+    }
+    HorizontalLayout {
+        spacing: 24px;
+        alignment: center;
+        Spinner { y: (parent.height - self.height) / 2; size: 16px; }
+        Spinner { y: (parent.height - self.height) / 2; size: 24px; }
+        Spinner { y: (parent.height - self.height) / 2; size: 32px; color: Theme.muted-foreground; }
+    }
+}

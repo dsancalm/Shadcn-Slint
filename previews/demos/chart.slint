@@ -1,0 +1,60 @@
+//! size: 720x660
+//! hover: 230,150
+import { Theme } from "theme/tokens.slint";
+import { ChartContainer, ChartLegend, ChartSeries, ChartType, ChartTooltipIndicator } from "components/chart.slint";
+
+export component ChartDemo inherits VerticalLayout {
+    property <[string]> meses: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"];
+    property <[ChartSeries]> visitas: [
+        { label: "Escritorio", color: Theme.chart-1, values: [186, 305, 237, 73, 209, 214] },
+        { label: "Móvil", color: Theme.chart-2, values: [80, 200, 120, 190, 130, 140] },
+    ];
+
+    width: 640px;
+    spacing: 24px;
+
+    VerticalLayout {
+        spacing: 4px;
+        Text { text: "Visitas por dispositivo"; font-size: Theme.text-base; font-weight: Theme.font-semibold; color: Theme.foreground; }
+        Text { text: "Enero - junio 2024"; font-size: Theme.text-sm; color: Theme.muted-foreground; }
+    }
+
+    ChartContainer {
+        height: 260px;
+        type: ChartType.bar;
+        labels: root.meses;
+        series: root.visitas;
+        max-value: 320;
+        indicator: ChartTooltipIndicator.dashed;
+        label: "Gráfico de barras de visitas por mes";
+    }
+
+    HorizontalLayout {
+        spacing: 24px;
+        VerticalLayout {
+            spacing: 8px;
+            ChartContainer {
+                height: 180px;
+                type: ChartType.area;
+                labels: root.meses;
+                series: [root.visitas[0]];
+                max-value: 320;
+                indicator: ChartTooltipIndicator.line;
+                label: "Gráfico de área de visitas de escritorio";
+            }
+        }
+        VerticalLayout {
+            spacing: 8px;
+            ChartContainer {
+                height: 150px;
+                type: ChartType.line;
+                labels: root.meses;
+                series: root.visitas;
+                max-value: 320;
+                show-y-axis: true;
+                label: "Gráfico de líneas de visitas por dispositivo";
+            }
+            ChartLegend { series: root.visitas; }
+        }
+    }
+}
