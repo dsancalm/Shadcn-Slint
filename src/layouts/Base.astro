@@ -297,6 +297,15 @@ const jsonLd = {
         });
       }
 
+      // previews still on their way fade in when they land instead of popping in
+      for (const img of document.querySelectorAll<HTMLImageElement>(".thumb img")) {
+        if (img.complete) continue;
+        img.dataset.loading = "";
+        const done = () => delete img.dataset.loading; // the fade is a transition: it runs once, not on every theme switch
+        img.addEventListener("load", done, { once: true });
+        img.addEventListener("error", done, { once: true });
+      }
+
       // table of contents: mark the section being read and slide the rail marker to it
       const toc = document.querySelector<HTMLElement>(".toc-links");
       if (toc) {

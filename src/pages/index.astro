@@ -17,8 +17,8 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
 <Base title="shadcn-slint">
   <div class="landing-top">
     <section class="hero">
-      <a class="announce" href={url("docs/components/")}>
-        {uiComponents.length} componentes y {blocks.length} bloques · licencia MIT-0
+      <a class="announce" href={url("docs/components/")} aria-label={`${uiComponents.length} componentes y ${blocks.length} bloques · licencia MIT-0`}>
+        <span><span class="count" style={`min-width:${String(uiComponents.length).length}ch`}>{uiComponents.length}</span> componentes y <span class="count" style={`min-width:${String(blocks.length).length}ch`}>{blocks.length}</span> bloques · licencia MIT-0</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
       </a>
       <h1>{headline.map((word, i) => <><span class="word" style={`--i:${i}`}>{word}</span>{" "}</>)}</h1>
@@ -37,6 +37,7 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
         <div class="stage-bar">
           <span class="prompt" aria-hidden="true">#</span>
           <code class="stage-cmd">instala <span data-stage-name>{featured[0].name}</span> y sus dependencias en ui/<span class="caret" aria-hidden="true"></span></code>
+          <code class="stage-path">{installedPath(featured[0].files[0].path)}</code>
           <button class="copy-btn" type="button" data-copy={curlInstall(installPaths(featured[0].name))}>Copiar comando</button>
         </div>
         <div class="stage-view">
@@ -52,7 +53,6 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
               <button type="button" aria-pressed={i === 0 ? "true" : "false"} data-name={c.name} data-path={installedPath(c.files[0].path)} data-copy={curlInstall(installPaths(c.name))}>{c.title}</button>
             ))}
           </div>
-          <code class="stage-path">{installedPath(featured[0].files[0].path)}</code>
           <button class="motion-toggle" type="button" aria-pressed="false" data-motion>Pausar animación</button>
         </div>
       </div>
@@ -137,6 +137,38 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
 <script>
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // The announce numbers count up once, on arrival.
+  if (!calm) for (const el of document.querySelectorAll<HTMLElement>(".announce .count")) {
+    const end = Number(el.textContent);
+    const start = performance.now() + 250;
+    const tick = (now: number) => {
+      const k = Math.min(Math.max((now - start) / 900, 0), 1);
+      el.textContent = String(Math.round(end * (1 - (1 - k) ** 3)));
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  // The hero light leans toward the pointer, eased so it trails behind it.
+  if (!calm && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const top = document.querySelector<HTMLElement>(".landing-top")!;
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    const step = () => {
+      x += (tx - x) * 0.06;
+      y += (ty - y) * 0.06;
+      top.style.setProperty("--lx", `${x.toFixed(1)}px`);
+      top.style.setProperty("--ly", `${y.toFixed(1)}px`);
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(step) : 0;
+    };
+    const aim = (ax: number, ay: number) => { tx = ax; ty = ay; if (!raf) raf = requestAnimationFrame(step); };
+    top.addEventListener("pointermove", (e) => {
+      const r = top.getBoundingClientRect();
+      if (document.documentElement.hasAttribute("data-paused")) return aim(0, 0); // "Pausar animación" stills it too
+      aim((e.clientX - r.left - r.width / 2) * 0.15, (e.clientY - r.top - r.height / 3) * 0.15);
+    });
+    top.addEventListener("pointerleave", () => aim(0, 0));
+  }
+
   // Rows and loops rest while they are off screen.
   const idle = new IntersectionObserver((entries) => {
     for (const e of entries) e.target.toggleAttribute("data-idle", !e.isIntersecting);
@@ -150,6 +182,13 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
   const nameEl = stage.querySelector<HTMLElement>("[data-stage-name]")!;
   const pathEl = stage.querySelector<HTMLElement>(".stage-path")!;
   const copyBtn = stage.querySelector<HTMLButtonElement>(".copy-btn")!;
+  // the chip row fades at its right edge only while more of it is out of view
+  const row = chips[0].parentElement!;
+  const more = () => row.toggleAttribute("data-more", row.scrollLeft + row.clientWidth < row.scrollWidth - 1);
+  row.addEventListener("scroll", more, { passive: true });
+  addEventListener("resize", more);
+  document.fonts.ready.then(more);
+  more();
   const DWELL = 3200;
   stage.style.setProperty("--dwell", `${DWELL}ms`);
 
