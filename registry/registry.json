@@ -1312,12 +1312,7 @@
         "theme",
         "icon"
       ],
-      "a11y": {
-        "focusable": false,
-        "keyboard": [],
-        "focusTrap": false,
-        "escapeDismiss": false
-      }
+      "a11y": { "focusable": false, "keyboard": [], "focusTrap": false, "escapeDismiss": false }
     },
     "spinner": {
       "type": "registry:ui",
@@ -1331,12 +1326,7 @@
         "theme",
         "icon"
       ],
-      "a11y": {
-        "focusable": false,
-        "keyboard": [],
-        "focusTrap": false,
-        "escapeDismiss": false
-      }
+      "a11y": { "focusable": false, "keyboard": [], "focusTrap": false, "escapeDismiss": false }
     },
     "native-select": {
       "type": "registry:ui",
@@ -1351,19 +1341,7 @@
         "focus-ring",
         "icon"
       ],
-      "a11y": {
-        "focusable": true,
-        "keyboard": [
-          "Enter",
-          "Space",
-          "Arrow keys",
-          "Home",
-          "End",
-          "Escape"
-        ],
-        "focusTrap": false,
-        "escapeDismiss": true
-      }
+      "a11y": { "focusable": true, "keyboard": ["Enter", "Space", "Arrow keys", "Home", "End", "Escape", "Tab"], "focusTrap": false, "escapeDismiss": true }
     },
     "field": {
       "type": "registry:ui",
@@ -1378,12 +1356,7 @@
         "label",
         "separator"
       ],
-      "a11y": {
-        "focusable": false,
-        "keyboard": [],
-        "focusTrap": false,
-        "escapeDismiss": false
-      }
+      "a11y": { "focusable": false, "keyboard": [], "focusTrap": false, "escapeDismiss": false }
     },
     "input-group": {
       "type": "registry:ui",
@@ -1399,16 +1372,7 @@
         "icon",
         "button"
       ],
-      "a11y": {
-        "focusable": true,
-        "keyboard": [
-          "text entry",
-          "Enter",
-          "Space"
-        ],
-        "focusTrap": false,
-        "escapeDismiss": false
-      }
+      "a11y": { "focusable": true, "keyboard": ["text entry", "Enter", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
     "item": {
       "type": "registry:ui",
@@ -1424,15 +1388,7 @@
         "icon",
         "separator"
       ],
-      "a11y": {
-        "focusable": true,
-        "keyboard": [
-          "Enter",
-          "Space"
-        ],
-        "focusTrap": false,
-        "escapeDismiss": false
-      }
+      "a11y": { "focusable": true, "keyboard": ["Enter", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
     "input-otp": {
       "type": "registry:ui",
@@ -1446,15 +1402,7 @@
         "theme",
         "icon"
       ],
-      "a11y": {
-        "focusable": true,
-        "keyboard": [
-          "text entry",
-          "Backspace"
-        ],
-        "focusTrap": false,
-        "escapeDismiss": false
-      }
+      "a11y": { "focusable": true, "keyboard": ["text entry", "Backspace"], "focusTrap": false, "escapeDismiss": false }
     },
     "drawer": {
       "type": "registry:ui",
@@ -1467,15 +1415,7 @@
       "requires": [
         "theme"
       ],
-      "a11y": {
-        "focusable": true,
-        "keyboard": [
-          "Escape",
-          "Tab"
-        ],
-        "focusTrap": true,
-        "escapeDismiss": true
-      }
+      "a11y": { "focusable": true, "keyboard": ["Escape", "Tab"], "focusTrap": true, "escapeDismiss": true }
     },
     "resizable": {
       "type": "registry:ui",
@@ -1490,16 +1430,7 @@
         "focus-ring",
         "icon"
       ],
-      "a11y": {
-        "focusable": true,
-        "keyboard": [
-          "Arrow keys",
-          "Home",
-          "End"
-        ],
-        "focusTrap": false,
-        "escapeDismiss": false
-      }
+      "a11y": { "focusable": true, "keyboard": ["Arrow keys", "Home", "End"], "focusTrap": false, "escapeDismiss": false }
     },
     "carousel": {
       "type": "registry:ui",
@@ -1515,16 +1446,7 @@
         "button",
         "icon"
       ],
-      "a11y": {
-        "focusable": true,
-        "keyboard": [
-          "Arrow keys",
-          "Enter",
-          "Space"
-        ],
-        "focusTrap": false,
-        "escapeDismiss": false
-      }
+      "a11y": { "focusable": true, "keyboard": ["Arrow keys", "Enter", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
     "chart": {
       "type": "registry:ui",
@@ -1538,16 +1460,7 @@
         "theme",
         "focus-ring"
       ],
-      "a11y": {
-        "focusable": true,
-        "keyboard": [
-          "Arrow keys",
-          "Home",
-          "End"
-        ],
-        "focusTrap": false,
-        "escapeDismiss": false
-      }
+      "a11y": { "focusable": true, "keyboard": ["Arrow keys", "Home", "End"], "focusTrap": false, "escapeDismiss": false }
     },
     "sonner": {
       "type": "registry:ui",
@@ -1562,15 +1475,7 @@
         "focus-ring",
         "icon"
       ],
-      "a11y": {
-        "focusable": true,
-        "keyboard": [
-          "Enter",
-          "Space"
-        ],
-        "focusTrap": false,
-        "escapeDismiss": false
-      }
+      "a11y": { "focusable": true, "keyboard": ["Enter", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
     "code-block": {
       "type": "registry:ui",
@@ -1585,18 +1490,7 @@
         "focus-ring",
         "icon"
       ],
-      "a11y": {
-        "focusable": true,
-        "keyboard": [
-          "Enter",
-          "Space",
-          "Arrow keys",
-          "Home",
-          "End"
-        ],
-        "focusTrap": false,
-        "escapeDismiss": false
-      }
+      "a11y": { "focusable": true, "keyboard": ["Enter", "Space", "Arrow keys", "Home", "End"], "focusTrap": false, "escapeDismiss": false }
     },
     "marker": {
       "type": "registry:ui",
@@ -1610,12 +1504,7 @@
         "theme",
         "icon"
       ],
-      "a11y": {
-        "focusable": false,
-        "keyboard": [],
-        "focusTrap": false,
-        "escapeDismiss": false
-      }
+      "a11y": { "focusable": false, "keyboard": [], "focusTrap": false, "escapeDismiss": false }
     },
     "message": {
       "type": "registry:ui",
@@ -1628,12 +1517,7 @@
       "requires": [
         "theme"
       ],
-      "a11y": {
-        "focusable": false,
-        "keyboard": [],
-        "focusTrap": false,
-        "escapeDismiss": false
-      }
+      "a11y": { "focusable": false, "keyboard": [], "focusTrap": false, "escapeDismiss": false }
     },
     "bubble": {
       "type": "registry:ui",
@@ -1647,12 +1531,7 @@
         "theme",
         "icon"
       ],
-      "a11y": {
-        "focusable": false,
-        "keyboard": [],
-        "focusTrap": false,
-        "escapeDismiss": false
-      }
+      "a11y": { "focusable": false, "keyboard": [], "focusTrap": false, "escapeDismiss": false }
     },
     "attachment": {
       "type": "registry:ui",
@@ -1667,15 +1546,7 @@
         "focus-ring",
         "icon"
       ],
-      "a11y": {
-        "focusable": true,
-        "keyboard": [
-          "Enter",
-          "Space"
-        ],
-        "focusTrap": false,
-        "escapeDismiss": false
-      }
+      "a11y": { "focusable": true, "keyboard": ["Enter", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
     "message-scroller": {
       "type": "registry:ui",
@@ -1691,19 +1562,7 @@
         "button",
         "icon"
       ],
-      "a11y": {
-        "focusable": true,
-        "keyboard": [
-          "Arrow keys",
-          "Page Up",
-          "Page Down",
-          "Space",
-          "Home",
-          "End"
-        ],
-        "focusTrap": false,
-        "escapeDismiss": false
-      }
+      "a11y": { "focusable": true, "keyboard": ["Arrow keys", "Page Up", "Page Down", "Space", "Home", "End"], "focusTrap": false, "escapeDismiss": false }
     },
     "trace": {
       "type": "registry:ui",
@@ -1719,15 +1578,7 @@
         "icon",
         "spinner"
       ],
-      "a11y": {
-        "focusable": true,
-        "keyboard": [
-          "Enter",
-          "Space"
-        ],
-        "focusTrap": false,
-        "escapeDismiss": false
-      }
+      "a11y": { "focusable": true, "keyboard": ["Enter", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
     "questionnaire": {
       "type": "registry:ui",
@@ -1743,17 +1594,7 @@
         "icon",
         "button"
       ],
-      "a11y": {
-        "focusable": true,
-        "keyboard": [
-          "Arrow keys",
-          "Space",
-          "Enter",
-          "text entry"
-        ],
-        "focusTrap": false,
-        "escapeDismiss": false
-      }
+      "a11y": { "focusable": true, "keyboard": ["Arrow keys", "Space", "Enter", "text entry"], "focusTrap": false, "escapeDismiss": false }
     }
   }
 }

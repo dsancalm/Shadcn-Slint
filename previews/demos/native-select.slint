@@ -9,7 +9,7 @@ export component NativeSelectDemo inherits HorizontalLayout {
     alignment: start;
 
     NativeSelect {
-        accessible-label: "Estado";
+        label: "Estado";
         options: [
             { value: "", label: "Elige un estado" },
             { value: "pendiente", label: "Pendiente" },
@@ -20,7 +20,7 @@ export component NativeSelectDemo inherits HorizontalLayout {
     }
 
     NativeSelect {
-        accessible-label: "Departamento";
+        label: "Departamento";
         size: NativeSelectSize.sm;
         current-index: 1;
         options: [

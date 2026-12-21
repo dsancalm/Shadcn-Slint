@@ -202,7 +202,7 @@ export component ChartContainer inherits Rectangle {
         pad-top + plot-height * (1 - clamp(v / max-value, 0, 1))
     }
     pure function index-at(x: length) -> int {
-        is-bar ? clamp(floor((x - plot-x) / band), 0, count - 1) : clamp(round((x - plot-x) / step), 0, count - 1)
+        is-bar ? clamp(floor((x - plot-x) / band), 0, count - 1) : step > 0 ? clamp(round((x - plot-x) / step), 0, count - 1) : 0
     }
     // Coordenadas redondeadas a px enteros: evita separadores decimales del idioma y costuras entre tramos.
     pure function px(l: length) -> string {
@@ -370,10 +370,11 @@ export component ChartContainer inherits Rectangle {
         }
     }
 
+    // Cubre todo el área de dibujo, márgenes laterales incluidos; index-at fija la categoría más cercana.
     touch := TouchArea {
         enabled: root.enabled;
-        x: root.plot-x;
-        width: root.plot-width;
+        x: root.plot-x - root.pad-x;
+        width: root.plot-width + 2 * root.pad-x;
     }
 
     if root.show-tooltip && root.active-index >= 0: ChartTooltip {
