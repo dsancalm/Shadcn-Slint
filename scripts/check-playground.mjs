@@ -48,6 +48,32 @@ try {
     } else ok++;
   }
   console.log(`Playground: ${ok} de ${names.length} ejemplos compilan y se pintan en el navegador.`);
+
+  // Elegir otro color base tiene que cambiar lo que se ve sin volver a compilar. Se mira el
+  // fondo (Theme.background), que en modo oscuro es el tono 950 de la escala elegida.
+  await page.selectOption("#pg-example", names[0]);
+  await settled();
+  await page.evaluate(() => document.documentElement.classList.add("dark"));
+  const background = async () => {
+    const box = await page.locator("#pg-stage canvas").boundingBox();
+    const png = await page.screenshot({ clip: { x: box.x + 2, y: box.y + 2, width: 1, height: 1 } });
+    return page.evaluate(async (src) => {
+      const img = new Image();
+      img.src = src;
+      await img.decode();
+      const ctx = new OffscreenCanvas(1, 1).getContext("2d");
+      ctx.drawImage(img, 0, 0);
+      return [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)].map((v) => v.toString(16).padStart(2, "0")).join("");
+    }, `data:image/png;base64,${png.toString("base64")}`);
+  };
+  await page.waitForTimeout(300);
+  const before = await background();
+  await page.check('#pg-base input[value="slate"]');
+  await page.waitForTimeout(300);
+  const after = await background();
+  // #020617 es el tono 950 de slate en registry/theme/palette.slint.
+  if (after !== "020617") failures.push(`color base: con Slate el fondo es #${after} (antes #${before}), no #020617`);
+  else console.log(`Playground: el color base cambia el fondo de #${before} a #${after}.`);
 } finally {
   await browser.close();
   server.close();
