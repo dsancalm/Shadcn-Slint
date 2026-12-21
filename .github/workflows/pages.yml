@@ -49,6 +49,12 @@ jobs:
       - name: Construir la web y el registro
         run: npm run build
 
+      - name: Chromium para la comprobación de accesibilidad
+        run: npx playwright install --with-deps chromium
+
+      - name: Comprobar accesibilidad (WCAG 2.2 AA, temas claro y oscuro)
+        run: npm run check-a11y
+
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with:

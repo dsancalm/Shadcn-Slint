@@ -20,8 +20,18 @@ const toc = [
   ...(item.a11y ? [{ id: "accesibilidad", label: "Accesibilidad" }] : []),
 ];
 const keyboard = item.a11y?.keyboard ?? [];
+const list = isBlock ? { name: "Bloques", path: "docs/blocks/" } : { name: "Componentes", path: "docs/components/" };
+const crumbs = [{ name: "Docs", path: "docs/" }, list, { name: item.title, path: itemPath(item) }];
+const schema = {
+  "@type": "SoftwareSourceCode",
+  name: item.title,
+  description: item.description,
+  programmingLanguage: "Slint",
+  codeRepository: "https://github.com/dsancalm/Shadcn-Slint",
+  inLanguage: "es",
+};
 ---
-<Docs title={item.title} description={item.description} path={itemPath(item)} toc={toc} section={isBlock ? "blocks" : "components"}>
+<Docs title={item.title} description={item.description} path={itemPath(item)} toc={toc} section={isBlock ? "blocks" : "components"} crumbs={crumbs} image={`previews/${name}-dark.png`} schema={schema}>
   <div class="crumbs">
     <a href={url("docs/")}>Docs</a><span>›</span>
     <a href={url(isBlock ? "docs/blocks/" : "docs/components/")}>{isBlock ? "Bloques" : "Componentes"}</a><span>›</span>

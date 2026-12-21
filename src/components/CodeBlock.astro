@@ -6,7 +6,7 @@ const { code, lang = "slint", title, collapse = false } = Astro.props;
 const html = highlight(code, lang);
 const long = collapse && code.split("\n").length > 18;
 ---
-<div class:list={["code", { collapsed: long }]}>
+<div class:list={["code", { collapsed: long }]} data-lang={lang}>
   {title && <div class="code-title">{title}</div>}
   <button class="copy-btn" type="button">Copiar</button>
   <template>{code}</template>

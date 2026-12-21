@@ -53,6 +53,7 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
             ))}
           </div>
           <code class="stage-path">{installedPath(featured[0].files[0].path)}</code>
+          <button class="motion-toggle" type="button" aria-pressed="false" data-motion>Pausar animación</button>
         </div>
       </div>
     </section>
@@ -65,7 +66,10 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
           <h2>{uiComponents.length} componentes, pintados por Slint</h2>
           <p>Cada miniatura es el componente renderizado con el motor de Slint, no una maqueta en HTML. Pulsa cualquiera para ver su código y su API.</p>
         </div>
-        <a class="btn" href={url("docs/components/")}>Ver todos</a>
+        <div class="btn-row">
+          <button class="btn motion-toggle" type="button" aria-pressed="false" data-motion>Pausar animación</button>
+          <a class="btn" href={url("docs/components/")}>Ver todos</a>
+        </div>
       </div>
     </div>
     <div class="marquee" data-marquee>
@@ -180,11 +184,25 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
   };
   const stop = () => { run++; clearTimeout(timer); stage.classList.remove("playing"); };
 
+  // WCAG 2.2.2: anything that moves on its own for more than 5 s can be paused.
+  // One state for the whole page; each control sits next to what it stops.
+  const motion = document.querySelectorAll<HTMLButtonElement>("[data-motion]");
+  let paused = false;
+  motion.forEach((btn) => {
+    btn.hidden = calm; // with reduced motion nothing moves
+    btn.addEventListener("click", () => {
+      paused = !paused;
+      document.documentElement.toggleAttribute("data-paused", paused);
+      motion.forEach((b) => b.setAttribute("aria-pressed", String(paused)));
+      update();
+    });
+  });
+
   // It only plays while nobody is using it and it is on screen.
   let busy = false;
   const update = () => {
     stop();
-    if (calm || busy || document.hidden || stage.hasAttribute("data-idle")) return show(current);
+    if (calm || busy || paused || document.hidden || stage.hasAttribute("data-idle")) return show(current);
     play();
   };
   const frame = stage.querySelector(".stage-frame")!;
