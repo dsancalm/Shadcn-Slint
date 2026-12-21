@@ -1,0 +1,28 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import CodeBlock from "../../components/CodeBlock.astro";
+import { url, absoluteUrl } from "../../lib/url.mjs";
+import { registryIndex } from "../../lib/registry.mjs";
+
+const example = { button: registryIndex.components.button };
+---
+<Docs title="Registro" path="docs/registry/" toc={[{ id: "ficheros", label: "Ficheros" }, { id: "items", label: "Items en JSON" }, { id: "indice", label: "Índice" }, { id: "contribuir", label: "Añadir un componente" }]}>
+  <h1>Registro</h1>
+  <p class="lead">Todo lo que ves en esta web sale de la carpeta <code>registry/</code> del repositorio, y se publica tal cual para descargarlo sin herramientas.</p>
+
+  <h2 id="ficheros">Ficheros</h2>
+  <p>Cada fichero del registro está en <code>/r/files/&lt;ruta&gt;</code>, con la misma estructura que debe tener tu carpeta <code>ui/</code>:</p>
+  <CodeBlock lang="bash" code={`curl -fsSL --create-dirs -o ui/components/button.slint ${absoluteUrl("r/files/components/button.slint")}`} />
+  <p>Las páginas de cada componente generan el comando completo, con el tema y las dependencias.</p>
+
+  <h2 id="items">Items en JSON</h2>
+  <p>Cada item está también en <code>/r/&lt;nombre&gt;.json</code> con la forma de un item de registro de shadcn/ui: <code>name</code>, <code>type</code>, <code>title</code>, <code>description</code>, <code>registryDependencies</code> y <code>files</code> (con <code>path</code>, <code>target</code> y el <code>content</code> completo). Sirve para scripts, generadores y agentes de IA.</p>
+  <CodeBlock lang="bash" code={`curl -fsSL ${absoluteUrl("r/data-table.json")}`} />
+
+  <h2 id="indice">Índice</h2>
+  <p>El índice completo está en <a href={url("r/registry.json")}><code>/r/registry.json</code></a>. Cada entrada declara su tipo (<code>registry:ui</code>, <code>registry:lib</code> para utilidades internas o <code>registry:block</code>), categoría, ficheros, dependencias directas (<code>requires</code>) y su contrato de accesibilidad (<code>a11y</code>):</p>
+  <CodeBlock lang="json" title="registry/registry.json (extracto)" code={JSON.stringify(example, null, 2)} />
+
+  <h2 id="contribuir">Añadir un componente</h2>
+  <p>Un componente es un fichero en <code>registry/components/</code>, su entrada en <code>registry/registry.json</code> y una demo en <code>previews/demos/</code>. Las reglas están en <a href="https://github.com/dsancalm/Shadcn-Slint/blob/main/docs/CONVENCIONES.md">docs/CONVENCIONES.md</a>; el build de la web falla si falta alguna pieza.</p>
+</Docs>

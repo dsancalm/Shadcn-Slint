@@ -3,7 +3,8 @@ import Base from "../layouts/Base.astro";
 import CodeBlock from "../components/CodeBlock.astro";
 import Thumb from "../components/Thumb.astro";
 import { url } from "../lib/url.mjs";
-import { byName, uiComponents, blocks, version, itemPath, installedPath } from "../lib/registry.mjs";
+import { curlInstall } from "../lib/install.mjs";
+import { byName, uiComponents, blocks, itemPath, installedPath, installPaths, theme } from "../lib/registry.mjs";
 
 const pick = (names: string[]) => names.map((n) => byName[n]).filter(Boolean);
 const featured = pick(["card", "data-table", "command", "calendar", "select", "dialog", "tabs", "accordion"]);
@@ -11,17 +12,17 @@ const featuredBlocks = pick(["dashboard", "login", "pricing", "settings"]);
 const half = Math.ceil(uiComponents.length / 2);
 const rows = [uiComponents.slice(0, half), uiComponents.slice(half)];
 const headline = "Componentes bonitos para tus apps Slint".split(" ");
-const add = (name: string) => `npx slintcn@latest add ${name}`;
+const themeCmd = curlInstall(theme.files.map((f) => f.path));
 ---
-<Base title="slintcn/ui">
+<Base title="shadcn-slint">
   <div class="landing-top">
     <section class="hero">
       <a class="announce" href={url("docs/components/")}>
-        {uiComponents.length} componentes y {blocks.length} bloques · slintcn v{version}
+        {uiComponents.length} componentes y {blocks.length} bloques · licencia MIT-0
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
       </a>
       <h1>{headline.map((word, i) => <><span class="word" style={`--i:${i}`}>{word}</span>{" "}</>)}</h1>
-      <p>Una colección de componentes nativos para <a href="https://slint.dev">Slint</a> al estilo shadcn/ui. Copia, pega y hazlos tuyos: el código vive en tu repo, no en una dependencia.</p>
+      <p>Una colección de componentes nativos para <a href="https://slint.dev">Slint</a> al estilo shadcn/ui. Copia, pega y hazlos tuyos: el código vive en tu repo, no en una dependencia, y su licencia MIT-0 no te pide ni atribución.</p>
       <div class="btn-row">
         <a class="btn primary" href={url("docs/installation/")}>
           Empezar
@@ -35,8 +36,8 @@ const add = (name: string) => `npx slintcn@latest add ${name}`;
       <div class="stage-frame">
         <div class="stage-bar">
           <span class="prompt" aria-hidden="true">$</span>
-          <code class="stage-cmd">npx slintcn@latest add <span data-stage-name>{featured[0].name}</span><span class="caret" aria-hidden="true"></span></code>
-          <button class="copy-btn" type="button" data-copy={add(featured[0].name)}>Copiar</button>
+          <code class="stage-cmd">curl -O …/components/<span data-stage-name>{featured[0].name}</span>.slint<span class="caret" aria-hidden="true"></span></code>
+          <button class="copy-btn" type="button" data-copy={curlInstall(installPaths(featured[0].name))}>Copiar</button>
         </div>
         <div class="stage-view">
           {featured.map((c: any, i) => (
@@ -48,7 +49,7 @@ const add = (name: string) => `npx slintcn@latest add ${name}`;
         <div class="stage-foot">
           <div class="stage-chips">
             {featured.map((c: any, i) => (
-              <button type="button" aria-pressed={i === 0 ? "true" : "false"} data-name={c.name} data-path={installedPath(c.files[0].path)}>{c.title}</button>
+              <button type="button" aria-pressed={i === 0 ? "true" : "false"} data-name={c.name} data-path={installedPath(c.files[0].path)} data-copy={curlInstall(installPaths(c.name))}>{c.title}</button>
             ))}
           </div>
           <code class="stage-path">{installedPath(featured[0].files[0].path)}</code>
@@ -102,24 +103,24 @@ const add = (name: string) => `npx slintcn@latest add ${name}`;
   <section class="landing-section narrow">
     <div class="section-head">
       <div>
-        <h2>Del comando a tu app en tres pasos</h2>
-        <p>El CLI escribe los ficheros en tu proyecto y a partir de ahí son tuyos.</p>
+        <h2>De la web a tu app en tres pasos</h2>
+        <p>Sin paquetes ni CLI: copias los ficheros en tu proyecto y a partir de ahí son tuyos.</p>
       </div>
     </div>
     <div class="steps">
       <div class="step">
-        <h3>Inicializa el proyecto</h3>
-        <p>Crea <code>slintcn.json</code> e instala el tema en <code>ui/slintcn/theme/</code>.</p>
-        <CodeBlock lang="bash" code="npx slintcn@latest init" />
+        <h3>Copia el tema</h3>
+        <p>Deja <code>palette.slint</code> y <code>tokens.slint</code> en <code>ui/theme/</code>.</p>
+        <CodeBlock lang="bash" code={themeCmd} />
       </div>
       <div class="step">
         <h3>Añade componentes</h3>
-        <p>Las dependencias entre componentes se instalan solas.</p>
-        <CodeBlock lang="bash" code={add("button card input dialog")} />
+        <p>Cada página trae el comando que descarga el componente con sus dependencias, o su código para copiarlo a mano.</p>
+        <CodeBlock lang="bash" code={curlInstall(installPaths("button").slice(theme.files.length))} />
       </div>
       <div class="step">
         <h3>Impórtalos en tu <code>.slint</code></h3>
-        <CodeBlock code={'import { Button } from "slintcn/components/button.slint";'} />
+        <CodeBlock code={'import { Button } from "components/button.slint";'} />
       </div>
     </div>
     <div class="btn-row" style="margin-top:40px">
@@ -162,7 +163,7 @@ const add = (name: string) => `npx slintcn@latest add ${name}`;
     shots.forEach((s, j) => s.classList.toggle("active", j === i));
     nameEl.textContent = name!;
     pathEl.textContent = path!;
-    copyBtn.dataset.copy = `npx slintcn@latest add ${name}`;
+    copyBtn.dataset.copy = chips[i].dataset.copy;
   };
   const play = async () => {
     const id = ++run;

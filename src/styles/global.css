@@ -1,5 +1,5 @@
 /* Look and feel inspired by ui.shadcn.com: neutral scale, hairline borders,
-   10px radius. Colours follow slintcn's own palette (neutral-50 … 950). */
+   10px radius. Colours follow the neutral scale (50 … 950) of the theme. */
 
 :root {
   --background: #ffffff;

@@ -3,7 +3,8 @@ import Docs from "../../../layouts/Docs.astro";
 import Preview from "../../../components/Preview.astro";
 import CodeBlock from "../../../components/CodeBlock.astro";
 import { url } from "../../../lib/url.mjs";
-import { blocks } from "../../../lib/registry.mjs";
+import { curlInstall } from "../../../lib/install.mjs";
+import { blocks, installPaths } from "../../../lib/registry.mjs";
 ---
 <Docs title="Bloques" path="docs/blocks/" section="blocks" toc={blocks.map((b) => ({ id: b.name, label: b.title }))}>
   <h1>Bloques</h1>
@@ -13,7 +14,7 @@ import { blocks } from "../../../lib/registry.mjs";
       <h2 id={b.name}><a href={url(`docs/blocks/${b.name}/`)} style="text-decoration:none">{b.title}</a></h2>
       <p>{b.description}</p>
       <Preview name={b.name} title={b.title} demo={b.demo} />
-      <CodeBlock lang="bash" code={`npx slintcn@latest add ${b.name}`} />
+      <CodeBlock lang="bash" code={curlInstall(installPaths(b.name))} />
     </>
   ))}
 </Docs>
