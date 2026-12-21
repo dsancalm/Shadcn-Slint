@@ -15,5 +15,7 @@ export function highlight(code, lang = "slint") {
     lang,
     themes: { light: "github-light", dark: "github-dark-default" },
     defaultColor: "light",
+    // github-light's keyword red is 4.38:1 on the light code background; GitHub's newer red passes AA.
+    colorReplacements: { "github-light": { "#d73a49": "#cf222e" } },
   });
 }

@@ -28,6 +28,8 @@ Cada componente y bloque tiene:
 | Registro descargable (`/r/files/…`, `/r/<nombre>.json`, `/r/registry.json`) | `scripts/build-registry.mjs` |
 | Comprobación de que la web cubre todo el registro | `scripts/check-coverage.mjs` |
 | Comprobación de que cada item compila solo con lo que instala su comando | `scripts/check-install.mjs` (`npm run check-install`, tras las previews) |
+| Versión para IA: `<página>/index.md` de cada página, `llms.txt`, `llms-full.txt` y `sitemap.xml` (sale de las páginas ya construidas) | `scripts/build-llms.mjs` (parte de `npm run build`) |
+| Comprobación de accesibilidad WCAG 2.2 AA con axe-core en tema claro y oscuro | `scripts/check-a11y.mjs` (`npm run check-a11y`, tras el build) |
 | Despliegue a GitHub Pages | `.github/workflows/pages.yml` |
 | Actualizaciones automáticas (npm, cargo, Actions) | `.github/dependabot.yml` |
 
@@ -52,7 +54,9 @@ Requisitos: Node 22.23+, Rust estable, la fuente Inter y las cabeceras de fontco
 npm ci
 npm run previews   # renderiza public/previews/*.png (todas las demos)
 npm run dev        # http://localhost:4321/Shadcn-Slint/
-npm run build      # registro en public/r + web estática en dist/
+npm run build      # registro en public/r + web estática y versión para IA en dist/
+npx playwright install chromium   # una vez (o CHROMIUM_PATH=<ruta> para usar uno ya instalado)
+npm run check-a11y # axe-core sobre todas las páginas de dist/
 ```
 
 Para renderizar solo algunas demos: `npm run previews -- button card`.

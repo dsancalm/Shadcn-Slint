@@ -2,19 +2,40 @@
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
 import "../styles/global.css";
-import { url } from "../lib/url.mjs";
+import { url, absoluteUrl, repo } from "../lib/url.mjs";
 import { items, docsPages, isBlock, itemPath } from "../lib/registry.mjs";
 
 // mobileNav: pages without their own sidebar get a short one for the menu button.
-interface Props { title: string; description?: string; current?: string; mobileNav?: boolean }
-const { title, description = "Componentes Slint copy-paste al estilo shadcn/ui, listos para tu app nativa.", current = "", mobileNav = true } = Astro.props;
-const fullTitle = title === "shadcn-slint" ? title : `${title} · shadcn-slint`;
+// main: wrap the page in <main id="contenido">; layouts that place their own (Docs) turn it off.
+// indexable: false keeps the page out of search engines and the AI version (404).
+// image: site path of the social card; crumbs and schema feed the JSON-LD.
+interface Props {
+  title: string; description?: string; current?: string; mobileNav?: boolean; main?: boolean; indexable?: boolean;
+  image?: string; crumbs?: { name: string; path: string }[]; schema?: Record<string, unknown>;
+}
+const { title, description = "Componentes Slint copy-paste al estilo shadcn/ui, listos para tu app nativa.", current = "", mobileNav = true, main = true, indexable = true, image, crumbs = [], schema } = Astro.props;
+const siteName = "shadcn-slint";
+const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
 const searchIndex = [
   ...docsPages.map((p) => ({ label: p.label, group: "Docs", href: url(p.path) })),
   ...items.map((i) => ({ label: i.title, group: isBlock(i) ? "Bloque" : i.categoryLabel, href: url(itemPath(i)) })),
 ];
-const repo = "https://github.com/dsancalm/Shadcn-Slint";
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = image && absoluteUrl(image);
+// Structured data (schema.org) so search engines and agents know what the page is.
+const home = absoluteUrl();
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": `${home}#website`, name: siteName, url: home, inLanguage: "es" },
+    { "@type": "WebPage", "@id": canonical, name: fullTitle, description, url: canonical, inLanguage: "es", isPartOf: { "@id": `${home}#website` }, ...(imageUrl && { primaryImageOfPage: imageUrl }) },
+    ...(crumbs.length ? [{
+      "@type": "BreadcrumbList",
+      itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: absoluteUrl(c.path) })),
+    }] : []),
+    ...(schema ? [{ ...schema, url: canonical, mainEntityOfPage: { "@id": canonical } }] : []),
+  ],
+};
 ---
 <!doctype html>
 <html lang="es" class="dark">
@@ -23,11 +44,23 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {indexable ? (
+      <>
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" type="text/markdown" href={`${canonical}index.md`} title="Esta página en Markdown" />
+        <link rel="describedby" type="text/plain" href={absoluteUrl("llms.txt")} title="llms.txt" />
+        <link rel="sitemap" type="application/xml" href={absoluteUrl("sitemap.xml")} />
+      </>
+    ) : <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="es_ES" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {indexable && <meta property="og:url" content={canonical} />}
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
+    <meta name="twitter:card" content={imageUrl ? "summary_large_image" : "summary"} />
+    {indexable && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <meta name="theme-color" content="#0a0a0a" />
     <link rel="icon" href={url("favicon.svg")} type="image/svg+xml" />
     <script is:inline>
@@ -40,6 +73,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="site-header">
       <div class="inner">
         <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menú" aria-expanded="false">
@@ -73,7 +107,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
       </aside>
     )}
 
-    <slot />
+    {main ? <main id="contenido"><slot /></main> : <slot />}
 
     <footer class="site-footer">
       <div class="inner">
@@ -115,8 +149,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
       const setNav = (open: boolean) => {
         document.body.classList.toggle("nav-open", open);
         menuBtn.setAttribute("aria-expanded", String(open));
+        // the open menu covers the page: keep focus out of what it hides
+        for (const el of document.querySelectorAll<HTMLElement>("main, .site-footer")) el.inert = open;
       };
       menuBtn.addEventListener("click", () => setNav(!document.body.classList.contains("nav-open")));
+      matchMedia("(max-width: 860px)").addEventListener("change", (e) => { if (!e.matches) setNav(false); });
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && document.body.classList.contains("nav-open")) { setNav(false); menuBtn.focus(); }
       });
@@ -175,6 +212,23 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
           setTimeout(() => { btn.textContent = label; btn.classList.remove("copied"); }, 1500);
         });
       }
+      // wide tables scroll sideways: reachable and scrollable with the keyboard
+      const tableWraps = document.querySelectorAll<HTMLElement>(".table-wrap");
+      const syncTableWraps = () => tableWraps.forEach((wrap) => {
+        if (wrap.scrollWidth <= wrap.clientWidth) {
+          for (const a of ["tabindex", "role", "aria-label"]) wrap.removeAttribute(a);
+          return;
+        }
+        let heading = wrap.previousElementSibling;
+        while (heading && !/^H[1-6]$/.test(heading.tagName)) heading = heading.previousElementSibling;
+        wrap.tabIndex = 0;
+        wrap.setAttribute("role", "region");
+        wrap.setAttribute("aria-label", heading?.textContent?.trim() || "Tabla");
+      });
+      syncTableWraps();
+      document.fonts.ready.then(syncTableWraps);
+      addEventListener("resize", syncTableWraps);
+
       // expand long code blocks
       for (const btn of document.querySelectorAll<HTMLButtonElement>(".code-expand")) {
         btn.addEventListener("click", () => {
