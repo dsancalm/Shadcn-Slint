@@ -11,7 +11,7 @@ const featured = pick(["card", "data-table", "command", "calendar", "select", "d
 const featuredBlocks = pick(["dashboard", "login", "pricing", "settings"]);
 const half = Math.ceil(uiComponents.length / 2);
 const rows = [uiComponents.slice(0, half), uiComponents.slice(half)];
-const headline = "Componentes bonitos para tus apps Slint".split(" ");
+const headline = "Componentes para Slint al estilo shadcn/ui".split(" ");
 const themeCmd = curlInstall(theme.files.map((f) => f.path));
 ---
 <Base title="shadcn-slint">
@@ -22,7 +22,7 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
       </a>
       <h1>{headline.map((word, i) => <><span class="word" style={`--i:${i}`}>{word}</span>{" "}</>)}</h1>
-      <p>Una colección de componentes nativos para <a href="https://slint.dev">Slint</a> al estilo shadcn/ui. Copia, pega y hazlos tuyos: el código vive en tu repo, no en una dependencia, y su licencia MIT-0 no te pide ni atribución.</p>
+      <p>Copias los ficheros en tu proyecto de <a href="https://slint.dev">Slint</a> y los cambias como quieras. No hay paquete que instalar, y con la licencia MIT-0 ni siquiera tienes que decir de dónde salen.</p>
       <div class="btn-row">
         <a class="btn primary" href={url("docs/installation/")}>
           Empezar
@@ -32,7 +32,7 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
       </div>
     </section>
 
-    <section class="stage" data-stage aria-label="Demostración: añade un componente y mira su render">
+    <section class="stage" data-stage aria-label="Demostración: el comando que instala cada componente y cómo se ve">
       <div class="stage-frame">
         <div class="stage-bar">
           <span class="prompt" aria-hidden="true">#</span>
@@ -63,8 +63,8 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
     <div class="landing-section" style="padding-bottom:0">
       <div class="section-head">
         <div>
-          <h2>{uiComponents.length} componentes, pintados por Slint</h2>
-          <p>Cada miniatura es el componente renderizado con el motor de Slint, no una maqueta en HTML. Pulsa cualquiera para ver su código y su API.</p>
+          <h2>Los {uiComponents.length} componentes</h2>
+          <p>Las miniaturas son capturas hechas con el motor de Slint. Pulsa una para ver su código y su API.</p>
         </div>
         <div class="btn-row">
           <button class="icon-btn motion-toggle" type="button" aria-pressed="false" aria-label="Pausar animación" title="Pausar animación" data-motion>
@@ -91,8 +91,8 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
   <section class="landing-section">
     <div class="section-head">
       <div>
-        <h2>Bloques: pantallas completas</h2>
-        <p>Login, precios, dashboard, ajustes… Hechos con los mismos componentes: instálalos y edita los datos de ejemplo.</p>
+        <h2>Pantallas completas</h2>
+        <p>Login, precios, dashboard, ajustes y más, montados con los mismos componentes. Instala uno y cambia los datos de ejemplo por los tuyos.</p>
       </div>
       <a class="btn" href={url("docs/blocks/")}>Ver los {blocks.length} bloques</a>
     </div>
@@ -109,8 +109,8 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
   <section class="landing-section narrow">
     <div class="section-head">
       <div>
-        <h2>De la web a tu app en tres pasos</h2>
-        <p>Sin paquetes ni CLI: copias los ficheros en tu proyecto y a partir de ahí son tuyos.</p>
+        <h2>Cómo llevarlos a tu app</h2>
+        <p>Solo necesitas <code>curl</code>. También puedes copiar el código a mano.</p>
       </div>
     </div>
     <div class="steps">

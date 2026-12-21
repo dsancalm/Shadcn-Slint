@@ -1,6 +1,6 @@
 # shadcn-slint
 
-Componentes de interfaz para [Slint](https://slint.dev) al estilo de [shadcn/ui](https://ui.shadcn.com), y su web de documentación. No es una dependencia: copias los ficheros `.slint` en tu proyecto y son tuyos.
+Componentes de interfaz para [Slint](https://slint.dev) al estilo de [shadcn/ui](https://ui.shadcn.com), y su web de documentación. No se instala como dependencia: copias los ficheros `.slint` en tu proyecto y los cambias como quieras.
 
 **Web:** https://dsancalm.github.io/Shadcn-Slint/
 
