@@ -24,7 +24,6 @@ export const items = Object.entries(registry.components).map(([name, spec]) => {
   const demo = read(path.join(DEMOS, `${name}.slint`)).split("\n").filter((l) => !l.startsWith("//!")).join("\n").trim() + "\n";
   const api = files.map((f) => parseSlintApi(f.content));
   // "Uso": the import line for everything the item's files export.
-  const exported = [...new Set(api.flatMap((a) => [...a.components, ...a.enums, ...a.structs].map((x) => x.name)))];
   const usage = files.map((f, i) => {
     const names = [...api[i].components, ...api[i].enums, ...api[i].structs].map((x) => x.name);
     return names.length ? `import { ${names.join(", ")} } from "${f.path}";` : null;
@@ -40,7 +39,6 @@ export const items = Object.entries(registry.components).map(([name, spec]) => {
     files,
     demo,
     usage: usage || null,
-    exported,
     a11y: spec.a11y ?? null,
     api: {
       enums: api.flatMap((a) => a.enums),

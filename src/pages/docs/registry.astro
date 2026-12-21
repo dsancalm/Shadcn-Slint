@@ -16,11 +16,11 @@ const example = { button: registryIndex.components.button };
   <p>Las páginas de cada componente generan el comando completo, con el tema y las dependencias.</p>
 
   <h2 id="items">Items en JSON</h2>
-  <p>Cada item está también en <code>/r/&lt;nombre&gt;.json</code> con la forma de un item de registro de shadcn/ui: <code>name</code>, <code>type</code>, <code>title</code>, <code>description</code>, <code>registryDependencies</code> y <code>files</code> (con <code>path</code>, <code>target</code> y el <code>content</code> completo). Sirve para scripts, generadores y agentes de IA.</p>
+  <p>Cada item está también en <code>/r/&lt;nombre&gt;.json</code> con la forma de un <a href="https://ui.shadcn.com/docs/registry/registry-item-json">item de registro de shadcn/ui</a>: <code>name</code>, <code>type</code>, <code>title</code>, <code>description</code>, <code>registryDependencies</code> (las URL de los items de los que depende), <code>files</code> (con <code>path</code>, <code>target</code> y el <code>content</code> completo) y en <code>meta.a11y</code> su contrato de accesibilidad. Sirve para scripts, generadores y agentes de IA.</p>
   <CodeBlock lang="bash" code={`curl -fsSL ${absoluteUrl("r/data-table.json")}`} />
 
   <h2 id="indice">Índice</h2>
-  <p>El índice completo está en <a href={url("r/registry.json")}><code>/r/registry.json</code></a>. Cada entrada declara su tipo (<code>registry:ui</code>, <code>registry:lib</code> para utilidades internas o <code>registry:block</code>), categoría, ficheros, dependencias directas (<code>requires</code>) y su contrato de accesibilidad (<code>a11y</code>):</p>
+  <p>El índice completo está en <a href={url("r/registry.json")}><code>/r/registry.json</code></a>, con el formato <a href="https://ui.shadcn.com/docs/registry/registry-json">registry.json de shadcn/ui</a> (<code>items</code> sin el contenido de los ficheros). Se genera desde <code>registry/registry.json</code> del repositorio, donde cada entrada declara su tipo (<code>registry:ui</code>, <code>registry:lib</code> para utilidades internas o <code>registry:block</code>), categoría, ficheros, dependencias directas (<code>requires</code>) y contrato de accesibilidad (<code>a11y</code>):</p>
   <CodeBlock lang="json" title="registry/registry.json (extracto)" code={JSON.stringify(example, null, 2)} />
 
   <h2 id="contribuir">Añadir un componente</h2>

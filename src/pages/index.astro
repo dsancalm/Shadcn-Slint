@@ -35,9 +35,9 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
     <section class="stage" data-stage aria-label="Demostración: añade un componente y mira su render">
       <div class="stage-frame">
         <div class="stage-bar">
-          <span class="prompt" aria-hidden="true">$</span>
-          <code class="stage-cmd">curl -O …/components/<span data-stage-name>{featured[0].name}</span>.slint<span class="caret" aria-hidden="true"></span></code>
-          <button class="copy-btn" type="button" data-copy={curlInstall(installPaths(featured[0].name))}>Copiar</button>
+          <span class="prompt" aria-hidden="true">#</span>
+          <code class="stage-cmd">instala <span data-stage-name>{featured[0].name}</span> y sus dependencias en ui/<span class="caret" aria-hidden="true"></span></code>
+          <button class="copy-btn" type="button" data-copy={curlInstall(installPaths(featured[0].name))}>Copiar comando</button>
         </div>
         <div class="stage-view">
           {featured.map((c: any, i) => (

@@ -165,13 +165,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
       // copy buttons: the code block's raw source, or an explicit data-copy
       for (const btn of document.querySelectorAll<HTMLButtonElement>(".copy-btn")) {
+        const label = btn.textContent;
         btn.addEventListener("click", async () => {
           const code = btn.closest(".code")?.querySelector("template")?.innerHTML ?? "";
           const text = btn.dataset.copy ?? new DOMParser().parseFromString(code, "text/html").documentElement.textContent ?? "";
           await navigator.clipboard.writeText(text);
           btn.textContent = "¡Copiado!";
           btn.classList.add("copied");
-          setTimeout(() => { btn.textContent = "Copiar"; btn.classList.remove("copied"); }, 1500);
+          setTimeout(() => { btn.textContent = label; btn.classList.remove("copied"); }, 1500);
         });
       }
       // expand long code blocks

@@ -6,3 +6,4 @@
 - **Demo**: `previews/demos/<item>.slint`, el ejemplo que la web muestra como código y que el renderizador convierte en **preview** (PNG claro y oscuro).
 - **Instalar**: copiar los ficheros de un item y de sus dependencias en la carpeta `ui/` del proyecto, a mano o con `curl` desde `/r/files/`. No hay paquete ni CLI.
 - **Sala limpia**: regla de escritura del código del registro; ver `docs/adr/0003-reescritura-en-sala-limpia.md`.
+- **API**: nombres de shadcn/ui adaptados a Slint; ver `docs/adr/0004-api-al-estilo-shadcn.md`.
