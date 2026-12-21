@@ -5,10 +5,12 @@
   "description": "Web de documentación de los componentes slintcn (shadcn para Slint)",
   "scripts": {
     "previews": "cargo run --release --manifest-path previews/Cargo.toml -- node_modules/slintcn/registry/default previews/demos public/previews",
+    "playground": "cargo build --release --target wasm32-unknown-unknown --manifest-path playground/Cargo.toml && wasm-bindgen --target web --no-typescript --out-dir public/wasm playground/target/wasm32-unknown-unknown/release/shadcn_slint_playground.wasm",
     "registry": "node scripts/build-registry.mjs",
     "dev": "astro dev",
     "build": "npm run registry && astro build && node scripts/check-coverage.mjs",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=22.23"

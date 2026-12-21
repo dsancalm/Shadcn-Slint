@@ -34,13 +34,32 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-inter fontconfig libfontconfig1-dev pkg-config
 
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
 
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: previews
+          workspaces: |
+            previews
+            playground
+
+      - name: Tests de la lógica del playground
+        run: npm test
 
       - name: Renderizar previews de los componentes
         run: npm run previews
+
+      # wasm-bindgen (CLI) tiene que ser la misma versión que la crate del Cargo.lock.
+      - name: Versión de wasm-bindgen
+        id: wasm-bindgen
+        run: echo "version=$(grep -A1 '^name = "wasm-bindgen"$' playground/Cargo.lock | sed -n 's/^version = "\(.*\)"$/\1/p')" >> "$GITHUB_OUTPUT"
+
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@${{ steps.wasm-bindgen.outputs.version }}
+
+      - name: Compilar el motor del playground (Slint en WebAssembly)
+        run: npm run playground
 
       - name: Construir la web y el registro
         run: npm run build
