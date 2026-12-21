@@ -86,15 +86,18 @@ export const docsPages = [
 
 const themeFiles = registry.theme.files.map((rel) => ({ path: rel, content: read(path.join(REGISTRY_DIR, rel)) }));
 const paletteSource = themeFiles.find((f) => f.path === "theme/palette.slint").content;
+const tokensSource = themeFiles.find((f) => f.path === "theme/tokens.slint").content;
+const enumValues = (name) => tokensSource.match(new RegExp(`enum ${name} \\{([^}]*)\\}`))[1].split(",").map((v) => v.trim()).filter(Boolean);
+// Each colour is a ColorScale literal in palette.slint: `<name>: { c50: #…, … }`.
+const scale = (name) => {
+  const body = paletteSource.match(new RegExp(`<ColorScale>\\s*${name}:\\s*\\{([^}]*)\\}`))[1];
+  return { name, colors: [...body.matchAll(/c(\d+):\s*(#[0-9a-fA-F]{6})/g)].map((m) => ({ name: m[1], value: m[2] })) };
+};
 export const theme = {
   files: themeFiles,
-  // Each base colour is a ColorScale literal in palette.slint: `<name>: { c50: #…, … }`.
-  // The base colours are the BaseColor enum of tokens.slint.
-  palettes: themeFiles.find((f) => f.path === "theme/tokens.slint").content.match(/enum BaseColor \{([^}]*)\}/)[1].split(",").map((s) => s.trim()).filter(Boolean).map((name) => {
-    const body = paletteSource.match(new RegExp(`<ColorScale>\\s*${name}:\\s*\\{([^}]*)\\}`))[1];
-    const colors = [...body.matchAll(/c(\d+):\s*(#[0-9a-fA-F]{6})/g)].map((m) => ({ name: m[1], value: m[2] }));
-    return { name, colors };
-  }),
+  // The base colours are BaseColor in tokens.slint; the theme colours, ThemeColor without `default`.
+  palettes: enumValues("BaseColor").map(scale),
+  themeColors: enumValues("ThemeColor").filter((v) => v !== "default").map(scale),
 };
 
 /** Components grouped for the sidebar, in the order of `categories` (blocks are not components, so theirs stays empty). */

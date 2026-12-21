@@ -131,11 +131,12 @@ fn show(definition: ComponentDefinition, canvas_id: String) -> Result<(), JsValu
     Ok(())
 }
 
-/// Cambia el tema del componente que se ve: `mode` es `light` o `dark` y `base_color`,
-/// `neutral`, `zinc`, `slate` o `stone`. El global `Theme` tiene que estar exportado
-/// en el fichero principal. Devuelve `false` si no hay componente o no tiene ese global.
+/// Cambia el tema del componente que se ve: `mode` es `light` o `dark`, `base_color` un valor
+/// de `BaseColor` (`neutral`, `zinc`…) y `theme_color` uno de `ThemeColor` (`default`, `blue`…).
+/// El global `Theme` tiene que estar exportado en el fichero principal. Devuelve `false` si no
+/// hay componente o no tiene ese global.
 #[wasm_bindgen]
-pub fn set_theme(mode: String, base_color: String) -> bool {
+pub fn set_theme(mode: String, base_color: String, theme_color: String) -> bool {
     use slint_interpreter::Value;
     CURRENT.with(|c| {
         let current = c.borrow();
@@ -143,7 +144,7 @@ pub fn set_theme(mode: String, base_color: String) -> bool {
         let set = |prop: &str, ty: &str, value: String| {
             instance.set_global_property("Theme", prop, Value::EnumerationValue(ty.into(), value)).is_ok()
         };
-        set("mode", "ThemeMode", mode) & set("base-color", "BaseColor", base_color)
+        set("mode", "ThemeMode", mode) & set("base-color", "BaseColor", base_color) & set("theme-color", "ThemeColor", theme_color)
     })
 }
 
