@@ -1,0 +1,180 @@
+// Pestañas: tira de disparadores (segmentada o de línea) y contenedor para el panel de cada pestaña.
+// `Tabs` = `TabsList` + tu contenido; muestra el panel activo con `if tabs.current-index == n: TabsContent { … }`.
+
+import { Theme } from "../theme/tokens.slint";
+import { FocusRing } from "focus-ring.slint";
+import { Icon } from "icon.slint";
+
+export enum TabsVariant { default, line }
+
+/// Un disparador de pestaña.
+export struct TabItem {
+    text: string,
+    /// Icono opcional delante del texto (un trazo de IconPaths).
+    icon: string,
+    disabled: bool,
+}
+
+export component TabsList inherits Rectangle {
+    in property <[TabItem]> tabs;
+    in property <TabsVariant> variant: TabsVariant.default;
+    in property <bool> enabled: true;
+    /// Pestaña activa.
+    in-out property <int> current-index: 0;
+    /// Se emite al cambiar de pestaña con el ratón o el teclado.
+    callback changed(index: int);
+
+    property <bool> line: variant == TabsVariant.line;
+    property <bool> keyboard-focus;
+
+    // Siguiente pestaña activable en la dirección `dir` (salta hasta dos desactivadas seguidas).
+    pure function step(from: int, dir: int) -> int {
+        if tabs.length == 0 { return from; }
+        if !tabs[Math.mod(from + dir, tabs.length)].disabled { return Math.mod(from + dir, tabs.length); }
+        if !tabs[Math.mod(from + 2 * dir, tabs.length)].disabled { return Math.mod(from + 2 * dir, tabs.length); }
+        if !tabs[Math.mod(from + 3 * dir, tabs.length)].disabled { return Math.mod(from + 3 * dir, tabs.length); }
+        return from;
+    }
+
+    function select(index: int) {
+        if index == current-index || tabs[index].disabled { return; }
+        current-index = index;
+        changed(index);
+    }
+
+    height: 36px;
+    border-radius: Theme.radius-lg;
+    background: line ? transparent : Theme.muted;
+    opacity: enabled ? 1 : 0.5;
+    accessible-role: tab-list;
+
+    focus := FocusScope {
+        enabled: root.enabled;
+        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
+        focus-lost => { root.keyboard-focus = false; }
+        key-pressed(event) => {
+            if event.text == Key.RightArrow {
+                root.keyboard-focus = true;
+                root.select(root.step(root.current-index, 1));
+                return accept;
+            }
+            if event.text == Key.LeftArrow {
+                root.keyboard-focus = true;
+                root.select(root.step(root.current-index, -1));
+                return accept;
+            }
+            if event.text == Key.Home {
+                root.keyboard-focus = true;
+                root.select(root.step(-1, 1));
+                return accept;
+            }
+            if event.text == Key.End {
+                root.keyboard-focus = true;
+                root.select(root.step(root.tabs.length, -1));
+                return accept;
+            }
+            reject
+        }
+    }
+
+    HorizontalLayout {
+        padding: root.line ? 0 : 3px;
+        spacing: root.line ? 4px : 0;
+
+        for item[i] in root.tabs: trigger := Rectangle {
+            property <bool> active: i == root.current-index;
+            property <bool> usable: root.enabled && !item.disabled;
+            property <color> fg: active || (touch.has-hover && usable) ? Theme.foreground
+                : Theme.is-dark || root.line ? Theme.muted-foreground : Theme.foreground;
+
+            horizontal-stretch: 1;
+            border-radius: Theme.radius-md;
+            border-width: 1px;
+            border-color: active && !root.line && Theme.is-dark ? Theme.input : transparent;
+            background: !active || root.line ? transparent : Theme.is-dark ? Theme.input.transparentize(70%) : Theme.background;
+            drop-shadow-blur: active && !root.line && !Theme.is-dark ? 3px : 0;
+            drop-shadow-offset-y: 1px;
+            drop-shadow-color: Theme.overlay.transparentize(80%);
+            opacity: item.disabled ? 0.5 : 1;
+
+            accessible-role: tab;
+            accessible-label: item.text;
+            accessible-enabled: usable;
+            accessible-item-selectable: true;
+            accessible-item-selected: active;
+            accessible-item-index: i;
+            accessible-item-count: root.tabs.length;
+            accessible-action-default => { root.select(i); }
+
+            touch := TouchArea {
+                enabled: trigger.usable;
+                mouse-cursor: pointer;
+                clicked => {
+                    root.keyboard-focus = false;
+                    focus.focus();
+                    root.select(i);
+                }
+            }
+
+            HorizontalLayout {
+                padding-left: 8px;
+                padding-right: 8px;
+                spacing: 6px;
+                alignment: center;
+
+                if item.icon != "": Icon {
+                    y: (parent.height - self.height) / 2;
+                    source: item.icon;
+                    color: trigger.fg;
+                }
+                Text {
+                    text: item.text;
+                    color: trigger.fg;
+                    font-size: Theme.text-sm;
+                    font-weight: Theme.font-medium;
+                    vertical-alignment: center;
+                }
+            }
+
+            if root.line && trigger.active: Rectangle {
+                y: parent.height - self.height;
+                height: 2px;
+                background: Theme.foreground;
+            }
+
+            FocusRing {
+                active: trigger.active && focus.has-focus && root.keyboard-focus;
+                radius: trigger.border-radius;
+            }
+        }
+    }
+}
+
+/// Panel de una pestaña; pon dentro su contenido.
+export component TabsContent inherits VerticalLayout {
+    accessible-role: tab-panel;
+}
+
+export component Tabs inherits VerticalLayout {
+    in property <[TabItem]> tabs;
+    in property <TabsVariant> variant: TabsVariant.default;
+    in property <bool> enabled: true;
+    /// Pestaña activa; úsala para decidir qué `TabsContent` muestras.
+    in-out property <int> current-index: 0;
+    callback changed(index: int);
+
+    spacing: 8px;
+
+    HorizontalLayout {
+        alignment: start;
+        TabsList {
+            tabs: root.tabs;
+            variant: root.variant;
+            enabled: root.enabled;
+            current-index <=> root.current-index;
+            changed(index) => { root.changed(index); }
+        }
+    }
+
+    @children
+}

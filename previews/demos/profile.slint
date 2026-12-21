@@ -1,0 +1,8 @@
+//! size: 680x720
+import { Profile } from "blocks/profile.slint";
+
+export component ProfileDemo inherits Profile {
+    change-photo => { debug("Abrir el selector de imágenes"); }
+    saved(name, email, bio) => { debug("Guardar perfil de", name); }
+    cancelled => { debug("Descartar cambios"); }
+}

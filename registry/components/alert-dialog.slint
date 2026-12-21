@@ -1,0 +1,80 @@
+// Modal de confirmación (shadcn Alert Dialog): exige una respuesta, así que pulsar el fondo no lo cierra.
+// Escape equivale a Cancelar. Colócalo como último hijo de la ventana, ocupando todo su tamaño.
+
+import { ModalScope, Overlay } from "popup-helpers.slint";
+import { AlertDialogPanel, AlertDialogSize, ButtonVariant } from "alert-dialog-panel.slint";
+
+export { AlertDialogPanel, AlertDialogSize, ButtonVariant }
+
+export component AlertDialog inherits Rectangle {
+    /// Abierto o cerrado. Se pone a false al pulsar Cancelar, la acción o Escape.
+    in-out property <bool> open;
+    in property <string> title;
+    in property <string> description;
+    /// Icono opcional en un recuadro de 64px junto al título (un trazo de IconPaths).
+    in property <string> icon;
+    /// `sm`: tarjeta estrecha con el contenido centrado.
+    in property <AlertDialogSize> size: AlertDialogSize.default;
+    in property <string> cancel-text: "Cancel";
+    in property <string> action-text: "Continue";
+    /// Variante del botón de acción; `destructive` para borrados.
+    in property <ButtonVariant> action-variant: ButtonVariant.default;
+    /// Se pulsó Cancelar o Escape.
+    callback cancelled();
+    /// Se pulsó el botón de acción.
+    callback confirmed();
+
+    changed open => {
+        if open {
+            popup.show();
+        } else {
+            popup.close();
+        }
+    }
+    init => {
+        if open {
+            popup.show();
+        }
+    }
+
+    popup := PopupWindow {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        close-policy: PopupClosePolicy.no-auto-close;
+        forward-focus: scope;
+
+        scope := ModalScope {
+            dismissed => {
+                root.open = false;
+                root.cancelled();
+            }
+
+            // La capa absorbe los clics sin cerrar el modal.
+            Overlay { }
+
+            panel := AlertDialogPanel {
+                width: min(self.preferred-width, root.width - 32px);
+                height: self.preferred-height;
+                x: (parent.width - self.width) / 2;
+                y: (parent.height - self.height) / 2;
+                title: root.title;
+                description: root.description;
+                icon: root.icon;
+                size: root.size;
+                cancel-text: root.cancel-text;
+                action-text: root.action-text;
+                action-variant: root.action-variant;
+                cancelled => {
+                    root.open = false;
+                    root.cancelled();
+                }
+                confirmed => {
+                    root.open = false;
+                    root.confirmed();
+                }
+            }
+        }
+    }
+}

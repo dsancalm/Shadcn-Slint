@@ -1,0 +1,45 @@
+//! size: 720x480
+//! fill
+//! click: 360,240
+import { Button, ButtonVariant } from "components/button.slint";
+import { Dialog, DialogFooter } from "components/dialog.slint";
+import { Input } from "components/input.slint";
+import { Label } from "components/label.slint";
+
+export component DialogDemo inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+        HorizontalLayout {
+            alignment: center;
+            Button {
+                text: "Editar perfil";
+                variant: ButtonVariant.outline;
+                clicked => { dialog.open = true; }
+            }
+        }
+    }
+
+    dialog := Dialog {
+        title: "Editar perfil";
+        description: "Cambia los datos de tu perfil y pulsa Guardar cuando termines.";
+
+        VerticalLayout {
+            spacing: 12px;
+            Label { text: "Nombre"; }
+            Input { text: "Lucía Martín"; }
+        }
+        VerticalLayout {
+            spacing: 12px;
+            Label { text: "Usuario"; }
+            Input { text: "@lucia"; }
+        }
+        DialogFooter {
+            Button {
+                text: "Cancelar";
+                variant: ButtonVariant.outline;
+                clicked => { dialog.open = false; }
+            }
+            Button { text: "Guardar cambios"; }
+        }
+    }
+}

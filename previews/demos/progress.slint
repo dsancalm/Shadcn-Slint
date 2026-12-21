@@ -1,0 +1,18 @@
+//! size: 480x200
+import { Progress } from "components/progress.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component ProgressDemo inherits VerticalLayout {
+    in property <float> uploaded: 66;
+
+    width: 360px;
+    spacing: 8px;
+    HorizontalLayout {
+        Text { text: "Subiendo informe-anual.pdf"; color: Theme.foreground; font-size: Theme.text-sm; font-weight: Theme.font-medium; }
+        Text { text: round(root.uploaded) + " %"; color: Theme.muted-foreground; font-size: Theme.text-sm; horizontal-alignment: right; }
+    }
+    Progress { value: root.uploaded; }
+    Rectangle { height: 16px; }
+    Progress { value: 25; }
+    Progress { value: 100; }
+}

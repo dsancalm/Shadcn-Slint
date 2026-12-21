@@ -1,0 +1,22 @@
+//! size: 560x200
+import { Breadcrumb } from "components/breadcrumb.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component BreadcrumbDemo inherits VerticalLayout {
+    spacing: 24px;
+    alignment: center;
+
+    Breadcrumb {
+        items: [{ text: "Inicio", icon: IconPaths.home }, { text: "Componentes" }, { text: "Breadcrumb" }];
+        navigate(index) => { debug("Ir a", index); }
+    }
+    Breadcrumb {
+        separator: IconPaths.slash;
+        items: [{ text: "Inicio" }, { text: "Documentación" }, { text: "Construcción" }];
+    }
+    Breadcrumb {
+        max-items: 3;
+        items: [{ text: "Inicio" }, { text: "Proyectos" }, { text: "2026" }, { text: "Informes" }, { text: "Trimestre 4" }];
+        ellipsis-clicked => { debug("Mostrar pasos ocultos"); }
+    }
+}

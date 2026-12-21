@@ -1,0 +1,36 @@
+//! size: 560x240
+import { Theme } from "theme/tokens.slint";
+import { RadioGroup, RadioGroupOrientation } from "components/radio-group.slint";
+import { Label } from "components/label.slint";
+
+export component RadioGroupDemo inherits HorizontalLayout {
+    spacing: 64px;
+
+    VerticalLayout {
+        spacing: 12px;
+        alignment: start;
+        Label { text: "Densidad"; }
+        RadioGroup {
+            options: ["Normal", "Cómoda", "Compacta"];
+            current-index: 1;
+        }
+    }
+
+    VerticalLayout {
+        spacing: 12px;
+        alignment: start;
+        Label { text: "Plan"; }
+        RadioGroup {
+            orientation: RadioGroupOrientation.horizontal;
+            options: ["Mensual", "Anual"];
+            current-index: 0;
+        }
+        Rectangle { height: 12px; }
+        Label { text: "Método de envío"; required: true; }
+        RadioGroup {
+            options: ["Estándar", "Urgente"];
+            invalid: true;
+        }
+        Text { text: "Elige un método de envío."; color: Theme.destructive; font-size: Theme.text-xs; }
+    }
+}

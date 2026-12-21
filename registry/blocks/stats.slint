@@ -1,0 +1,104 @@
+// Resumen de analítica: tres tarjetas de métricas con su variación y una tarjeta de tráfico por fuente
+// con una barra de progreso por fuente. Los datos entran por `metrics` y `sources`.
+
+import { Theme } from "../theme/tokens.slint";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "../components/card.slint";
+import { Badge, BadgeVariant } from "../components/badge.slint";
+import { Progress } from "../components/progress.slint";
+import { IconPaths } from "../components/icon-paths.slint";
+
+export struct StatsMetric {
+    title: string,
+    /// Valor ya formateado ("24.512").
+    value: string,
+    /// Variación ya formateada ("+8,2 %").
+    change: string,
+    /// La métrica sube (flecha hacia arriba); si baja, el distintivo usa el color destructivo.
+    positive: bool,
+}
+
+export struct TrafficSource {
+    name: string,
+    /// Visitas ya formateadas ("9.840").
+    visits: string,
+    /// Parte del total, de 0 a 100.
+    share: float,
+}
+
+export component Stats inherits VerticalLayout {
+    in property <[StatsMetric]> metrics: [
+        { title: "Visitas", value: "24.512", change: "+8,2 %", positive: true },
+        { title: "Tiempo medio", value: "3 min 12 s", change: "-4,0 %", positive: false },
+        { title: "Conversiones", value: "1.128", change: "+12,3 %", positive: true },
+    ];
+    in property <[TrafficSource]> sources: [
+        { name: "Búsqueda orgánica", visits: "9.840", share: 40 },
+        { name: "Directo", visits: "6.130", share: 25 },
+        { name: "Redes sociales", visits: "4.410", share: 18 },
+        { name: "Correo", visits: "2.450", share: 10 },
+        { name: "Referencias", visits: "1.682", share: 7 },
+    ];
+
+    spacing: 16px;
+
+    HorizontalLayout {
+        spacing: 16px;
+        for metric in root.metrics: Card {
+            width: (root.width - (root.metrics.length - 1) * 16px) / root.metrics.length;
+            CardHeader {
+                spacing: 4px;
+                HorizontalLayout {
+                    Text {
+                        text: metric.title;
+                        color: Theme.muted-foreground;
+                        font-size: Theme.text-sm;
+                        vertical-alignment: center;
+                        horizontal-stretch: 1;
+                    }
+                    Badge {
+                        horizontal-stretch: 0;
+                        text: metric.change;
+                        icon: metric.positive ? IconPaths.trending-up : IconPaths.trending-down;
+                        variant: metric.positive ? BadgeVariant.secondary : BadgeVariant.destructive;
+                    }
+                }
+                CardTitle {
+                    text: metric.value;
+                    font-size: Theme.text-2xl;
+                    wrap: no-wrap;
+                }
+            }
+        }
+    }
+
+    Card {
+        CardHeader {
+            CardTitle { text: "Tráfico por fuente"; }
+            CardDescription { text: "Reparto de las visitas de los últimos 30 días."; }
+        }
+        CardContent {
+            spacing: 16px;
+            for source in root.sources: VerticalLayout {
+                spacing: 8px;
+                HorizontalLayout {
+                    Text {
+                        text: source.name;
+                        color: Theme.card-foreground;
+                        font-size: Theme.text-sm;
+                        font-weight: Theme.font-medium;
+                        horizontal-stretch: 1;
+                    }
+                    Text {
+                        text: source.visits + " · " + source.share + " %";
+                        color: Theme.muted-foreground;
+                        font-size: Theme.text-sm;
+                    }
+                }
+                Progress {
+                    value: source.share;
+                    accessible-label: source.name;
+                }
+            }
+        }
+    }
+}

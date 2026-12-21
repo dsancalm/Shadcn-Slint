@@ -1,0 +1,99 @@
+// Formulario de perfil en una tarjeta: foto con botón para cambiarla, nombre, correo y biografía,
+// con Cancelar y Guardar en el pie.
+
+import { Theme } from "../theme/tokens.slint";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "../components/card.slint";
+import { Avatar, AvatarSize } from "../components/avatar.slint";
+import { Input } from "../components/input.slint";
+import { Textarea } from "../components/textarea.slint";
+import { Label } from "../components/label.slint";
+import { Button, ButtonVariant } from "../components/button.slint";
+import { Separator } from "../components/separator.slint";
+
+export component Profile inherits Card {
+    /// Foto actual; vacía muestra `initials`.
+    in property <image> photo;
+    in property <string> initials: "LM";
+    in-out property <string> name: "Lucía Martín";
+    in-out property <string> email: "lucia@ejemplo.com";
+    in-out property <string> bio: "Diseñadora de producto en Madrid. Me encantan los sistemas de diseño y el café de especialidad.";
+    callback change-photo();
+    callback saved(name: string, email: string, bio: string);
+    callback cancelled();
+
+    width: 520px;
+
+    CardHeader {
+        CardTitle { text: "Perfil"; }
+        CardDescription { text: "Así te verán los demás en la aplicación."; }
+    }
+
+    CardContent {
+        spacing: 20px;
+
+        HorizontalLayout {
+            spacing: 16px;
+            Avatar {
+                y: (parent.height - self.height) / 2;
+                size: AvatarSize.lg;
+                src: root.photo;
+                fallback: root.initials;
+                alt: root.name;
+            }
+            VerticalLayout {
+                alignment: center;
+                spacing: 4px;
+                HorizontalLayout {
+                    alignment: start;
+                    Button {
+                        text: "Cambiar foto";
+                        variant: ButtonVariant.outline;
+                        clicked => { root.change-photo(); }
+                    }
+                }
+                Text {
+                    text: "JPG o PNG, de 1 MB como máximo.";
+                    color: Theme.muted-foreground;
+                    font-size: Theme.text-xs;
+                }
+            }
+        }
+
+        Separator { }
+
+        HorizontalLayout {
+            spacing: 16px;
+            VerticalLayout {
+                spacing: 8px;
+                Label { text: "Nombre"; required: true; }
+                Input { text <=> root.name; accessible-label: "Nombre"; }
+            }
+            VerticalLayout {
+                spacing: 8px;
+                Label { text: "Correo electrónico"; required: true; }
+                Input { text <=> root.email; accessible-label: "Correo electrónico"; }
+            }
+        }
+
+        VerticalLayout {
+            spacing: 8px;
+            Label { text: "Biografía"; }
+            Textarea {
+                text <=> root.bio;
+                placeholder: "Cuéntanos algo sobre ti";
+                accessible-label: "Biografía";
+            }
+            Text {
+                text: "Aparece en tu perfil público.";
+                color: Theme.muted-foreground;
+                font-size: Theme.text-sm;
+            }
+        }
+    }
+
+    CardFooter {
+        alignment: end;
+        Button { text: "Cancelar"; variant: ButtonVariant.outline; clicked => { root.cancelled(); } }
+        Button { text: "Guardar"; clicked => { root.saved(root.name, root.email, root.bio); } }
+    }
+}

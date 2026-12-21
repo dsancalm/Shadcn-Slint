@@ -1,0 +1,242 @@
+// Tabla con cabecera, filas, pie y leyenda; columnas de ancho fijo o repartido y alineación propia.
+// Las celdas son texto. Con `selectable`, las filas se eligen con ratón o flechas y Enter las activa.
+
+import { Theme } from "../theme/tokens.slint";
+import { FocusRing } from "focus-ring.slint";
+import { Icon, IconPaths } from "icon.slint";
+
+export struct TableColumn {
+    title: string,
+    /// Ancho fijo; 0 = reparte el espacio sobrante a partes iguales con las demás columnas sin ancho.
+    width: length,
+    /// Alineación de la cabecera y las celdas (`right` para importes).
+    align: TextHorizontalAlignment,
+    /// La cabecera se pulsa para ordenar y muestra el indicador de orden.
+    sortable: bool,
+}
+
+// Celda de texto con el ancho de su columna.
+component TableCell inherits Rectangle {
+    in property <TableColumn> column;
+    in property <string> text;
+    in property <int> font-weight: Theme.font-normal;
+
+    min-width: column.width;
+    max-width: column.width > 0 ? column.width : 100000px;
+    preferred-width: column.width;
+    horizontal-stretch: column.width > 0 ? 0 : 1;
+
+    HorizontalLayout {
+        padding-left: 8px;
+        padding-right: 8px;
+        Text {
+            text: root.text;
+            color: Theme.foreground;
+            font-size: Theme.text-sm;
+            font-weight: root.font-weight;
+            horizontal-alignment: root.column.align;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+    }
+}
+
+export component Table inherits VerticalLayout {
+    in property <[TableColumn]> columns;
+    /// Filas de datos: una lista de textos por fila, en el orden de `columns`.
+    in property <[[string]]> rows;
+    /// Fila de pie opcional (totales), en el orden de `columns`.
+    in property <[string]> footer;
+    /// Leyenda opcional bajo la tabla.
+    in property <string> caption;
+    /// Las filas se pueden elegir (ratón, flechas, Inicio/Fin) y activar (clic, Enter).
+    in property <bool> selectable;
+    /// Fila elegida (-1 = ninguna); se pinta resaltada.
+    in-out property <int> current-row: -1;
+    /// Primera fila que se muestra (para paginar sin copiar el modelo).
+    in property <int> first-row: 0;
+    /// Máximo de filas que se muestran desde `first-row` (-1 = todas).
+    in property <int> row-limit: -1;
+    /// Columna por la que están ordenados los datos (-1 = ninguna); solo cambia el indicador.
+    in property <int> sort-column: -1;
+    in property <bool> sort-ascending: true;
+    /// Se pulsa la cabecera de una columna `sortable`.
+    callback header-clicked(column: int);
+    /// Se pulsa o se activa con Enter una fila (`selectable`).
+    callback row-clicked(row: int);
+
+    property <int> last-row: row-limit < 0 ? rows.length - 1 : Math.min(rows.length, first-row + row-limit) - 1;
+    property <bool> keyboard-focus;
+
+    function choose(row: int) {
+        current-row = Math.max(first-row, Math.min(row, last-row));
+    }
+
+    spacing: 16px;
+    accessible-role: table;
+    accessible-item-count: rows.length;
+
+    Rectangle {
+        accessible-role: none;
+
+        focus := FocusScope {
+            enabled: root.selectable;
+            focus-gained(reason) => {
+                root.keyboard-focus = reason == FocusReason.tab-navigation;
+                if root.current-row < root.first-row || root.current-row > root.last-row { root.choose(root.first-row); }
+            }
+            focus-lost => { root.keyboard-focus = false; }
+            key-pressed(event) => {
+                if event.text == Key.DownArrow { root.keyboard-focus = true; root.choose(root.current-row + 1); return accept; }
+                if event.text == Key.UpArrow { root.keyboard-focus = true; root.choose(root.current-row - 1); return accept; }
+                if event.text == Key.Home { root.keyboard-focus = true; root.choose(root.first-row); return accept; }
+                if event.text == Key.End { root.keyboard-focus = true; root.choose(root.last-row); return accept; }
+                if (event.text == Key.Return || event.text == Key.Space) && root.current-row >= 0 {
+                    root.row-clicked(root.current-row);
+                    return accept;
+                }
+                reject
+            }
+        }
+
+        VerticalLayout {
+            // Cabecera
+            Rectangle {
+                height: 40px;
+                HorizontalLayout {
+                    for column[c] in root.columns: head := Rectangle {
+                        property <bool> sorted: c == root.sort-column;
+
+                        min-width: column.width;
+                        max-width: column.width > 0 ? column.width : 100000px;
+                        preferred-width: column.width;
+                        horizontal-stretch: column.width > 0 ? 0 : 1;
+
+                        HorizontalLayout {
+                            padding-left: 8px;
+                            padding-right: 8px;
+                            spacing: 8px;
+                            alignment: column.align == TextHorizontalAlignment.right ? end
+                                : column.align == TextHorizontalAlignment.center ? center : start;
+                            Text {
+                                text: column.title;
+                                color: Theme.foreground;
+                                font-size: Theme.text-sm;
+                                font-weight: Theme.font-medium;
+                                vertical-alignment: center;
+                                overflow: elide;
+                            }
+                            if column.sortable: Icon {
+                                y: (parent.height - self.height) / 2;
+                                size: 14px;
+                                source: !head.sorted ? IconPaths.arrow-up-down : root.sort-ascending ? IconPaths.arrow-up : IconPaths.arrow-down;
+                                color: head.sorted ? Theme.foreground : Theme.muted-foreground;
+                            }
+                        }
+
+                        // Las cabeceras ordenables son botones (Tab, Enter/Espacio).
+                        if column.sortable: sort-button := Rectangle {
+                            property <bool> keyboard-focus;
+                            background: sort-touch.has-hover ? Theme.muted.transparentize(50%) : transparent;
+                            accessible-role: button;
+                            accessible-label: column.title;
+                            accessible-description: !head.sorted ? "" : root.sort-ascending ? "ascending" : "descending";
+                            accessible-action-default => { root.header-clicked(c); }
+
+                            sort-focus := FocusScope {
+                                focus-gained(reason) => { sort-button.keyboard-focus = reason == FocusReason.tab-navigation; }
+                                focus-lost => { sort-button.keyboard-focus = false; }
+                                key-pressed(event) => {
+                                    if event.text == Key.Return || event.text == Key.Space {
+                                        root.header-clicked(c);
+                                        return accept;
+                                    }
+                                    reject
+                                }
+                            }
+                            sort-touch := TouchArea {
+                                mouse-cursor: pointer;
+                                clicked => { root.header-clicked(c); }
+                            }
+                            FocusRing {
+                                active: sort-focus.has-focus && sort-button.keyboard-focus;
+                                radius: Theme.radius-sm;
+                            }
+                        }
+                    }
+                }
+                Rectangle {
+                    y: parent.height - 1px;
+                    height: 1px;
+                    background: Theme.border;
+                }
+            }
+
+            // Cuerpo
+            for row[r] in root.rows: VerticalLayout {
+                if r >= root.first-row && r <= root.last-row: row-box := Rectangle {
+                    property <bool> selected: r == root.current-row;
+
+                    height: 36px;
+                    background: selected ? Theme.muted : row-touch.has-hover ? Theme.muted.transparentize(50%) : transparent;
+                    accessible-role: list-item;
+                    accessible-label: row.length > 0 ? row[0] : "";
+                    accessible-item-index: r;
+                    accessible-item-selectable: root.selectable;
+                    accessible-item-selected: selected;
+
+                    row-touch := TouchArea {
+                        enabled: root.selectable;
+                        mouse-cursor: pointer;
+                        clicked => {
+                            root.keyboard-focus = false;
+                            focus.focus();
+                            root.current-row = r;
+                            root.row-clicked(r);
+                        }
+                    }
+
+                    HorizontalLayout {
+                        for column[c] in root.columns: TableCell {
+                            column: column;
+                            text: c < row.length ? row[c] : "";
+                            font-weight: c == 0 ? Theme.font-medium : Theme.font-normal;
+                        }
+                    }
+
+                    if r != root.last-row || root.footer.length > 0: Rectangle {
+                        y: parent.height - 1px;
+                        height: 1px;
+                        background: Theme.border;
+                    }
+
+                    FocusRing {
+                        active: row-box.selected && focus.has-focus && root.keyboard-focus;
+                        radius: Theme.radius-sm;
+                    }
+                }
+            }
+
+            // Pie
+            if root.footer.length > 0: Rectangle {
+                height: 36px;
+                background: Theme.muted.transparentize(50%);
+                HorizontalLayout {
+                    for column[c] in root.columns: TableCell {
+                        column: column;
+                        text: c < root.footer.length ? root.footer[c] : "";
+                        font-weight: Theme.font-medium;
+                    }
+                }
+            }
+        }
+    }
+
+    if root.caption != "": Text {
+        text: root.caption;
+        color: Theme.muted-foreground;
+        font-size: Theme.text-sm;
+        horizontal-alignment: center;
+        wrap: word-wrap;
+    }
+}

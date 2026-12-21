@@ -1,0 +1,37 @@
+//! size: 640x240
+import { HudPill, HudPillScrim } from "components/hud-pill.slint";
+import { Keycap } from "components/keycap.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+// La escena del juego va detrás; aquí la simula un degradado.
+export component HudPillDemo inherits Rectangle {
+    width: 560px;
+    height: 180px;
+    border-radius: Theme.radius-lg;
+    background: @linear-gradient(135deg, Theme.chart-1.transparentize(40%) 0%, Theme.chart-2.transparentize(50%) 100%);
+
+    HorizontalLayout {
+        x: 16px;
+        y: 16px;
+        width: parent.width - 32px;
+        spacing: 8px;
+        alignment: start;
+        HudPill {
+            text: "REC 00:42";
+            scrim: HudPillScrim.subtle;
+            Rectangle { width: 8px; height: 8px; y: (parent.height - self.height) / 2; border-radius: 4px; background: Theme.destructive; }
+        }
+        HudPill { text: "60 FPS"; icon: IconPaths.chart; }
+        HudPill { text: "3 jugadores"; icon: IconPaths.users; scrim: HudPillScrim.strong; }
+    }
+
+    HudPill {
+        x: (parent.width - self.width) / 2;
+        width: self.preferred-width;
+        y: parent.height - self.height - 20px;
+        text: "Abrir puerta";
+        scrim: HudPillScrim.strong;
+        Keycap { text: "E"; y: (parent.height - self.height) / 2; }
+    }
+}

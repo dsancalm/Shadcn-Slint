@@ -1,0 +1,76 @@
+//! size: 720x420
+import { Sidebar, SidebarTrigger } from "components/sidebar.slint";
+import { Separator, SeparatorOrientation } from "components/separator.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+// Marco de la demo: recorta las esquinas y pinta el borde por encima de la barra.
+component Frame inherits Rectangle {
+    border-radius: Theme.radius-lg;
+    clip: true;
+    @children
+    Rectangle {
+        border-width: 1px;
+        border-color: Theme.border;
+        border-radius: Theme.radius-lg;
+    }
+}
+
+export component SidebarDemo inherits HorizontalLayout {
+    spacing: 24px;
+    height: 372px;
+
+    Frame {
+        width: 520px;
+        HorizontalLayout {
+            sidebar := Sidebar {
+                title: "Acme S.L.";
+                subtitle: "Empresa";
+                groups: [
+                    {
+                        label: "Aplicación",
+                        items: [
+                            { text: "Inicio", icon: IconPaths.home },
+                            { text: "Bandeja de entrada", icon: IconPaths.inbox, badge: "12" },
+                            { text: "Calendario", icon: IconPaths.calendar },
+                            { text: "Buscar", icon: IconPaths.search },
+                        ],
+                    },
+                    { label: "Cuenta", items: [{ text: "Ajustes", icon: IconPaths.settings }] },
+                ];
+                current-item: 1;
+            }
+            VerticalLayout {
+                padding: 12px;
+                spacing: 12px;
+                HorizontalLayout {
+                    spacing: 8px;
+                    height: 32px;
+                    SidebarTrigger { clicked => { sidebar.open = !sidebar.open; } }
+                    Separator { orientation: SeparatorOrientation.vertical; }
+                    Text { text: "Bandeja de entrada"; color: Theme.foreground; font-size: Theme.text-sm; font-weight: Theme.font-medium; vertical-alignment: center; }
+                }
+                Rectangle { border-radius: Theme.radius-lg; background: Theme.muted.transparentize(50%); }
+            }
+        }
+    }
+
+    Frame {
+        HorizontalLayout {
+            Sidebar {
+                open: false;
+                title: "Acme S.L.";
+                groups: [
+                    {
+                        items: [
+                            { text: "Inicio", icon: IconPaths.home },
+                            { text: "Bandeja de entrada", icon: IconPaths.inbox },
+                            { text: "Calendario", icon: IconPaths.calendar },
+                            { text: "Ajustes", icon: IconPaths.settings },
+                        ],
+                    },
+                ];
+            }
+        }
+    }
+}

@@ -1,0 +1,40 @@
+//! size: 560x240
+import { Theme } from "theme/tokens.slint";
+import { Checkbox } from "components/checkbox.slint";
+
+export component CheckboxDemo inherits HorizontalLayout {
+    spacing: 48px;
+
+    VerticalLayout {
+        spacing: 16px;
+        alignment: start;
+        Checkbox { text: "Acepto los términos y condiciones"; }
+        VerticalLayout {
+            spacing: 6px;
+            Checkbox { text: "Activar notificaciones"; checked: true; }
+            HorizontalLayout {
+                padding-left: 28px;
+                Text {
+                    text: "Puedes desactivarlas cuando quieras.";
+                    color: Theme.muted-foreground;
+                    font-size: Theme.text-sm;
+                }
+            }
+        }
+        Checkbox { text: "Recordar este dispositivo"; enabled: false; }
+        Checkbox { text: "Confirmo que soy mayor de edad"; invalid: true; }
+    }
+
+    VerticalLayout {
+        spacing: 12px;
+        alignment: start;
+        Checkbox { text: "Seleccionar todo"; indeterminate: true; }
+        VerticalLayout {
+            padding-left: 28px;
+            spacing: 12px;
+            Checkbox { text: "Escritorio"; checked: true; }
+            Checkbox { text: "Documentos"; }
+            Checkbox { text: "Descargas"; checked: true; }
+        }
+    }
+}

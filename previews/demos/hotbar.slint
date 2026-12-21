@@ -1,0 +1,35 @@
+//! size: 640x200
+import { Hotbar, HotbarItem } from "components/hotbar.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component HotbarDemo inherits VerticalLayout {
+    spacing: 12px;
+    alignment: center;
+
+    in-out property <int> slot: 2;
+
+    HorizontalLayout {
+        alignment: center;
+        Hotbar {
+            current-index <=> root.slot;
+            accessible-label: "Barra rápida";
+            items: [
+                { icon: IconPaths.heart, label: "Poción de vida", count: 3 },
+                { icon: IconPaths.star, label: "Estrella", count: 12 },
+                { icon: IconPaths.search, label: "Lupa", count: 1 },
+                { icon: IconPaths.mail, label: "Carta", count: 1 },
+                { icon: "", label: "Vacía", count: 0 },
+                { icon: IconPaths.image, label: "Mapa", count: 1 },
+                { icon: "", label: "Vacía", count: 0 },
+                { icon: IconPaths.bell, label: "Campana", count: 2 },
+            ];
+        }
+    }
+    Text {
+        horizontal-alignment: center;
+        text: "Casilla \{root.slot + 1} seleccionada · rueda o 1…8 para cambiar";
+        color: Theme.muted-foreground;
+        font-size: Theme.text-sm;
+    }
+}

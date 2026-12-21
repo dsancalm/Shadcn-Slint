@@ -1,0 +1,25 @@
+//! size: 520x160
+import { Avatar, AvatarSize, AvatarGroup, AvatarGroupCount } from "components/avatar.slint";
+
+// Con una foto: `Avatar { src: @image-url("fotos/lucia.png"); fallback: "LM"; }`.
+// Sin imagen (o si no carga) se muestran las iniciales.
+export component AvatarDemo inherits VerticalLayout {
+    spacing: 20px;
+    HorizontalLayout {
+        spacing: 16px;
+        alignment: center;
+        cross-axis-alignment: center;
+        Avatar { fallback: "LM"; size: AvatarSize.sm; }
+        Avatar { fallback: "LM"; }
+        Avatar { fallback: "LM"; size: AvatarSize.lg; }
+    }
+    HorizontalLayout {
+        alignment: center;
+        AvatarGroup {
+            Avatar { fallback: "AG"; ring: true; }
+            Avatar { fallback: "JR"; ring: true; }
+            Avatar { fallback: "SP"; ring: true; }
+            AvatarGroupCount { text: "+5"; }
+        }
+    }
+}

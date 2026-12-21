@@ -1,0 +1,131 @@
+// Selector de fecha: un disparador con aspecto de botón outline que abre un Calendar en un popup.
+// Al elegir un día el popup se cierra; Escape o un clic fuera lo cierran sin cambiar la fecha.
+
+import { Theme } from "../theme/tokens.slint";
+import { FocusRing } from "focus-ring.slint";
+import { Icon, IconPaths } from "icon.slint";
+import { Calendar, CalendarDate } from "calendar.slint";
+
+export { CalendarDate }
+
+export component DatePicker inherits Rectangle {
+    /// Fecha elegida (`day: 0` = ninguna).
+    in-out property <CalendarDate> date;
+    /// Hoy, para resaltarlo y abrir el calendario en su mes si no hay fecha.
+    in property <CalendarDate> today;
+    /// Texto cuando no hay fecha.
+    in property <string> placeholder: "Pick a date";
+    in property <bool> enabled: true;
+    /// Primer día de la semana: 0 = domingo, 1 = lunes.
+    in property <int> week-start: 0;
+    in property <[string]> month-names: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    /// Abreviaturas de los días, empezando en domingo.
+    in property <[string]> weekday-names: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+    in property <string> previous-month-label: "Previous month";
+    in property <string> next-month-label: "Next month";
+    out property <bool> open: popup.is-open;
+    /// Texto del disparador para una fecha; cámbialo para tu idioma o formato.
+    pure callback format-date(date: CalendarDate) -> string;
+    /// Se elige un día; `date` ya está actualizado.
+    callback selected(date: CalendarDate);
+
+    format-date(d) => { return month-names[d.month - 1] + " " + d.day + ", " + d.year; }
+
+    property <bool> keyboard-focus;
+    property <bool> hovered: touch.has-hover && enabled;
+    property <bool> has-date: date.day > 0;
+
+    width: 280px;
+    height: 36px;
+    border-radius: Theme.radius-md;
+    border-width: 1px;
+    border-color: Theme.is-dark ? Theme.input : Theme.border;
+    background: hovered ? Theme.accent : Theme.is-dark ? Theme.input.transparentize(70%) : Theme.background;
+    opacity: enabled ? 1 : 0.5;
+    accessible-role: combobox;
+    accessible-label: placeholder;
+    accessible-value: has-date ? format-date(date) : "";
+    accessible-enabled: enabled;
+    accessible-expandable: true;
+    accessible-expanded: popup.is-open;
+    accessible-action-default => { popup.show(); }
+
+    focus := FocusScope {
+        enabled: root.enabled;
+        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
+        focus-lost => { root.keyboard-focus = false; }
+        key-pressed(event) => {
+            if event.text == Key.Return || event.text == Key.Space || event.text == Key.DownArrow {
+                popup.show();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    touch := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: pointer;
+        clicked => { popup.show(); }
+    }
+
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        spacing: 8px;
+        Icon {
+            y: (parent.height - self.height) / 2;
+            source: IconPaths.calendar;
+            color: root.has-date ? Theme.foreground : Theme.muted-foreground;
+        }
+        Text {
+            horizontal-stretch: 1;
+            text: root.has-date ? root.format-date(root.date) : root.placeholder;
+            color: root.has-date ? (root.hovered ? Theme.accent-foreground : Theme.foreground) : Theme.muted-foreground;
+            font-size: Theme.text-sm;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+    }
+
+    popup := PopupWindow {
+        x: 0;
+        y: root.height + 4px;
+        close-policy: close-on-click-outside;
+
+        Rectangle {
+            background: Theme.popover;
+            border-width: 1px;
+            border-color: Theme.border;
+            border-radius: Theme.radius-md;
+            drop-shadow-blur: 8px;
+            drop-shadow-offset-y: 2px;
+            drop-shadow-color: Theme.overlay.transparentize(80%);
+
+            HorizontalLayout {
+                padding: 1px;
+                calendar := Calendar {
+                    background: transparent;
+                    date: root.date;
+                    today: root.today;
+                    week-start: root.week-start;
+                    month-names: root.month-names;
+                    weekday-names: root.weekday-names;
+                    previous-month-label: root.previous-month-label;
+                    next-month-label: root.next-month-label;
+                    init => { self.focus(); }
+                    selected(d) => {
+                        root.date = d;
+                        root.selected(d);
+                        popup.close();
+                    }
+                }
+            }
+        }
+    }
+
+    FocusRing {
+        active: focus.has-focus && root.keyboard-focus;
+        radius: root.border-radius;
+    }
+}

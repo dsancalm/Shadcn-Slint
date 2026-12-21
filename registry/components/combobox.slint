@@ -1,0 +1,267 @@
+// Selector con búsqueda: el disparador abre una lista con un campo que la filtra mientras escribes.
+// Teclado: Enter, Espacio o flechas abren; en la lista, flechas recorren los resultados, Enter elige y Escape cierra.
+
+import { Theme } from "../theme/tokens.slint";
+import { FocusRing } from "focus-ring.slint";
+import { Icon, IconPaths } from "icon.slint";
+import { Input } from "input.slint";
+
+export component Combobox inherits Rectangle {
+    /// Texto de cada opción, en orden.
+    in property <[string]> options;
+    /// Opción elegida; -1 si no hay ninguna.
+    in-out property <int> current-index: -1;
+    /// Texto de la opción elegida (vacío si no hay ninguna).
+    out property <string> current-value: current-index >= 0 && current-index < options.length ? options[current-index] : "";
+    /// Texto atenuado del disparador mientras no hay nada elegido.
+    in property <string> placeholder;
+    /// Placeholder del campo de búsqueda.
+    in property <string> search-placeholder;
+    /// Mensaje cuando ninguna opción coincide con la búsqueda; vacío no muestra nada.
+    in property <string> empty-text;
+    in property <bool> enabled: true;
+    /// Marca el campo como erróneo (aria-invalid): borde en el color destructivo.
+    in property <bool> invalid;
+    /// true mientras la lista está abierta.
+    out property <bool> open: popup.is-open;
+    /// El usuario eligió otra opción.
+    callback selected(index: int);
+
+    property <length> row-height: 32px;
+    property <length> list-padding: 4px;
+    property <length> max-list-height: 8 * row-height + 2 * list-padding;
+    property <string> query;
+    // Resaltado como posición dentro de los resultados visibles, y el índice de la opción que ocupa esa posición.
+    property <int> highlight-pos;
+    property <int> highlight-index: -1;
+    property <bool> hovered: touch.has-hover && enabled;
+    property <bool> keyboard-focus;
+
+    // Coincide si la opción contiene la búsqueda, sin distinguir mayúsculas.
+    pure function matches(option: string) -> bool {
+        let q = root.query.to-lowercase();
+        let text = option.to-lowercase();
+        return q == "" || text.replace-all(q, "") != text;
+    }
+
+    function show-list() {
+        if !root.enabled {
+            return;
+        }
+        root.query = "";
+        root.highlight-pos = root.current-index >= 0 ? root.current-index : 0;
+        popup.show();
+    }
+
+    function choose(index: int) {
+        popup.close();
+        focus.focus();
+        if index >= 0 && index != root.current-index {
+            root.current-index = index;
+            root.selected(index);
+        }
+    }
+
+    min-width: 128px;
+    height: 36px;
+    border-radius: Theme.radius-md;
+    border-width: 1px;
+    border-color: invalid ? Theme.destructive : focus.has-focus && keyboard-focus ? Theme.ring : Theme.input;
+    background: hovered ? Theme.accent : Theme.is-dark ? Theme.input.transparentize(70%) : Theme.background;
+    opacity: enabled ? 1 : 0.5;
+
+    accessible-role: combobox;
+    accessible-value: current-value;
+    accessible-placeholder-text: placeholder;
+    accessible-enabled: enabled;
+    accessible-expandable: true;
+    accessible-expanded: popup.is-open;
+    accessible-action-expand => { show-list(); }
+    accessible-action-default => { show-list(); }
+
+    focus := FocusScope {
+        enabled: root.enabled;
+        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
+        focus-lost => { root.keyboard-focus = false; }
+        key-pressed(event) => {
+            if event.text == Key.Return || event.text == Key.Space || event.text == Key.DownArrow || event.text == Key.UpArrow {
+                root.show-list();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    touch := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: pointer;
+        clicked => {
+            focus.focus();
+            root.show-list();
+        }
+    }
+
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        spacing: 8px;
+
+        Text {
+            horizontal-stretch: 1;
+            text: root.current-value != "" ? root.current-value : root.placeholder;
+            color: root.current-value != "" ? Theme.foreground : Theme.muted-foreground;
+            font-size: Theme.text-sm;
+            vertical-alignment: center;
+            overflow: elide;
+            accessible-role: none;
+        }
+        Icon {
+            y: (parent.height - self.height) / 2;
+            source: IconPaths.chevrons-up-down;
+            color: Theme.muted-foreground;
+        }
+    }
+
+    FocusRing {
+        active: focus.has-focus && root.keyboard-focus;
+        radius: root.border-radius;
+    }
+
+    popup := PopupWindow {
+        x: 0;
+        y: root.height + 4px;
+        width: root.width;
+        height: panel.height;
+        close-policy: PopupClosePolicy.close-on-click-outside;
+
+        panel := Rectangle {
+            property <int> highlight-pos: root.highlight-pos;
+            property <int> match-count: Math.round((rows.preferred-height - 2 * root.list-padding) / root.row-height);
+
+            width: parent.width;
+            height: layout.preferred-height;
+            border-radius: Theme.radius-md;
+            border-width: 1px;
+            border-color: Theme.border;
+            background: Theme.popover;
+            clip: true;
+
+            // Mantiene a la vista el resultado resaltado.
+            changed highlight-pos => {
+                let top = root.list-padding + self.highlight-pos * root.row-height;
+                if top + flick.content-y < root.list-padding {
+                    flick.content-y = root.list-padding - top;
+                } else if top + root.row-height + flick.content-y > flick.height - root.list-padding {
+                    flick.content-y = flick.height - root.list-padding - root.row-height - top;
+                }
+            }
+
+            layout := VerticalLayout {
+                HorizontalLayout {
+                    padding: root.list-padding;
+                    Input {
+                        placeholder: root.search-placeholder;
+                        input-type: InputType.search;
+                        init => { self.focus(); }
+                        edited(text) => {
+                            root.query = text;
+                            root.highlight-pos = 0;
+                            flick.content-y = 0;
+                        }
+                        key-pressed(event) => {
+                            if event.text == Key.DownArrow {
+                                root.highlight-pos = min(root.highlight-pos + 1, panel.match-count - 1);
+                                return accept;
+                            }
+                            if event.text == Key.UpArrow {
+                                root.highlight-pos = max(root.highlight-pos - 1, 0);
+                                return accept;
+                            }
+                            if event.text == Key.Return {
+                                if panel.match-count > 0 {
+                                    root.choose(root.highlight-index);
+                                }
+                                return accept;
+                            }
+                            reject
+                        }
+                    }
+                }
+
+                if panel.match-count == 0 && root.empty-text != "": Text {
+                    height: 64px;
+                    text: root.empty-text;
+                    color: Theme.muted-foreground;
+                    font-size: Theme.text-sm;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+
+                flick := Flickable {
+                    height: min(rows.preferred-height, root.max-list-height);
+                    visible: panel.match-count > 0;
+
+                    rows := VerticalLayout {
+                        padding: root.list-padding;
+
+                        // Las opciones que no coinciden ocupan 0px, así la posición vertical de cada
+                        // resultado indica su orden entre los visibles.
+                        for option[i] in root.options: Rectangle {
+                            property <bool> match: root.matches(option);
+                            property <int> rank: Math.round((self.y - root.list-padding) / root.row-height);
+                            property <bool> highlighted: self.match && self.rank == root.highlight-pos;
+
+                            height: self.match ? root.row-height : 0;
+                            visible: self.match;
+                            border-radius: Theme.radius-sm;
+                            background: self.highlighted ? Theme.accent : transparent;
+                            accessible-role: list-item;
+                            accessible-label: option;
+                            accessible-item-selectable: true;
+                            accessible-item-selected: i == root.current-index;
+                            accessible-action-default => { root.choose(i); }
+
+                            changed highlighted => {
+                                if self.highlighted {
+                                    root.highlight-index = i;
+                                }
+                            }
+                            init => {
+                                if self.highlighted {
+                                    root.highlight-index = i;
+                                }
+                            }
+
+                            TouchArea {
+                                mouse-cursor: pointer;
+                                changed has-hover => {
+                                    if self.has-hover {
+                                        root.highlight-pos = parent.rank;
+                                    }
+                                }
+                                clicked => { root.choose(i); }
+                            }
+
+                            Text {
+                                x: 8px;
+                                width: parent.width - 40px;
+                                text: option;
+                                color: parent.highlighted ? Theme.accent-foreground : Theme.popover-foreground;
+                                font-size: Theme.text-sm;
+                                vertical-alignment: center;
+                                overflow: elide;
+                                accessible-role: none;
+                            }
+
+                            if i == root.current-index: Icon {
+                                x: parent.width - 8px - self.width;
+                                source: IconPaths.check;
+                                color: parent.highlighted ? Theme.accent-foreground : Theme.popover-foreground;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

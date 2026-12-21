@@ -1,0 +1,10 @@
+//! size: 640x600
+import { SignIn } from "blocks/sign-in.slint";
+
+export component SignInDemo inherits SignIn {
+    email: "lucia@ejemplo.com";
+    password: "contraseña";
+    submitted(email, password, remember) => {
+        debug("Entrar como", email, "recordar:", remember);
+    }
+}

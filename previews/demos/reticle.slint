@@ -1,0 +1,33 @@
+//! size: 560x220
+import { Reticle } from "components/reticle.slint";
+import { Theme } from "theme/tokens.slint";
+
+// La escena del juego va detrás; aquí la simula un degradado.
+export component ReticleDemo inherits Rectangle {
+    width: 480px;
+    height: 160px;
+    border-radius: Theme.radius-lg;
+    background: @linear-gradient(135deg, Theme.chart-1.transparentize(40%) 0%, Theme.chart-2.transparentize(50%) 100%);
+
+    HorizontalLayout {
+        alignment: space-around;
+        for config in [
+            { gap: 6px, dot: true, label: "En reposo" },
+            { gap: 14px, dot: true, label: "Disparando" },
+            { gap: 6px, dot: false, label: "Sin punto" },
+        ]: VerticalLayout {
+            alignment: center;
+            spacing: 16px;
+            Rectangle {
+                height: 64px;
+                Reticle { gap: config.gap; show-dot: config.dot; }
+            }
+            Text {
+                text: config.label;
+                horizontal-alignment: center;
+                color: Theme.foreground;
+                font-size: Theme.text-xs;
+            }
+        }
+    }
+}

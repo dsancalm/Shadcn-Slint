@@ -1,0 +1,9 @@
+//! size: 640x600
+import { Team } from "blocks/team.slint";
+
+export component TeamDemo inherits Team {
+    invited(email) => {
+        debug("Invitar a", email);
+        self.invite-email = "";
+    }
+}

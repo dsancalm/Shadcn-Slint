@@ -1,0 +1,23 @@
+//! size: 720x360
+//! top
+//! click: 320,42
+import { NavigationMenu } from "components/navigation-menu.slint";
+
+export component NavigationMenuDemo inherits VerticalLayout {
+    NavigationMenu {
+        current-index: 0;
+        items: [
+            { text: "Inicio" },
+            {
+                text: "Componentes",
+                links: [
+                    { title: "Alert Dialog", description: "Un diálogo modal que interrumpe al usuario y espera respuesta." },
+                    { title: "Hover Card", description: "Vista previa del contenido que hay detrás de un enlace." },
+                    { title: "Progress", description: "Indicador del avance de una tarea, como una barra de progreso." },
+                ],
+            },
+            { text: "Documentación" },
+        ];
+        navigate(item, link) => { debug("Navegar a", item, link); }
+    }
+}

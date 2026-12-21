@@ -1,0 +1,28 @@
+//! size: 720x420
+//! top
+//! click: 500,42
+import { DatePicker, CalendarDate } from "components/date-picker.slint";
+
+// DatePicker con textos y formato en castellano.
+component SelectorFecha inherits DatePicker {
+    placeholder: "Elige una fecha";
+    week-start: 1;
+    month-names: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+    weekday-names: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
+    previous-month-label: "Mes anterior";
+    next-month-label: "Mes siguiente";
+    format-date(d) => { return d.day + " de " + self.month-names[d.month - 1] + " de " + d.year; }
+}
+
+export component DatePickerDemo inherits HorizontalLayout {
+    spacing: 24px;
+
+    SelectorFecha {
+        today: { year: 2026, month: 12, day: 21 };
+    }
+    SelectorFecha {
+        today: { year: 2026, month: 12, day: 21 };
+        date: { year: 2026, month: 12, day: 24 };
+        selected(date) => { debug("Fecha elegida", date.day, date.month, date.year); }
+    }
+}

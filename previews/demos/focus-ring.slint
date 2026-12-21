@@ -1,0 +1,52 @@
+//! size: 560x160
+import { FocusRing } from "components/focus-ring.slint";
+import { Theme } from "theme/tokens.slint";
+
+// El anillo se fuerza con `active: true` para enseñarlo; en un control real
+// es `focus.has-focus && keyboard-focus` (ver button.slint).
+export component FocusRingDemo inherits HorizontalLayout {
+    spacing: 32px;
+    alignment: center;
+
+    Rectangle {
+        width: 104px;
+        height: 36px;
+        y: (parent.height - self.height) / 2;
+        border-radius: Theme.radius-md;
+        background: Theme.primary;
+        Text { text: "Guardar"; color: Theme.primary-foreground; font-size: Theme.text-sm; font-weight: Theme.font-medium; }
+        FocusRing { active: true; radius: parent.border-radius; }
+    }
+
+    Rectangle {
+        width: 200px;
+        height: 36px;
+        y: (parent.height - self.height) / 2;
+        border-radius: Theme.radius-md;
+        border-width: 1px;
+        border-color: Theme.ring;
+        background: Theme.is-dark ? Theme.input.transparentize(70%) : Theme.background;
+        Text { x: 12px; text: "nombre@ejemplo.com"; color: Theme.foreground; font-size: Theme.text-sm; }
+        FocusRing { active: true; radius: parent.border-radius; }
+    }
+
+    Rectangle {
+        width: 16px;
+        height: 16px;
+        y: (parent.height - self.height) / 2;
+        border-radius: 4px;
+        border-width: 1px;
+        border-color: Theme.ring;
+        FocusRing { active: true; radius: parent.border-radius; }
+    }
+
+    Rectangle {
+        width: 32px;
+        height: 18px;
+        y: (parent.height - self.height) / 2;
+        border-radius: 9px;
+        background: Theme.primary;
+        Rectangle { x: parent.width - self.width - 2px; width: 14px; height: 14px; border-radius: 7px; background: Theme.background; }
+        FocusRing { active: true; radius: parent.border-radius; }
+    }
+}

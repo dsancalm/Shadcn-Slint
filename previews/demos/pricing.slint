@@ -1,0 +1,7 @@
+//! size: 960x640
+import { Pricing } from "blocks/pricing.slint";
+
+export component PricingDemo inherits Pricing {
+    width: 880px;
+    plan-selected(index) => { debug("Plan elegido:", self.plans[index].name); }
+}

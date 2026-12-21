@@ -1,0 +1,36 @@
+//! size: 560x200
+import { Keycap, KeycapSize, KeycapTone } from "components/keycap.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component KeycapDemo inherits VerticalLayout {
+    spacing: 20px;
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: center;
+        Keycap { text: "Q"; size: KeycapSize.sm; y: (parent.height - self.height) / 2; }
+        Keycap { text: "E"; y: (parent.height - self.height) / 2; }
+        Keycap { text: "Espacio"; size: KeycapSize.lg; y: (parent.height - self.height) / 2; }
+        Keycap { icon: IconPaths.arrow-up; size: KeycapSize.lg; y: (parent.height - self.height) / 2; }
+        Keycap { text: "Shift"; pressed: true; size: KeycapSize.lg; y: (parent.height - self.height) / 2; }
+    }
+    HorizontalLayout {
+        spacing: 24px;
+        alignment: center;
+        HorizontalLayout {
+            spacing: 8px;
+            Keycap { text: "A"; tone: KeycapTone.affirm; y: (parent.height - self.height) / 2; }
+            Text { text: "Aceptar"; color: Theme.foreground; font-size: Theme.text-sm; vertical-alignment: center; }
+        }
+        HorizontalLayout {
+            spacing: 8px;
+            Keycap { text: "B"; tone: KeycapTone.negate; y: (parent.height - self.height) / 2; }
+            Text { text: "Cancelar"; color: Theme.foreground; font-size: Theme.text-sm; vertical-alignment: center; }
+        }
+        HorizontalLayout {
+            spacing: 8px;
+            Keycap { text: "Esc"; y: (parent.height - self.height) / 2; }
+            Text { text: "Menú"; color: Theme.muted-foreground; font-size: Theme.text-sm; vertical-alignment: center; }
+        }
+    }
+}

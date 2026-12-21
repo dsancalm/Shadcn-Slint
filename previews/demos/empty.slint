@@ -1,0 +1,23 @@
+//! size: 560x340
+import { Empty, EmptyHeader, EmptyMedia, EmptyMediaVariant, EmptyTitle, EmptyDescription, EmptyContent } from "components/empty.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component EmptyDemo inherits Empty {
+    callback create-project();
+    callback import-project();
+
+    EmptyHeader {
+        EmptyMedia { icon: IconPaths.folder; variant: EmptyMediaVariant.icon; }
+        EmptyTitle { text: "Todavía no hay proyectos"; }
+        EmptyDescription { text: "Aún no has creado ningún proyecto. Empieza creando el primero o importa uno existente."; }
+    }
+    EmptyContent {
+        HorizontalLayout {
+            spacing: 8px;
+            Button { text: "Crear proyecto"; clicked => { root.create-project(); } }
+            Button { text: "Importar"; variant: ButtonVariant.outline; clicked => { root.import-project(); } }
+        }
+        Button { text: "Más información"; variant: ButtonVariant.link; size: ButtonSize.sm; }
+    }
+}

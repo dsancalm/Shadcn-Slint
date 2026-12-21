@@ -1,0 +1,25 @@
+//! size: 560x140
+import { Badge, BadgeVariant } from "components/badge.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component BadgeDemo inherits VerticalLayout {
+    spacing: 12px;
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: center;
+        Badge { text: "Nuevo"; }
+        Badge { text: "Borrador"; variant: BadgeVariant.secondary; }
+        Badge { text: "Caducado"; variant: BadgeVariant.destructive; }
+        Badge { text: "Beta"; variant: BadgeVariant.outline; }
+        Badge { text: "Archivado"; variant: BadgeVariant.ghost; }
+        Badge { text: "Ver cambios"; variant: BadgeVariant.link; }
+    }
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: center;
+        Badge { text: "Verificado"; icon: IconPaths.check-circle; variant: BadgeVariant.secondary; }
+        Badge { text: "8"; }
+        Badge { text: "99+"; variant: BadgeVariant.destructive; }
+        Badge { text: "20 %"; icon: IconPaths.arrow-up; variant: BadgeVariant.outline; }
+    }
+}

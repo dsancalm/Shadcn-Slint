@@ -1,0 +1,40 @@
+//! size: 720x300
+//! click: 200,92
+import { Theme } from "theme/tokens.slint";
+import { Textarea } from "components/textarea.slint";
+import { Label } from "components/label.slint";
+import { Button } from "components/button.slint";
+
+export component TextareaDemo inherits HorizontalLayout {
+    spacing: 32px;
+
+    VerticalLayout {
+        width: 300px;
+        spacing: 8px;
+        alignment: start;
+        Label { text: "Tu mensaje"; }
+        Textarea { placeholder: "Escribe aquí tu mensaje."; }
+        Text {
+            text: "Tu mensaje se enviará al equipo de soporte.";
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+            wrap: word-wrap;
+        }
+        Button { text: "Enviar mensaje"; }
+    }
+
+    VerticalLayout {
+        width: 300px;
+        spacing: 8px;
+        alignment: start;
+        Label { text: "Biografía"; }
+        Textarea {
+            text: "Diseño interfaces para escritorio y sistemas embebidos. Me gustan los mapas, el café y las tipografías bien hechas.";
+            invalid: true;
+        }
+        Text { text: "Máximo 80 caracteres."; color: Theme.destructive; font-size: Theme.text-xs; }
+        Rectangle { height: 4px; }
+        Label { text: "Notas"; disabled: true; }
+        Textarea { placeholder: "No editable"; enabled: false; }
+    }
+}

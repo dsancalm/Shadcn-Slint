@@ -1,0 +1,36 @@
+//! size: 560x380
+//! top
+//! click: 150,60
+import { Combobox } from "components/combobox.slint";
+import { Label } from "components/label.slint";
+
+export component ComboboxDemo inherits HorizontalLayout {
+    spacing: 32px;
+
+    VerticalLayout {
+        width: 220px;
+        spacing: 8px;
+        alignment: start;
+        Label { text: "Framework"; }
+        Combobox {
+            placeholder: "Elige un framework…";
+            search-placeholder: "Buscar framework…";
+            empty-text: "No se encontró ningún framework.";
+            options: ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro", "Slint"];
+            current-index: 5;
+        }
+    }
+
+    VerticalLayout {
+        width: 220px;
+        spacing: 8px;
+        alignment: start;
+        Label { text: "Idioma"; }
+        Combobox {
+            placeholder: "Elige un idioma…";
+            search-placeholder: "Buscar idioma…";
+            empty-text: "Sin resultados.";
+            options: ["Español", "Inglés", "Francés", "Alemán", "Portugués", "Italiano", "Japonés"];
+        }
+    }
+}

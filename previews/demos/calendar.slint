@@ -1,0 +1,29 @@
+//! size: 640x420
+import { Calendar } from "components/calendar.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component CalendarDemo inherits HorizontalLayout {
+    alignment: center;
+
+    Rectangle {
+        border-width: 1px;
+        border-color: Theme.border;
+        border-radius: Theme.radius-md;
+        drop-shadow-blur: 3px;
+        drop-shadow-offset-y: 1px;
+        drop-shadow-color: Theme.overlay.transparentize(85%);
+        HorizontalLayout {
+            padding: 1px;
+            Calendar {
+                today: { year: 2026, month: 12, day: 21 };
+                date: { year: 2026, month: 12, day: 9 };
+                week-start: 1;
+                month-names: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+                weekday-names: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
+                previous-month-label: "Mes anterior";
+                next-month-label: "Mes siguiente";
+                selected(date) => { debug("Fecha elegida", date.day, date.month, date.year); }
+            }
+        }
+    }
+}

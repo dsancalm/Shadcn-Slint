@@ -1,0 +1,100 @@
+// Botón de dos estados (pulsado / sin pulsar) con las variantes y tamaños de shadcn/ui.
+
+import { Theme } from "../theme/tokens.slint";
+import { FocusRing } from "focus-ring.slint";
+import { Icon } from "icon.slint";
+
+export enum ToggleVariant { default, outline }
+
+export enum ToggleSize { default, sm, lg }
+
+export component Toggle inherits Rectangle {
+    /// Estado pulsado (`pressed` en shadcn; aquí `checked`, porque `pressed` en Slint es el ratón apretado).
+    in-out property <bool> checked;
+    in property <string> text;
+    /// Icono opcional delante del texto (un trazo de IconPaths).
+    in property <string> icon;
+    in property <ToggleVariant> variant: ToggleVariant.default;
+    in property <ToggleSize> size: ToggleSize.default;
+    in property <bool> enabled: true;
+    /// El usuario cambió el estado; recibe el nuevo valor de `checked`.
+    callback toggled(checked: bool);
+
+    property <length> box: size == ToggleSize.sm ? 32px : size == ToggleSize.lg ? 40px : 36px;
+    property <length> pad-x: size == ToggleSize.sm ? 6px : size == ToggleSize.lg ? 10px : 8px;
+    property <bool> hovered: touch.has-hover && enabled;
+    property <bool> keyboard-focus;
+    property <color> fg: checked ? Theme.accent-foreground
+        : hovered ? (variant == ToggleVariant.outline ? Theme.accent-foreground : Theme.muted-foreground)
+        : Theme.foreground;
+
+    function toggle() {
+        if !root.enabled {
+            return;
+        }
+        root.checked = !root.checked;
+        root.toggled(root.checked);
+    }
+
+    min-width: box;
+    height: box;
+    horizontal-stretch: 0;
+    border-radius: Theme.radius-md;
+    border-width: variant == ToggleVariant.outline ? 1px : 0;
+    border-color: Theme.input;
+    background: checked ? Theme.accent
+        : hovered ? (variant == ToggleVariant.outline ? Theme.accent : Theme.muted)
+        : transparent;
+    opacity: enabled ? 1 : 0.5;
+
+    accessible-role: button;
+    accessible-checkable: true;
+    accessible-checked: checked;
+    accessible-label: text;
+    accessible-enabled: enabled;
+    accessible-action-default => { toggle(); }
+
+    focus := FocusScope {
+        enabled: root.enabled;
+        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
+        focus-lost => { root.keyboard-focus = false; }
+        key-pressed(event) => {
+            if event.text == Key.Return || event.text == Key.Space {
+                root.toggle();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    touch := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: pointer;
+        clicked => { root.toggle(); }
+    }
+
+    HorizontalLayout {
+        padding-left: root.pad-x;
+        padding-right: root.pad-x;
+        spacing: 8px;
+        alignment: center;
+
+        if root.icon != "": Icon {
+            y: (parent.height - self.height) / 2;
+            source: root.icon;
+            color: root.fg;
+        }
+        if root.text != "": Text {
+            text: root.text;
+            color: root.fg;
+            font-size: Theme.text-sm;
+            font-weight: Theme.font-medium;
+            vertical-alignment: center;
+        }
+    }
+
+    FocusRing {
+        active: focus.has-focus && root.keyboard-focus;
+        radius: root.border-radius;
+    }
+}

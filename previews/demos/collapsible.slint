@@ -1,0 +1,28 @@
+//! size: 480x300
+//! set: open=true
+//! top
+import { Collapsible } from "components/collapsible.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Repo inherits Rectangle {
+    in property <string> name;
+    border-radius: Theme.radius-md;
+    border-width: 1px;
+    border-color: Theme.border;
+    height: 36px;
+    Text {
+        x: 16px;
+        text: root.name;
+        color: Theme.foreground;
+        font-size: Theme.text-sm;
+        font-family: Theme.font-mono;
+    }
+}
+
+export component CollapsibleDemo inherits Collapsible {
+    width: 350px;
+    title: "Lucía ha marcado 3 repositorios";
+    Repo { name: "slint-ui/slint"; }
+    Repo { name: "rust-lang/rust"; }
+    Repo { name: "tokio-rs/tokio"; }
+}

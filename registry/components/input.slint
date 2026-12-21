@@ -1,0 +1,114 @@
+// Campo de texto de una línea con placeholder, estado inválido y anillo de foco.
+// El texto se desplaza en horizontal para que el cursor siempre quede a la vista.
+
+import { Theme } from "../theme/tokens.slint";
+import { FocusRing } from "focus-ring.slint";
+
+export component Input inherits Rectangle {
+    in-out property <string> text <=> input.text;
+    /// Texto de ayuda que se ve mientras el campo está vacío.
+    in property <string> placeholder;
+    /// Tipo de entrada de Slint: `text`, `password`, `number`, `decimal` o `search`.
+    in property <InputType> input-type: InputType.text;
+    in property <bool> enabled: true;
+    /// Deja seleccionar y copiar el texto, pero no editarlo.
+    in property <bool> read-only;
+    /// Marca el valor como erróneo (aria-invalid): borde y anillo en el color destructivo.
+    in property <bool> invalid;
+    out property <bool> has-focus: input.has-focus;
+    /// El usuario cambió el texto.
+    callback edited(text: string);
+    /// El usuario pulsó Enter.
+    callback accepted(text: string);
+    /// Tecla pulsada con el foco en el campo, antes de que la procese; devuelve `accept` para consumirla.
+    callback key-pressed(event: KeyEvent) -> EventResult;
+
+    public function select-all() { input.select-all(); }
+
+    property <length> pad-x: 12px;
+
+    min-width: 80px;
+    height: 36px;
+    horizontal-stretch: 1;
+    // `focus()` sobre el Input enfoca el texto.
+    forward-focus: input;
+    border-radius: Theme.radius-md;
+    border-width: 1px;
+    border-color: invalid ? Theme.destructive : input.has-focus ? Theme.ring : Theme.input;
+    background: Theme.is-dark ? Theme.input.transparentize(70%) : transparent;
+    opacity: enabled ? 1 : 0.5;
+
+    accessible-role: text-input;
+    accessible-value: text;
+    accessible-placeholder-text: placeholder;
+    accessible-enabled: enabled;
+    accessible-read-only: read-only;
+
+    // Un clic en el relleno también lleva el foco al texto.
+    TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: MouseCursor.text;
+        clicked => { input.focus(); }
+    }
+
+    Rectangle {
+        x: root.pad-x;
+        width: root.width - 2 * root.pad-x;
+        clip: true;
+
+        if root.text == "" && input.preedit-text == "": Text {
+            x: 0;
+            width: parent.width;
+            text: root.placeholder;
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+            vertical-alignment: center;
+            overflow: elide;
+            accessible-role: none;
+        }
+
+        input := TextInput {
+            width: max(parent.width, self.preferred-width);
+            height: parent.height;
+            enabled: root.enabled;
+            read-only: root.read-only;
+            input-type: root.input-type;
+            color: Theme.foreground;
+            font-size: Theme.text-sm;
+            vertical-alignment: center;
+            single-line: true;
+            selection-background-color: Theme.primary;
+            selection-foreground-color: Theme.primary-foreground;
+            accessible-role: none;
+
+            edited => { root.edited(self.text); }
+            accepted => { root.accepted(self.text); }
+            key-pressed(event) => { root.key-pressed(event) }
+
+            // Desplaza el texto para que el cursor no salga del área visible.
+            cursor-position-changed(pos) => {
+                if pos.x + self.x < 0 {
+                    self.x = -pos.x;
+                } else if pos.x + self.x > parent.width - self.text-cursor-width {
+                    self.x = parent.width - self.text-cursor-width - pos.x;
+                }
+            }
+        }
+    }
+
+    // En un campo de texto el anillo se ve con cualquier foco, también tras un clic.
+    FocusRing {
+        active: input.has-focus && !root.invalid;
+        radius: root.border-radius;
+    }
+
+    if input.has-focus && root.invalid: Rectangle {
+        x: -3px;
+        y: -3px;
+        width: root.width + 6px;
+        height: root.height + 6px;
+        border-radius: root.border-radius + 3px;
+        border-width: 3px;
+        border-color: Theme.destructive.transparentize(Theme.is-dark ? 60% : 80%);
+    }
+}

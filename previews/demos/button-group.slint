@@ -1,0 +1,29 @@
+//! size: 640x240
+import { ButtonGroup, ButtonGroupItem, ButtonGroupOrientation, ButtonVariant, ButtonSize } from "components/button-group.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component ButtonGroupDemo inherits HorizontalLayout {
+    spacing: 48px;
+    alignment: center;
+
+    VerticalLayout {
+        spacing: 16px;
+        alignment: center;
+        ButtonGroup {
+            items: [{ icon: IconPaths.arrow-left, label: "Volver" }, { text: "Archivar" }, { text: "Denunciar" }, { text: "Posponer" }];
+        }
+        ButtonGroup {
+            size: ButtonSize.sm;
+            items: [{ text: "Copiar", icon: IconPaths.copy }, { text: "Editar", icon: IconPaths.edit }, { icon: IconPaths.trash, label: "Eliminar" }];
+        }
+        ButtonGroup {
+            variant: ButtonVariant.secondary;
+            items: [{ text: "Anterior", icon: IconPaths.chevron-left }, { text: "1" }, { text: "2" }, { text: "3" }];
+        }
+    }
+
+    ButtonGroup {
+        orientation: ButtonGroupOrientation.vertical;
+        items: [{ icon: IconPaths.plus, label: "Acercar" }, { icon: IconPaths.minus, label: "Alejar" }];
+    }
+}

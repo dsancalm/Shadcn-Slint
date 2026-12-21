@@ -1,0 +1,99 @@
+// Tarjeta de equipo: invitación por correo y lista de miembros con avatar, nombre, correo y rol.
+// Los miembros entran por `members`; el botón emite `invited(email)`.
+
+import { Theme } from "../theme/tokens.slint";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "../components/card.slint";
+import { Avatar } from "../components/avatar.slint";
+import { Input } from "../components/input.slint";
+import { Label } from "../components/label.slint";
+import { Badge, BadgeVariant } from "../components/badge.slint";
+import { Button } from "../components/button.slint";
+import { Separator } from "../components/separator.slint";
+
+export struct TeamMember {
+    name: string,
+    email: string,
+    /// Iniciales para el avatar cuando no hay foto.
+    initials: string,
+    /// Foto del miembro; vacía muestra las iniciales.
+    photo: image,
+    role: string,
+    /// Resalta el rol (propietario, administrador…).
+    highlight: bool,
+}
+
+export component Team inherits Card {
+    in property <[TeamMember]> members: [
+        { name: "Lucía Martín", email: "lucia@ejemplo.com", initials: "LM", role: "Propietaria", highlight: true },
+        { name: "Javier Ruiz", email: "javier@ejemplo.com", initials: "JR", role: "Administrador", highlight: true },
+        { name: "Ana Gil", email: "ana@ejemplo.com", initials: "AG", role: "Editora" },
+        { name: "Marcos Vidal", email: "marcos@ejemplo.com", initials: "MV", role: "Lector" },
+    ];
+    /// Correo escrito en el campo de invitación.
+    in-out property <string> invite-email;
+    callback invited(email: string);
+
+    width: 480px;
+
+    CardHeader {
+        CardTitle { text: "Miembros del equipo"; }
+        CardDescription { text: "Invita a tu equipo para trabajar juntos."; }
+    }
+
+    CardContent {
+        spacing: 20px;
+
+        VerticalLayout {
+            spacing: 8px;
+            Label { text: "Invitar por correo"; }
+            HorizontalLayout {
+                spacing: 8px;
+                Input {
+                    text <=> root.invite-email;
+                    placeholder: "nombre@ejemplo.com";
+                    accessible-label: "Invitar por correo";
+                    accepted => { root.invited(root.invite-email); }
+                }
+                Button { text: "Invitar"; clicked => { root.invited(root.invite-email); } }
+            }
+        }
+
+        Separator { }
+
+        VerticalLayout {
+            spacing: 16px;
+            for member in root.members: HorizontalLayout {
+                spacing: 12px;
+                Avatar {
+                    y: (parent.height - self.height) / 2;
+                    src: member.photo;
+                    fallback: member.initials;
+                    alt: member.name;
+                }
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    alignment: center;
+                    Text {
+                        text: member.name;
+                        color: Theme.card-foreground;
+                        font-size: Theme.text-sm;
+                        font-weight: Theme.font-medium;
+                    }
+                    Text {
+                        text: member.email;
+                        color: Theme.muted-foreground;
+                        font-size: Theme.text-sm;
+                        overflow: elide;
+                    }
+                }
+                VerticalLayout {
+                    alignment: center;
+                    Badge {
+                        text: member.role;
+                        variant: member.highlight ? BadgeVariant.secondary : BadgeVariant.outline;
+                    }
+                }
+            }
+        }
+    }
+}

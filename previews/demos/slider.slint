@@ -1,0 +1,45 @@
+//! size: 560x300
+import { Theme } from "theme/tokens.slint";
+import { Slider } from "components/slider.slint";
+import { Label } from "components/label.slint";
+
+export component SliderDemo inherits VerticalLayout {
+    width: 360px;
+    spacing: 28px;
+
+    Slider { value: 50; }
+
+    VerticalLayout {
+        spacing: 12px;
+        HorizontalLayout {
+            Label { text: "Volumen"; }
+            Text {
+                text: Math.round(volume.value) + " %";
+                color: Theme.muted-foreground;
+                font-size: Theme.text-sm;
+                horizontal-alignment: right;
+            }
+        }
+        volume := Slider { value: 72; step: 1; }
+    }
+
+    VerticalLayout {
+        spacing: 12px;
+        HorizontalLayout {
+            Label { text: "Temperatura"; }
+            Text {
+                text: temperature.value;
+                color: Theme.muted-foreground;
+                font-size: Theme.text-sm;
+                horizontal-alignment: right;
+            }
+        }
+        temperature := Slider { minimum: 0; maximum: 2; step: 0.1; value: 0.7; }
+    }
+
+    VerticalLayout {
+        spacing: 12px;
+        Label { text: "Brillo (bloqueado)"; disabled: true; }
+        Slider { value: 30; enabled: false; }
+    }
+}

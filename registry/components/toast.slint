@@ -1,0 +1,195 @@
+// Notificaciones apiladas en una esquina de la ventana (como Sonner): entran deslizándose, se cierran
+// solas pasado un tiempo (o con Escape o su botón) y se desvanecen. Los avisos entran por `toasts`.
+
+import { Theme } from "../theme/tokens.slint";
+import { Button, ButtonVariant, ButtonSize } from "button.slint";
+import { Icon } from "icon.slint";
+import { IconPaths } from "icon-paths.slint";
+
+export enum ToastType { default, success, info, warning, error, loading }
+
+export enum ToasterPosition { top-left, top-center, top-right, bottom-left, bottom-center, bottom-right }
+
+export struct ToastData {
+    title: string,
+    description: string,
+    type: ToastType,
+    /// Texto del botón de acción; vacío para no mostrarlo.
+    action: string,
+}
+
+// Un aviso. Tras desvanecerse se queda plegado (altura 0) y avisa con `dismissed()` para que lo quites del modelo.
+component ToastItem inherits Rectangle {
+    in property <ToastData> data;
+    in property <duration> duration;
+    in property <bool> close-button;
+    in property <string> close-label;
+    /// Hueco con el aviso anterior.
+    in property <length> gap;
+    callback dismissed();
+    callback action();
+
+    property <bool> shown;
+    property <bool> leaving;
+    property <bool> done;
+    property <bool> has-icon: data.type != ToastType.default;
+
+    function leave() {
+        root.leaving = true;
+    }
+
+    height: leaving ? 0 : card.preferred-height + gap;
+    animate height { duration: Theme.duration-normal; easing: ease-out; }
+
+    init => { root.shown = true; }
+
+    // Cierre automático; se detiene mientras el puntero está encima.
+    Timer {
+        interval: root.duration;
+        running: root.duration > 0 && !root.leaving && !hover.has-hover;
+        triggered => { root.leave(); }
+    }
+    // Avisa cuando termina el desvanecimiento.
+    Timer {
+        interval: Theme.duration-normal;
+        running: root.leaving && !root.done;
+        triggered => {
+            root.done = true;
+            root.dismissed();
+        }
+    }
+
+    card := Rectangle {
+        y: root.gap + (root.shown ? 0 : 16px);
+        height: self.preferred-height;
+        opacity: root.shown && !root.leaving ? 1 : 0;
+        background: Theme.popover;
+        border-radius: Theme.radius-lg;
+        border-width: 1px;
+        border-color: Theme.border;
+        drop-shadow-offset-y: 4px;
+        drop-shadow-blur: 12px;
+        drop-shadow-color: Theme.is-dark ? transparent : Theme.foreground.transparentize(92%);
+        accessible-role: groupbox;
+        accessible-label: root.data.title;
+        accessible-description: root.data.description;
+        accessible-live-region: root.data.type == ToastType.error ? AccessibleLiveness.assertive : AccessibleLiveness.polite;
+        animate y, opacity { duration: Theme.duration-normal; easing: ease-out; }
+
+        hover := TouchArea { }
+
+        // Escape cierra el aviso cuando el foco está en uno de sus botones.
+        FocusScope {
+            focus-on-click: false;
+            focus-on-tab-navigation: false;
+            key-pressed(event) => {
+                if event.text == Key.Escape {
+                    root.leave();
+                    return accept;
+                }
+                reject
+            }
+
+            HorizontalLayout {
+                padding: 16px;
+                padding-right: root.close-button ? 44px : 16px;
+                spacing: 8px;
+
+                if root.has-icon: VerticalLayout {
+                    padding-top: 2px;
+                    alignment: start;
+                    Icon {
+                        // El de carga es un arco que gira.
+                        property <angle> spin: animation-tick() / 1s * 360deg;
+                        source: root.data.type == ToastType.loading
+                            ? "M \{12 + 8 * cos(spin)} \{12 + 8 * sin(spin)} A 8 8 0 1 1 \{12 + 8 * cos(spin + 270deg)} \{12 + 8 * sin(spin + 270deg)}"
+                            : root.data.type == ToastType.success ? IconPaths.check-circle
+                            : root.data.type == ToastType.info ? IconPaths.info
+                            : root.data.type == ToastType.warning ? IconPaths.alert-triangle
+                            : IconPaths.octagon-x;
+                        color: Theme.popover-foreground;
+                    }
+                }
+                VerticalLayout {
+                    spacing: 2px;
+                    alignment: center;
+                    Text {
+                        text: root.data.title;
+                        color: Theme.popover-foreground;
+                        font-size: Theme.text-sm;
+                        font-weight: Theme.font-medium;
+                        wrap: word-wrap;
+                    }
+                    if root.data.description != "": Text {
+                        text: root.data.description;
+                        color: Theme.muted-foreground;
+                        font-size: Theme.text-sm;
+                        wrap: word-wrap;
+                    }
+                }
+                if root.data.action != "": VerticalLayout {
+                    // El texto de al lado se parte en líneas; el botón conserva su ancho.
+                    min-width: action-button.preferred-width;
+                    alignment: center;
+                    action-button := Button {
+                        text: root.data.action;
+                        size: ButtonSize.sm;
+                        clicked => {
+                            root.action();
+                            root.leave();
+                        }
+                    }
+                }
+            }
+        }
+
+        if root.close-button: Button {
+            x: parent.width - self.width - 8px;
+            y: 8px;
+            width: 32px;
+            icon: IconPaths.x;
+            variant: ButtonVariant.ghost;
+            size: ButtonSize.icon-sm;
+            accessible-label: root.close-label;
+            clicked => { root.leave(); }
+        }
+    }
+}
+
+// Colócalo como último hijo de la ventana (fuera de layouts) con `width: 100%; height: 100%;`.
+export component Toaster inherits Rectangle {
+    in property <[ToastData]> toasts;
+    in property <ToasterPosition> position: ToasterPosition.bottom-right;
+    /// Tiempo en pantalla antes de cerrarse solos; 0s los deja hasta que se cierran a mano.
+    in property <duration> duration: 4s;
+    /// Muestra un botón para cerrar cada aviso.
+    in property <bool> close-button;
+    /// Nombre del botón de cerrar para lectores de pantalla.
+    in property <string> close-label: "Cerrar";
+    /// El aviso `index` ha terminado de desvanecerse: quítalo de tu modelo.
+    callback dismissed(index: int);
+    /// Se ha pulsado la acción del aviso `index` (después se cierra solo).
+    callback action(index: int);
+
+    property <bool> top: position == ToasterPosition.top-left || position == ToasterPosition.top-center || position == ToasterPosition.top-right;
+    property <bool> left: position == ToasterPosition.top-left || position == ToasterPosition.bottom-left;
+    property <bool> center: position == ToasterPosition.top-center || position == ToasterPosition.bottom-center;
+    property <length> offset: 24px;
+
+    stack := VerticalLayout {
+        width: min(356px, root.width - 2 * root.offset);
+        height: self.preferred-height;
+        x: root.left ? root.offset : root.center ? (root.width - self.width) / 2 : root.width - self.width - root.offset;
+        y: root.top ? root.offset : root.height - self.height - root.offset;
+
+        for toast[i] in root.toasts: ToastItem {
+            data: toast;
+            duration: root.duration;
+            close-button: root.close-button;
+            close-label: root.close-label;
+            gap: i == 0 ? 0 : 14px;
+            dismissed => { root.dismissed(i); }
+            action => { root.action(i); }
+        }
+    }
+}

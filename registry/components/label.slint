@@ -27,6 +27,7 @@ export component Label inherits HorizontalLayout {
     if root.required: Text {
         text: "*";
         color: Theme.destructive;
+        opacity: root.disabled ? 0.5 : 1;
         font-size: Theme.text-sm;
         font-weight: Theme.font-medium;
         vertical-alignment: center;

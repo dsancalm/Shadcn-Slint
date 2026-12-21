@@ -1,0 +1,22 @@
+//! size: 560x380
+//! top
+import { Accordion, AccordionItemData } from "components/accordion.slint";
+
+export component AccordionDemo inherits Accordion {
+    width: 480px;
+    current-index: 0;
+    items: [
+        {
+            title: "¿Cuánto tarda el envío?",
+            content: "Los pedidos salen del almacén en 24 horas y llegan en 2–3 días laborables a la península. Te enviaremos el número de seguimiento por correo.",
+        },
+        {
+            title: "¿Puedo devolver un producto?",
+            content: "Sí. Tienes 30 días desde la entrega para devolverlo sin dar explicaciones, siempre que esté en su embalaje original.",
+        },
+        {
+            title: "¿Qué formas de pago aceptáis?",
+            content: "Tarjeta de crédito o débito, transferencia bancaria y Bizum.",
+        },
+    ];
+}

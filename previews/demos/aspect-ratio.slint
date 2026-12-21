@@ -1,0 +1,36 @@
+//! size: 560x300
+import { AspectRatio } from "components/aspect-ratio.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+// Marco de imagen: en una app real el hijo suele ser
+// `Image { source: @image-url("portada.jpg"); image-fit: cover; }`.
+component Frame inherits Rectangle {
+    in property <string> label;
+    background: Theme.muted;
+    VerticalLayout {
+        alignment: center;
+        spacing: 8px;
+        HorizontalLayout { alignment: center; Icon { source: IconPaths.image; size: 32px; color: Theme.muted-foreground; } }
+        Text { text: root.label; color: Theme.muted-foreground; font-size: Theme.text-sm; horizontal-alignment: center; }
+    }
+}
+
+export component AspectRatioDemo inherits HorizontalLayout {
+    spacing: 24px;
+    alignment: center;
+    cross-axis-alignment: center;
+    AspectRatio {
+        width: 320px;
+        ratio: 16 / 9;
+        border-radius: Theme.radius-lg;
+        Frame { label: "16 : 9"; }
+    }
+    AspectRatio {
+        width: 120px;
+        ratio: 1;
+        border-radius: Theme.radius-lg;
+        Frame { label: "1 : 1"; }
+    }
+}

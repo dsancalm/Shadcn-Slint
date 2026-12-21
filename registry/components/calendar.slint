@@ -1,0 +1,277 @@
+// Calendario mensual para elegir una fecha, con navegación de mes y teclado.
+// Calcula él mismo los días de cada mes (bisiestos incluidos) y el día de la semana; Slint no da la fecha
+// de hoy desde .slint, así que si quieres marcarla pásala en `today`.
+
+import { Theme } from "../theme/tokens.slint";
+import { FocusRing } from "focus-ring.slint";
+import { Icon, IconPaths } from "icon.slint";
+
+/// Fecha de calendario. `month` va de 1 a 12; `day: 0` significa «sin fecha».
+export struct CalendarDate {
+    year: int,
+    month: int,
+    day: int,
+}
+
+// Botón de mes anterior/siguiente (ghost, del tamaño de una celda).
+component CalendarNavButton inherits Rectangle {
+    in property <string> icon;
+    in property <string> label;
+    callback clicked();
+
+    property <bool> keyboard-focus;
+
+    width: 32px;
+    height: 32px;
+    border-radius: Theme.radius-md;
+    background: touch.has-hover ? Theme.accent : transparent;
+    accessible-role: button;
+    accessible-label: label;
+    accessible-action-default => { clicked(); }
+
+    focus := FocusScope {
+        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
+        focus-lost => { root.keyboard-focus = false; }
+        key-pressed(event) => {
+            if event.text == Key.Return || event.text == Key.Space {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+    }
+    touch := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+    Icon {
+        source: root.icon;
+        color: touch.has-hover ? Theme.accent-foreground : Theme.foreground;
+    }
+    FocusRing {
+        active: focus.has-focus && root.keyboard-focus;
+        radius: root.border-radius;
+    }
+}
+
+export component Calendar inherits Rectangle {
+    /// Fecha elegida (`day: 0` = ninguna).
+    in-out property <CalendarDate> date;
+    /// Hoy, para resaltarlo (`day: 0` = no se marca).
+    in property <CalendarDate> today;
+    /// Mes visible (1–12). Por defecto, el de `date` o, si no hay, el de `today`.
+    in-out property <int> month: date.day > 0 ? date.month : today.month;
+    /// Año visible.
+    in-out property <int> year: date.day > 0 ? date.year : today.year;
+    /// Primer día de la semana: 0 = domingo, 1 = lunes.
+    in property <int> week-start: 0;
+    /// Nombres de los meses, de enero a diciembre.
+    in property <[string]> month-names: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    /// Abreviaturas de los días, empezando en domingo (el orden visible sale de `week-start`).
+    in property <[string]> weekday-names: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+    in property <string> previous-month-label: "Previous month";
+    in property <string> next-month-label: "Next month";
+    /// Muestra los días de los meses vecinos para completar las semanas.
+    in property <bool> show-outside-days: true;
+    /// Se elige un día (con clic, Enter o Espacio); `date` ya está actualizado.
+    callback selected(date: CalendarDate);
+
+    // Día con el foco de teclado dentro de la cuadrícula.
+    property <CalendarDate> focused: date.day > 0 ? date : { year: year, month: month, day: 1 };
+    property <bool> keyboard-focus;
+    property <int> offset: Math.mod(weekday(year, month, 1) - week-start, 7);
+
+    pure function leap(y: int) -> bool {
+        return Math.mod(y, 4) == 0 && (Math.mod(y, 100) != 0 || Math.mod(y, 400) == 0);
+    }
+
+    pure function days-in-month(y: int, m: int) -> int {
+        return m == 2 ? (leap(y) ? 29 : 28) : m == 4 || m == 6 || m == 9 || m == 11 ? 30 : 31;
+    }
+
+    // Día de la semana (0 = domingo) por el método de Sakamoto.
+    pure function weekday(y: int, m: int, d: int) -> int {
+        let yy = m < 3 ? y - 1 : y;
+        return Math.mod(yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) + [0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4][m - 1] + d, 7);
+    }
+
+    // Suma `n` meses a year/month y devuelve el día 1 de ese mes.
+    pure function shift-month(y: int, m: int, n: int) -> CalendarDate {
+        let index = y * 12 + (m - 1) + n;
+        return { year: Math.floor(index / 12), month: Math.mod(index, 12) + 1, day: 1 };
+    }
+
+    // Suma `n` días (|n| ≤ 28) cruzando de mes si hace falta.
+    pure function add-days(d: CalendarDate, n: int) -> CalendarDate {
+        let day = d.day + n;
+        if day < 1 {
+            let prev = shift-month(d.year, d.month, -1);
+            return { year: prev.year, month: prev.month, day: day + days-in-month(prev.year, prev.month) };
+        }
+        if day > days-in-month(d.year, d.month) {
+            let next = shift-month(d.year, d.month, 1);
+            return { year: next.year, month: next.month, day: day - days-in-month(d.year, d.month) };
+        }
+        return { year: d.year, month: d.month, day: day };
+    }
+
+    // Fecha de la celda `k` (0–41) de la cuadrícula visible.
+    pure function cell-date(k: int) -> CalendarDate {
+        return add-days({ year: year, month: month, day: 1 }, k - offset);
+    }
+
+    pure function same(a: CalendarDate, b: CalendarDate) -> bool {
+        return a.day == b.day && a.month == b.month && a.year == b.year;
+    }
+
+    function go-month(n: int) {
+        let target = shift-month(year, month, n);
+        year = target.year;
+        month = target.month;
+    }
+
+    function move-focus(d: CalendarDate) {
+        focused = d;
+        year = d.year;
+        month = d.month;
+    }
+
+    function choose(d: CalendarDate) {
+        date = d;
+        move-focus(d);
+        selected(d);
+    }
+
+    width: 32px * 7 + 24px;
+    border-radius: Theme.radius-md;
+    background: Theme.background;
+    accessible-role: groupbox;
+    accessible-label: month-names[month - 1] + " " + year;
+    forward-focus: grid-focus;
+
+    VerticalLayout {
+        padding: 12px;
+        spacing: 16px;
+
+        // Cabecera: mes y año entre los botones de navegación.
+        HorizontalLayout {
+            height: 32px;
+            CalendarNavButton {
+                icon: IconPaths.chevron-left;
+                label: root.previous-month-label;
+                clicked => { root.go-month(-1); }
+            }
+            Text {
+                horizontal-stretch: 1;
+                text: root.month-names[root.month - 1] + " " + root.year;
+                color: Theme.foreground;
+                font-size: Theme.text-sm;
+                font-weight: Theme.font-medium;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+            CalendarNavButton {
+                icon: IconPaths.chevron-right;
+                label: root.next-month-label;
+                clicked => { root.go-month(1); }
+            }
+        }
+
+        Rectangle {
+            grid-focus := FocusScope {
+                focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
+                focus-lost => { root.keyboard-focus = false; }
+                key-pressed(event) => {
+                    root.keyboard-focus = true;
+                    if event.text == Key.LeftArrow { root.move-focus(root.add-days(root.focused, -1)); return accept; }
+                    if event.text == Key.RightArrow { root.move-focus(root.add-days(root.focused, 1)); return accept; }
+                    if event.text == Key.UpArrow { root.move-focus(root.add-days(root.focused, -7)); return accept; }
+                    if event.text == Key.DownArrow { root.move-focus(root.add-days(root.focused, 7)); return accept; }
+                    if event.text == Key.Home {
+                        root.move-focus(root.add-days(root.focused, -Math.mod(root.weekday(root.focused.year, root.focused.month, root.focused.day) - root.week-start, 7)));
+                        return accept;
+                    }
+                    if event.text == Key.End {
+                        root.move-focus(root.add-days(root.focused, 6 - Math.mod(root.weekday(root.focused.year, root.focused.month, root.focused.day) - root.week-start, 7)));
+                        return accept;
+                    }
+                    if event.text == Key.PageUp || event.text == Key.PageDown {
+                        let target = root.shift-month(root.focused.year, root.focused.month, event.text == Key.PageUp ? -1 : 1);
+                        root.move-focus({ year: target.year, month: target.month, day: Math.min(root.focused.day, root.days-in-month(target.year, target.month)) });
+                        return accept;
+                    }
+                    if event.text == Key.Return || event.text == Key.Space { root.choose(root.focused); return accept; }
+                    reject
+                }
+            }
+
+            VerticalLayout {
+                spacing: 8px;
+
+                // Días de la semana
+                HorizontalLayout {
+                    for c in 7: Text {
+                        width: 32px;
+                        text: root.weekday-names[Math.mod(c + root.week-start, 7)];
+                        color: Theme.muted-foreground;
+                        font-size: Theme.text-xs;
+                        horizontal-alignment: center;
+                    }
+                }
+
+                VerticalLayout {
+                    spacing: 8px;
+                    for r in 6: HorizontalLayout {
+                        for c in 7: cell := Rectangle {
+                            property <CalendarDate> day: root.cell-date(r * 7 + c);
+                            property <bool> outside: day.month != root.month;
+                            property <bool> chosen: root.same(day, root.date);
+                            property <bool> is-today: root.same(day, root.today);
+                            property <bool> shown: !outside || root.show-outside-days;
+
+                            width: 32px;
+                            height: 32px;
+                            border-radius: Theme.radius-md;
+                            background: !shown ? transparent
+                                : chosen ? Theme.primary
+                                : touch.has-hover || is-today ? Theme.accent
+                                : transparent;
+                            accessible-role: button;
+                            accessible-label: day.day + " " + root.month-names[day.month - 1] + " " + day.year;
+                            accessible-item-selectable: true;
+                            accessible-item-selected: chosen;
+                            accessible-description: is-today ? "today" : "";
+                            accessible-action-default => { root.choose(day); }
+
+                            touch := TouchArea {
+                                enabled: cell.shown;
+                                mouse-cursor: pointer;
+                                clicked => {
+                                    root.keyboard-focus = false;
+                                    grid-focus.focus();
+                                    root.choose(cell.day);
+                                }
+                            }
+
+                            if cell.shown: Text {
+                                text: cell.day.day;
+                                color: cell.chosen ? Theme.primary-foreground
+                                    : cell.outside ? Theme.muted-foreground
+                                    : touch.has-hover || cell.is-today ? Theme.accent-foreground
+                                    : Theme.foreground;
+                                font-size: Theme.text-sm;
+                                horizontal-alignment: center;
+                                vertical-alignment: center;
+                            }
+
+                            FocusRing {
+                                active: grid-focus.has-focus && root.keyboard-focus && root.same(cell.day, root.focused);
+                                radius: cell.border-radius;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

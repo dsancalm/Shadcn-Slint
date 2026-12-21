@@ -20,8 +20,16 @@ export const categories = {
 // Teclas del contrato de accesibilidad (a11y.json).
 export const keys = {
   Space: "Espacio",
+  Enter: "Intro",
+  Escape: "Esc",
+  Home: "Inicio",
+  End: "Fin",
+  PageUp: "Re Pág",
+  PageDown: "Av Pág",
+  Tab: "Tab",
   "text entry": "Escritura de texto",
   "Arrow keys": "Flechas",
+  "1-9, 0": "1–9 y 0",
 };
 
 export const categoryOrder = [

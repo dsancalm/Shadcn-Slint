@@ -1,0 +1,24 @@
+//! size: 400x340
+import { ScrollArea } from "components/scroll-area.slint";
+import { Separator } from "components/separator.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component ScrollAreaDemo inherits ScrollArea {
+    width: 192px;
+    height: 288px;
+    border-radius: Theme.radius-md;
+    border-width: 1px;
+    border-color: Theme.border;
+
+    VerticalLayout {
+        padding: 16px;
+        spacing: 8px;
+        Text { text: "Versiones"; color: Theme.foreground; font-size: Theme.text-sm; font-weight: Theme.font-medium; }
+        Rectangle { height: 8px; }
+        for i in 40: VerticalLayout {
+            spacing: 8px;
+            Text { text: "v1.2.0-beta.\{40 - i}"; color: Theme.foreground; font-size: Theme.text-sm; }
+            Separator { }
+        }
+    }
+}

@@ -1,0 +1,14 @@
+//! size: 720x420
+//! fill
+//! set: duration=0s
+import { Toaster, ToastData, ToastType } from "components/toast.slint";
+
+// En una app, `toasts` suele ser un VecModel de Rust: añade avisos con push y quítalos en `dismissed`.
+export component ToastDemo inherits Toaster {
+    toasts: [
+        { title: "Evento creado", description: "Domingo, 3 de diciembre a las 9:00", type: ToastType.success, action: "Deshacer" },
+        { title: "Hay una actualización disponible", type: ToastType.info },
+        { title: "Subiendo 3 archivos…", type: ToastType.loading },
+        { title: "No se ha podido guardar", description: "Comprueba tu conexión e inténtalo de nuevo.", type: ToastType.error },
+    ];
+}

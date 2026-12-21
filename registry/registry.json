@@ -59,7 +59,7 @@
     "card": {
       "type": "registry:ui",
       "title": "Card",
-      "description": "Contenedor de superficie con CardHeader, CardTitle, CardDescription, CardContent y CardFooter.",
+      "description": "Superficie con borde y sombra suave que se compone con CardHeader, CardTitle, CardDescription, CardAction (acción arriba a la derecha), CardContent y CardFooter.",
       "category": "layout",
       "files": [
         "components/card.slint"
@@ -67,12 +67,12 @@
       "requires": [
         "theme"
       ],
-      "a11y": null
+      "a11y": { "focusable": false, "keyboard": [], "focusTrap": false, "escapeDismiss": false }
     },
     "input": {
       "type": "registry:ui",
       "title": "Input",
-      "description": "Campo de texto de una línea con anillo de foco y placeholder.",
+      "description": "Campo de texto de una línea con placeholder, tipo contraseña, estados desactivado, solo lectura e inválido, y anillo de foco; desplaza el texto para seguir al cursor.",
       "category": "form",
       "files": [
         "components/input.slint"
@@ -81,20 +81,21 @@
         "theme",
         "focus-ring"
       ],
-      "a11y": null
+      "a11y": { "focusable": true, "keyboard": ["text entry", "Enter"], "focusTrap": false, "escapeDismiss": false }
     },
     "badge": {
       "type": "registry:ui",
       "title": "Badge",
-      "description": "Etiqueta de estado pequeña: default, secondary, outline, destructive, ghost y link.",
+      "description": "Etiqueta en forma de píldora para estados y recuentos: variantes default, secondary, destructive, outline, ghost y link, con icono opcional; mide lo que su contenido.",
       "category": "display",
       "files": [
         "components/badge.slint"
       ],
       "requires": [
-        "theme"
+        "theme",
+        "icon"
       ],
-      "a11y": null
+      "a11y": { "focusable": false, "keyboard": [], "focusTrap": false, "escapeDismiss": false }
     },
     "separator": {
       "type": "registry:ui",
@@ -252,48 +253,62 @@
     "toast": {
       "type": "registry:ui",
       "title": "Toast",
-      "description": "Cola de notificaciones apiladas (VecModel en Rust) con desvanecimiento.",
+      "description": "Toaster: avisos apilados en una esquina (seis posiciones) a partir de un array de ToastData, con icono por tipo (éxito, info, aviso, error, carga), acción y botón de cerrar opcionales; entran deslizándose, se cierran solos (pausa al pasar el ratón) o con Escape, y se desvanecen antes de avisar con dismissed.",
       "category": "feedback",
       "files": [
         "components/toast.slint"
       ],
       "requires": [
-        "theme"
+        "theme",
+        "button",
+        "icon",
+        "icon-paths"
       ],
-      "a11y": null
+      "a11y": { "focusable": false, "keyboard": ["Tab", "Enter", "Space", "Escape"], "focusTrap": false, "escapeDismiss": true }
     },
     "tabs": {
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "Control segmentado o variante de línea, con navegación por flechas.",
+      "description": "Pestañas con lista segmentada o variante de línea, iconos y pestañas desactivadas; flechas, Inicio y Fin cambian de pestaña y TabsContent agrupa el panel.",
       "category": "navigation",
       "files": [
         "components/tabs.slint"
       ],
       "requires": [
         "theme",
-        "focus-ring"
+        "focus-ring",
+        "icon"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Arrow keys",
+          "Home",
+          "End"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
     },
     "checkbox": {
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "Casilla con check dibujado por path y etiqueta opcional; Espacio la alterna.",
+      "description": "Casilla de verificación con check dibujado, estado indeterminado, estado inválido y etiqueta opcional que también responde al clic; Espacio la alterna.",
       "category": "form",
       "files": [
         "components/checkbox.slint"
       ],
       "requires": [
         "theme",
-        "focus-ring"
+        "focus-ring",
+        "icon"
       ],
-      "a11y": null
+      "a11y": { "focusable": true, "keyboard": ["Space"], "focusTrap": false, "escapeDismiss": false }
     },
     "switch": {
       "type": "registry:ui",
       "title": "Switch",
-      "description": "Interruptor deslizante on/off (pista de 36×20) con etiqueta opcional.",
+      "description": "Interruptor on/off con pulgar animado, tamaños default y sm, y etiqueta opcional que también responde al clic.",
       "category": "form",
       "files": [
         "components/switch.slint"
@@ -302,7 +317,7 @@
         "theme",
         "focus-ring"
       ],
-      "a11y": null
+      "a11y": { "focusable": true, "keyboard": ["Space", "Enter"], "focusTrap": false, "escapeDismiss": false }
     },
     "icon": {
       "type": "registry:ui",
@@ -342,7 +357,7 @@
     "radio-group": {
       "type": "registry:ui",
       "title": "Radio Group",
-      "description": "Grupo de selección única, vertical u horizontal, con navegación por flechas.",
+      "description": "Grupo de selección única a partir de una lista de textos, vertical u horizontal; una sola parada de Tab en la que las flechas mueven la selección.",
       "category": "form",
       "files": [
         "components/radio-group.slint"
@@ -351,27 +366,27 @@
         "theme",
         "focus-ring"
       ],
-      "a11y": null
+      "a11y": { "focusable": true, "keyboard": ["Arrow keys", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
     "select": {
       "type": "registry:ui",
       "title": "Select",
-      "description": "Disparador + desplegable en PopupWindow que se cierra al pulsar fuera.",
+      "description": "Selector de una opción: disparador con placeholder y lista desplegable (PopupWindow) con check en la opción elegida, desplazamiento y teclado; se cierra al elegir, al pulsar fuera o con Escape.",
       "category": "form",
       "files": [
         "components/select.slint"
       ],
       "requires": [
         "theme",
-        "icon",
-        "icon-paths"
+        "focus-ring",
+        "icon"
       ],
-      "a11y": null
+      "a11y": { "focusable": true, "keyboard": ["Enter", "Space", "Arrow keys", "Home", "End", "Escape"], "focusTrap": false, "escapeDismiss": true }
     },
     "progress": {
       "type": "registry:ui",
       "title": "Progress",
-      "description": "Barra horizontal de progreso (0–100) con relleno animado.",
+      "description": "Barra horizontal de progreso: value entre 0 y max (100 por defecto), relleno animado y valor expuesto a lectores de pantalla.",
       "category": "feedback",
       "files": [
         "components/progress.slint"
@@ -379,12 +394,12 @@
       "requires": [
         "theme"
       ],
-      "a11y": null
+      "a11y": { "focusable": false, "keyboard": [], "focusTrap": false, "escapeDismiss": false }
     },
     "skeleton": {
       "type": "registry:ui",
       "title": "Skeleton",
-      "description": "Marcador de carga con pulso.",
+      "description": "Marcador de carga: bloque del color de acento con un pulso suave de opacidad; le das tamaño y forma (border-radius) donde irá el contenido.",
       "category": "feedback",
       "files": [
         "components/skeleton.slint"
@@ -392,12 +407,12 @@
       "requires": [
         "theme"
       ],
-      "a11y": null
+      "a11y": { "focusable": false, "keyboard": [], "focusTrap": false, "escapeDismiss": false }
     },
     "avatar": {
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "Imagen circular con iniciales de respaldo y varios tamaños.",
+      "description": "Imagen circular recortada con iniciales de respaldo cuando no hay imagen, en tamaños sm, default y lg; incluye AvatarGroup (avatares superpuestos) y AvatarGroupCount.",
       "category": "media",
       "files": [
         "components/avatar.slint"
@@ -405,12 +420,12 @@
       "requires": [
         "theme"
       ],
-      "a11y": null
+      "a11y": { "focusable": false, "keyboard": [], "focusTrap": false, "escapeDismiss": false }
     },
     "alert": {
       "type": "registry:ui",
       "title": "Alert",
-      "description": "Aviso con borde (icono + título + descripción); default o destructive.",
+      "description": "Aviso en línea con borde: icono, título y descripción, en variante default o destructive; el contenido extra que añadas va debajo de la descripción. Se anuncia como región viva.",
       "category": "feedback",
       "files": [
         "components/alert.slint"
@@ -419,12 +434,12 @@
         "theme",
         "icon"
       ],
-      "a11y": null
+      "a11y": { "focusable": false, "keyboard": [], "focusTrap": false, "escapeDismiss": false }
     },
     "textarea": {
       "type": "registry:ui",
       "title": "Textarea",
-      "description": "Campo de texto multilínea con ajuste de palabras y anillo de foco.",
+      "description": "Campo de texto multilínea con ajuste de palabras que crece con el contenido, placeholder, estados desactivado, solo lectura e inválido, y anillo de foco.",
       "category": "form",
       "files": [
         "components/textarea.slint"
@@ -433,54 +448,58 @@
         "theme",
         "focus-ring"
       ],
-      "a11y": null
+      "a11y": { "focusable": true, "keyboard": ["text entry"], "focusTrap": false, "escapeDismiss": false }
     },
     "toggle": {
       "type": "registry:ui",
       "title": "Toggle",
-      "description": "Botón de dos estados (default u outline).",
+      "description": "Botón de dos estados con texto y/o icono, variantes default y outline y tamaños sm, default y lg; Enter o Espacio lo alternan.",
       "category": "form",
       "files": [
         "components/toggle.slint"
       ],
       "requires": [
-        "theme"
+        "theme",
+        "focus-ring",
+        "icon"
       ],
-      "a11y": null
+      "a11y": { "focusable": true, "keyboard": ["Enter", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
     "toggle-group": {
       "type": "registry:ui",
       "title": "Toggle Group",
-      "description": "Fila de toggles de selección única.",
+      "description": "Fila de toggles definida por un modelo de items (texto, icono), de selección única o múltiple, unidos o separados, con las variantes y tamaños de Toggle; una sola parada de Tab con flechas.",
       "category": "form",
       "files": [
         "components/toggle-group.slint"
       ],
       "requires": [
-        "theme"
+        "theme",
+        "focus-ring",
+        "icon",
+        "toggle"
       ],
-      "a11y": null
+      "a11y": { "focusable": true, "keyboard": ["Arrow keys", "Home", "End", "Enter", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
     "accordion": {
       "type": "registry:ui",
       "title": "Accordion",
-      "description": "Secciones plegables (una abierta a la vez) con altura animada y chevron.",
+      "description": "Secciones plegables desde un modelo, con una (single) o varias (multiple) abiertas, altura animada y chevron que gira; AccordionItem suelto admite contenido propio.",
       "category": "display",
       "files": [
         "components/accordion.slint"
       ],
       "requires": [
         "theme",
-        "icon",
-        "icon-paths",
-        "separator"
+        "focus-ring",
+        "icon"
       ],
-      "a11y": null
+      "a11y": { "focusable": true, "keyboard": ["Enter", "Space", "Tab"], "focusTrap": false, "escapeDismiss": false }
     },
     "slider": {
       "type": "registry:ui",
       "title": "Slider",
-      "description": "Deslizador de valor (pista + pulgar) con soporte de flechas.",
+      "description": "Deslizador horizontal de un valor con mínimo, máximo y paso: pista, tramo relleno y pulgar que se arrastra o se mueve con el teclado.",
       "category": "form",
       "files": [
         "components/slider.slint"
@@ -489,56 +508,87 @@
         "theme",
         "focus-ring"
       ],
-      "a11y": null
+      "a11y": { "focusable": true, "keyboard": ["Arrow keys", "Home", "End", "PageUp", "PageDown"], "focusTrap": false, "escapeDismiss": false }
     },
     "breadcrumb": {
       "type": "registry:ui",
       "title": "Breadcrumb",
-      "description": "Ruta de navegación con separadores; el último elemento es la página actual.",
+      "description": "Ruta de navegación con separador configurable e iconos opcionales; el último paso es la página actual y `max-items` agrupa los pasos centrales en una elipsis pulsable.",
       "category": "navigation",
       "files": [
         "components/breadcrumb.slint"
       ],
       "requires": [
         "theme",
-        "icon",
-        "icon-paths"
+        "focus-ring",
+        "icon"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Tab",
+          "Enter"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
     },
     "pagination": {
       "type": "registry:ui",
       "title": "Pagination",
-      "description": "Anterior / números de página / siguiente con la página activa resaltada.",
+      "description": "Paginación con anterior, números de página con elipsis según `sibling-count` y siguiente; la página activa va con borde y los textos de anterior/siguiente se pueden cambiar u ocultar.",
       "category": "navigation",
       "files": [
         "components/pagination.slint"
       ],
       "requires": [
         "theme",
+        "focus-ring",
         "icon",
-        "icon-paths"
+        "button"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
     },
     "table": {
       "type": "registry:ui",
       "title": "Table",
-      "description": "Cabecera y filas con columnas de igual ancho y divisores finos.",
+      "description": "Tabla de texto con cabecera, filas, pie y leyenda; columnas de ancho fijo o repartido con su alineación, cabeceras ordenables, filas seleccionables y ventana de filas para paginar.",
       "category": "data",
       "files": [
         "components/table.slint"
       ],
       "requires": [
         "theme",
-        "separator"
+        "focus-ring",
+        "icon"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Tab",
+          "Arrow keys",
+          "Home",
+          "End",
+          "Enter",
+          "Space"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
     },
     "text": {
       "type": "registry:ui",
       "title": "Text",
-      "description": "Escala tipográfica: 8 variantes × 5 tonos (impórtalo como Typography).",
+      "description": "Escala tipográfica de shadcn en un solo componente, Typography: títulos h1–h4, párrafo, lead, large, small, muted, cita y código en línea, con color y alineación ajustables.",
       "category": "typography",
       "files": [
         "components/text.slint"
@@ -546,59 +596,78 @@
       "requires": [
         "theme"
       ],
-      "a11y": null
+      "a11y": { "focusable": false, "keyboard": [], "focusTrap": false, "escapeDismiss": false }
     },
     "keycap": {
       "type": "registry:ui",
       "title": "Keycap",
-      "description": "Tecla para pistas de teclado en HUDs: tamaño × tono (afirmar/negar).",
+      "description": "Tecla dibujada para pistas de teclado en HUDs, con texto o icono, tres tamaños, tonos para afirmar o negar y estado pulsado.",
       "category": "hud",
       "files": [
         "components/keycap.slint"
       ],
       "requires": [
-        "theme"
+        "theme",
+        "icon"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": false,
+        "keyboard": [],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
     },
     "hud-pill": {
       "type": "registry:ui",
       "title": "HUD Pill",
-      "description": "Píldora de estado redondeada para HUDs (scrim0/1/2).",
+      "description": "Píldora redondeada de estado para HUDs, con icono, texto e hijos (una Keycap, un punto) sobre un fondo semitransparente de tres opacidades.",
       "category": "hud",
       "files": [
         "components/hud-pill.slint"
       ],
       "requires": [
-        "theme"
+        "theme",
+        "icon"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": false,
+        "keyboard": [],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
     },
     "slot-tile": {
       "type": "registry:ui",
       "title": "Slot Tile",
-      "description": "Casilla de inventario o hotbar (tono × estado × interactivo) que admite hijos.",
+      "description": "Casilla de inventario o barra rápida con tono, estado vacío/lleno/seleccionado, tecla y cantidad en las esquinas; su contenido va como hijos y puede ser pulsable.",
       "category": "hud",
       "files": [
         "components/slot-tile.slint"
       ],
       "requires": [
-        "theme"
+        "theme",
+        "focus-ring"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": ["Enter", "Space"],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
     },
     "scroll-area": {
       "type": "registry:ui",
       "title": "Scroll Area",
-      "description": "Vista Flickable recortada con una barra de desplazamiento fina.",
+      "description": "Zona desplazable recortada (vertical, horizontal o ambas) con barras finas propias que se arrastran o se pulsan para saltar, rueda del ratón y desplazamiento con teclado.",
       "category": "layout",
       "files": [
         "components/scroll-area.slint"
       ],
       "requires": [
-        "theme"
+        "theme",
+        "focus-ring"
       ],
-      "a11y": null
+      "a11y": { "focusable": true, "keyboard": ["Arrow keys", "PageUp", "PageDown", "Home", "End"], "focusTrap": false, "escapeDismiss": false }
     },
     "popover": {
       "type": "registry:ui",
@@ -668,31 +737,44 @@
     "navigation-menu": {
       "type": "registry:ui",
       "title": "Navigation Menu",
-      "description": "Tira de navegación horizontal con resaltado activo; tú controlas el enrutado.",
+      "description": "Barra de navegación horizontal con elemento activo; los elementos con enlaces despliegan un panel con título y descripción. Tú controlas el enrutado con `navigate`.",
       "category": "navigation",
       "files": [
         "components/navigation-menu.slint"
       ],
       "requires": [
-        "theme"
+        "theme",
+        "focus-ring",
+        "icon"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space",
+          "Arrow keys",
+          "Escape"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": true
+      }
     },
     "combobox": {
       "type": "registry:ui",
       "title": "Combobox",
-      "description": "Select con búsqueda: escribe para filtrar y Enter para elegir.",
+      "description": "Selector con búsqueda: el disparador abre una lista con un Input que la filtra mientras escribes (sin distinguir mayúsculas), mensaje si no hay resultados, check en la opción elegida, flechas para recorrer y Enter para elegir.",
       "category": "form",
       "files": [
         "components/combobox.slint"
       ],
       "requires": [
         "theme",
-        "input",
+        "focus-ring",
         "icon",
-        "icon-paths"
+        "input"
       ],
-      "a11y": null
+      "a11y": { "focusable": true, "keyboard": ["Enter", "Space", "Arrow keys", "text entry", "Escape"], "focusTrap": false, "escapeDismiss": true }
     },
     "command": {
       "type": "registry:ui",
@@ -711,137 +793,193 @@
     "data-table": {
       "type": "registry:ui",
       "title": "Data Table",
-      "description": "Tabla ordenable y paginada: pulsa cabeceras para ordenar y filas para actuar.",
+      "description": "Tabla de datos con borde, paginación en el cliente y filas seleccionables: pulsa una cabecera para cambiar el orden (tú reordenas el modelo en `sort-changed`) y una fila para actuar.",
       "category": "data",
       "files": [
         "components/data-table.slint"
       ],
       "requires": [
         "theme",
-        "pagination",
-        "icon",
-        "icon-paths"
+        "table",
+        "pagination"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Tab",
+          "Arrow keys",
+          "Home",
+          "End",
+          "Enter",
+          "Space"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
     },
     "calendar": {
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "Selector de fecha en cuadrícula mensual; tú gestionas la lógica de fechas.",
+      "description": "Calendario mensual para elegir una fecha: calcula los días de cada mes y el día de la semana, marca hoy y la fecha elegida, navega de mes y admite semana desde lunes y nombres traducidos.",
       "category": "form",
       "files": [
         "components/calendar.slint"
       ],
       "requires": [
         "theme",
-        "icon",
-        "icon-paths"
+        "focus-ring",
+        "icon"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Tab",
+          "Arrow keys",
+          "Home",
+          "End",
+          "PageUp",
+          "PageDown",
+          "Enter",
+          "Space"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
     },
     "date-picker": {
       "type": "registry:ui",
       "title": "Date Picker",
-      "description": "Disparador que abre un Calendar en un popup.",
+      "description": "Disparador con aspecto de botón outline que abre un Calendar en un popup; muestra la fecha con un formato que puedes cambiar (`format-date`) y se cierra al elegir un día, con Escape o al pulsar fuera.",
       "category": "form",
       "files": [
         "components/date-picker.slint"
       ],
       "requires": [
         "theme",
+        "focus-ring",
+        "icon",
         "calendar"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Enter",
+          "Space",
+          "Arrow keys",
+          "Home",
+          "End",
+          "PageUp",
+          "PageDown",
+          "Escape"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": true
+      }
     },
     "sidebar": {
       "type": "registry:ui",
       "title": "Sidebar",
-      "description": "Barra lateral plegable con iconos, etiquetas y resaltado activo.",
+      "description": "Barra lateral con cabecera, grupos de elementos con icono y contador, elemento activo y modo plegado solo iconos (256 px / 48 px); SidebarTrigger la abre y cierra y tus hijos van al pie. Usa los tokens sidebar-* del tema.",
       "category": "navigation",
       "files": [
         "components/sidebar.slint"
       ],
       "requires": [
         "theme",
+        "focus-ring",
         "icon",
-        "icon-paths"
+        "button"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
     },
     "empty": {
       "type": "registry:ui",
       "title": "Empty",
-      "description": "Estado vacío: icono + título + descripción + acción opcional.",
+      "description": "Estado vacío centrado que se compone con EmptyHeader, EmptyMedia (icono suelto o enmarcado), EmptyTitle, EmptyDescription y EmptyContent para las acciones.",
       "category": "display",
       "files": [
         "components/empty.slint"
       ],
       "requires": [
         "theme",
-        "icon",
-        "button"
+        "icon"
       ],
-      "a11y": null
+      "a11y": { "focusable": false, "keyboard": [], "focusTrap": false, "escapeDismiss": false }
     },
     "aspect-ratio": {
       "type": "registry:ui",
       "title": "Aspect Ratio",
-      "description": "Ayuda de maquetación que fija la altura del hijo como fracción de su ancho.",
+      "description": "Caja que calcula su altura a partir del ancho según ratio (16 / 9, 1…); su contenido la ocupa entera y se recorta con su border-radius.",
       "category": "layout",
       "files": [
         "components/aspect-ratio.slint"
       ],
-      "requires": [
-        "theme"
-      ],
-      "a11y": null
+      "requires": [],
+      "a11y": { "focusable": false, "keyboard": [], "focusTrap": false, "escapeDismiss": false }
     },
     "collapsible": {
       "type": "registry:ui",
       "title": "Collapsible",
-      "description": "Sección que se muestra u oculta con su disparador.",
+      "description": "Sección plegable: fila con título y botón disparador que muestra u oculta el contenido con altura animada; open controlable y aviso toggled.",
       "category": "display",
       "files": [
         "components/collapsible.slint"
       ],
       "requires": [
         "theme",
-        "icon",
+        "button",
         "icon-paths"
       ],
-      "a11y": null
+      "a11y": { "focusable": true, "keyboard": ["Enter", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
     "button-group": {
       "type": "registry:ui",
       "title": "Button Group",
-      "description": "Grupo de botones unidos visualmente (fila horizontal sin separación).",
+      "description": "Botones (Button) unidos en fila o columna a partir de un modelo de items, con esquinas redondeadas solo en los extremos y línea separadora en las variantes sin borde.",
       "category": "actions",
       "files": [
         "components/button-group.slint"
       ],
       "requires": [
-        "theme"
+        "theme",
+        "button"
       ],
-      "a11y": null
+      "a11y": { "focusable": true, "keyboard": ["Tab", "Enter", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
     "hotbar": {
       "type": "registry:ui",
       "title": "Hotbar",
-      "description": "Tira horizontal de SlotTiles para inventario o habilidades.",
+      "description": "Barra rápida de inventario o habilidades: una tira de SlotTile con selección por clic, flechas, Inicio/Fin, rueda y teclas 1…9 y 0, y activación con Enter, Espacio o doble clic.",
       "category": "hud",
       "files": [
         "components/hotbar.slint"
       ],
       "requires": [
         "theme",
+        "focus-ring",
+        "icon",
         "slot-tile"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": ["Arrow keys", "Home", "End", "Enter", "Space", "1-9, 0"],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
     },
     "reticle": {
       "type": "registry:ui",
       "title": "Reticle",
-      "description": "Retícula: 4 marcas y punto central opcional.",
+      "description": "Retícula de mira: cuatro marcas con separación animada, punto central opcional y contorno para verse sobre cualquier fondo.",
       "category": "hud",
       "files": [
         "components/reticle.slint"
@@ -849,12 +987,17 @@
       "requires": [
         "theme"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": false,
+        "keyboard": [],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
     },
     "compass-strip": {
       "type": "registry:ui",
       "title": "Compass Strip",
-      "description": "Indicador de rumbo horizontal: N/E/S/O se desplazan bajo un puntero central.",
+      "description": "Brújula horizontal para HUDs: las marcas de rumbo se desplazan bajo un puntero central según los grados, con campo de visión, etiquetas configurables y lectura numérica opcional.",
       "category": "hud",
       "files": [
         "components/compass-strip.slint"
@@ -862,12 +1005,17 @@
       "requires": [
         "theme"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": false,
+        "keyboard": [],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
     },
     "sign-in": {
       "type": "registry:block",
       "title": "Sign-in",
-      "description": "Tarjeta de acceso: email, contraseña, recordarme y enviar.",
+      "description": "Tarjeta de acceso con correo, contraseña, «Recordarme», mensaje de error opcional y enlaces para recuperar la contraseña y registrarse; Enter pasa del correo a la contraseña y envía.",
       "category": "block",
       "files": [
         "blocks/sign-in.slint"
@@ -880,12 +1028,17 @@
         "checkbox",
         "button"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": ["Tab", "text entry", "Enter", "Space"],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
     },
     "login": {
       "type": "registry:block",
       "title": "Login",
-      "description": "Tarjeta de login centrada y mínima con acción SSO.",
+      "description": "Página de login mínima: tarjeta centrada sobre fondo atenuado con botón de SSO y, tras un separador, correo y contraseña.",
       "category": "block",
       "files": [
         "blocks/login.slint"
@@ -896,14 +1049,20 @@
         "input",
         "label",
         "button",
-        "separator"
+        "separator",
+        "icon"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": ["Tab", "text entry", "Enter"],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
     },
     "pricing": {
       "type": "registry:block",
       "title": "Pricing",
-      "description": "Tres planes de precios con uno destacado.",
+      "description": "Sección de precios con cabecera centrada y tres planes del mismo ancho (precio, características y botón); el destacado lleva borde y distintivo.",
       "category": "block",
       "files": [
         "blocks/pricing.slint"
@@ -913,14 +1072,15 @@
         "card",
         "button",
         "badge",
-        "separator"
+        "separator",
+        "icon"
       ],
       "a11y": null
     },
     "dashboard": {
       "type": "registry:block",
       "title": "Dashboard",
-      "description": "Tarjetas de métricas y feed de actividad reciente.",
+      "description": "Panel de control con cuatro tarjetas de métricas (valor, variación y nota) y una tarjeta de actividad reciente con botón «Ver todo».",
       "category": "block",
       "files": [
         "blocks/dashboard.slint"
@@ -929,15 +1089,16 @@
         "theme",
         "card",
         "badge",
-        "label",
-        "separator"
+        "button",
+        "separator",
+        "icon"
       ],
       "a11y": null
     },
     "settings": {
       "type": "registry:block",
       "title": "Settings",
-      "description": "Panel de ajustes con pestañas (Cuenta / Notificaciones).",
+      "description": "Página de ajustes con pestañas: Cuenta (nombre y correo con Guardar) y Notificaciones (un interruptor por aviso).",
       "category": "block",
       "files": [
         "blocks/settings.slint"
@@ -949,14 +1110,15 @@
         "input",
         "label",
         "switch",
-        "button"
+        "button",
+        "separator"
       ],
       "a11y": null
     },
     "team": {
       "type": "registry:block",
       "title": "Team",
-      "description": "Lista de miembros con avatares, roles y acción de invitar.",
+      "description": "Tarjeta de equipo con invitación por correo (Enter o botón) y lista de miembros con avatar, nombre, correo y rol en un distintivo.",
       "category": "block",
       "files": [
         "blocks/team.slint"
@@ -965,6 +1127,7 @@
         "theme",
         "card",
         "avatar",
+        "input",
         "label",
         "badge",
         "button",
@@ -975,7 +1138,7 @@
     "profile": {
       "type": "registry:block",
       "title": "Profile",
-      "description": "Formulario de cuenta: avatar, nombre, email y bio, con Guardar / Cancelar.",
+      "description": "Formulario de perfil en una tarjeta: foto con botón para cambiarla, nombre y correo obligatorios, biografía y pie con Cancelar y Guardar.",
       "category": "block",
       "files": [
         "blocks/profile.slint"
@@ -995,7 +1158,7 @@
     "stats": {
       "type": "registry:block",
       "title": "Stats",
-      "description": "Resumen analítico: tarjetas de métricas y barras de tráfico por fuente.",
+      "description": "Resumen de analítica: tres tarjetas de métricas con su variación y una tarjeta de tráfico por fuente con una barra de progreso por fuente.",
       "category": "block",
       "files": [
         "blocks/stats.slint"
@@ -1003,9 +1166,9 @@
       "requires": [
         "theme",
         "card",
-        "label",
         "badge",
-        "progress"
+        "progress",
+        "icon-paths"
       ],
       "a11y": null
     }

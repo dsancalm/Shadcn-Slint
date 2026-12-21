@@ -1,0 +1,90 @@
+// Avatar circular: muestra la imagen o, si no hay, las iniciales de respaldo.
+
+import { Theme } from "../theme/tokens.slint";
+
+export enum AvatarSize { default, sm, lg }
+
+export component Avatar inherits Rectangle {
+    /// Imagen del avatar. Si está vacía o no carga, se ven las iniciales.
+    in property <image> src;
+    /// Iniciales (o texto corto) de respaldo.
+    in property <string> fallback;
+    /// Texto alternativo para lectores de pantalla.
+    in property <string> alt: fallback;
+    in property <AvatarSize> size: AvatarSize.default;
+    /// Contorno de 2px del color de fondo, para separar avatares superpuestos (AvatarGroup).
+    in property <bool> ring;
+
+    property <length> box: size == AvatarSize.sm ? 24px : size == AvatarSize.lg ? 40px : 32px;
+    property <length> ring-width: ring ? 2px : 0;
+
+    width: box + 2 * ring-width;
+    height: self.width;
+    border-radius: self.width / 2;
+    background: Theme.background;
+    accessible-role: image;
+    accessible-label: alt;
+
+    Rectangle {
+        x: root.ring-width;
+        y: root.ring-width;
+        width: root.box;
+        height: root.box;
+        border-radius: root.box / 2;
+        clip: true;
+        background: Theme.muted;
+
+        if root.src.width == 0: Text {
+            text: root.fallback;
+            color: Theme.muted-foreground;
+            font-size: root.size == AvatarSize.sm ? Theme.text-xs : Theme.text-sm;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+        if root.src.width > 0: Image {
+            width: parent.width;
+            height: parent.height;
+            source: root.src;
+            image-fit: cover;
+        }
+    }
+}
+
+// Fila de avatares superpuestos. Pon `ring: true` a cada Avatar para separarlos.
+export component AvatarGroup inherits HorizontalLayout {
+    spacing: -8px;
+    alignment: start;
+    @children
+}
+
+// Último círculo de un AvatarGroup con el recuento de los que no se muestran ("+3").
+export component AvatarGroupCount inherits Rectangle {
+    in property <string> text;
+    in property <AvatarSize> size: AvatarSize.default;
+
+    property <length> box: size == AvatarSize.sm ? 24px : size == AvatarSize.lg ? 40px : 32px;
+
+    width: box + 4px;
+    height: self.width;
+    border-radius: self.width / 2;
+    background: Theme.background;
+    accessible-role: AccessibleRole.text;
+    accessible-label: text;
+
+    Rectangle {
+        x: 2px;
+        y: 2px;
+        width: root.box;
+        height: root.box;
+        border-radius: root.box / 2;
+        background: Theme.muted;
+
+        Text {
+            text: root.text;
+            color: Theme.muted-foreground;
+            font-size: root.size == AvatarSize.sm ? Theme.text-xs : Theme.text-sm;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+    }
+}

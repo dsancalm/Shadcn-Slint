@@ -1,0 +1,35 @@
+//! size: 560x360
+//! top
+//! click: 160,60
+import { Select, SelectSize } from "components/select.slint";
+import { Label } from "components/label.slint";
+
+export component SelectDemo inherits HorizontalLayout {
+    spacing: 32px;
+
+    VerticalLayout {
+        width: 200px;
+        spacing: 8px;
+        alignment: start;
+        Label { text: "Fruta"; }
+        Select {
+            placeholder: "Elige una fruta";
+            options: ["Manzana", "Plátano", "Arándanos", "Uvas", "Piña"];
+            current-index: 2;
+        }
+    }
+
+    VerticalLayout {
+        width: 200px;
+        spacing: 8px;
+        alignment: start;
+        Label { text: "Zona horaria"; }
+        Select { placeholder: "Elige una zona"; options: ["Madrid (CET)", "Londres (GMT)", "Nueva York (EST)"]; }
+        Rectangle { height: 8px; }
+        Label { text: "Prioridad"; }
+        Select { size: SelectSize.sm; options: ["Baja", "Media", "Alta"]; current-index: 1; }
+        Rectangle { height: 8px; }
+        Label { text: "País"; disabled: true; }
+        Select { placeholder: "No disponible"; enabled: false; }
+    }
+}

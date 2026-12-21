@@ -1,0 +1,8 @@
+//! size: 900x600
+//! fill
+import { Login } from "blocks/login.slint";
+
+export component LoginDemo inherits Login {
+    sso => { debug("Redirigir al proveedor de identidad"); }
+    submitted(email, password) => { debug("Entrar como", email); }
+}

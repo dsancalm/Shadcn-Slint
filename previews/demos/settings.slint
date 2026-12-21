@@ -1,0 +1,10 @@
+//! size: 760x640
+//! top
+//! set: current-index=1
+import { Settings } from "blocks/settings.slint";
+
+export component SettingsDemo inherits Settings {
+    width: 600px;
+    saved(name, email) => { debug("Guardar", name, email); }
+    notification-toggled(index, enabled) => { debug("Aviso", index, enabled); }
+}

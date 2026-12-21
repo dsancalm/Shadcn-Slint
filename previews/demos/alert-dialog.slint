@@ -1,0 +1,27 @@
+//! size: 720x420
+//! fill
+//! click: 360,210
+import { AlertDialog, ButtonVariant } from "components/alert-dialog.slint";
+import { Button } from "components/button.slint";
+
+export component AlertDialogDemo inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+        HorizontalLayout {
+            alignment: center;
+            Button {
+                text: "Eliminar cuenta";
+                variant: ButtonVariant.outline;
+                clicked => { confirm.open = true; }
+            }
+        }
+    }
+
+    confirm := AlertDialog {
+        title: "¿Seguro que quieres continuar?";
+        description: "Esta acción no se puede deshacer. Se borrará tu cuenta y todos tus datos de nuestros servidores.";
+        cancel-text: "Cancelar";
+        action-text: "Eliminar cuenta";
+        action-variant: ButtonVariant.destructive;
+    }
+}
