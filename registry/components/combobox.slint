@@ -1,10 +1,10 @@
 // Selector con búsqueda: el disparador abre una lista con un campo que la filtra mientras escribes.
-// Teclado: Enter, Espacio o flechas abren; en la lista, flechas recorren los resultados, Enter elige y Escape cierra.
+// Teclado: Enter, Espacio o flechas abren; en la lista, flechas recorren los resultados, Enter elige y Escape o Tab cierran.
 
 import { Theme } from "../theme/tokens.slint";
-import { FocusRing } from "focus-ring.slint";
 import { Icon, IconPaths } from "icon.slint";
 import { Input } from "input.slint";
+import { PickerTrigger } from "popup-helpers.slint";
 
 export component Combobox inherits Rectangle {
     /// Texto de cada opción, en orden.
@@ -34,10 +34,6 @@ export component Combobox inherits Rectangle {
     // Resaltado como posición dentro de los resultados visibles, y el índice de la opción que ocupa esa posición.
     property <int> highlight-pos;
     property <int> highlight-index: -1;
-    property <bool> hovered: touch.has-hover && enabled;
-    property <bool> keyboard-focus;
-    // La lista se abrió con el teclado: al cerrarse, el foco vuelve con el anillo visible.
-    property <bool> opened-by-keyboard;
 
     // Coincide si la opción contiene la búsqueda, sin distinguir mayúsculas.
     pure function matches(option: string) -> bool {
@@ -55,9 +51,13 @@ export component Combobox inherits Rectangle {
         popup.show();
     }
 
-    function choose(index: int) {
+    function close-list() {
         popup.close();
-        focus.focus();
+        trigger.focus();
+    }
+
+    function choose(index: int) {
+        close-list();
         if index >= 0 && index != root.current-index {
             root.current-index = index;
             root.selected(index);
@@ -66,11 +66,6 @@ export component Combobox inherits Rectangle {
 
     min-width: 128px;
     height: 36px;
-    border-radius: Theme.radius-md;
-    border-width: 1px;
-    border-color: invalid ? Theme.destructive : focus.has-focus && keyboard-focus ? Theme.ring : Theme.input;
-    background: hovered ? Theme.accent : Theme.is-dark ? Theme.input.transparentize(70%) : Theme.background;
-    opacity: enabled ? 1 : 0.5;
 
     accessible-role: combobox;
     accessible-value: current-value;
@@ -81,56 +76,14 @@ export component Combobox inherits Rectangle {
     accessible-action-expand => { show-list(); }
     accessible-action-default => { show-list(); }
 
-    focus := FocusScope {
+    trigger := PickerTrigger {
         enabled: root.enabled;
-        focus-gained(reason) => {
-            root.keyboard-focus = reason == FocusReason.tab-navigation || (root.opened-by-keyboard && reason != FocusReason.pointer-click);
-        }
-        focus-lost => { root.keyboard-focus = false; }
-        key-pressed(event) => {
-            if event.text == Key.Return || event.text == Key.Space || event.text == Key.DownArrow || event.text == Key.UpArrow {
-                root.opened-by-keyboard = true;
-                root.show-list();
-                return accept;
-            }
-            reject
-        }
-    }
-
-    touch := TouchArea {
-        enabled: root.enabled;
-        mouse-cursor: pointer;
-        clicked => {
-            root.opened-by-keyboard = false;
-            focus.focus();
-            root.show-list();
-        }
-    }
-
-    HorizontalLayout {
-        padding-left: 12px;
-        padding-right: 12px;
-        spacing: 8px;
-
-        Text {
-            horizontal-stretch: 1;
-            text: root.current-value != "" ? root.current-value : root.placeholder;
-            color: root.current-value != "" ? Theme.foreground : Theme.muted-foreground;
-            font-size: Theme.text-sm;
-            vertical-alignment: center;
-            overflow: elide;
-            accessible-role: none;
-        }
-        Icon {
-            y: (parent.height - self.height) / 2;
-            source: IconPaths.chevrons-up-down;
-            color: Theme.muted-foreground;
-        }
-    }
-
-    FocusRing {
-        active: focus.has-focus && root.keyboard-focus;
-        radius: root.border-radius;
+        invalid: root.invalid;
+        text: root.current-value;
+        placeholder: root.placeholder;
+        indicator: IconPaths.chevrons-up-down;
+        outline: true;
+        open-requested => { root.show-list(); }
     }
 
     popup := PopupWindow {
@@ -187,6 +140,10 @@ export component Combobox inherits Rectangle {
                                 if panel.match-count > 0 {
                                     root.choose(root.highlight-index);
                                 }
+                                return accept;
+                            }
+                            if event.text == Key.Tab || event.text == Key.Backtab {
+                                root.close-list();
                                 return accept;
                             }
                             reject

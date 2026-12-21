@@ -2,8 +2,8 @@
 // Las opciones entran como modelo; las que comparten `group` se muestran bajo su cabecera, como un <optgroup>.
 
 import { Theme } from "../theme/tokens.slint";
-import { FocusRing } from "focus-ring.slint";
 import { Icon, IconPaths } from "icon.slint";
+import { PickerTrigger } from "popup-helpers.slint";
 
 export struct NativeSelectOption {
     value: string,
@@ -54,8 +54,6 @@ export component NativeSelect inherits Rectangle {
     callback selected(index: int);
 
     property <bool> open: popup.is-open;
-    property <bool> keyboard-focus;
-    property <bool> hovered: touch.has-hover && enabled;
     // Opción resaltada en la lista abierta (la que elige Enter).
     property <int> highlight;
 
@@ -75,7 +73,7 @@ export component NativeSelect inherits Rectangle {
 
     function close-list() {
         popup.close();
-        focus.focus();
+        trigger.focus();
     }
 
     function choose(index: int) {
@@ -90,12 +88,9 @@ export component NativeSelect inherits Rectangle {
     first-enabled := EnabledOptionScan { options: root.options; from: -1; dir: 1; }
     last-enabled := EnabledOptionScan { options: root.options; from: root.options.length; dir: -1; }
 
+    // w-fit: tan ancho como la etiqueta más larga, más el relleno y el chevron del disparador.
+    min-width: labels.min-width + 48px;
     height: size == NativeSelectSize.sm ? 32px : 36px;
-    border-radius: Theme.radius-md;
-    border-width: 1px;
-    border-color: invalid ? Theme.destructive : focus.has-focus && keyboard-focus ? Theme.ring : Theme.input;
-    background: !Theme.is-dark ? transparent : hovered ? Theme.input.transparentize(50%) : Theme.input.transparentize(70%);
-    opacity: enabled ? 1 : 0.5;
 
     accessible-role: combobox;
     accessible-label: label;
@@ -105,64 +100,29 @@ export component NativeSelect inherits Rectangle {
     accessible-expanded: open;
     accessible-action-default => { show-list(); }
 
-    focus := FocusScope {
+    // Todas las etiquetas, invisibles y sin alto, para medir la más larga.
+    labels := VerticalLayout {
+        visible: false;
+        for option in root.options: Text {
+            height: 0;
+            text: option.label;
+            font-size: Theme.text-sm;
+        }
+    }
+
+    trigger := PickerTrigger {
         enabled: root.enabled;
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => { root.keyboard-focus = false; }
+        invalid: root.invalid;
+        text: root.options[root.current-index].label;
+        open-requested => { root.show-list(); }
+        // Como el <select> nativo, con la lista cerrada las flechas, Inicio y Fin cambian la opción; Alt+↓ la abre.
         key-pressed(event) => {
             if event.text == Key.UpArrow { root.select(previous-enabled.found); return accept; }
-            if event.text == Key.DownArrow && event.modifiers.alt { root.show-list(); return accept; }
-            if event.text == Key.DownArrow { root.select(next-enabled.found); return accept; }
+            if event.text == Key.DownArrow && !event.modifiers.alt { root.select(next-enabled.found); return accept; }
             if event.text == Key.Home { root.select(first-enabled.found); return accept; }
             if event.text == Key.End { root.select(last-enabled.found); return accept; }
-            if event.text == Key.Return || event.text == Key.Space { root.show-list(); return accept; }
             reject
         }
-    }
-
-    touch := TouchArea {
-        enabled: root.enabled;
-        mouse-cursor: pointer;
-        clicked => {
-            focus.focus();
-            root.show-list();
-        }
-    }
-
-    HorizontalLayout {
-        padding-left: 12px;
-        padding-right: 36px;
-
-        Rectangle {
-            // Todas las etiquetas, invisibles y sin alto: dan al select el ancho de la más larga (w-fit).
-            VerticalLayout {
-                for option in root.options: Text {
-                    height: 0;
-                    visible: false;
-                    text: option.label;
-                    font-size: Theme.text-sm;
-                }
-            }
-
-            Text {
-                width: parent.width;
-                height: parent.height;
-                text: root.options[root.current-index].label;
-                color: Theme.foreground;
-                font-size: Theme.text-sm;
-                vertical-alignment: center;
-                overflow: elide;
-            }
-        }
-    }
-
-    Icon {
-        x: parent.width - 14px - self.width;
-        y: (parent.height - self.height) / 2;
-        source: IconPaths.chevron-down;
-        color: Theme.muted-foreground;
-        opacity: 0.5;
-        accessible-role: none;
     }
 
     popup := PopupWindow {
@@ -264,10 +224,5 @@ export component NativeSelect inherits Rectangle {
                 }
             }
         }
-    }
-
-    FocusRing {
-        active: focus.has-focus && root.keyboard-focus;
-        radius: root.border-radius;
     }
 }

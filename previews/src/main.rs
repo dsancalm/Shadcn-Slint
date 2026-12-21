@@ -95,8 +95,8 @@ struct Demo {
 fn parse_demo(name: &str, src: &str) -> Result<Demo, String> {
     let mut demo = Demo { name: name.into(), component: String::new(), width: 720, height: 360, bindings: vec![], actions: vec![], fill: false, top: false };
     for line in src.lines() {
-        let line = line.trim();
-        if let Some(d) = line.strip_prefix("//!") {
+        // Directives start the line, as the web and the playground read them.
+        if let Some(d) = line.trim_end().strip_prefix("//!") {
             let d = d.trim();
             if d == "fill" {
                 demo.fill = true;
@@ -123,7 +123,7 @@ fn parse_demo(name: &str, src: &str) -> Result<Demo, String> {
                 return Err(format!("{name}: unknown directive `//! {d}`"));
             }
         } else if demo.component.is_empty() {
-            if let Some(rest) = line.strip_prefix("export component ") {
+            if let Some(rest) = line.trim().strip_prefix("export component ") {
                 demo.component = rest.split(|c: char| c.is_whitespace() || c == '{').next().unwrap().to_string();
             }
         }
@@ -153,7 +153,7 @@ export component Snapshot inherits Window {{
     width: {w}px;
     height: {h}px;
     background: Theme.background;
-    default-font-family: "Inter";
+    default-font-family: Theme.font-sans;
     {body}
 }}
 "#,
@@ -266,6 +266,20 @@ fn main() {
     let (registry, demos, out) = (PathBuf::from(&args[1]), PathBuf::from(&args[2]), PathBuf::from(&args[3]));
     let only: Vec<&String> = args[4..].iter().collect();
 
+    let mut entries: Vec<PathBuf> = std::fs::read_dir(&demos)
+        .expect("read demos dir")
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| p.extension().is_some_and(|x| x == "slint"))
+        .collect();
+    entries.sort();
+
+    let missing: Vec<&String> =
+        only.iter().copied().filter(|o| !entries.iter().any(|p| p.file_stem().is_some_and(|s| s == o.as_str()))).collect();
+    if !missing.is_empty() {
+        eprintln!("no demo named: {}", missing.iter().map(|s| s.as_str()).collect::<Vec<_>>().join(", "));
+        std::process::exit(1);
+    }
+
     let work = std::env::temp_dir().join(format!("shadcn-slint-previews-{}", std::process::id()));
     let ui = work.join("ui");
     copy_dir(&registry, &ui).expect("copy registry");
@@ -273,13 +287,6 @@ fn main() {
 
     let platform = Rc::new(SnapshotPlatform { window: RefCell::new(None), time: Cell::new(Duration::ZERO) });
     slint::platform::set_platform(Box::new(SharedPlatform(platform.clone()))).expect("set platform");
-
-    let mut entries: Vec<PathBuf> = std::fs::read_dir(&demos)
-        .expect("read demos dir")
-        .filter_map(|e| e.ok().map(|e| e.path()))
-        .filter(|p| p.extension().is_some_and(|x| x == "slint"))
-        .collect();
-    entries.sort();
 
     let mut failed = vec![];
     let mut done = 0;

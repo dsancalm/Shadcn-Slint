@@ -16,11 +16,11 @@ const curl = curlInstall(installPaths(name));
     <button type="button" role="tab" data-tab="curl" aria-selected="true">Terminal</button>
     <button type="button" role="tab" data-tab="manual" aria-selected="false">Manual</button>
   </div>
-  <div data-panel="curl">
+  <div role="tabpanel" data-panel="curl">
     <CodeBlock lang="bash" code={curl} />
     <p>Descarga en <code>ui/</code> el tema, {name}{deps.length > 0 && <> y sus dependencias ({deps.map((d, i) => <>{i > 0 && ", "}<code>{d}</code></>)})</>}. No sobrescribe los ficheros que ya tengas. También está el item en JSON: <a href={url(`r/${name}.json`)}><code>/r/{name}.json</code></a>.</p>
   </div>
-  <div data-panel="manual" hidden>
+  <div role="tabpanel" data-panel="manual" hidden>
     <div class="steps">
       <div class="step">
         <h3>Copia el tema si aún no lo tienes</h3>

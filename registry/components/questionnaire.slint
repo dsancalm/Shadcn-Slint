@@ -5,6 +5,7 @@ import { Theme } from "../theme/tokens.slint";
 import { FocusRing } from "focus-ring.slint";
 import { Icon, IconPaths } from "icon.slint";
 import { Button, ButtonVariant, ButtonSize } from "button.slint";
+import { Input } from "input.slint";
 
 export { ButtonVariant, ButtonSize }
 
@@ -202,7 +203,8 @@ export component QuestionnaireChoices inherits Rectangle {
     in property <bool> multiple;
     /// Opción elegida en respuesta única; -1 si ninguna.
     in-out property <int> selected-index: -1;
-    /// Un bool por opción en respuesta múltiple.
+    /// Estado de cada opción en respuesta múltiple. Obligatorio con `multiple`: un bool por opción,
+    /// p. ej. `[false, false, false]`; si falta, elegir no hace nada.
     in-out property <[bool]> checked;
     in property <bool> invalid;
     in property <bool> enabled: true;
@@ -318,63 +320,9 @@ export component QuestionnaireChoices inherits Rectangle {
 }
 
 // Campo de texto libre para responder con tus palabras. Dale un nombre accesible con `accessible-label`.
-export component QuestionnaireInput inherits Rectangle {
-    in-out property <string> text <=> input.text;
-    in property <string> placeholder;
-    in property <bool> enabled: true;
-    in property <bool> invalid;
-    callback edited(string);
-    callback accepted(string);
-
+export component QuestionnaireInput inherits Input {
     height: 32px;
     border-radius: Theme.radius-lg;
-    border-width: 1px;
-    border-color: invalid ? (Theme.is-dark ? Theme.destructive.transparentize(50%) : Theme.destructive)
-        : input.has-focus ? Theme.ring : Theme.input;
-    background: !enabled ? Theme.input.transparentize(Theme.is-dark ? 20% : 50%) : Theme.is-dark ? Theme.input.transparentize(70%) : transparent;
-    opacity: enabled ? 1 : 0.5;
-    accessible-role: text-input;
-    accessible-value: text;
-    accessible-placeholder-text: placeholder;
-    accessible-enabled: enabled;
-
-    // Anillo de 3px: destructivo si hay error, del color de foco si tiene el foco.
-    Rectangle {
-        x: -3px;
-        y: -3px;
-        width: parent.width + 6px;
-        height: parent.height + 6px;
-        border-radius: root.border-radius + 3px;
-        border-width: 3px;
-        border-color: root.invalid ? Theme.destructive.transparentize(Theme.is-dark ? 60% : 80%) : Theme.ring.transparentize(50%);
-        visible: root.invalid || input.has-focus;
-    }
-
-    if root.text == "": Text {
-        x: 10px;
-        width: parent.width - 20px;
-        text: root.placeholder;
-        color: Theme.muted-foreground;
-        font-size: Theme.text-sm;
-        vertical-alignment: center;
-        overflow: elide;
-        accessible-role: none;
-    }
-
-    input := TextInput {
-        x: 10px;
-        width: parent.width - 20px;
-        enabled: root.enabled;
-        color: Theme.foreground;
-        font-size: Theme.text-sm;
-        vertical-alignment: center;
-        single-line: true;
-        selection-background-color: Theme.primary;
-        selection-foreground-color: Theme.primary-foreground;
-        accessible-role: none;
-        edited => { root.edited(self.text); }
-        accepted => { root.accepted(self.text); }
-    }
 }
 
 // Mensaje de error de la pregunta. Ponlo con `if` para que no ocupe sitio cuando no hay error.

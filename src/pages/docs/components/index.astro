@@ -1,8 +1,8 @@
 ---
 import Docs from "../../../layouts/Docs.astro";
 import { url } from "../../../lib/url.mjs";
-import { componentGroups } from "../../../lib/registry.mjs";
-import { previewSize } from "../../../lib/previews.mjs";
+import Thumb from "../../../components/Thumb.astro";
+import { componentGroups, itemPath } from "../../../lib/registry.mjs";
 ---
 <Docs title="Componentes" description="Todos los componentes por categoría, cada uno con vista previa, código, API y accesibilidad." path="docs/components/" section="components" toc={componentGroups.map((g) => ({ id: g.category, label: g.label }))}>
   <h1>Componentes</h1>
@@ -12,15 +12,8 @@ import { previewSize } from "../../../lib/previews.mjs";
       <h2 id={g.category}>{g.label}</h2>
       <div class="grid">
         {g.items.map((c) => (
-          <a class="card-link" href={url(`docs/components/${c.name}/`)}>
-            <div class="thumb">
-              {previewSize(c.name) ? (
-                <>
-                  <img class="only-dark" src={url(`previews/${c.name}-dark.png`)} alt="" loading="lazy" />
-                  <img class="only-light" src={url(`previews/${c.name}-light.png`)} alt="" loading="lazy" />
-                </>
-              ) : <span>{c.title}</span>}
-            </div>
+          <a class="card-link" href={url(itemPath(c))}>
+            <div class="thumb"><Thumb name={c.name} title={c.title} /></div>
             <div class="body"><strong>{c.title}</strong><span>{c.description}</span></div>
           </a>
         ))}

@@ -6,6 +6,7 @@ export component ButtonDemo inherits VerticalLayout {
     spacing: 16px;
     HorizontalLayout {
         spacing: 8px;
+        alignment: start;
         Button { text: "Default"; }
         Button { text: "Secondary"; variant: ButtonVariant.secondary; }
         Button { text: "Destructive"; variant: ButtonVariant.destructive; }
@@ -16,10 +17,12 @@ export component ButtonDemo inherits VerticalLayout {
     HorizontalLayout {
         spacing: 8px;
         alignment: start;
+        Button { text: "Mini"; size: ButtonSize.xs; }
         Button { text: "Pequeño"; size: ButtonSize.sm; }
         Button { text: "Grande"; size: ButtonSize.lg; }
         Button { icon: IconPaths.plus; size: ButtonSize.icon; variant: ButtonVariant.outline; }
         Button { text: "Con icono"; icon: IconPaths.mail; }
+        Button { text: "Siguiente"; icon: IconPaths.chevron-right; icon-after: true; variant: ButtonVariant.outline; }
         Button { text: "Desactivado"; enabled: false; }
     }
 }

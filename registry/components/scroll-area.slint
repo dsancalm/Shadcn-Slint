@@ -72,63 +72,68 @@ export component ScrollArea inherits Rectangle {
         flick.content-y = clamp(flick.content-y - dy, min(0, flick.height - flick.content-height), 0);
     }
 
-    clip: true;
     accessible-role: none;
 
-    // Todo va dentro del borde, si lo hay.
-    focus := FocusScope {
-        x: root.border-width;
-        y: root.border-width;
-        width: root.width - 2 * root.border-width;
-        height: root.height - 2 * root.border-width;
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => { root.keyboard-focus = false; }
-        key-pressed(event) => {
-            if event.text == Key.DownArrow && root.vertical { root.scroll-by(0, root.line); return accept; }
-            if event.text == Key.UpArrow && root.vertical { root.scroll-by(0, -root.line); return accept; }
-            if event.text == Key.RightArrow && root.horizontal { root.scroll-by(root.line, 0); return accept; }
-            if event.text == Key.LeftArrow && root.horizontal { root.scroll-by(-root.line, 0); return accept; }
-            if event.text == Key.PageDown { root.scroll-by(0, flick.height); return accept; }
-            if event.text == Key.PageUp { root.scroll-by(0, -flick.height); return accept; }
-            if event.text == Key.Home { root.scroll-by(-flick.content-width, -flick.content-height); return accept; }
-            if event.text == Key.End { root.scroll-by(flick.content-width, flick.content-height); return accept; }
-            reject
-        }
+    // Recorta aquí y no en la raíz para que el anillo de foco, que va por fuera, se vea.
+    Rectangle {
+        border-radius: root.border-radius;
+        clip: true;
 
-        flick := Flickable {
-            content-width: root.horizontal ? max(self.width, inner.preferred-width) : self.width;
-            content-height: root.vertical ? max(self.height, inner.preferred-height) : self.height;
+        // Todo va dentro del borde, si lo hay.
+        focus := FocusScope {
+            x: root.border-width;
+            y: root.border-width;
+            width: root.width - 2 * root.border-width;
+            height: root.height - 2 * root.border-width;
+            focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
+            focus-lost => { root.keyboard-focus = false; }
+            key-pressed(event) => {
+                if event.text == Key.DownArrow && root.vertical { root.scroll-by(0, root.line); return accept; }
+                if event.text == Key.UpArrow && root.vertical { root.scroll-by(0, -root.line); return accept; }
+                if event.text == Key.RightArrow && root.horizontal { root.scroll-by(root.line, 0); return accept; }
+                if event.text == Key.LeftArrow && root.horizontal { root.scroll-by(-root.line, 0); return accept; }
+                if event.text == Key.PageDown { root.scroll-by(0, flick.height); return accept; }
+                if event.text == Key.PageUp { root.scroll-by(0, -flick.height); return accept; }
+                if event.text == Key.Home { root.scroll-by(-flick.content-width, -flick.content-height); return accept; }
+                if event.text == Key.End { root.scroll-by(flick.content-width, flick.content-height); return accept; }
+                reject
+            }
 
-            inner := VerticalLayout {
-                width: flick.content-width;
-                height: flick.content-height;
-                alignment: start;
-                @children
+            flick := Flickable {
+                content-width: root.horizontal ? max(self.width, inner.preferred-width) : self.width;
+                content-height: root.vertical ? max(self.height, inner.preferred-height) : self.height;
+
+                inner := VerticalLayout {
+                    width: flick.content-width;
+                    height: flick.content-height;
+                    alignment: start;
+                    @children
+                }
             }
         }
-    }
 
-    if root.vertical && flick.content-height > flick.height: ScrollBar {
-        x: focus.x + focus.width - self.width;
-        y: focus.y;
-        width: 10px;
-        height: focus.height - (root.horizontal && flick.content-width > flick.width ? 10px : 0);
-        visible-size: flick.height;
-        content-size: flick.content-height;
-        offset: flick.content-y;
-        scrolled(offset) => { flick.content-y = offset; }
-    }
+        if root.vertical && flick.content-height > flick.height: ScrollBar {
+            x: focus.x + focus.width - self.width;
+            y: focus.y;
+            width: 10px;
+            height: focus.height - (root.horizontal && flick.content-width > flick.width ? 10px : 0);
+            visible-size: flick.height;
+            content-size: flick.content-height;
+            offset: flick.content-y;
+            scrolled(offset) => { flick.content-y = offset; }
+        }
 
-    if root.horizontal && flick.content-width > flick.width: ScrollBar {
-        horizontal: true;
-        x: focus.x;
-        y: focus.y + focus.height - self.height;
-        width: focus.width - (root.vertical && flick.content-height > flick.height ? 10px : 0);
-        height: 10px;
-        visible-size: flick.width;
-        content-size: flick.content-width;
-        offset: flick.content-x;
-        scrolled(offset) => { flick.content-x = offset; }
+        if root.horizontal && flick.content-width > flick.width: ScrollBar {
+            horizontal: true;
+            x: focus.x;
+            y: focus.y + focus.height - self.height;
+            width: focus.width - (root.vertical && flick.content-height > flick.height ? 10px : 0);
+            height: 10px;
+            visible-size: flick.width;
+            content-size: flick.content-width;
+            offset: flick.content-x;
+            scrolled(offset) => { flick.content-x = offset; }
+        }
     }
 
     FocusRing {

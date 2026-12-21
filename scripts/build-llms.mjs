@@ -3,7 +3,7 @@
 // `llms.txt` (index), `llms-full.txt` (every page in one file) and
 // `sitemap.xml`. Generated from the built pages, so whatever a person reads,
 // an agent reads too, and new pages are covered without touching this file.
-import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import path from "node:path";
 import { unified } from "unified";
 import rehypeParse from "rehype-parse";
@@ -11,27 +11,19 @@ import rehypeRemark from "rehype-remark";
 import remarkGfm from "remark-gfm";
 import remarkStringify from "remark-stringify";
 import { select, selectAll } from "hast-util-select";
-import { items, componentGroups, blocks, docsPages, itemPath } from "../src/lib/registry.mjs";
-import config from "../astro.config.mjs";
+import { items, componentGroups, blocks, docsPages, itemPath, theme } from "../src/lib/registry.mjs";
+import { site, base, url } from "../src/lib/url.mjs";
 
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, "dist");
-const site = config.site;
-const base = config.base.replace(/\/$/, "");
-const abs = (p = "") => `${site}${base}/${p.replace(/^\//, "")}`;
+const abs = (p = "") => `${site}${url(p)}`;
 const mdUrl = (p) => abs(`${p}index.md`);
 
-const pages = [];
-const walk = (dir) => {
-  for (const f of readdirSync(dir)) {
-    const p = path.join(dir, f);
-    if (statSync(p).isDirectory()) walk(p);
-    // Redirect stubs (astro.config redirects) are not pages.
-    else if (f === "index.html" && !/<meta http-equiv="refresh"/i.test(readFileSync(p, "utf8"))) pages.push(path.relative(DIST, path.dirname(p)).split(path.sep).join("/"));
-  }
-};
-walk(DIST);
-pages.sort();
+const pages = readdirSync(DIST, { recursive: true })
+  // Redirect stubs (astro.config redirects) are not pages.
+  .filter((f) => path.basename(f) === "index.html" && !/<meta http-equiv="refresh"/i.test(readFileSync(path.join(DIST, f), "utf8")))
+  .map((f) => path.dirname(f).split(path.sep).join("/").replace(/^\.$/, ""))
+  .sort();
 // Site path of a page: "" for the home page, "docs/theming/" otherwise.
 const sitePath = (rel) => (rel ? `${rel}/` : "");
 const pageSet = new Set(pages.map(sitePath));
@@ -119,6 +111,12 @@ for (const d of docs) {
 for (const item of items) {
   const md = docByPath[itemPath(item)]?.markdown ?? "";
   for (const f of item.files) if (!md.includes(f.content.trim())) problems.push(`${item.name}: su Markdown no incluye ${f.path}`);
+  for (const mode of ["dark", "light"]) {
+    if (!existsSync(path.join(DIST, "previews", `${item.name}-${mode}.png`))) problems.push(`${item.name}: sin preview ${mode} (npm run previews)`);
+  }
+}
+for (const f of theme.files) {
+  if (!docByPath["docs/theming/"]?.markdown.includes(f.content.trim())) problems.push(`docs/theming/: su Markdown no incluye ${f.path}`);
 }
 
 // llms.txt — https://llmstxt.org: H1, summary, then H2 sections of links.

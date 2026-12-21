@@ -5,20 +5,19 @@
 //   public/r/registry.json   the registry index (`items`, files without content)
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import config from "../astro.config.mjs";
+import { registryIndex as source } from "../src/lib/registry.mjs";
+import { absoluteUrl } from "../src/lib/url.mjs";
 
 const ROOT = process.cwd();
 const SRC = path.join(ROOT, "registry");
 const OUT = path.join(ROOT, "public", "r");
-const SITE = new URL(`${config.base.replace(/\/?$/, "/")}`, config.site).href;
-const source = JSON.parse(readFileSync(path.join(SRC, "registry.json"), "utf8"));
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 for (const dir of ["theme", "components", "blocks"]) cpSync(path.join(SRC, dir), path.join(OUT, "files", dir), { recursive: true });
 
 // Custom registry dependencies are referenced by the URL of their item.
-const itemUrl = (name) => `${SITE}r/${name}.json`;
+const itemUrl = (name) => absoluteUrl(`r/${name}.json`);
 const file = (type, withContent) => (rel) => ({
   path: rel,
   type,
@@ -28,7 +27,7 @@ const file = (type, withContent) => (rel) => ({
 
 const { theme, components } = source;
 const entries = [
-  { name: "theme", type: theme.type, title: theme.title, description: theme.description, files: theme.files, fileType: "registry:theme" },
+  { name: "theme", type: theme.type, title: theme.title, description: theme.description, files: theme.files },
   ...Object.entries(components).map(([name, item]) => ({
     name,
     type: item.type,
@@ -37,11 +36,10 @@ const entries = [
     categories: [item.category],
     registryDependencies: item.requires.map(itemUrl),
     files: item.files,
-    fileType: item.type,
     meta: { a11y: item.a11y },
   })),
 ];
-const item = ({ fileType, files, ...rest }, withContent) => ({ ...rest, files: files.map(file(fileType, withContent)) });
+const item = ({ files, ...rest }, withContent) => ({ ...rest, files: files.map(file(rest.type, withContent)) });
 
 for (const entry of entries) {
   writeFileSync(path.join(OUT, `${entry.name}.json`), JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry-item.json", ...item(entry, true) }, null, 2) + "\n");
@@ -49,7 +47,7 @@ for (const entry of entries) {
 writeFileSync(path.join(OUT, "registry.json"), JSON.stringify({
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: source.name,
-  homepage: SITE,
+  homepage: absoluteUrl(),
   items: entries.map((e) => item(e, false)),
 }, null, 2) + "\n");
 console.log(`Registro publicado: ${Object.keys(components).length} items + tema en public/r/`);

@@ -2,8 +2,8 @@
 // No colorea la sintaxis: pasa texto plano o líneas ya coloreadas por tramos (CodeBlockSpan).
 
 import { Theme } from "../theme/tokens.slint";
-import { FocusRing } from "focus-ring.slint";
 import { Icon, IconPaths } from "icon.slint";
+import { Button, ButtonVariant, ButtonSize } from "button.slint";
 
 export enum CodeBlockVariant { default, destructive }
 
@@ -110,8 +110,6 @@ export component CodeBlockCopyButton inherits Rectangle {
     callback copied(string);
 
     property <bool> done;
-    property <bool> hovered: touch.has-hover && enabled;
-    property <bool> keyboard-focus;
 
     function copy() {
         clipboard.select-all();
@@ -128,13 +126,17 @@ export component CodeBlockCopyButton inherits Rectangle {
 
     width: 24px;
     height: 24px;
-    border-radius: Theme.radius-md;
-    background: hovered ? Theme.accent : transparent;
-    opacity: enabled ? 1 : 0.5;
-    accessible-role: button;
-    accessible-label: done ? copied-label : label;
-    accessible-enabled: enabled;
-    accessible-action-default => { copy(); }
+
+    Button {
+        width: 100%;
+        height: 100%;
+        icon: root.done ? IconPaths.check : IconPaths.copy;
+        variant: ButtonVariant.ghost;
+        size: ButtonSize.icon-xs;
+        enabled: root.enabled;
+        accessible-label: root.done ? root.copied-label : root.label;
+        clicked => { root.copy(); }
+    }
 
     timer := Timer {
         interval: 2s;
@@ -152,36 +154,6 @@ export component CodeBlockCopyButton inherits Rectangle {
         read-only: true;
         single-line: false;
         accessible-role: none;
-    }
-
-    focus := FocusScope {
-        enabled: root.enabled;
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => { root.keyboard-focus = false; }
-        key-pressed(event) => {
-            if event.text == Key.Return || event.text == Key.Space {
-                root.copy();
-                return accept;
-            }
-            reject
-        }
-    }
-
-    touch := TouchArea {
-        enabled: root.enabled;
-        mouse-cursor: pointer;
-        clicked => { root.copy(); }
-    }
-
-    Icon {
-        source: root.done ? IconPaths.check : IconPaths.copy;
-        size: 14px;
-        color: root.hovered ? Theme.accent-foreground : Theme.foreground;
-    }
-
-    FocusRing {
-        active: focus.has-focus && root.keyboard-focus;
-        radius: root.border-radius;
     }
 }
 

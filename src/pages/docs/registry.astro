@@ -1,7 +1,7 @@
 ---
 import Docs from "../../layouts/Docs.astro";
 import CodeBlock from "../../components/CodeBlock.astro";
-import { url, absoluteUrl } from "../../lib/url.mjs";
+import { url, absoluteUrl, repo } from "../../lib/url.mjs";
 import { registryIndex } from "../../lib/registry.mjs";
 
 const example = { button: registryIndex.components.button };
@@ -24,5 +24,5 @@ const example = { button: registryIndex.components.button };
   <CodeBlock lang="json" title="registry/registry.json (extracto)" code={JSON.stringify(example, null, 2)} />
 
   <h2 id="contribuir">Añadir un componente</h2>
-  <p>Un componente es un fichero en <code>registry/components/</code>, su entrada en <code>registry/registry.json</code> y una demo en <code>previews/demos/</code>. Las reglas están en <a href="https://github.com/dsancalm/Shadcn-Slint/blob/main/docs/CONVENCIONES.md">docs/CONVENCIONES.md</a>; el build de la web falla si falta alguna pieza.</p>
+  <p>Un componente es un fichero en <code>registry/components/</code>, su entrada en <code>registry/registry.json</code> y una demo en <code>previews/demos/</code>. Las reglas están en <a href={`${repo}/blob/main/docs/CONVENCIONES.md`}>docs/CONVENCIONES.md</a>; el build de la web falla si falta alguna pieza.</p>
 </Docs>

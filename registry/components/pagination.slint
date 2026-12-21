@@ -2,80 +2,8 @@
 // Las páginas empiezan en 1; tú decides qué datos muestras para `current-page`.
 
 import { Theme } from "../theme/tokens.slint";
-import { FocusRing } from "focus-ring.slint";
 import { Icon, IconPaths } from "icon.slint";
 import { Button, ButtonVariant, ButtonSize } from "button.slint";
-
-// Botón fantasma de anterior/siguiente con el icono al lado que toque.
-component PaginationStep inherits Rectangle {
-    in property <string> text;
-    in property <string> icon;
-    in property <bool> icon-after;
-    in property <bool> enabled: true;
-    callback clicked();
-
-    property <bool> keyboard-focus;
-    property <bool> hovered: touch.has-hover && enabled;
-
-    height: 36px;
-    min-width: 36px;
-    border-radius: Theme.radius-md;
-    background: hovered ? Theme.accent : transparent;
-    opacity: enabled ? 1 : 0.5;
-    accessible-role: button;
-    accessible-label: text;
-    accessible-enabled: enabled;
-    accessible-action-default => { clicked(); }
-
-    focus := FocusScope {
-        enabled: root.enabled;
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => { root.keyboard-focus = false; }
-        key-pressed(event) => {
-            if event.text == Key.Return || event.text == Key.Space {
-                root.clicked();
-                return accept;
-            }
-            reject
-        }
-    }
-
-    touch := TouchArea {
-        enabled: root.enabled;
-        mouse-cursor: pointer;
-        clicked => { root.clicked(); }
-    }
-
-    HorizontalLayout {
-        padding-left: root.text == "" ? 0 : 10px;
-        padding-right: root.text == "" ? 0 : 10px;
-        spacing: 4px;
-        alignment: center;
-
-        if !root.icon-after: Icon {
-            y: (parent.height - self.height) / 2;
-            source: root.icon;
-            color: root.hovered ? Theme.accent-foreground : Theme.foreground;
-        }
-        if root.text != "": Text {
-            text: root.text;
-            color: root.hovered ? Theme.accent-foreground : Theme.foreground;
-            font-size: Theme.text-sm;
-            font-weight: Theme.font-medium;
-            vertical-alignment: center;
-        }
-        if root.icon-after: Icon {
-            y: (parent.height - self.height) / 2;
-            source: root.icon;
-            color: root.hovered ? Theme.accent-foreground : Theme.foreground;
-        }
-    }
-
-    FocusRing {
-        active: focus.has-focus && root.keyboard-focus;
-        radius: root.border-radius;
-    }
-}
 
 export component Pagination inherits HorizontalLayout {
     /// Número total de páginas.
@@ -88,6 +16,10 @@ export component Pagination inherits HorizontalLayout {
     in property <string> previous-text: "Previous";
     /// Texto del botón siguiente; vacío = solo icono.
     in property <string> next-text: "Next";
+    /// Nombre accesible del botón anterior cuando `previous-text` está vacío.
+    in property <string> previous-label: "Go to previous page";
+    /// Nombre accesible del botón siguiente cuando `next-text` está vacío.
+    in property <string> next-label: "Go to next page";
     /// Nombre accesible del landmark de navegación.
     in property <string> label: "pagination";
     /// Se emite al cambiar de página con cualquiera de los botones.
@@ -111,9 +43,12 @@ export component Pagination inherits HorizontalLayout {
     accessible-role: navigation;
     accessible-label: label;
 
-    PaginationStep {
+    Button {
         text: root.previous-text;
         icon: IconPaths.chevron-left;
+        variant: ButtonVariant.ghost;
+        size: root.previous-text == "" ? ButtonSize.icon : ButtonSize.default;
+        accessible-label: root.previous-text != "" ? root.previous-text : root.previous-label;
         enabled: root.current-page > 1;
         clicked => { root.go(root.current-page - 1); }
     }
@@ -145,10 +80,13 @@ export component Pagination inherits HorizontalLayout {
         }
     }
 
-    PaginationStep {
+    Button {
         text: root.next-text;
         icon: IconPaths.chevron-right;
         icon-after: true;
+        variant: ButtonVariant.ghost;
+        size: root.next-text == "" ? ButtonSize.icon : ButtonSize.default;
+        accessible-label: root.next-text != "" ? root.next-text : root.next-label;
         enabled: root.current-page < root.total-pages;
         clicked => { root.go(root.current-page + 1); }
     }

@@ -3,6 +3,7 @@
 // Se monta en un PopupWindow: Tab y Mayús+Tab recorren solo el panel y, al cerrarse, el foco vuelve a donde estaba.
 
 import { Theme } from "../theme/tokens.slint";
+import { ModalScope } from "popup-helpers.slint";
 
 export enum DrawerDirection { bottom, top, left, right }
 
@@ -114,15 +115,9 @@ export component Drawer inherits Rectangle {
             accessible-label: root.title;
 
             // Recibe el foco al abrirse y la tecla Escape que sube desde cualquier hijo.
-            FocusScope {
+            ModalScope {
                 init => { self.focus(); }
-                key-pressed(event) => {
-                    if event.text == Key.Escape {
-                        root.close();
-                        return accept;
-                    }
-                    reject
-                }
+                dismissed => { root.close(); }
 
                 content := VerticalLayout {
                     if root.direction == DrawerDirection.bottom: HorizontalLayout {
