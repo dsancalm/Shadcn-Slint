@@ -20,8 +20,8 @@ const examples = items.map((i) => ({
 const tone = (palette, step) => palette.colors.find((c) => c.name === step).value;
 const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: examples.filter((e) => e.group === g) }));
 ---
-<Base title="Playground" description="Edita y ejecuta los componentes Slint en el navegador, sin instalar nada." current="playground">
-  <main class="pg" id="playground" data-base={url()} data-engine={url("wasm/shadcn_slint_playground.js")}>
+<Base title="Playground" description="Edita y ejecuta los componentes Slint en el navegador, sin instalar nada." current="playground" main={false}>
+  <main class="pg" id="contenido" data-base={url()} data-engine={url("wasm/shadcn_slint_playground.js")}>
     <div class="pg-bar">
       <h1 class="pg-title">Playground</h1>
       <label class="pg-field" data-llms-skip>
@@ -95,7 +95,7 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
 </Base>
 
 <style>
-  .pg { max-width: 1400px; margin: 0 auto; padding: 20px 24px 32px; }
+  .pg { width: 100%; max-width: 1400px; margin: 0 auto; padding: 20px 24px 32px; }
   .pg-bar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 20px; margin-bottom: 16px; }
   .pg-title { font-size: 24px; margin: 0 8px 0 0; line-height: 40px; }
   .pg-field { display: grid; gap: 4px; font-size: 12px; color: var(--muted-foreground); }
@@ -184,5 +184,5 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
 
 <script>
   import { createPlayground } from "../../scripts/playground.js";
-  createPlayground(document.getElementById("playground")!);
+  createPlayground(document.querySelector<HTMLElement>("main.pg")!);
 </script>
