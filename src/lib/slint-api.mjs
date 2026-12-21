@@ -2,8 +2,17 @@
 // components with their `in`/`out`/`in-out` properties and callbacks.
 // Comments directly above a declaration (or trailing on the same line) become
 // its description. Plain regex scan: registry files follow a regular layout.
+// With `load(importPath)` (the source of a file this one imports), re-exports
+// (`export { A as B } from "x.slint";`) and empty subclasses of an imported
+// component (`export component X inherits Y { }`) get the API they stand for.
 
-export function parseSlintApi(source) {
+// `A as B, C` -> [{ name: "A", alias: "B" }, { name: "C", alias: "C" }]
+const names = (list) => list.split(",").map((s) => s.trim()).filter(Boolean).map((s) => {
+  const [name, alias = name] = s.split(/\s+as\s+/);
+  return { name, alias };
+});
+
+export function parseSlintApi(source, load) {
   const lines = source.split("\n");
   const enums = [];
   const structs = [];
@@ -11,12 +20,22 @@ export function parseSlintApi(source) {
   let current = null;
   let depth = 0;
   let pendingDoc = [];
+  const imports = {}; // local name -> { from, name }
+  const reexports = []; // { from, name, alias }
+  const empty = new Set(); // `export component X inherits Y { }`
 
   for (let i = 0; i < lines.length; i++) {
     const raw = lines[i];
     const line = raw.trim();
 
     if (depth === 0) {
+      const im = line.match(/^(import|export)\s*\{([^}]*)\}\s*from\s*"([^"]+)"/);
+      if (im) {
+        for (const n of names(im[2])) {
+          if (im[1] === "import") imports[n.alias] = { from: im[3], name: n.name };
+          else reexports.push({ from: im[3], ...n });
+        }
+      }
       const en = line.match(/^export\s+enum\s+([\w-]+)\s*\{(.*)$/);
       if (en) {
         let body = en[2];
@@ -41,6 +60,7 @@ export function parseSlintApi(source) {
       if (comp) {
         current = { name: comp[1], inherits: comp[2] ?? null, doc: pendingDoc.join(" "), properties: [], callbacks: [], functions: [] };
         components.push(current);
+        if (/\{\s*\}$/.test(line)) empty.add(current);
         pendingDoc = [];
       }
     } else if (depth === 1 && current) {
@@ -72,6 +92,24 @@ export function parseSlintApi(source) {
         depth--;
         if (depth === 0) current = null;
       }
+    }
+  }
+  if (load) {
+    const apiOf = (from) => parseSlintApi(load(from));
+    // Types re-exported under another name read with that name everywhere.
+    const alias = Object.fromEntries(reexports.filter((r) => r.alias !== r.name).map((r) => [r.name, r.alias]));
+    const re = new RegExp(`\\b(${Object.keys(alias).join("|")})\\b`, "g");
+    const renamed = (x) => (Object.keys(alias).length ? JSON.parse(JSON.stringify(x).replace(re, (m) => alias[m])) : x);
+    for (const r of reexports) {
+      const api = apiOf(r.from);
+      const found = [[api.enums, enums], [api.structs, structs], [api.components, components]]
+        .filter(([list, out]) => list.some((x) => x.name === r.name && out.push({ ...renamed(x), name: r.alias })));
+      if (!found.length) throw new Error(`export { ${r.name} } from "${r.from}": ${r.name} no está en ese fichero`);
+    }
+    for (const c of empty) {
+      const parent = imports[c.inherits];
+      const base = parent && apiOf(parent.from).components.find((x) => x.name === parent.name);
+      if (base) Object.assign(c, renamed({ properties: base.properties, callbacks: base.callbacks, functions: base.functions }));
     }
   }
   return { enums, structs, components };

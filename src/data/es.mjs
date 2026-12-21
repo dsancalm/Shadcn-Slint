@@ -17,7 +17,7 @@ export const categories = {
   block: "Bloques",
 };
 
-// Teclas del contrato de accesibilidad (a11y.json).
+// Teclas del contrato de accesibilidad (campo `a11y` de registry/registry.json).
 export const keys = {
   Space: "Espacio",
   Enter: "Intro",
@@ -32,9 +32,4 @@ export const keys = {
   "Arrow keys": "Flechas",
   "1-9, 0": "1–9 y 0",
 };
-
-export const categoryOrder = [
-  "actions", "form", "layout", "display", "overlay", "feedback",
-  "navigation", "data", "media", "typography", "hud", "internal",
-];
 

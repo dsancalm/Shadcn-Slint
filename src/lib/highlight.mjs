@@ -6,7 +6,7 @@ const slint = JSON.parse(readFileSync(path.join(process.cwd(), "src/lib/slint.tm
 
 const highlighter = await createHighlighter({
   themes: ["github-light", "github-dark-default"],
-  langs: [slint, "bash", "json", "rust", "toml", "powershell"],
+  langs: [slint, "bash", "json", "rust", "toml"],
 });
 
 /** Dual-theme HTML: light colours inline, dark ones in --shiki-dark. */

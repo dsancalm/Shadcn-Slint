@@ -1,10 +1,8 @@
 import { defineConfig } from "astro/config";
-
-// Project site on GitHub Pages: https://dsancalm.github.io/Shadcn-Slint/
-const base = "/Shadcn-Slint";
+import { site, base } from "./src/lib/url.mjs";
 
 export default defineConfig({
-  site: "https://dsancalm.github.io",
+  site,
   base,
   trailingSlash: "always",
   // Pages renamed when the registry became our own (destinations need the base).

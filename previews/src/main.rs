@@ -95,8 +95,8 @@ struct Demo {
 fn parse_demo(name: &str, src: &str) -> Result<Demo, String> {
     let mut demo = Demo { name: name.into(), component: String::new(), width: 720, height: 360, bindings: vec![], actions: vec![], fill: false, top: false };
     for line in src.lines() {
-        let line = line.trim();
-        if let Some(d) = line.strip_prefix("//!") {
+        // Directives start the line, as the web and the playground read them.
+        if let Some(d) = line.trim_end().strip_prefix("//!") {
             let d = d.trim();
             if d == "fill" {
                 demo.fill = true;
@@ -123,7 +123,7 @@ fn parse_demo(name: &str, src: &str) -> Result<Demo, String> {
                 return Err(format!("{name}: unknown directive `//! {d}`"));
             }
         } else if demo.component.is_empty() {
-            if let Some(rest) = line.strip_prefix("export component ") {
+            if let Some(rest) = line.trim().strip_prefix("export component ") {
                 demo.component = rest.split(|c: char| c.is_whitespace() || c == '{').next().unwrap().to_string();
             }
         }
@@ -153,7 +153,7 @@ export component Snapshot inherits Window {{
     width: {w}px;
     height: {h}px;
     background: Theme.background;
-    default-font-family: "Inter";
+    default-font-family: Theme.font-sans;
     {body}
 }}
 "#,
@@ -306,6 +306,10 @@ fn main() {
     println!("\n{done} rendered, {} failed", failed.len());
     if !failed.is_empty() {
         eprintln!("failed: {}", failed.join(", "));
+        std::process::exit(1);
+    }
+    if done == 0 && !only.is_empty() {
+        eprintln!("no demo named: {}", args[4..].join(", "));
         std::process::exit(1);
     }
 }

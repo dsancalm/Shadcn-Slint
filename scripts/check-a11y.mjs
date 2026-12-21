@@ -1,52 +1,28 @@
 // Fails if any page of the built site (dist/) breaks WCAG 2.2 A/AA as axe-core
 // sees it, in the dark and in the light theme. dist/ is served locally under the
 // same base path as on GitHub Pages, so links and assets resolve as in production.
-import { createServer } from "node:http";
-import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { chromium } from "playwright";
-import config from "../astro.config.mjs";
+import { base } from "../src/lib/url.mjs";
+import { serveDist } from "./serve-dist.mjs";
 
 const require = createRequire(import.meta.url);
 const axeSource = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 
 const DIST = path.join(process.cwd(), "dist");
-const BASE = `${config.base.replace(/\/$/, "")}/`;
+const BASE = `${base}/`;
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const THEMES = ["dark", "light"];
-const TYPES = {
-  ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript",
-  ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".woff": "font/woff",
-  ".txt": "text/plain; charset=utf-8", ".xml": "application/xml",
-};
 
-const pages = [];
-const walk = (dir) => {
-  for (const f of readdirSync(dir)) {
-    const p = path.join(dir, f);
-    if (statSync(p).isDirectory()) walk(p);
-    // Redirect stubs (astro.config redirects) only navigate away.
-    else if (f.endsWith(".html") && !/<meta http-equiv="refresh"/i.test(readFileSync(p, "utf8"))) pages.push(path.relative(DIST, p).split(path.sep).join("/"));
-  }
-};
-walk(DIST);
-pages.sort();
+const pages = readdirSync(DIST, { recursive: true })
+  .map((f) => f.split(path.sep).join("/"))
+  // Redirect stubs (astro.config redirects) only navigate away.
+  .filter((f) => f.endsWith(".html") && !/<meta http-equiv="refresh"/i.test(readFileSync(path.join(DIST, f), "utf8")))
+  .sort();
 
-const server = createServer((req, res) => {
-  const { pathname } = new URL(req.url, "http://localhost");
-  let file = pathname.startsWith(BASE) ? path.join(DIST, decodeURIComponent(pathname.slice(BASE.length))) : null;
-  if (file && !file.startsWith(DIST)) file = null;
-  if (file && existsSync(file) && statSync(file).isDirectory()) file = path.join(file, "index.html");
-  if (!file || !existsSync(file)) {
-    res.writeHead(404, { "content-type": TYPES[".html"] });
-    return res.end(readFileSync(path.join(DIST, "404.html")));
-  }
-  res.writeHead(200, { "content-type": TYPES[path.extname(file)] ?? "application/octet-stream" });
-  res.end(readFileSync(file));
-});
-await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
-const origin = `http://127.0.0.1:${server.address().port}`;
+const { origin, close } = await serveDist();
 
 // CHROMIUM_PATH: use an already installed Chromium instead of Playwright's own.
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
@@ -72,7 +48,7 @@ try {
   }
 } finally {
   await browser.close();
-  server.close();
+  close();
 }
 
 if (problems.length) {

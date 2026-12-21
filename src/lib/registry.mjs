@@ -1,9 +1,9 @@
 // Single source of the site's data: the repo's own `registry/` (index in
 // registry.json, sources next to it) plus the demos in previews/demos.
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { parseSlintApi } from "./slint-api.mjs";
-import { categories, categoryOrder } from "../data/es.mjs";
+import { categories } from "../data/es.mjs";
 
 const ROOT = process.cwd();
 const REGISTRY_DIR = path.join(ROOT, "registry");
@@ -24,7 +24,8 @@ export const items = Object.entries(registry.components).map(([name, spec]) => {
   // playground's layout), so the docs show it without them.
   const demoSource = read(path.join(DEMOS, `${name}.slint`));
   const demo = demoSource.split("\n").filter((l) => !l.startsWith("//!")).join("\n").trim() + "\n";
-  const api = files.map((f) => parseSlintApi(f.content));
+  // Re-exports and empty subclasses (toast.slint) resolve against the file they import.
+  const api = files.map((f) => parseSlintApi(f.content, (spec) => read(path.join(REGISTRY_DIR, path.dirname(f.path), spec))));
   // "Uso": the import line for everything the item's files export.
   const usage = files.map((f, i) => {
     const names = [...api[i].components, ...api[i].enums, ...api[i].structs].map((x) => x.name);
@@ -52,6 +53,18 @@ export const items = Object.entries(registry.components).map(([name, spec]) => {
 });
 
 export const byName = Object.fromEntries(items.map((i) => [i.name, i]));
+
+// registry.json lists every source and every demo is an item: nothing is left out of the site.
+const listed = new Set([...registry.theme.files, ...items.flatMap((i) => i.files.map((f) => f.path))]);
+const unlisted = readdirSync(REGISTRY_DIR, { recursive: true }).filter((f) => f.endsWith(".slint") && !listed.has(f.split(path.sep).join("/")));
+const orphanDemos = readdirSync(DEMOS).filter((f) => f.endsWith(".slint") && !byName[f.slice(0, -6)]);
+if (unlisted.length || orphanDemos.length) throw new Error(`Fuera de registry.json: ${[...unlisted, ...orphanDemos.map((d) => `previews/demos/${d}`)].join(", ")}`);
+
+// The icon-paths demo is the icon catalogue: every IconPaths entry must be in it.
+const iconDemo = byName["icon-paths"].demoSource;
+const missingIcons = byName["icon-paths"].api.components.find((c) => c.name === "IconPaths").properties
+  .map((p) => p.name).filter((icon) => !iconDemo.includes(`IconPaths.${icon} `) && !iconDemo.includes(`IconPaths.${icon}}`));
+if (missingIcons.length) throw new Error(`Iconos sin mostrar en la demo icon-paths: ${missingIcons.join(", ")}`);
 export const isBlock = (item) => item.type === "registry:block";
 export const components = items.filter((i) => !isBlock(i));
 export const blocks = items.filter(isBlock);
@@ -74,20 +87,19 @@ export const docsPages = [
 const themeFiles = registry.theme.files.map((rel) => ({ path: rel, content: read(path.join(REGISTRY_DIR, rel)) }));
 const paletteSource = themeFiles.find((f) => f.path === "theme/palette.slint").content;
 export const theme = {
-  title: registry.theme.title,
-  description: registry.theme.description,
   files: themeFiles,
   // Each base colour is a ColorScale literal in palette.slint: `<name>: { c50: #…, … }`.
-  palettes: ["neutral", "zinc", "slate", "stone"].map((name) => {
+  // The base colours are the BaseColor enum of tokens.slint.
+  palettes: themeFiles.find((f) => f.path === "theme/tokens.slint").content.match(/enum BaseColor \{([^}]*)\}/)[1].split(",").map((s) => s.trim()).filter(Boolean).map((name) => {
     const body = paletteSource.match(new RegExp(`<ColorScale>\\s*${name}:\\s*\\{([^}]*)\\}`))[1];
     const colors = [...body.matchAll(/c(\d+):\s*(#[0-9a-fA-F]{6})/g)].map((m) => ({ name: m[1], value: m[2] }));
     return { name, colors };
   }),
 };
 
-/** Components grouped for the sidebar, in a stable category order. */
-export const componentGroups = categoryOrder
-  .map((cat) => ({ category: cat, label: categories[cat], items: components.filter((c) => c.category === cat).sort((a, b) => a.title.localeCompare(b.title)) }))
+/** Components grouped for the sidebar, in the order of `categories` (blocks are not components, so theirs stays empty). */
+export const componentGroups = Object.entries(categories)
+  .map(([cat, label]) => ({ category: cat, label, items: components.filter((c) => c.category === cat).sort((a, b) => a.title.localeCompare(b.title)) }))
   .filter((g) => g.items.length);
 
 /** Every item `name` pulls in, dependencies first. */

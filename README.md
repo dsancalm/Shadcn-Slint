@@ -26,9 +26,8 @@ Cada componente y bloque tiene:
 | Datos de la web (lee `registry/`) | `src/lib/registry.mjs` |
 | Web (Astro, resaltado con Shiki y gramática Slint propia) | `src/` |
 | Registro descargable (`/r/files/…`, `/r/<nombre>.json`, `/r/registry.json`) | `scripts/build-registry.mjs` |
-| Comprobación de que la web cubre todo el registro | `scripts/check-coverage.mjs` |
 | Comprobación de que cada item compila solo con lo que instala su comando | `scripts/check-install.mjs` (`npm run check-install`, tras las previews) |
-| Versión para IA: `<página>/index.md` de cada página, `llms.txt`, `llms-full.txt` y `sitemap.xml` (sale de las páginas ya construidas) | `scripts/build-llms.mjs` (parte de `npm run build`) |
+| Versión para IA: `<página>/index.md` de cada página, `llms.txt`, `llms-full.txt` y `sitemap.xml` (sale de las páginas ya construidas); falla si a un item le falta su código o sus previews | `scripts/build-llms.mjs` (parte de `npm run build`) |
 | Comprobación de accesibilidad WCAG 2.2 AA con axe-core en tema claro y oscuro | `scripts/check-a11y.mjs` (`npm run check-a11y`, tras el build) |
 | Playground: intérprete de Slint compilado a WebAssembly (crate propia) | `playground/src/lib.rs` |
 | Playground: página, editor y lógica (`npm test` prueba la lógica) | `src/pages/playground/`, `src/scripts/playground*.js` |

@@ -4,6 +4,9 @@ import CodeBlock from "../../components/CodeBlock.astro";
 import { url } from "../../lib/url.mjs";
 import { curlInstall } from "../../lib/install.mjs";
 import { slintVersion, theme, installPaths } from "../../lib/registry.mjs";
+
+// Cargo.toml takes the bare version: "1.19" there means ^1.19.
+const slintCrate = slintVersion.replace(/^>=\s*/, "");
 ---
 <Docs title="Instalación" description="Cómo copiar el tema y los componentes a tu proyecto Slint con curl o a mano, y cómo importarlos." path="docs/installation/" toc={[{ id: "requisitos", label: "Requisitos" }, { id: "tema", label: "Copiar el tema" }, { id: "anadir", label: "Añadir componentes" }, { id: "usar", label: "Usarlos" }, { id: "rust", label: "Proyecto Rust" }]}>
   <h1>Instalación</h1>
@@ -57,9 +60,9 @@ export component AppWindow inherits Window {
 }
 `} />
   <CodeBlock title="Cargo.toml" lang="toml" code={`[dependencies]
-slint = "1.19"
+slint = "${slintCrate}"
 
 [build-dependencies]
-slint-build = "1.19"
+slint-build = "${slintCrate}"
 `} />
 </Docs>
