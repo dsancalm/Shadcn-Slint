@@ -3,13 +3,13 @@ import Docs from "../../layouts/Docs.astro";
 import { url } from "../../lib/url.mjs";
 import { uiComponents, blocks, slintVersion } from "../../lib/registry.mjs";
 ---
-<Docs title="Introducción" description="Qué es shadcn-slint: componentes Slint al estilo shadcn/ui que copias en tu proyecto, accesibles, personalizables y con licencia MIT-0." path="docs/" toc={[{ id: "que-es", label: "¿Qué es?" }, { id: "como-funciona", label: "Cómo funciona" }, { id: "que-incluye", label: "Qué incluye" }, { id: "licencia", label: "Licencia" }]}>
+<Docs title="Introducción" description="Qué es shadcn-slint, cómo se usa y qué trae: componentes para Slint al estilo shadcn/ui que copias en tu proyecto, con licencia MIT-0." path="docs/" toc={[{ id: "que-es", label: "¿Qué es?" }, { id: "como-funciona", label: "Cómo funciona" }, { id: "que-incluye", label: "Qué incluye" }, { id: "licencia", label: "Licencia" }]}>
   <h1>Introducción</h1>
-  <p class="lead">Componentes Slint bien diseñados que copias en tu proyecto. Accesibles, personalizables y libres de usar.</p>
+  <p class="lead">Componentes para Slint con el aspecto de shadcn/ui. Los copias en tu proyecto y los cambias como quieras.</p>
 
   <h2 id="que-es">¿Qué es?</h2>
-  <p><strong>Esto no es una librería de componentes</strong>, igual que shadcn/ui. Es una colección de componentes reutilizables escritos en el lenguaje <code>.slint</code> que copias en tu app. No se instalan como dependencia ni hay paquete que actualizar: los ficheros van a tu carpeta <code>ui/</code> y a partir de ahí <strong>son tuyos</strong>.</p>
-  <p>Cada página trae la vista previa renderizada con el motor real de Slint, el código de la demo, el comando para descargarlo, el código fuente completo y su API. Requiere Slint {slintVersion}.</p>
+  <p>Igual que shadcn/ui, no es una librería que se instala como dependencia. Son ficheros <code>.slint</code> que copias en la carpeta <code>ui/</code> de tu app, así que no hay paquete que actualizar y puedes cambiar lo que quieras de cada componente.</p>
+  <p>Cada página tiene una captura hecha con el motor de Slint, el código de la demo, el comando para descargarlo, el código fuente y la API. Hace falta Slint {slintVersion}.</p>
 
   <h2 id="como-funciona">Cómo funciona</h2>
   <ol>
@@ -29,5 +29,5 @@ import { uiComponents, blocks, slintVersion } from "../../lib/registry.mjs";
   </ul>
 
   <h2 id="licencia">Licencia</h2>
-  <p>Todo el código se publica con licencia <a href="https://opensource.org/license/mit-0">MIT-0</a>: puedes usarlo, copiarlo, modificarlo y venderlo sin pedir permiso y sin mencionar a nadie. El diseño sigue el lenguaje visual de <a href="https://ui.shadcn.com">shadcn/ui</a>, reescrito desde cero para Slint.</p>
+  <p>Todo el código se publica con licencia <a href="https://opensource.org/license/mit-0">MIT-0</a>: puedes usarlo, copiarlo, modificarlo y venderlo sin pedir permiso y sin mencionar a nadie. El aspecto sale de <a href="https://ui.shadcn.com">shadcn/ui</a>, pero el código está escrito desde cero para Slint.</p>
 </Docs>

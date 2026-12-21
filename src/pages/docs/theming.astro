@@ -8,7 +8,7 @@ import { theme, installedPath } from "../../lib/registry.mjs";
   <p class="lead">Dos ficheros: <code>palette.slint</code> (escalas de color) y <code>tokens.slint</code> (el global <code>Theme</code> con los roles semánticos). Los componentes solo leen <code>Theme</code>.</p>
 
   <h2 id="modo">Claro / oscuro</h2>
-  <p>El global <code>Theme</code> decide de qué escala sale cada rol. Cambiarlo en tiempo de ejecución actualiza todos los bindings de forma reactiva.</p>
+  <p>El global <code>Theme</code> decide de qué escala sale cada rol. Si lo cambias con la app en marcha, todos los bindings se actualizan solos.</p>
   <CodeBlock code={`import { Theme, ThemeMode, BaseColor, ThemeColor } from "theme/tokens.slint";
 
 // desde Slint

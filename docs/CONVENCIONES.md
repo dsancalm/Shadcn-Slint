@@ -87,3 +87,15 @@ FocusRing { active: focus.has-focus && root.keyboard-focus; radius: root.border-
 - `previews/demos/<nombre>.slint` exporta un componente y empieza con directivas `//!` (`size`, `top`, `fill`, `set`, `click`, `rclick`, `hover`, `key`; ver README). Con `key` puedes comprobar el teclado en una demo de prueba (por ejemplo `//! key: Tab` muestra el anillo de foco).
 - Se renderiza con `./previews/target/release/previews registry previews/demos public/previews <nombre>…` (o `npm run previews -- <nombre>`). Revisa **las dos** capturas (`-dark` y `-light`): sin texto cortado, sin solapes, alineación como en shadcn.
 - La demo es lo que la web enseña como ejemplo de uso: código limpio, textos en castellano, sin trucos solo para la captura (para eso están las directivas).
+
+## Textos
+
+Vale para la web, las descripciones de `registry.json`, los comentarios `///` y la documentación. Antes de dar por bueno un texto, pásale la skill `humanizer`. No está en el repo porque tiene otra licencia (MIT); `skills-lock.json` fija la versión y se instala con `npx skills add https://github.com/blader/humanizer --skill humanizer`. Está escrita para inglés; en castellano busca lo mismo.
+
+- Ve directo a lo que hace o a lo que tiene que hacer quien lee. Tutea y usa frases cortas con verbos normales: copia, pega, cambia, pulsa.
+- Di qué es y qué hace. Nada de «bonito», «potente», «listo para», «sin esfuerzo» ni frases de anuncio.
+- Sin «no es X, es Y» ni «sin X ni Y» cuando nadie ha dicho X. Si la diferencia importa, cuéntala una vez.
+- Sin listas de tres por costumbre («accesibles, personalizables y libres») ni remates que repiten la frase anterior.
+- Los dos puntos y las rayas, cuando unen dos ideas de verdad; no para crear expectación.
+- La negrita, solo para lo que hay que ver de un vistazo. Los encabezados dicen lo que hay debajo.
+- Nombres de componentes, propiedades y comandos tal cual, en inglés y entre comillas invertidas. Ortografía y tildes correctas siempre.

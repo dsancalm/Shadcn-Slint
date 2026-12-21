@@ -8,3 +8,6 @@ playground/target/
 public/previews/
 public/r/
 public/wasm/
+
+# Skills de agentes: se instalan con npx skills add (ver skills-lock.json)
+.agents/

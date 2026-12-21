@@ -13,7 +13,7 @@ interface Props {
   title: string; description?: string; current?: string; mobileNav?: boolean; main?: boolean; indexable?: boolean;
   image?: string; crumbs?: { name: string; path: string }[]; schema?: Record<string, unknown>;
 }
-const { title, description = "Componentes Slint copy-paste al estilo shadcn/ui, listos para tu app nativa.", current = "", mobileNav = true, main = true, indexable = true, image, crumbs = [], schema } = Astro.props;
+const { title, description = "Componentes para Slint al estilo shadcn/ui que copias en tu proyecto, con licencia MIT-0.", current = "", mobileNav = true, main = true, indexable = true, image, crumbs = [], schema } = Astro.props;
 const siteName = "shadcn-slint";
 const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
 const searchIndex = [
