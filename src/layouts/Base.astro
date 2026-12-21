@@ -301,7 +301,7 @@ const jsonLd = {
       for (const img of document.querySelectorAll<HTMLImageElement>(".thumb img")) {
         if (img.complete) continue;
         img.dataset.loading = "";
-        const done = () => { delete img.dataset.loading; img.classList.add("loaded"); };
+        const done = () => delete img.dataset.loading; // the fade is a transition: it runs once, not on every theme switch
         img.addEventListener("load", done, { once: true });
         img.addEventListener("error", done, { once: true });
       }
