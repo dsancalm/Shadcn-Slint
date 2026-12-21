@@ -1,6 +1,7 @@
 // Fails the build if the site stops being 1:1 with the slintcn package:
-// every registry item needs its page, its demo and both previews, and every
-// .slint file the package ships must be shown somewhere on the site.
+// every registry item needs its page, its demo and both previews, and the full
+// source of every .slint file, usage snippet and config file the package ships
+// must appear in a code block.
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import path from "node:path";
 
@@ -32,6 +33,11 @@ for (const [name, spec] of Object.entries(registry.components)) {
 }
 if (!existsSync(path.join(DIST, "r", "theme.json"))) problems.push("sin item de registro: theme");
 
+// CodeBlock keeps the raw source in a <template>; compare whole file contents.
+const decode = (t) => t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").replace(/&amp;/g, "&");
+const shownCode = [...allHtml.matchAll(/<template>([\s\S]*?)<\/template>/g)].map((m) => decode(m[1]).trim());
+const isShown = (content) => shownCode.some((c) => c.includes(content.trim()));
+
 const slintFiles = [];
 const collect = (dir, rel = "") => {
   for (const f of readdirSync(dir)) {
@@ -43,11 +49,20 @@ const collect = (dir, rel = "") => {
 };
 collect(REG);
 for (const rel of slintFiles) {
-  if (!allHtml.includes(rel)) problems.push(`fichero no mostrado en la web: ${rel}`);
+  if (!isShown(readFileSync(path.join(REG, rel), "utf8"))) problems.push(`código no mostrado en la web: ${rel}`);
+}
+const PKG = path.join(ROOT, "node_modules/slintcn");
+const extraFiles = ["templates/slintcn.json", "schema/registry.schema.json", "registry/directory.json"];
+for (const rel of extraFiles) {
+  if (!isShown(readFileSync(path.join(PKG, rel), "utf8"))) problems.push(`fichero del paquete no mostrado en la web: ${rel}`);
+}
+const { usage } = await import(path.join(PKG, "scripts/docs-usage.mjs"));
+for (const [name, code] of Object.entries(usage)) {
+  if (!isShown(code)) problems.push(`snippet de uso no mostrado: ${name}`);
 }
 
 if (problems.length) {
   console.error(`La web no cubre todo el paquete slintcn:\n  - ${problems.join("\n  - ")}`);
   process.exit(1);
 }
-console.log(`Cobertura OK: ${Object.keys(registry.components).length} items + tema, ${slintFiles.length} ficheros .slint, previews claro/oscuro.`);
+console.log(`Cobertura OK: ${Object.keys(registry.components).length} items + tema, ${slintFiles.length} ficheros .slint con su código, ${Object.keys(usage).length} snippets de uso, ${extraFiles.length} ficheros de configuración, previews claro/oscuro.`);

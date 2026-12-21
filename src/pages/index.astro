@@ -2,16 +2,15 @@
 import Base from "../layouts/Base.astro";
 import CodeBlock from "../components/CodeBlock.astro";
 import { url } from "../lib/url.mjs";
-import { components, blocks, version } from "../lib/registry.mjs";
+import { components, uiComponents, blocks, version } from "../lib/registry.mjs";
 import { previewSize } from "../lib/previews.mjs";
 
 const featured = ["card", "data-table", "command", "calendar", "select", "dialog", "tabs", "accordion"]
   .map((n) => components.find((c) => c.name === n)).filter(Boolean);
-const visible = components.filter((c) => c.category !== "internal");
 ---
 <Base title="slintcn/ui">
   <section class="hero">
-    <a class="announce" href={url("docs/components/")}>✨ {visible.length} componentes y {blocks.length} bloques · slintcn v{version}</a>
+    <a class="announce" href={url("docs/components/")}>✨ {uiComponents.length} componentes y {blocks.length} bloques · slintcn v{version}</a>
     <h1>Componentes bonitos para tus apps Slint</h1>
     <p>Una colección de componentes nativos para <a href="https://slint.dev">Slint</a> al estilo shadcn/ui. Copia, pega y hazlos tuyos: el código vive en tu repo, no en una dependencia.</p>
     <div class="btn-row">
@@ -42,7 +41,7 @@ const visible = components.filter((c) => c.category !== "internal");
       })}
     </div>
     <div class="btn-row" style="margin-top:32px">
-      <a class="btn" href={url("docs/components/")}>Ver los {visible.length} componentes →</a>
+      <a class="btn" href={url("docs/components/")}>Ver los {uiComponents.length} componentes →</a>
       <a class="btn" href={url("docs/blocks/")}>Ver los bloques →</a>
     </div>
   </section>

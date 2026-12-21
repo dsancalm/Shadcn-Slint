@@ -2,7 +2,7 @@
 import Docs from "../../layouts/Docs.astro";
 import CodeBlock from "../../components/CodeBlock.astro";
 import { url, absoluteUrl } from "../../lib/url.mjs";
-import { slintVersion } from "../../lib/registry.mjs";
+import { slintVersion, packageFiles } from "../../lib/registry.mjs";
 ---
 <Docs title="Instalación" path="docs/installation/" toc={[{ id: "requisitos", label: "Requisitos" }, { id: "inicializar", label: "Inicializar" }, { id: "anadir", label: "Añadir componentes" }, { id: "usar", label: "Usarlos" }, { id: "rust", label: "Proyecto Rust" }, { id: "config", label: "slintcn.json" }]}>
   <h1>Instalación</h1>
@@ -23,7 +23,7 @@ import { slintVersion } from "../../lib/registry.mjs";
     <div data-panel="npm"><CodeBlock lang="bash" code={"cd tu-app-slint\nnpx slintcn@latest init --base-color zinc"} /></div>
     <div data-panel="cargo" hidden><CodeBlock lang="bash" code={"cargo install slintcn\ncd tu-app-slint\nslintcn init --base-color zinc"} /></div>
   </div>
-  <p>Crea <code>slintcn.json</code> e instala el tema en <code>ui/slintcn/theme/</code>. <code>--base-color</code> acepta <code>neutral</code> (por defecto), <code>zinc</code>, <code>slate</code> o <code>stone</code>.</p>
+  <p>Crea <code>slintcn.json</code> e instala el tema en <code>ui/slintcn/theme/</code>. <code>--base-color</code> (o <code>-b</code>) acepta <code>neutral</code> (por defecto), <code>zinc</code>, <code>slate</code> o <code>stone</code>.</p>
 
   <h2 id="anadir">Añadir componentes</h2>
   <CodeBlock lang="bash" code={"npx slintcn@latest add button card input dialog"} />
@@ -34,6 +34,9 @@ import { slintVersion } from "../../lib/registry.mjs";
   <CodeBlock title="ui/app.slint" code={`import { Button, ButtonVariant } from "slintcn/components/button.slint";
 import { Card } from "slintcn/components/card.slint";
 import { Tokens, Theme, ThemeMode } from "slintcn/theme/tokens.slint";
+
+// Re-exporta el global para poder cambiar el tema desde Rust/C++/JS/Python.
+export { Theme, ThemeMode }
 
 export component AppWindow inherits Window {
     background: Tokens.color-background;
@@ -67,15 +70,6 @@ slint-build = "1"
   <div class="callout"><strong>Toast necesita un poco de Rust</strong>La cola de <a href={url("docs/components/toast/")}>Toast</a> vive en un <code>VecModel</code> de Rust; el comentario de cabecera de <code>toast.slint</code> trae la implementación de referencia.</div>
 
   <h2 id="config">slintcn.json</h2>
-  <CodeBlock title="slintcn.json" lang="json" code={`{
-  "style": "default",
-  "baseColor": "neutral",
-  "outDir": "ui/slintcn",
-  "themeDir": "ui/slintcn/theme",
-  "componentsDir": "ui/slintcn/components",
-  "blocksDir": "ui/slintcn/blocks",
-  "registries": {}
-}
-`} />
+  <CodeBlock title="slintcn.json" lang="json" code={packageFiles["templates/slintcn.json"]} />
   <p>Cambia los directorios y el CLI reescribe los imports relativos para que sigan funcionando. Consulta <a href={url("docs/cli/")}>CLI y registro</a> para las opciones de adopción en un design system existente.</p>
 </Docs>

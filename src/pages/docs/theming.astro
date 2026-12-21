@@ -13,7 +13,8 @@ import { theme } from "../../lib/registry.mjs";
 
 // desde Slint
 Theme.mode = ThemeMode.light;`} />
-  <CodeBlock lang="rust" code={`// desde Rust
+  <p>Para usarlo desde Rust, C++, JavaScript o Python, re-exporta el global en el fichero de tu componente principal: <code>export {"{ Theme, ThemeMode }"}</code> (solo los globals exportados desde ese fichero llegan a la API generada).</p>
+  <CodeBlock lang="rust" code={`// desde Rust (con Theme y ThemeMode re-exportados en ui/app.slint)
 ui.global::<Theme>().set_mode(ThemeMode::Light);`} />
 
   <h2 id="tokens">Tokens</h2>

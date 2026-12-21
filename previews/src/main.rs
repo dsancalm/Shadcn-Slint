@@ -49,13 +49,20 @@ impl Platform for SharedPlatform {
     }
 }
 
+/// Pointer input replayed before the frame is taken; no button = hover only.
+struct Action {
+    button: Option<slint::platform::PointerEventButton>,
+    x: f32,
+    y: f32,
+}
+
 struct Demo {
     name: String,
     component: String,
     width: u32,
     height: u32,
     bindings: Vec<String>,
-    actions: Vec<(Option<slint::platform::PointerEventButton>, f32, f32)>,
+    actions: Vec<Action>,
     fill: bool,
     top: bool,
 }
@@ -83,7 +90,9 @@ fn parse_demo(name: &str, src: &str) -> Result<Demo, String> {
                 let y = y.trim().parse().map_err(|_| format!("{name}: bad y"))?;
                 use slint::platform::PointerEventButton as B;
                 let button = match kind { "click" => Some(B::Left), "rclick" => Some(B::Right), _ => None };
-                demo.actions.push((button, x, y));
+                demo.actions.push(Action { button, x, y });
+            } else {
+                return Err(format!("{name}: unknown directive `//! {d}`"));
             }
         } else if demo.component.is_empty() {
             if let Some(rest) = line.strip_prefix("export component ") {
@@ -186,11 +195,11 @@ fn render(platform: &SnapshotPlatform, ui: &Path, demo: &Demo, out: &Path) -> Re
         window.set_size(PhysicalSize::new(pw, ph));
         instance.show().map_err(|e| e.to_string())?;
         settle(platform);
-        for &(button, x, y) in &demo.actions {
-            let position = slint::LogicalPosition::new(x, y);
+        for action in &demo.actions {
+            let position = slint::LogicalPosition::new(action.x, action.y);
             window.dispatch_event(WindowEvent::PointerMoved { position });
             settle(platform);
-            if let Some(button) = button {
+            if let Some(button) = action.button {
                 window.dispatch_event(WindowEvent::PointerPressed { position, button });
                 settle(platform);
                 window.dispatch_event(WindowEvent::PointerReleased { position, button });

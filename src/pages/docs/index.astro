@@ -1,8 +1,7 @@
 ---
 import Docs from "../../layouts/Docs.astro";
 import { url } from "../../lib/url.mjs";
-import { components, blocks, version, slintVersion, upstream } from "../../lib/registry.mjs";
-const visible = components.filter((c) => c.category !== "internal");
+import { uiComponents, blocks, version, slintVersion, upstream } from "../../lib/registry.mjs";
 ---
 <Docs title="Introducción" path="docs/" toc={[{ id: "que-es", label: "¿Qué es?" }, { id: "como-funciona", label: "Cómo funciona" }, { id: "que-incluye", label: "Qué incluye" }, { id: "creditos", label: "Créditos" }]}>
   <h1>Introducción</h1>
@@ -23,7 +22,7 @@ const visible = components.filter((c) => c.category !== "internal");
 
   <h2 id="que-incluye">Qué incluye</h2>
   <ul>
-    <li><a href={url("docs/components/")}>{visible.length} componentes</a> de formularios, superposiciones, navegación, datos y HUD para juegos.</li>
+    <li><a href={url("docs/components/")}>{uiComponents.length} componentes</a> de formularios, superposiciones, navegación, datos y HUD para juegos.</li>
     <li><a href={url("docs/blocks/")}>{blocks.length} bloques</a> compuestos (login, precios, dashboard, ajustes…).</li>
     <li>Un <a href={url("docs/theming/")}>sistema de tema</a> con 4 colores base (neutral, zinc, slate, stone) y modo claro/oscuro.</li>
     <li>Un <a href={url("docs/cli/")}>registro estático</a> publicado en esta web para instalar por URL.</li>

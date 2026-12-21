@@ -2,8 +2,9 @@
 import Docs from "../../layouts/Docs.astro";
 import CodeBlock from "../../components/CodeBlock.astro";
 import { absoluteUrl } from "../../lib/url.mjs";
+import { packageFiles, communityRegistries } from "../../lib/registry.mjs";
 ---
-<Docs title="CLI y registro" path="docs/cli/" toc={[{ id: "comandos", label: "Comandos" }, { id: "adopcion", label: "Adopción" }, { id: "registro", label: "Registro de esta web" }, { id: "mcp", label: "Servidor MCP" }]}>
+<Docs title="CLI y registro" path="docs/cli/" toc={[{ id: "comandos", label: "Comandos" }, { id: "adopcion", label: "Adopción" }, { id: "registro", label: "Registro de esta web" }, { id: "mcp", label: "Servidor MCP" }, { id: "comunidad", label: "Registros de la comunidad" }, { id: "esquema", label: "Esquema del registro" }]}>
   <h1>CLI y registro</h1>
   <p class="lead">Referencia del CLI <code>slintcn</code> y del registro estático que publica esta web.</p>
 
@@ -11,7 +12,7 @@ import { absoluteUrl } from "../../lib/url.mjs";
   <div class="table-wrap"><table>
     <thead><tr><th>Comando</th><th>Qué hace</th></tr></thead>
     <tbody>
-      <tr><td><code>slintcn init</code></td><td class="desc">Crea <code>slintcn.json</code> e instala el tema.</td></tr>
+      <tr><td><code>slintcn init [--base-color|-b &lt;color&gt;]</code></td><td class="desc">Crea <code>slintcn.json</code> e instala el tema (neutral, zinc, slate o stone).</td></tr>
       <tr><td><code>slintcn add &lt;nombre…&gt;</code></td><td class="desc">Copia componentes y sus dependencias.</td></tr>
       <tr><td><code>slintcn add &lt;url&gt;</code></td><td class="desc">Instala un item de un registro remoto.</td></tr>
       <tr><td><code>slintcn add @ns/nombre</code></td><td class="desc">Instala desde un namespace configurado en <code>registries</code>.</td></tr>
@@ -20,6 +21,7 @@ import { absoluteUrl } from "../../lib/url.mjs";
       <tr><td><code>slintcn diff &lt;nombre&gt;</code></td><td class="desc">Compara lo instalado con el registro.</td></tr>
       <tr><td><code>slintcn export &lt;nombre&gt; [--stdout]</code></td><td class="desc">Emite el JSON resuelto de un item (para generadores).</td></tr>
       <tr><td><code>slintcn build [-o &lt;dir&gt;]</code></td><td class="desc">Genera un registro estático (<code>registry.json</code> + <code>r/*.json</code>).</td></tr>
+      <tr><td><code>slintcn help</code></td><td class="desc">Muestra la ayuda (también sin argumentos o con <code>--help</code>).</td></tr>
     </tbody>
   </table></div>
   <p>El CLI de cargo cubre <code>init</code>, <code>add</code>, <code>list</code> y <code>view</code>; el de npm incluye además las herramientas de adopción.</p>
@@ -57,4 +59,18 @@ import { absoluteUrl } from "../../lib/url.mjs";
     "slintcn": { "command": "npx", "args": ["-y", "slintcn-mcp"] }
   }
 }`} />
+
+  <h2 id="comunidad">Registros de la comunidad</h2>
+  <p>El paquete incluye un directorio de registros compatibles. Para aparecer en él se abre un PR al repositorio de slintcn.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Registro</th><th>Descripción</th><th>URL</th></tr></thead>
+    <tbody>{communityRegistries.map((r: any) => (
+      <tr><td><a href={r.homepage}>{r.title}</a></td><td class="desc">{r.description}</td><td><code>{r.url}</code></td></tr>
+    ))}</tbody>
+  </table></div>
+  <CodeBlock lang="json" title="registry/directory.json" code={packageFiles["registry/directory.json"]} collapse />
+
+  <h2 id="esquema">Esquema del registro</h2>
+  <p>Si montas tu propio registro, <code>registry.json</code> debe cumplir este JSON Schema.</p>
+  <CodeBlock lang="json" title="schema/registry.schema.json" code={packageFiles["schema/registry.schema.json"]} collapse />
 </Docs>

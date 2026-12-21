@@ -5,13 +5,12 @@ import InstallTabs from "./InstallTabs.astro";
 import CodeBlock from "./CodeBlock.astro";
 import ApiTables from "./ApiTables.astro";
 import { url } from "../lib/url.mjs";
-import { byName } from "../lib/registry.mjs";
+import { byName, isBlock as isBlockItem, itemPath } from "../lib/registry.mjs";
 
 interface Props { name: string; prev?: any; next?: any }
 const { name, prev, next } = Astro.props;
 const item = byName[name];
-const isBlock = item.type === "registry:block";
-const base = isBlock ? "docs/blocks/" : "docs/components/";
+const isBlock = isBlockItem(item);
 const toc = [
   { id: "vista-previa", label: "Vista previa" },
   { id: "instalacion", label: "Instalación" },
@@ -21,10 +20,10 @@ const toc = [
 ];
 const keyboard = item.a11y?.keyboard ?? [];
 ---
-<Docs title={item.title} description={item.description} path={`${base}${name}/`} toc={toc} section={isBlock ? "blocks" : "components"}>
+<Docs title={item.title} description={item.description} path={itemPath(item)} toc={toc} section={isBlock ? "blocks" : "components"}>
   <div class="crumbs">
     <a href={url("docs/")}>Docs</a><span>›</span>
-    <a href={url(base)}>{isBlock ? "Bloques" : "Componentes"}</a><span>›</span>
+    <a href={url(isBlock ? "docs/blocks/" : "docs/components/")}>{isBlock ? "Bloques" : "Componentes"}</a><span>›</span>
     <span>{item.title}</span>
   </div>
   <h1>{item.title}</h1>
@@ -33,7 +32,7 @@ const keyboard = item.a11y?.keyboard ?? [];
     <span class="pill">{item.categoryLabel}</span>
     <span class="pill"><code style="background:none;padding:0">{item.files.map((f: any) => f.path).join(", ")}</code></span>
     {item.requires.filter((r: string) => r !== "theme").map((r: string) => (
-      <a class="pill" href={url(`${byName[r]?.type === "registry:block" ? "docs/blocks/" : "docs/components/"}${r}/`)}>requiere {r}</a>
+      <a class="pill" href={url(itemPath(byName[r]))}>requiere {r}</a>
     ))}
   </div>
 
@@ -69,7 +68,7 @@ const keyboard = item.a11y?.keyboard ?? [];
   )}
 
   <div class="meta-row" style="justify-content:space-between;margin-top:48px">
-    {prev ? <a class="btn" href={url(`${base}${prev.name}/`)}>← {prev.title}</a> : <span />}
-    {next && <a class="btn" href={url(`${base}${next.name}/`)}>{next.title} →</a>}
+    {prev ? <a class="btn" href={url(itemPath(prev))}>← {prev.title}</a> : <span />}
+    {next && <a class="btn" href={url(itemPath(next))}>{next.title} →</a>}
   </div>
 </Docs>

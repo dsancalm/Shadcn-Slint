@@ -1,21 +1,14 @@
 ---
 import "../styles/global.css";
 import { url } from "../lib/url.mjs";
-import { items, version } from "../lib/registry.mjs";
+import { items, version, upstream, docsPages, isBlock, itemPath } from "../lib/registry.mjs";
 
 interface Props { title: string; description?: string; current?: string }
 const { title, description = "Componentes Slint copy-paste al estilo shadcn/ui, listos para tu app nativa.", current = "" } = Astro.props;
 const fullTitle = title === "slintcn/ui" ? title : `${title} · slintcn/ui`;
 const searchIndex = [
-  { label: "Introducción", group: "Docs", href: url("docs/") },
-  { label: "Instalación", group: "Docs", href: url("docs/installation/") },
-  { label: "Tema y colores", group: "Docs", href: url("docs/theming/") },
-  { label: "CLI y registro", group: "Docs", href: url("docs/cli/") },
-  ...items.map((i) => ({
-    label: i.title,
-    group: i.type === "registry:block" ? "Bloque" : i.categoryLabel,
-    href: url(i.type === "registry:block" ? `docs/blocks/${i.name}/` : `docs/components/${i.name}/`),
-  })),
+  ...docsPages.map((p) => ({ label: p.label, group: "Docs", href: url(p.path) })),
+  ...items.map((i) => ({ label: i.title, group: isBlock(i) ? "Bloque" : i.categoryLabel, href: url(itemPath(i)) })),
 ];
 const repo = "https://github.com/dsancalm/Shadcn-Slint";
 ---
@@ -66,7 +59,7 @@ const repo = "https://github.com/dsancalm/Shadcn-Slint";
 
     <footer class="site-footer">
       <div class="inner">
-        Componentes de <a href="https://www.npmjs.com/package/slintcn">slintcn</a> v{version} (MIT, © Steve Kwon) · Web de documentación no oficial ·
+        Componentes de <a href="https://www.npmjs.com/package/slintcn">slintcn</a> v{version} ({upstream.license}, © {upstream.author.replace(/\s*<.*>$/, "")}) · Web de documentación no oficial ·
         Código fuente en <a href={repo}>GitHub</a>.
       </div>
     </footer>

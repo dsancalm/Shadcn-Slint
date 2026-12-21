@@ -3,14 +3,14 @@ import CodeBlock from "./CodeBlock.astro";
 import { url } from "../lib/url.mjs";
 import { previewSize } from "../lib/previews.mjs";
 
-interface Props { name: string; title: string; demo: string | null }
+interface Props { name: string; title: string; demo: string }
 const { name, title, demo } = Astro.props;
-const size = demo ? previewSize(name) : null;
+const size = previewSize(name);
 ---
 <div data-tabs>
   <div class="tabs-list" role="tablist">
     <button type="button" role="tab" data-tab="preview" aria-selected="true">Vista previa</button>
-    {demo && <button type="button" role="tab" data-tab="code" aria-selected="false">Código</button>}
+    <button type="button" role="tab" data-tab="code" aria-selected="false">Código</button>
   </div>
   <div data-panel="preview">
     <div class="preview">
@@ -20,16 +20,12 @@ const size = demo ? previewSize(name) : null;
           <img class="only-light" src={url(`previews/${name}-light.png`)} width={size.width} height={size.height} alt={`${title} renderizado con Slint (tema claro)`} loading="lazy" />
         </>
       ) : (
-        <div class="placeholder">
-          {demo ? "La vista previa se genera en el build (npm run previews)." : "Utilidad interna sin interfaz propia: la instalan otros componentes como dependencia."}
-        </div>
+        <div class="placeholder">Falta la imagen: genera las previews con <code>npm run previews</code>.</div>
       )}
     </div>
     {size && <p class="preview-note">Imagen renderizada con el motor de Slint (software renderer) a partir del código de la pestaña «Código». Cambia el tema de la web para verlo en claro u oscuro.</p>}
   </div>
-  {demo && (
-    <div data-panel="code" hidden>
-      <CodeBlock code={demo} title={`ui/${name}-demo.slint`} />
-    </div>
-  )}
+  <div data-panel="code" hidden>
+    <CodeBlock code={demo} title={`ui/${name}-demo.slint`} />
+  </div>
 </div>

@@ -1,6 +1,6 @@
 // Single source of the site's data: everything is read from the installed
 // `slintcn` npm package, so bumping its version (Dependabot) refreshes the docs.
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { parseSlintApi } from "./slint-api.mjs";
 import { categories, categoryOrder, descriptions } from "../data/es.mjs";
@@ -23,10 +23,8 @@ export const upstream = { homepage: pkg.homepage, repository: pkg.repository.url
 /** All registry items except the theme, with their resolved docs data. */
 export const items = Object.entries(registry.components).map(([name, spec]) => {
   const files = spec.files.map((rel) => ({ path: rel, content: read(path.join(REG, rel)) }));
-  const demoPath = path.join(DEMOS, `${name}.slint`);
-  const demo = existsSync(demoPath)
-    ? read(demoPath).split("\n").filter((l) => !l.startsWith("//!")).join("\n").trim() + "\n"
-    : null;
+  // Every item has a demo; its `//!` directives only drive the screenshot.
+  const demo = read(path.join(DEMOS, `${name}.slint`)).split("\n").filter((l) => !l.startsWith("//!")).join("\n").trim() + "\n";
   const api = files.map((f) => parseSlintApi(f.content));
   return {
     name,
@@ -35,7 +33,6 @@ export const items = Object.entries(registry.components).map(([name, spec]) => {
     category: spec.category,
     categoryLabel: categories[spec.category] ?? spec.category,
     description: descriptions[name] ?? spec.description,
-    descriptionEn: spec.description,
     requires: spec.requires ?? [],
     files,
     demo,
@@ -50,8 +47,24 @@ export const items = Object.entries(registry.components).map(([name, spec]) => {
 });
 
 export const byName = Object.fromEntries(items.map((i) => [i.name, i]));
-export const components = items.filter((i) => i.type !== "registry:block");
-export const blocks = items.filter((i) => i.type === "registry:block");
+export const isBlock = (item) => item.type === "registry:block";
+export const components = items.filter((i) => !isBlock(i));
+export const blocks = items.filter(isBlock);
+/** Components a user installs directly (internal helpers come in as deps). */
+export const uiComponents = components.filter((c) => c.category !== "internal");
+
+/** Site path of an item's docs page. */
+export const itemPath = (item) => `docs/${isBlock(item) ? "blocks" : "components"}/${item.name}/`;
+
+/** "Primeros pasos" pages, shared by the sidebar and the ⌘K search. */
+export const docsPages = [
+  { label: "Introducción", path: "docs/" },
+  { label: "Instalación", path: "docs/installation/" },
+  { label: "Tema y colores", path: "docs/theming/" },
+  { label: "CLI y registro", path: "docs/cli/" },
+  { label: "Todos los componentes", path: "docs/components/" },
+  { label: "Bloques", path: "docs/blocks/" },
+];
 
 export const theme = {
   files: registry.theme.files.map((rel) => ({ path: rel, content: read(path.join(REG, rel)) })),
@@ -81,6 +94,12 @@ export function installOrder(name) {
   visit(name);
   return out;
 }
+
+/** Package files shown verbatim (config template, registry schema, community directory). */
+export const packageFiles = Object.fromEntries(
+  ["templates/slintcn.json", "schema/registry.schema.json", "registry/directory.json"].map((rel) => [rel, read(path.join(PKG, rel))]),
+);
+export const communityRegistries = JSON.parse(packageFiles["registry/directory.json"]).registries;
 
 /** Where `slintcn add` writes a registry file with the default slintcn.json. */
 export const installedPath = (rel) => `ui/slintcn/${rel}`;

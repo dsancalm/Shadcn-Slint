@@ -1,7 +1,6 @@
 ---
 interface Props { api: { enums: any[]; structs: any[]; components: any[] } }
 const { api } = Astro.props;
-const dirLabel = { in: "in", out: "out", "in-out": "in-out" } as Record<string, string>;
 ---
 {api.components.map((c) => (
   <>
@@ -10,7 +9,7 @@ const dirLabel = { in: "in", out: "out", "in-out": "in-out" } as Record<string, 
       <div class="table-wrap"><table>
         <thead><tr><th>Propiedad</th><th>Tipo</th><th>Por defecto</th><th>Descripción</th></tr></thead>
         <tbody>{c.properties.map((p: any) => (
-          <tr><td class="name"><code>{p.name}</code> <span class="pill">{dirLabel[p.dir]}</span></td><td><code>{p.type}</code></td><td>{p.default ? <code>{p.default}</code> : "—"}</td><td class="desc">{p.doc || "—"}</td></tr>
+          <tr><td class="name"><code>{p.name}</code> <span class="pill">{p.dir}</span></td><td><code>{p.type}</code></td><td>{p.default ? <code>{p.default}</code> : "—"}</td><td class="desc">{p.doc || "—"}</td></tr>
         ))}</tbody>
       </table></div>
     )}
@@ -23,7 +22,7 @@ const dirLabel = { in: "in", out: "out", "in-out": "in-out" } as Record<string, 
         </tbody>
       </table></div>
     )}
-    {c.properties.length === 0 && c.callbacks.length === 0 && <p>Sin propiedades públicas: se usa como contenedor y se configura con sus hijos.</p>}
+    {c.properties.length === 0 && c.callbacks.length === 0 && c.functions.length === 0 && <p>Sin propiedades públicas: se usa como contenedor y se configura con sus hijos.</p>}
   </>
 ))}
 {api.enums.length > 0 && (

@@ -6,7 +6,7 @@ import { byName, installOrder, installedPath } from "../lib/registry.mjs";
 interface Props { name: string }
 const { name } = Astro.props;
 const order = installOrder(name);
-const deps = order.filter((n) => n !== name);
+const deps = order.filter((n) => n !== name && n !== "theme");
 const files = order.flatMap((n) => (n === "theme" ? [] : byName[n].files.map((f) => ({ ...f, owner: n }))));
 const registryUrl = absoluteUrl(`r/${name}.json`);
 ---
@@ -33,10 +33,10 @@ const registryUrl = absoluteUrl(`r/${name}.json`);
         <h3>Instala el tema si aún no lo tienes</h3>
         <p>Copia <code>palette.slint</code> y <code>tokens.slint</code> desde la página <a href={url("docs/theming/")}>Tema y colores</a> a <code>ui/slintcn/theme/</code>.</p>
       </div>
-      {deps.filter((d) => d !== "theme").length > 0 && (
+      {deps.length > 0 && (
         <div class="step">
           <h3>Dependencias</h3>
-          <p>{name} necesita también: {deps.filter((d) => d !== "theme").map((d, i) => <>{i > 0 && ", "}<code>{d}</code></>)}. Sus ficheros van incluidos abajo.</p>
+          <p>{name} necesita también: {deps.map((d, i) => <>{i > 0 && ", "}<code>{d}</code></>)}. Sus ficheros van incluidos abajo.</p>
         </div>
       )}
       <div class="step">

@@ -50,7 +50,7 @@ export function parseSlintApi(source) {
       if (prop) {
         let def = prop[4] ?? (prop[5] ? `<=> ${prop[5]}` : "");
         def = def.replace(/;\s*(\/\/.*)?$/, "").trim();
-        if (def.length > 48 || def.includes("\n")) def = "…";
+        if (def.length > 48) def = "…";
         current.properties.push({ dir: prop[1], type: prop[2].trim(), name: prop[3], default: def, doc: [prop[6], ...pendingDoc].filter(Boolean).join(" ") });
       } else if (cb) {
         current.callbacks.push({ name: cb[1], args: cb[2] ?? "()", ret: cb[3] ?? null, doc: [cb[4], ...pendingDoc].filter(Boolean).join(" ") });
