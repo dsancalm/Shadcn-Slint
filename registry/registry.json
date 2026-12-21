@@ -518,7 +518,7 @@
     "toggle": {
       "type": "registry:ui",
       "title": "Toggle",
-      "description": "Botón de dos estados con texto y/o icono, variantes default y outline y tamaños sm, default y lg; Enter o Espacio lo alternan.",
+      "description": "Botón de dos estados con texto y/o icono, variantes default y outline y tamaños sm, default y lg; Enter o Espacio lo alternan. Exporta también ToggleItem, su aspecto sin foco propio, que reutiliza ToggleGroup.",
       "category": "form",
       "files": [
         "components/toggle.slint"
@@ -540,8 +540,6 @@
       ],
       "requires": [
         "theme",
-        "focus-ring",
-        "icon",
         "toggle"
       ],
       "a11y": { "focusable": true, "keyboard": ["Arrow keys", "Home", "End", "Enter", "Space"], "focusTrap": false, "escapeDismiss": false }

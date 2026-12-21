@@ -30,7 +30,7 @@ export component Textarea inherits Rectangle {
     border-radius: Theme.radius-md;
     border-width: 1px;
     border-color: invalid ? Theme.destructive : input.has-focus ? Theme.ring : Theme.input;
-    background: Theme.is-dark ? Theme.input.transparentize(70%) : transparent;
+    background: Theme.input-background;
     opacity: enabled ? 1 : 0.5;
 
     accessible-role: text-input;
@@ -93,17 +93,8 @@ export component Textarea inherits Rectangle {
 
     // En un campo de texto el anillo se ve con cualquier foco, también tras un clic.
     FocusRing {
-        active: input.has-focus && !root.invalid;
+        active: input.has-focus;
         radius: root.border-radius;
-    }
-
-    if input.has-focus && root.invalid: Rectangle {
-        x: -3px;
-        y: -3px;
-        width: root.width + 6px;
-        height: root.height + 6px;
-        border-radius: root.border-radius + 3px;
-        border-width: 3px;
-        border-color: Theme.destructive.transparentize(Theme.is-dark ? 60% : 80%);
+        color: root.invalid ? Theme.destructive.transparentize(Theme.is-dark ? 60% : 80%) : Theme.ring.transparentize(50%);
     }
 }

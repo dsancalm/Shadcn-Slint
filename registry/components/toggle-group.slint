@@ -2,9 +2,7 @@
 // Es una sola parada de Tab: las flechas mueven el foco entre items y Enter o Espacio los alternan.
 
 import { Theme } from "../theme/tokens.slint";
-import { FocusRing } from "focus-ring.slint";
-import { Icon } from "icon.slint";
-import { ToggleVariant, ToggleSize } from "toggle.slint";
+import { ToggleVariant, ToggleSize, ToggleItem } from "toggle.slint";
 
 export { ToggleVariant, ToggleSize }
 
@@ -16,76 +14,6 @@ export struct ToggleGroupItem {
     icon: string,
     /// Nombre accesible; necesario si el item solo lleva icono.
     label: string,
-}
-
-component ToggleGroupButton inherits Rectangle {
-    in property <ToggleGroupItem> item;
-    in property <bool> checked;
-    in property <ToggleVariant> variant;
-    in property <ToggleSize> size;
-    in property <bool> enabled;
-    in property <bool> joined;
-    in property <bool> first;
-    in property <bool> last;
-    in property <bool> show-focus;
-    callback clicked();
-
-    property <length> box: size == ToggleSize.sm ? 32px : size == ToggleSize.lg ? 40px : 36px;
-    property <length> radius: Theme.radius-md;
-    property <bool> hovered: touch.has-hover && enabled;
-    property <color> fg: checked ? Theme.accent-foreground
-        : hovered ? (variant == ToggleVariant.outline ? Theme.accent-foreground : Theme.muted-foreground)
-        : Theme.foreground;
-
-    min-width: box;
-    height: box;
-    border-top-left-radius: !joined || first ? radius : 0;
-    border-bottom-left-radius: !joined || first ? radius : 0;
-    border-top-right-radius: !joined || last ? radius : 0;
-    border-bottom-right-radius: !joined || last ? radius : 0;
-    border-width: variant == ToggleVariant.outline ? 1px : 0;
-    border-color: Theme.input;
-    background: checked ? Theme.accent
-        : hovered ? (variant == ToggleVariant.outline ? Theme.accent : Theme.muted)
-        : transparent;
-
-    accessible-role: button;
-    accessible-checkable: true;
-    accessible-checked: checked;
-    accessible-label: item.label != "" ? item.label : item.text;
-    accessible-enabled: enabled;
-    accessible-action-default => { clicked(); }
-
-    touch := TouchArea {
-        enabled: root.enabled;
-        mouse-cursor: pointer;
-        clicked => { root.clicked(); }
-    }
-
-    HorizontalLayout {
-        padding-left: 12px;
-        padding-right: 12px;
-        spacing: 8px;
-        alignment: center;
-
-        if root.item.icon != "": Icon {
-            y: (parent.height - self.height) / 2;
-            source: root.item.icon;
-            color: root.fg;
-        }
-        if root.item.text != "": Text {
-            text: root.item.text;
-            color: root.fg;
-            font-size: Theme.text-sm;
-            font-weight: Theme.font-medium;
-            vertical-alignment: center;
-        }
-    }
-
-    FocusRing {
-        active: root.show-focus;
-        radius: root.radius;
-    }
 }
 
 export component ToggleGroup inherits Rectangle {
@@ -165,16 +93,21 @@ export component ToggleGroup inherits Rectangle {
         spacing: root.spacing > 0 ? root.spacing : root.variant == ToggleVariant.outline ? -1px : 0;
         alignment: start;
 
-        for item[i] in root.items: ToggleGroupButton {
-            item: item;
+        for item[i] in root.items: ToggleItem {
+            property <bool> joined: root.spacing == 0;
+
+            text: item.text;
+            icon: item.icon;
             checked: root.is-on(i);
             variant: root.variant;
             size: root.size;
             enabled: root.enabled;
-            joined: root.spacing == 0;
-            first: i == 0;
-            last: i == root.items.length - 1;
             show-focus: focus.has-focus && root.keyboard-focus && i == root.focus-index;
+            border-top-left-radius: !self.joined || i == 0 ? Theme.radius-md : 0;
+            border-bottom-left-radius: !self.joined || i == 0 ? Theme.radius-md : 0;
+            border-top-right-radius: !self.joined || i == root.items.length - 1 ? Theme.radius-md : 0;
+            border-bottom-right-radius: !self.joined || i == root.items.length - 1 ? Theme.radius-md : 0;
+            accessible-label: item.label != "" ? item.label : item.text;
             clicked => {
                 focus.focus();
                 root.toggle(i);

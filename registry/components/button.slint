@@ -43,7 +43,7 @@ export component Button inherits Rectangle {
         : variant == ButtonVariant.ghost ? (hovered ? Theme.accent : transparent)
         : transparent;
     border-width: variant == ButtonVariant.outline ? 1px : 0;
-    border-color: Theme.is-dark ? Theme.input : Theme.border;
+    border-color: Theme.input;
 
     accessible-role: button;
     accessible-label: text;

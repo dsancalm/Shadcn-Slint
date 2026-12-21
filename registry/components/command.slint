@@ -133,6 +133,8 @@ export component Command inherits Rectangle {
                         text <=> root.query;
                         placeholder: root.placeholder;
                         border-width: 0;
+                        // Esquinas rectas: así el anillo queda entero fuera del recorte (el arco de una esquina redonda asomaría).
+                        border-radius: 0;
                         background: transparent;
                         accepted => { root.choose(); }
                         key-pressed(event) => {

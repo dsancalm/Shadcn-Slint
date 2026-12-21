@@ -43,7 +43,7 @@ component RadioGroupItem inherits Rectangle {
             border-radius: self.height / 2;
             border-width: 1px;
             border-color: root.invalid ? Theme.destructive : Theme.input;
-            background: Theme.is-dark ? Theme.input.transparentize(70%) : transparent;
+            background: Theme.input-background;
 
             if root.checked: Rectangle {
                 width: 8px;

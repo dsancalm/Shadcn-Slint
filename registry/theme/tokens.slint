@@ -42,6 +42,8 @@ export global Theme {
     // Bordes y foco
     out property <color> border: is-dark ? #ffffff1a : scale.c200;
     out property <color> input: is-dark ? #ffffff26 : scale.c200;
+    // Fondo de los campos (bg-transparent dark:bg-input/30 en shadcn)
+    out property <color> input-background: is-dark ? input.transparentize(70%) : transparent;
     out property <color> ring: is-dark ? scale.c500 : scale.c400;
 
     // Capa bajo diálogos y paneles (bg-black/50 en shadcn)

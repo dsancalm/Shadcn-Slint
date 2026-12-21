@@ -19,6 +19,7 @@ export component Menubar inherits Rectangle {
     in property <length> min-menu-width: 192px;
     /// Menú abierto (índice en `menus`); -1 si ninguno.
     in-out property <int> open-index: -1;
+    in property <bool> enabled: true;
     /// Se eligió la opción `index` del menú `menu`.
     callback selected(menu: int, index: int);
 
@@ -45,10 +46,12 @@ export component Menubar inherits Rectangle {
     drop-shadow-offset-y: 1px;
     drop-shadow-blur: 2px;
     drop-shadow-color: Theme.overlay.transparentize(90%);
+    opacity: enabled ? 1 : 0.5;
     accessible-role: tab-list;
     accessible-item-count: menus.length;
 
     focus := FocusScope {
+        enabled: root.enabled;
         focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
         focus-lost => { root.keyboard-focus = false; }
         key-pressed(event) => {
@@ -95,9 +98,16 @@ export component Menubar inherits Rectangle {
             accessible-item-selected: is-open;
             accessible-expandable: true;
             accessible-expanded: is-open;
-            accessible-action-default => { root.open-index = i; }
+            accessible-enabled: root.enabled;
+            accessible-action-default => {
+                if root.enabled {
+                    root.open-index = i;
+                }
+            }
 
             TouchArea {
+                enabled: root.enabled;
+                mouse-cursor: pointer;
                 clicked => {
                     root.focused-index = i;
                     root.open-index = i;

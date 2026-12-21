@@ -74,7 +74,7 @@ export component Checkbox inherits Rectangle {
             border-radius: root.box-radius;
             border-width: 1px;
             border-color: root.on ? Theme.primary : root.invalid ? Theme.destructive : Theme.input;
-            background: root.on ? Theme.primary : Theme.is-dark ? Theme.input.transparentize(70%) : transparent;
+            background: root.on ? Theme.primary : Theme.input-background;
 
             if root.on: Icon {
                 size: 14px;

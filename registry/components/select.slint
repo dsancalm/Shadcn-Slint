@@ -55,7 +55,7 @@ export component Select inherits Rectangle {
     border-radius: Theme.radius-md;
     border-width: 1px;
     border-color: invalid ? Theme.destructive : focus.has-focus && keyboard-focus ? Theme.ring : Theme.input;
-    background: !Theme.is-dark ? transparent : hovered ? Theme.input.transparentize(50%) : Theme.input.transparentize(70%);
+    background: hovered && Theme.is-dark ? Theme.input.transparentize(50%) : Theme.input-background;
     opacity: enabled ? 1 : 0.5;
 
     accessible-role: combobox;

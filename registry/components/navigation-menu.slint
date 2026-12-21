@@ -25,6 +25,7 @@ export component NavigationMenu inherits HorizontalLayout {
     in property <length> content-width: 320px;
     /// Nombre accesible del landmark de navegación.
     in property <string> label: "Main";
+    in property <bool> enabled: true;
     /// Se pulsa un elemento directo (`link-index` = -1) o un enlace de un panel.
     callback navigate(item-index: int, link-index: int);
 
@@ -45,15 +46,23 @@ export component NavigationMenu inherits HorizontalLayout {
 
         height: 36px;
         border-radius: Theme.radius-md;
+        // Un layout no tiene opacidad: cada elemento se atenúa por su cuenta.
+        opacity: root.enabled ? 1 : 0.5;
         background: hovered ? Theme.accent : open || i == root.current-index ? Theme.accent.transparentize(50%) : transparent;
         accessible-role: button;
         accessible-label: item.text;
         accessible-expandable: has-links;
         accessible-expanded: open;
         accessible-description: i == root.current-index ? "page" : "";
-        accessible-action-default => { activate(); }
+        accessible-enabled: root.enabled;
+        accessible-action-default => {
+            if root.enabled {
+                activate();
+            }
+        }
 
         focus := FocusScope {
+            enabled: root.enabled;
             focus-gained(reason) => { trigger.keyboard-focus = reason == FocusReason.tab-navigation; }
             focus-lost => { trigger.keyboard-focus = false; }
             key-pressed(event) => {
@@ -66,6 +75,7 @@ export component NavigationMenu inherits HorizontalLayout {
         }
 
         touch := TouchArea {
+            enabled: root.enabled;
             mouse-cursor: pointer;
             clicked => { trigger.activate(); }
         }
