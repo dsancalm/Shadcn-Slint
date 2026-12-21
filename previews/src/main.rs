@@ -266,6 +266,20 @@ fn main() {
     let (registry, demos, out) = (PathBuf::from(&args[1]), PathBuf::from(&args[2]), PathBuf::from(&args[3]));
     let only: Vec<&String> = args[4..].iter().collect();
 
+    let mut entries: Vec<PathBuf> = std::fs::read_dir(&demos)
+        .expect("read demos dir")
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| p.extension().is_some_and(|x| x == "slint"))
+        .collect();
+    entries.sort();
+
+    let missing: Vec<&String> =
+        only.iter().copied().filter(|o| !entries.iter().any(|p| p.file_stem().is_some_and(|s| s == o.as_str()))).collect();
+    if !missing.is_empty() {
+        eprintln!("no demo named: {}", missing.iter().map(|s| s.as_str()).collect::<Vec<_>>().join(", "));
+        std::process::exit(1);
+    }
+
     let work = std::env::temp_dir().join(format!("shadcn-slint-previews-{}", std::process::id()));
     let ui = work.join("ui");
     copy_dir(&registry, &ui).expect("copy registry");
@@ -273,19 +287,6 @@ fn main() {
 
     let platform = Rc::new(SnapshotPlatform { window: RefCell::new(None), time: Cell::new(Duration::ZERO) });
     slint::platform::set_platform(Box::new(SharedPlatform(platform.clone()))).expect("set platform");
-
-    let mut entries: Vec<PathBuf> = std::fs::read_dir(&demos)
-        .expect("read demos dir")
-        .filter_map(|e| e.ok().map(|e| e.path()))
-        .filter(|p| p.extension().is_some_and(|x| x == "slint"))
-        .collect();
-    entries.sort();
-    let missing: Vec<&String> =
-        only.iter().copied().filter(|o| !entries.iter().any(|p| p.file_stem().is_some_and(|s| s == o.as_str()))).collect();
-    if !missing.is_empty() {
-        eprintln!("no demo named: {}", missing.iter().map(|s| s.as_str()).collect::<Vec<_>>().join(", "));
-        std::process::exit(1);
-    }
 
     let mut failed = vec![];
     let mut done = 0;

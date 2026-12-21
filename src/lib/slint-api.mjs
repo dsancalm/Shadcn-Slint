@@ -22,6 +22,7 @@ export function parseSlintApi(source, load) {
   let pendingDoc = [];
   const imports = {}; // local name -> { from, name }
   const reexports = []; // { from, name, alias }
+  const bindings = new Map(); // component -> { property: value it sets }, for inherited defaults
 
   for (let i = 0; i < lines.length; i++) {
     const raw = lines[i];
@@ -58,6 +59,7 @@ export function parseSlintApi(source, load) {
       const comp = line.match(/^export\s+(?:component|global)\s+([\w-]+)(?:\s+inherits\s+([\w-]+))?/);
       if (comp) {
         current = { name: comp[1], inherits: comp[2] ?? null, doc: pendingDoc.join(" "), properties: [], callbacks: [], functions: [] };
+        bindings.set(current, {});
         components.push(current);
         pendingDoc = [];
       }
@@ -65,6 +67,9 @@ export function parseSlintApi(source, load) {
       const prop = line.match(/^(in|out|in-out)\s+property\s*<([^>]+(?:>[^>]*>)?)>\s*([\w-]+)\s*(?::\s*(.*?))?\s*(?:<=>\s*(.*?))?\s*;?\s*(?:\/\/\s*(.*))?$/);
       const cb = line.match(/^(?:pure\s+)?callback\s+([\w-]+)\s*(\([^)]*\))?\s*(?:->\s*([\w<>\[\]-]+))?\s*;?\s*(?:\/\/\s*(.*))?$/);
       const fn = line.match(/^public\s+(?:pure\s+)?function\s+([\w-]+)\s*(\([^)]*\))/);
+      // `name: value;` (a binding that spans lines shows as …); `name := Element {` is a child, not a binding
+      const bound = line.match(/^([\w-]+)\s*:(?!=)\s*(.*?)\s*(;)?\s*(?:\/\/.*)?$/);
+      if (bound) bindings.get(current)[bound[1]] = !bound[3] || bound[2].length > 48 ? "…" : bound[2];
       if (prop) {
         let def = prop[4] ?? (prop[5] ? `<=> ${prop[5]}` : "");
         def = def.replace(/;\s*(\/\/.*)?$/, "").trim();
@@ -93,7 +98,8 @@ export function parseSlintApi(source, load) {
     }
   }
   if (load) {
-    const apiOf = (from) => parseSlintApi(load(from), load);
+    // The imported file's own imports are relative to it, not to this file.
+    const apiOf = (from) => parseSlintApi(load(from), (spec) => load(from.replace(/[^/]*$/, "") + spec));
     // Types re-exported under another name read with that name everywhere.
     const alias = Object.fromEntries(reexports.filter((r) => r.alias !== r.name).map((r) => [r.name, r.alias]));
     const re = new RegExp(`\\b(${Object.keys(alias).join("|")})\\b`, "g");
@@ -109,7 +115,11 @@ export function parseSlintApi(source, load) {
       const base = parent && apiOf(parent.from).components.find((x) => x.name === parent.name);
       if (!base) continue;
       const inherited = renamed(base);
-      c.inherits = parent.name;
+      // `import { Toaster as SonnerToaster }`: the page names the original, and its file when it shares the name.
+      c.inherits = parent.name === c.name ? `${parent.name} (${parent.from})` : parent.name;
+      // What the subclass sets is the inherited property's default here.
+      const set = bindings.get(c);
+      inherited.properties = inherited.properties.map((x) => (x.name in set ? { ...x, default: set[x.name] } : x));
       for (const key of ["properties", "callbacks", "functions"]) {
         const own = new Set(c[key].map((x) => x.name));
         c[key].push(...inherited[key].filter((x) => !own.has(x.name)));

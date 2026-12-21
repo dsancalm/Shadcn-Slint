@@ -7,7 +7,8 @@ import { Toaster as SonnerToaster } from "sonner.slint";
 export { SonnerToast as ToastData, SonnerType as ToastType, SonnerPosition as ToasterPosition } from "sonner.slint";
 
 export component Toaster inherits SonnerToaster {
-    /// El usuario pulsó el botón de acción del aviso `index` (igual que `action-clicked`).
+    /// El usuario pulsó el botón de acción del aviso `index`. Usa este o `action-clicked`,
+    /// no los dos: enlazar `action-clicked` sustituye al que dispara `action`.
     callback action(index: int);
 
     expand: true;

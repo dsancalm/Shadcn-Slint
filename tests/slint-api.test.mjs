@@ -45,3 +45,11 @@ test("un componente que hereda de otro del registro documenta también la API he
   for (const name of ["text", "placeholder", "invalid"]) assert.ok(input.properties.some((p) => p.name === name), name);
   assert.ok(input.callbacks.some((c) => c.name === "edited"));
 });
+
+test("en la API heredada, el valor por defecto es el que fija la subclase", () => {
+  // AttachmentAction es un Button ghost de solo icono: la tabla no puede decir «default».
+  const action = component("attachment", "AttachmentAction");
+  assert.equal(action.properties.find((p) => p.name === "variant").default, "ButtonVariant.ghost");
+  // Toast despliega la lista por defecto, a diferencia de Sonner.
+  assert.equal(component("toast", "Toaster").properties.find((p) => p.name === "expand").default, "true");
+});
