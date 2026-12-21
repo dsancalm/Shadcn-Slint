@@ -320,7 +320,7 @@ a.pill::after {
 .step { position: relative; counter-increment: step; padding-bottom: 8px; }
 /* the track: each step draws its stretch of line, from its number down to the next one */
 .step:not(:last-child)::after {
-  content: ""; position: absolute; left: -29px; top: 0; bottom: 0; width: 1px;
+  content: ""; position: absolute; left: -25px; top: 0; bottom: 0; width: 1px;
   background: linear-gradient(var(--foreground) var(--fill), var(--border) 0);
 }
 .step::before {
@@ -743,5 +743,5 @@ dialog.search .empty { padding: 24px; text-align: center; color: var(--muted-for
   .stage-cmd { font-size: 12px !important; }
 }
 @media (hover: none) {
-  .search-trigger kbd { display: none; }
+  .search-trigger kbd, .search-foot { display: none; }
 }

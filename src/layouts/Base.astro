@@ -166,7 +166,7 @@ const jsonLd = {
         vt.ready.then(() => root.animate(
           { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
           { duration: 500, easing: "cubic-bezier(0.65, 0, 0.35, 1)", pseudoElement: "::view-transition-new(root)" },
-        ));
+        )).catch(() => {}); // a second click skips this transition: the theme is applied all the same
         vt.finished.finally(() => root.classList.remove("theme-vt"));
       });
 
@@ -318,6 +318,7 @@ const jsonLd = {
         );
         mark();
         empty.hidden = hits.length > 0;
+        input.setAttribute("aria-expanded", String(hits.length > 0));
       };
       const open = () => {
         if (dialog.open) return input.select();
@@ -381,6 +382,8 @@ const jsonLd = {
       };
       const share = (thumb: HTMLElement | null, done: Promise<unknown>) => {
         if (!thumb) return;
+        const r = thumb.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return; // off screen it would fly in from nowhere
         thumb.style.viewTransitionName = "preview";
         done.finally(() => (thumb.style.viewTransitionName = ""));
       };

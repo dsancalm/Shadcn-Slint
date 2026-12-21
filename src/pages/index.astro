@@ -192,9 +192,16 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
   const row = chips[0].parentElement!;
   const more = () => row.toggleAttribute("data-more", row.scrollLeft + row.clientWidth < row.scrollWidth - 1);
   row.addEventListener("scroll", more, { passive: true });
-  addEventListener("resize", () => { more(); show(current); });
-  document.fonts.ready.then(() => { more(); show(current); });
+  addEventListener("resize", () => { more(); pill(); });
+  document.fonts.ready.then(() => { more(); pill(); });
   more();
+  // the selected chip's pill slides like the tabs; widths change with the font and the window
+  const pill = () => {
+    const on = chips[current];
+    row.style.setProperty("--tab-x", `${on.offsetLeft}px`);
+    row.style.setProperty("--tab-w", `${on.offsetWidth}px`);
+    row.classList.add("has-indicator");
+  };
   const DWELL = 3200;
   stage.style.setProperty("--dwell", `${DWELL}ms`);
 
@@ -207,9 +214,7 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
     current = i;
     const { name, path } = chips[i].dataset;
     chips.forEach((c, j) => c.setAttribute("aria-pressed", String(j === i)));
-    row.style.setProperty("--tab-x", `${chips[i].offsetLeft}px`);
-    row.style.setProperty("--tab-w", `${chips[i].offsetWidth}px`);
-    row.classList.add("has-indicator");
+    pill();
     const box = chips[i].parentElement!; // keep the current chip in view on narrow screens
     box.scrollTo({ left: chips[i].offsetLeft - (box.clientWidth - chips[i].offsetWidth) / 2, behavior: calm ? "auto" : "smooth" });
     shots.forEach((s, j) => s.classList.toggle("active", j === i));
@@ -241,7 +246,10 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
     btn.addEventListener("click", () => {
       paused = !paused;
       document.documentElement.toggleAttribute("data-paused", paused);
-      motion.forEach((b) => b.setAttribute("aria-pressed", String(paused)));
+      motion.forEach((b) => {
+        b.setAttribute("aria-pressed", String(paused));
+        if (b.title) b.title = paused ? "Reanudar animación" : "Pausar animación";
+      });
       update();
     });
   });
