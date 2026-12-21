@@ -6,12 +6,13 @@ import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { chromium } from "playwright";
+import config from "../astro.config.mjs";
 
 const require = createRequire(import.meta.url);
 const axeSource = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 
 const DIST = path.join(process.cwd(), "dist");
-const BASE = "/Shadcn-Slint/";
+const BASE = `${config.base.replace(/\/$/, "")}/`;
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const THEMES = ["dark", "light"];
 const TYPES = {
@@ -25,7 +26,8 @@ const walk = (dir) => {
   for (const f of readdirSync(dir)) {
     const p = path.join(dir, f);
     if (statSync(p).isDirectory()) walk(p);
-    else if (f.endsWith(".html")) pages.push(path.relative(DIST, p).split(path.sep).join("/"));
+    // Redirect stubs (astro.config redirects) only navigate away.
+    else if (f.endsWith(".html") && !/<meta http-equiv="refresh"/i.test(readFileSync(p, "utf8"))) pages.push(path.relative(DIST, p).split(path.sep).join("/"));
   }
 };
 walk(DIST);

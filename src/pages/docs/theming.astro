@@ -3,7 +3,7 @@ import Docs from "../../layouts/Docs.astro";
 import CodeBlock from "../../components/CodeBlock.astro";
 import { theme, installedPath } from "../../lib/registry.mjs";
 ---
-<Docs title="Tema y colores" path="docs/theming/" section="theming" toc={[{ id: "modo", label: "Claro / oscuro" }, { id: "tokens", label: "Tokens" }, { id: "colores-base", label: "Colores base" }, { id: "codigo", label: "Código del tema" }]}>
+<Docs title="Tema y colores" description="Modo claro y oscuro, tokens semánticos y colores base (neutral, zinc, slate y stone) del global Theme." path="docs/theming/" section="theming" toc={[{ id: "modo", label: "Claro / oscuro" }, { id: "tokens", label: "Tokens" }, { id: "colores-base", label: "Colores base" }, { id: "codigo", label: "Código del tema" }]}>
   <h1>Tema y colores</h1>
   <p class="lead">Dos ficheros: <code>palette.slint</code> (escalas de color) y <code>tokens.slint</code> (el global <code>Theme</code> con los roles semánticos). Los componentes solo leen <code>Theme</code>.</p>
 

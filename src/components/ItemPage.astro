@@ -5,7 +5,7 @@ import InstallTabs from "./InstallTabs.astro";
 import CodeBlock from "./CodeBlock.astro";
 import ApiTables from "./ApiTables.astro";
 import { url } from "../lib/url.mjs";
-import { byName, isBlock as isBlockItem, itemPath } from "../lib/registry.mjs";
+import { byName, isBlock as isBlockItem, itemPath, license } from "../lib/registry.mjs";
 import { keys } from "../data/es.mjs";
 
 interface Props { name: string; prev?: any; next?: any }
@@ -28,6 +28,7 @@ const schema = {
   description: item.description,
   programmingLanguage: "Slint",
   codeRepository: "https://github.com/dsancalm/Shadcn-Slint",
+  license: `https://spdx.org/licenses/${license}.html`,
   inLanguage: "es",
 };
 ---

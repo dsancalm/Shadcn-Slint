@@ -134,7 +134,7 @@ const llms = [
   "",
   `> ${home.description}`,
   "",
-  `Cada página de ${abs()} tiene una versión en Markdown en la misma URL terminada en \`index.md\` (los enlaces de abajo ya apuntan a ella). La página de cada componente o bloque incluye su código fuente completo, sus dependencias y su API. El item de registro de cada uno (formato de item de registro de shadcn) está en \`${abs("r/<nombre>.json")}\`.`,
+  `Cada página de ${abs()} tiene una versión en Markdown en la misma URL terminada en \`index.md\` (los enlaces de abajo ya apuntan a ella). La página de cada componente o bloque incluye su código fuente completo, sus dependencias y su API. Para instalar sin herramientas, cada fichero \`.slint\` se descarga tal cual de \`${abs("r/files/<ruta>")}\` y se copia en \`ui/<ruta>\` del proyecto; el item de cada componente, con sus dependencias y su código (formato de item de registro de shadcn), está en \`${abs("r/<nombre>.json")}\`.`,
   "",
   ...section("Docs", docsPages.map((p) => entry(p.path, p.label))),
   ...componentGroups.flatMap((g) => section(`Componentes: ${g.label}`, g.items.map((i) => entry(itemPath(i), i.title)))),
