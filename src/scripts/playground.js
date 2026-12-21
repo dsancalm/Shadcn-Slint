@@ -10,6 +10,7 @@ export async function createPlayground(root) {
   const lines = $("pg-lines");
   const select = $("pg-example");
   const baseColor = $("pg-base");
+  const themeColor = $("pg-theme-color");
   const stage = $("pg-stage");
   const placeholder = $("pg-placeholder");
   const status = $("pg-status");
@@ -66,8 +67,9 @@ export async function createPlayground(root) {
     return cache.get(href);
   };
 
-  const chosenBase = () => baseColor.querySelector("input:checked");
-  const theme = () => engine.set_theme(document.documentElement.classList.contains("dark") ? "dark" : "light", chosenBase().value);
+  const chosen = (group) => group.querySelector("input:checked");
+  const theme = () =>
+    engine.set_theme(document.documentElement.classList.contains("dark") ? "dark" : "light", chosen(baseColor).value, chosen(themeColor).value);
   const fit = () => engine.resize(stage.clientWidth, stage.clientHeight);
   // Quitar un canvas no libera su contexto WebGL hasta que lo recoge el GC, y el navegador
   // solo admite unos pocos a la vez.
@@ -246,18 +248,20 @@ export async function createPlayground(root) {
     }
     setTimeout(() => (e.target.textContent = "Copiar enlace"), 2000);
   });
-  // El color base solo cambia los grises del tema, así que se dice qué ha cambiado
-  // (sin tapar los errores del código si los hay).
-  baseColor.addEventListener("change", () => {
-    const applied = theme();
-    if (status.dataset.state === "error") return;
-    const name = chosenBase().parentElement.textContent.trim();
-    setStatus(
-      applied
-        ? `Color base: ${name}. Cambia los grises del tema (texto, botones y superficies); en modo claro el fondo sigue blanco, así que se nota menos.`
-        : "Para cambiar el color base, añade export { Theme } a tu ventana.",
-    );
-  });
+  // Al elegir color se nombra la opción y se dice qué cambia (sin tapar los errores del código).
+  const describe = {
+    "pg-base": (name) => `Color base: ${name}. Cambia los grises del tema: texto y superficies, y en modo claro los bordes (el fondo sigue blanco).`,
+    "pg-theme-color": (name) => `Color de tema: ${name}. Cambia el color principal (botones, interruptores, elementos destacados), los gráficos y la barra lateral.`,
+  };
+  for (const group of [baseColor, themeColor]) {
+    group.addEventListener("change", () => {
+      const name = chosen(group).getAttribute("aria-label");
+      group.querySelector(".pg-chosen").textContent = name;
+      const applied = theme();
+      if (status.dataset.state === "error") return;
+      setStatus(applied ? describe[group.id](name) : "Para cambiar el tema, añade export { Theme } a tu ventana.");
+    });
+  }
   new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   new ResizeObserver(fit).observe(stage);
 

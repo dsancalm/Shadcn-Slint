@@ -54,9 +54,10 @@ try {
   await page.selectOption("#pg-example", names[0]);
   await settled();
   await page.evaluate(() => document.documentElement.classList.add("dark"));
-  const background = async () => {
+  // Color (hex sin #) del píxel de la vista en (x, y) desde su esquina; por defecto, el fondo.
+  const background = async (x = 2, y = 2) => {
     const box = await page.locator("#pg-stage canvas").boundingBox();
-    const png = await page.screenshot({ clip: { x: box.x + 2, y: box.y + 2, width: 1, height: 1 } });
+    const png = await page.screenshot({ clip: { x: box.x + x, y: box.y + y, width: 1, height: 1 } });
     return page.evaluate(async (src) => {
       const img = new Image();
       img.src = src;
@@ -74,6 +75,17 @@ try {
   // #020617 es el tono 950 de slate en registry/theme/palette.slint.
   if (after !== "020617") failures.push(`color base: con Slate el fondo es #${after} (antes #${before}), no #020617`);
   else console.log(`Playground: el color base cambia el fondo de #${before} a #${after}.`);
+
+  // Elegir un color de tema tiene que teñir Theme.primary: un rectángulo de ese color pasa a
+  // #193cb8, el tono 800 de blue en palette.slint (el que toca en modo oscuro).
+  await page.fill("#pg-source", 'import { Theme } from "theme/tokens.slint";\nexport component Demo inherits Rectangle { background: Theme.primary; }\n//! fill\n');
+  await page.press("#pg-source", "Control+Enter");
+  await settled();
+  await page.check('#pg-theme-color input[value="blue"]');
+  await page.waitForTimeout(300);
+  const primary = await background(20, 20);
+  if (primary !== "193cb8") failures.push(`color de tema: con Blue, Theme.primary es #${primary}, no #193cb8`);
+  else console.log("Playground: el color de tema tiñe el color principal.");
 } finally {
   await browser.close();
   server.close();

@@ -18,7 +18,7 @@ import { slintVersion, theme, installPaths } from "../../lib/registry.mjs";
   <h2 id="tema">Copiar el tema</h2>
   <p>Todos los componentes importan <code>theme/tokens.slint</code>. Desde la raíz de tu proyecto:</p>
   <CodeBlock lang="bash" code={curlInstall(theme.files.map((f) => f.path))} />
-  <p>O cópialos a mano desde <a href={url("docs/theming/")}>Tema y colores</a>. El color base se elige con <code>Theme.base-color</code> (<code>neutral</code>, <code>zinc</code>, <code>slate</code> o <code>stone</code>).</p>
+  <p>O cópialos a mano desde <a href={url("docs/theming/")}>Tema y colores</a>. El color base se elige con <code>Theme.base-color</code> (<code>neutral</code>, <code>zinc</code>, <code>slate</code>, <code>stone</code>, <code>mauve</code>, <code>olive</code>, <code>mist</code> o <code>taupe</code>) y el color de tema con <code>Theme.theme-color</code>.</p>
 
   <h2 id="anadir">Añadir componentes</h2>
   <p>Cada página de componente trae su comando, que descarga también sus dependencias. Por ejemplo, Button:</p>

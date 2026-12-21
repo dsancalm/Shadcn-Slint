@@ -1,5 +1,6 @@
 // Tokens semánticos del tema, con los mismos nombres que las variables CSS de shadcn/ui.
-// Cambia `Theme.mode` y `Theme.base-color` (desde Slint o desde tu código) y toda la UI se adapta.
+// Cambia `Theme.mode`, `Theme.base-color` y `Theme.theme-color` (desde Slint o desde tu código)
+// y toda la UI se adapta.
 
 import { Palette, ColorScale } from "palette.slint";
 
@@ -7,17 +8,51 @@ export { ColorScale }
 
 export enum ThemeMode { light, dark }
 
-export enum BaseColor { neutral, zinc, slate, stone }
+export enum BaseColor { neutral, zinc, slate, stone, mauve, olive, mist, taupe }
+
+// Color de tema (la opción «theme» de shadcn/ui): tiñe primary, los gráficos y sidebar-primary.
+// Con `default` todo sale de la escala de grises.
+export enum ThemeColor {
+    default, amber, blue, cyan, emerald, fuchsia, green, indigo, lime,
+    orange, pink, purple, red, rose, sky, teal, violet, yellow,
+}
 
 export global Theme {
     in-out property <ThemeMode> mode: ThemeMode.dark;
     in-out property <BaseColor> base-color: BaseColor.neutral;
+    in-out property <ThemeColor> theme-color: ThemeColor.default;
 
     out property <bool> is-dark: mode == ThemeMode.dark;
     out property <ColorScale> scale: base-color == BaseColor.zinc ? Palette.zinc
         : base-color == BaseColor.slate ? Palette.slate
         : base-color == BaseColor.stone ? Palette.stone
+        : base-color == BaseColor.mauve ? Palette.mauve
+        : base-color == BaseColor.olive ? Palette.olive
+        : base-color == BaseColor.mist ? Palette.mist
+        : base-color == BaseColor.taupe ? Palette.taupe
         : Palette.neutral;
+
+    out property <bool> has-theme-color: theme-color != ThemeColor.default;
+    out property <ColorScale> theme-scale: theme-color == ThemeColor.amber ? Palette.amber
+        : theme-color == ThemeColor.blue ? Palette.blue
+        : theme-color == ThemeColor.cyan ? Palette.cyan
+        : theme-color == ThemeColor.emerald ? Palette.emerald
+        : theme-color == ThemeColor.fuchsia ? Palette.fuchsia
+        : theme-color == ThemeColor.green ? Palette.green
+        : theme-color == ThemeColor.indigo ? Palette.indigo
+        : theme-color == ThemeColor.lime ? Palette.lime
+        : theme-color == ThemeColor.orange ? Palette.orange
+        : theme-color == ThemeColor.pink ? Palette.pink
+        : theme-color == ThemeColor.purple ? Palette.purple
+        : theme-color == ThemeColor.red ? Palette.red
+        : theme-color == ThemeColor.rose ? Palette.rose
+        : theme-color == ThemeColor.sky ? Palette.sky
+        : theme-color == ThemeColor.teal ? Palette.teal
+        : theme-color == ThemeColor.violet ? Palette.violet
+        : theme-color == ThemeColor.yellow ? Palette.yellow
+        : scale;
+    // Lima y amarillo son claros: llevan tonos más claros y texto oscuro (como en shadcn/ui).
+    out property <bool> light-theme-color: theme-color == ThemeColor.lime || theme-color == ThemeColor.yellow;
 
     // Superficies y texto
     out property <color> background: is-dark ? scale.c950 : #ffffff;
@@ -28,8 +63,11 @@ export global Theme {
     out property <color> popover-foreground: foreground;
 
     // Roles
-    out property <color> primary: is-dark ? scale.c200 : scale.c900;
-    out property <color> primary-foreground: is-dark ? scale.c900 : scale.c50;
+    out property <color> primary: !has-theme-color ? (is-dark ? scale.c200 : scale.c900)
+        : light-theme-color ? (is-dark ? theme-scale.c500 : theme-scale.c400)
+        : (is-dark ? theme-scale.c800 : theme-scale.c700);
+    out property <color> primary-foreground: !has-theme-color ? (is-dark ? scale.c900 : scale.c50)
+        : light-theme-color ? theme-scale.c900 : theme-scale.c50;
     out property <color> secondary: is-dark ? scale.c800 : scale.c100;
     out property <color> secondary-foreground: is-dark ? scale.c50 : scale.c900;
     out property <color> muted: is-dark ? scale.c800 : scale.c100;
@@ -50,17 +88,23 @@ export global Theme {
     out property <color> overlay: #00000080;
 
     // Gráficos
-    out property <color> chart-1: is-dark ? #1447e6 : #f54a00;
-    out property <color> chart-2: is-dark ? #00bc7d : #009689;
-    out property <color> chart-3: is-dark ? #fe9a00 : #104e64;
-    out property <color> chart-4: is-dark ? #ad46ff : #ffb900;
-    out property <color> chart-5: is-dark ? #ff2056 : #fe9a00;
+    // Con color de tema, los cinco gráficos son tonos de su escala.
+    out property <color> chart-1: has-theme-color ? theme-scale.c300 : is-dark ? #1447e6 : #f54a00;
+    out property <color> chart-2: has-theme-color ? theme-scale.c500 : is-dark ? #00bc7d : #009689;
+    out property <color> chart-3: has-theme-color ? theme-scale.c600 : is-dark ? #fe9a00 : #104e64;
+    out property <color> chart-4: has-theme-color ? theme-scale.c700 : is-dark ? #ad46ff : #ffb900;
+    out property <color> chart-5: has-theme-color ? theme-scale.c800 : is-dark ? #ff2056 : #fe9a00;
 
     // Barra lateral
     out property <color> sidebar: is-dark ? scale.c900 : scale.c50;
     out property <color> sidebar-foreground: foreground;
-    out property <color> sidebar-primary: is-dark ? #1447e6 : scale.c900;
-    out property <color> sidebar-primary-foreground: scale.c50;
+    out property <color> sidebar-primary: !has-theme-color ? (is-dark ? #1447e6 : scale.c900)
+        : is-dark ? theme-scale.c500 : theme-scale.c600;
+    // En oscuro, los colores de tema más claros llevan texto oscuro.
+    out property <color> sidebar-primary-foreground: !has-theme-color ? scale.c50
+        : is-dark && (theme-color == ThemeColor.amber || theme-color == ThemeColor.cyan || theme-color == ThemeColor.emerald
+            || theme-color == ThemeColor.lime || theme-color == ThemeColor.sky || theme-color == ThemeColor.teal)
+        ? theme-scale.c950 : theme-scale.c50;
     out property <color> sidebar-accent: is-dark ? scale.c800 : scale.c100;
     out property <color> sidebar-accent-foreground: is-dark ? scale.c50 : scale.c900;
     out property <color> sidebar-border: border;

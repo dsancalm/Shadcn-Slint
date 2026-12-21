@@ -78,11 +78,22 @@ export const theme = {
   description: registry.theme.description,
   files: themeFiles,
   // Each base colour is a ColorScale literal in palette.slint: `<name>: { c50: #…, … }`.
-  palettes: ["neutral", "zinc", "slate", "stone"].map((name) => {
+  palettes: ["neutral", "zinc", "slate", "stone", "mauve", "olive", "mist", "taupe"].map((name) => {
     const body = paletteSource.match(new RegExp(`<ColorScale>\\s*${name}:\\s*\\{([^}]*)\\}`))[1];
     const colors = [...body.matchAll(/c(\d+):\s*(#[0-9a-fA-F]{6})/g)].map((m) => ({ name: m[1], value: m[2] }));
     return { name, colors };
   }),
+  // Colores de tema: los valores de ThemeColor en tokens.slint salvo `default`, cada uno con su escala.
+  themeColors: themeFiles
+    .find((f) => f.path === "theme/tokens.slint")
+    .content.match(/enum ThemeColor \{([^}]*)\}/)[1]
+    .split(",")
+    .map((v) => v.trim())
+    .filter((v) => v && v !== "default")
+    .map((name) => {
+      const body = paletteSource.match(new RegExp(`<ColorScale>\\s*${name}:\\s*\\{([^}]*)\\}`))[1];
+      return { name, colors: [...body.matchAll(/c(\d+):\s*(#[0-9a-fA-F]{6})/g)].map((m) => ({ name: m[1], value: m[2] })) };
+    }),
 };
 
 /** Components grouped for the sidebar, in a stable category order. */
