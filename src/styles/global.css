@@ -79,6 +79,7 @@ p, li { text-wrap: pretty; }
 
 /* show the image that matches the site theme */
 :root.dark .only-light, :root:not(.dark) .only-dark { display: none !important; }
+:root.mac .only-pc, :root:not(.mac) .only-mac { display: none !important; } /* shortcut labels, set in Base.astro */
 
 /* ---------- header ---------- */
 .site-header {

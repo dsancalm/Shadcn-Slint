@@ -47,7 +47,7 @@ function simplify(node) {
     const p = child.properties;
     // What assistive tech skips (decorative copies, icons) or only works with JS.
     if (p.ariaHidden === "true" || ["button", "script", "style", "svg", "dialog", "nav"].includes(child.tagName)) return [];
-    if (cls(child).includes("crumbs") || cls(child).includes("only-light")) return [];
+    if (["crumbs", "only-light", "only-mac"].some((c) => cls(child).includes(c))) return [];
     // Controles que solo funcionan en el navegador (p. ej. el editor del playground).
     if (p.dataLlmsSkip !== undefined) return [];
     if (child.tagName === "img" && !p.alt) return []; // decorative
