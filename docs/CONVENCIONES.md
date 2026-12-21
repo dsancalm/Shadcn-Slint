@@ -90,7 +90,7 @@ FocusRing { active: focus.has-focus && root.keyboard-focus; radius: root.border-
 
 ## Textos
 
-Vale para la web, las descripciones de `registry.json`, los comentarios `///` y la documentación. Antes de dar por bueno un texto, pásale la skill `humanizer`. No está en el repo porque tiene otra licencia (MIT); `skills-lock.json` fija la versión y se instala con `npx skills add https://github.com/blader/humanizer --skill humanizer`. Está escrita para inglés; en castellano busca lo mismo.
+Vale para la web, las descripciones de `registry.json`, los comentarios `///` y la documentación.
 
 - Ve directo a lo que hace o a lo que tiene que hacer quien lee. Tutea y usa frases cortas con verbos normales: copia, pega, cambia, pulsa.
 - Di qué es y qué hace. Nada de «bonito», «potente», «listo para», «sin esfuerzo» ni frases de anuncio.
