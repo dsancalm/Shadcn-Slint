@@ -8,17 +8,18 @@ test("una demo se envuelve en una ventana con el tema, para poder cambiar claro/
   assert.equal(entry.path, WRAPPER);
   // El global tiene que estar exportado en el fichero principal para que set_theme lo encuentre.
   assert.match(entry.source, /export \{ Theme \}/);
-  assert.match(entry.source, /import \{ ButtonDemo \} from "app\.slint"/);
+  // Con alias: el nombre del usuario no choca con los del envoltorio.
+  assert.match(entry.source, /import \{ ButtonDemo as Demo \} from "app\.slint"/);
   assert.match(entry.source, /alignment: center/);
 });
 
-test("se muestra el último componente exportado, como en las previews", () => {
-  const entry = entryFor(`export component Helper { }\nexport component Main { }\n`);
-  assert.match(entry.source, /import \{ Main \}/);
+test("se muestra el primer componente exportado, como en el renderizador de previews (previews/src/main.rs)", () => {
+  const entry = entryFor(`export component Main { }\nexport component Helper { }\n`);
+  assert.match(entry.source, /import \{ Main as Demo \}/);
 });
 
 test("las directivas fill y top cambian la colocación porque las demos de superposiciones necesitan toda la ventana", () => {
-  assert.match(entryFor(`//! fill\nexport component D { }`).source, /D \{ width: parent\.width; height: parent\.height; \}/);
+  assert.match(entryFor(`//! fill\nexport component D { }`).source, /Demo \{ width: parent\.width; height: parent\.height; \}/);
   assert.match(entryFor(`//! top\nexport component D { }`).source, /alignment: start/);
 });
 
@@ -48,6 +49,8 @@ test("solo se enseñan los errores y los avisos del código del usuario, que es 
     { level: "error", message: "Unknown property", file: "/ui/components/button.slint", line: 4, column: 1 },
   ]);
   assert.deepEqual(shown.map((d) => `${d.level} ${d.file}`), ["warning app.slint", "error components/button.slint"]);
+  // Un error sin fichero no se atribuye al código del usuario.
+  assert.equal(visibleDiagnostics([{ level: "error", message: "x", file: "", line: 0, column: 0 }])[0].file, "");
 });
 
 test("un enlace compartido devuelve exactamente el mismo código, acentos incluidos", async () => {

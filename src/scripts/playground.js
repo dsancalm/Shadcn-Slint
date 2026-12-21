@@ -28,9 +28,9 @@ export async function createPlayground(root) {
   // Código inicial: enlace compartido, ?demo=<nombre> o el primer ejemplo.
   const byName = Object.fromEntries(examples.map((e) => [e.name, e]));
   const params = new URLSearchParams(location.search);
-  let current = byName[params.get("demo")] ?? byName.button ?? examples[0];
-  select.value = current.name;
-  source.value = current.code;
+  let selected = byName[params.get("demo")] ?? byName.button ?? examples[0];
+  select.value = selected.name;
+  source.value = selected.code;
   const shared = new URLSearchParams(location.hash.slice(1)).get("code");
   if (shared) {
     try {
@@ -67,12 +67,12 @@ export async function createPlayground(root) {
 
   let canvasId = 0;
   let running = false;
-  let again = false;
+  let rerunPending = false;
   let broken = false;
 
   async function run() {
     if (broken) return;
-    if (running) return void (again = true);
+    if (running) return void (rerunPending = true);
     running = true;
     const started = performance.now();
     setStatus("Compilando…");
@@ -103,8 +103,8 @@ export async function createPlayground(root) {
       } else {
         old?.remove();
         placeholder.hidden = true;
-        theme();
         fit();
+        if (!theme()) setStatus(`${status.textContent} · Para que siga el tema de la web, añade export { Theme } a tu ventana.`);
       }
     } catch (e) {
       console.error(e);
@@ -113,8 +113,8 @@ export async function createPlayground(root) {
       setStatus(broken ? "El motor de Slint se ha detenido. Recarga la página." : String(e), "error");
     } finally {
       running = false;
-      if (again) {
-        again = false;
+      if (rerunPending) {
+        rerunPending = false;
         run();
       }
     }
@@ -130,9 +130,11 @@ export async function createPlayground(root) {
         button.type = "button";
         button.className = d.level;
         button.append(`${d.message} `);
-        const where = document.createElement("code");
-        where.textContent = `${d.file}:${d.line}:${d.column}`;
-        button.append(where);
+        if (d.file) {
+          const where = document.createElement("code");
+          where.textContent = `${d.file}:${d.line}:${d.column}`;
+          button.append(where);
+        }
         if (d.file === "app.slint") button.addEventListener("click", () => goTo(d.line, d.column));
         li.append(button);
         return li;
@@ -170,25 +172,25 @@ export async function createPlayground(root) {
     escaped = false;
   });
 
-  select.addEventListener("change", () => {
-    current = byName[select.value];
-    source.value = current.code;
-    history.replaceState(null, "", `?demo=${current.name}`);
+  function load(example) {
+    selected = example;
+    source.value = example.code;
+    history.replaceState(null, "", `?demo=${example.name}`);
     updateLines();
     run();
-  });
-  $("pg-reset").addEventListener("click", () => {
-    source.value = current.code;
-    history.replaceState(null, "", `?demo=${current.name}`);
-    updateLines();
-    run();
-  });
+  }
+  select.addEventListener("change", () => load(byName[select.value]));
+  $("pg-reset").addEventListener("click", () => load(selected));
   $("pg-share").addEventListener("click", async (e) => {
-    const link = `${location.origin}${location.pathname}?demo=${current.name}#code=${await encodeShare(source.value)}`;
+    const link = `${location.origin}${location.pathname}?demo=${selected.name}#code=${await encodeShare(source.value)}`;
     history.replaceState(null, "", link);
-    await navigator.clipboard?.writeText(link).catch(() => {});
-    e.target.textContent = "Enlace copiado";
-    setTimeout(() => (e.target.textContent = "Copiar enlace"), 1500);
+    try {
+      await navigator.clipboard.writeText(link);
+      e.target.textContent = "Enlace copiado";
+    } catch {
+      e.target.textContent = "Cópialo de la barra de direcciones";
+    }
+    setTimeout(() => (e.target.textContent = "Copiar enlace"), 2000);
   });
   baseColor.addEventListener("change", theme);
   new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });

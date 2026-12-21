@@ -8,27 +8,27 @@ export const WRAPPER = "/ui/__playground.slint";
 /**
  * Qué compilar para `source`: el envoltorio con el tema, o el propio código si ya es una
  * ventana (`inherits Window`). `null` si no exporta ningún componente.
- * Como en las previews, se muestra el último `export component` del fichero.
+ * Como en las previews, se muestra el primer `export component` del fichero.
  */
 export function entryFor(source) {
-  const exported = [...source.matchAll(/^\s*export\s+component\s+([A-Za-z_][\w-]*)(?:\s+inherits\s+([A-Za-z_][\w-]*))?/gm)].pop();
+  const exported = /^\s*export\s+component\s+([A-Za-z_][\w-]*)(?:\s+inherits\s+([A-Za-z_][\w-]*))?/m.exec(source);
   if (!exported) return null;
   const [, name, base] = exported;
   if (base === "Window") return { path: APP, source };
   const directive = (d) => new RegExp(`^//! *${d} *$`, "m").test(source);
   const body = directive("fill")
-    ? `${name} { width: parent.width; height: parent.height; }`
+    ? `Demo { width: parent.width; height: parent.height; }`
     : `VerticalLayout {
         alignment: ${directive("top") ? "start" : "center"};
         padding: 24px;
-        HorizontalLayout { alignment: center; ${name} { } }
+        HorizontalLayout { alignment: center; Demo { } }
     }`;
   return {
     path: WRAPPER,
     source: `import { Theme } from "theme/tokens.slint";
-import { ${name} } from "app.slint";
+import { ${name} as Demo } from "app.slint";
 export { Theme }
-export component Playground inherits Window {
+export component PlaygroundWindow inherits Window {
     background: Theme.background;
     default-font-family: Theme.font-sans;
     ${body}
@@ -55,7 +55,7 @@ export function registryUrl(file, base) {
 export function visibleDiagnostics(list) {
   return list
     .filter((d) => d.level === "error" || d.file === APP)
-    .map((d) => ({ ...d, file: d.file.replace(/^\/ui\//, "") || "app.slint" }));
+    .map((d) => ({ ...d, file: d.file.replace(/^\/ui\//, "") }));
 }
 
 const toBase64Url = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");

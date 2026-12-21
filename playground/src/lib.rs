@@ -16,8 +16,10 @@ use wasm_bindgen::prelude::*;
 thread_local! {
     /// Canvas que usará la próxima ventana que cree el backend.
     static NEXT_CANVAS: RefCell<Option<String>> = const { RefCell::new(None) };
-    /// Componente que se está mostrando. Los siguientes reutilizan su ventana.
+    /// Componente que se está mostrando.
     static CURRENT: RefCell<Option<ComponentInstance>> = const { RefCell::new(None) };
+    /// El bucle de eventos se arranca una sola vez, con el primer componente que se muestra.
+    static EVENT_LOOP_STARTED: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
 
 #[wasm_bindgen(start)]
@@ -113,16 +115,14 @@ fn diagnostic(d: &slint_interpreter::Diagnostic) -> Result<JsValue, JsValue> {
 /// Cada ventana del backend necesita su propio canvas, así que la página crea uno nuevo
 /// en cada render y quita el viejo.
 fn show(definition: ComponentDefinition, canvas_id: String) -> Result<(), JsValue> {
-    let old = CURRENT.with(|c| c.borrow_mut().take());
-    let first = old.is_none();
-    if let Some(old) = old {
+    if let Some(old) = CURRENT.with(|c| c.borrow_mut().take()) {
         old.hide().map_err(to_js)?;
     }
     NEXT_CANVAS.with(|c| *c.borrow_mut() = Some(canvas_id));
     let instance = definition.create().map_err(to_js)?;
     instance.show().map_err(to_js)?;
     CURRENT.with(|c| *c.borrow_mut() = Some(instance));
-    if first {
+    if !EVENT_LOOP_STARTED.replace(true) {
         // Con `with_spawn_event_loop` solo arranca el bucle: no bloquea.
         slint_interpreter::run_event_loop().map_err(to_js)?;
     }
