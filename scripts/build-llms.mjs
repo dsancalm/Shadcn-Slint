@@ -34,6 +34,7 @@ walk(DIST);
 pages.sort();
 // Site path of a page: "" for the home page, "docs/theming/" otherwise.
 const sitePath = (rel) => (rel ? `${rel}/` : "");
+const pageSet = new Set(pages.map(sitePath));
 
 const text = (node) => (node.type === "text" ? node.value : (node.children ?? []).map(text).join(""));
 const cls = (node) => node.properties?.className ?? [];
@@ -77,6 +78,12 @@ function simplify(node) {
     }
     for (const attr of ["href", "src"]) {
       if (typeof p[attr] === "string" && p[attr].startsWith("/")) p[attr] = `${site}${p[attr]}`;
+    }
+    // Links between pages lead to the other page's Markdown, so an agent stays in Markdown.
+    if (child.tagName === "a" && typeof p.href === "string") {
+      const link = new URL(p.href, site);
+      const target = link.origin === site && link.pathname.startsWith(`${base}/`) && link.pathname.endsWith("/") ? link.pathname.slice(base.length + 1) : null;
+      if (target !== null && pageSet.has(target)) p.href = `${site}${base}/${target}index.md${link.hash}`;
     }
     simplify(child);
     return [child];
@@ -124,8 +131,9 @@ const section = (heading, entries) => {
 const machineFiles = [
   ["llms-full.txt", "Toda la documentación en un único fichero Markdown"],
   ["sitemap.xml", "Mapa del sitio"],
-  ...(existsSync(path.join(DIST, "r/registry.json")) ? [["r/registry.json", "Índice del registro (JSON)"]] : []),
+  ["r/registry.json", "Índice del registro (JSON)"],
 ];
+if (!existsSync(path.join(DIST, "r/registry.json"))) problems.push("llms.txt enlaza a r/registry.json, que no está en dist/");
 // Pages without their own description repeat the site's: no note then.
 const entry = (p, label) => ({ path: p, label, note: docByPath[p]?.description === home.description ? "" : docByPath[p]?.description });
 

@@ -48,10 +48,8 @@ const server = createServer((req, res) => {
 await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
 const origin = `http://127.0.0.1:${server.address().port}`;
 
-// CI uses Playwright's own Chromium; sandboxes may only have a preinstalled one.
-const PREINSTALLED = "/opt/pw-browsers/chromium";
-const executablePath = !existsSync(chromium.executablePath()) && existsSync(PREINSTALLED) ? PREINSTALLED : undefined;
-const browser = await chromium.launch({ executablePath });
+// CHROMIUM_PATH: use an already installed Chromium instead of Playwright's own.
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 
 const problems = [];
 try {

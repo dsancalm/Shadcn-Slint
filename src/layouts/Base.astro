@@ -2,7 +2,7 @@
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
 import "../styles/global.css";
-import { url, absoluteUrl } from "../lib/url.mjs";
+import { url, absoluteUrl, repo } from "../lib/url.mjs";
 import { items, docsPages, isBlock, itemPath } from "../lib/registry.mjs";
 
 // mobileNav: pages without their own sidebar get a short one for the menu button.
@@ -20,7 +20,6 @@ const searchIndex = [
   ...docsPages.map((p) => ({ label: p.label, group: "Docs", href: url(p.path) })),
   ...items.map((i) => ({ label: i.title, group: isBlock(i) ? "Bloque" : i.categoryLabel, href: url(itemPath(i)) })),
 ];
-const repo = "https://github.com/dsancalm/Shadcn-Slint";
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const imageUrl = image && absoluteUrl(image);
 // Structured data (schema.org) so search engines and agents know what the page is.

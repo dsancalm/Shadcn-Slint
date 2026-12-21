@@ -4,7 +4,7 @@ import Preview from "./Preview.astro";
 import InstallTabs from "./InstallTabs.astro";
 import CodeBlock from "./CodeBlock.astro";
 import ApiTables from "./ApiTables.astro";
-import { url } from "../lib/url.mjs";
+import { url, repo } from "../lib/url.mjs";
 import { byName, isBlock as isBlockItem, itemPath, license } from "../lib/registry.mjs";
 import { keys } from "../data/es.mjs";
 
@@ -27,15 +27,14 @@ const schema = {
   name: item.title,
   description: item.description,
   programmingLanguage: "Slint",
-  codeRepository: "https://github.com/dsancalm/Shadcn-Slint",
+  codeRepository: repo,
   license: `https://spdx.org/licenses/${license}.html`,
   inLanguage: "es",
 };
 ---
 <Docs title={item.title} description={item.description} path={itemPath(item)} toc={toc} section={isBlock ? "blocks" : "components"} crumbs={crumbs} image={`previews/${name}-dark.png`} schema={schema}>
   <div class="crumbs">
-    <a href={url("docs/")}>Docs</a><span>›</span>
-    <a href={url(isBlock ? "docs/blocks/" : "docs/components/")}>{isBlock ? "Bloques" : "Componentes"}</a><span>›</span>
+    {crumbs.slice(0, -1).map((c) => <><a href={url(c.path)}>{c.name}</a><span>›</span></>)}
     <span>{item.title}</span>
   </div>
   <h1>{item.title}</h1>
