@@ -16,6 +16,15 @@ export async function createPlayground(root) {
   const status = $("pg-status");
   const list = $("pg-diagnostics");
   const base = root.dataset.base;
+  const chosen = (group) => group.querySelector("input:checked");
+  // La leyenda nombra el color marcado. Se escucha ya, sin esperar al motor, por si se elige
+  // mientras carga (los radios llevan autocomplete="off" para que volver atrás no los restaure).
+  const nameOf = (group) => chosen(group).getAttribute("aria-label");
+  for (const group of [baseColor, themeColor]) {
+    const show = () => (group.querySelector(".pg-chosen").textContent = nameOf(group));
+    show();
+    group.addEventListener("change", show);
+  }
 
   const setStatus = (text, state = "") => {
     // Mientras compila no se anuncia nada: solo el resultado.
@@ -67,7 +76,6 @@ export async function createPlayground(root) {
     return cache.get(href);
   };
 
-  const chosen = (group) => group.querySelector("input:checked");
   const theme = () =>
     engine.set_theme(document.documentElement.classList.contains("dark") ? "dark" : "light", chosen(baseColor).value, chosen(themeColor).value);
   const fit = () => engine.resize(stage.clientWidth, stage.clientHeight);
@@ -248,18 +256,16 @@ export async function createPlayground(root) {
     }
     setTimeout(() => (e.target.textContent = "Copiar enlace"), 2000);
   });
-  // Al elegir color se nombra la opción y se dice qué cambia (sin tapar los errores del código).
+  // Al elegir color se dice qué cambia, salvo si hay errores o se está compilando: eso manda.
   const describe = {
     "pg-base": (name) => `Color base: ${name}. Cambia los grises del tema: texto y superficies, y en modo claro los bordes (el fondo sigue blanco).`,
     "pg-theme-color": (name) => `Color de tema: ${name}. Cambia el color principal (botones, interruptores, elementos destacados), los gráficos y la barra lateral.`,
   };
   for (const group of [baseColor, themeColor]) {
     group.addEventListener("change", () => {
-      const name = chosen(group).getAttribute("aria-label");
-      group.querySelector(".pg-chosen").textContent = name;
       const applied = theme();
-      if (status.dataset.state === "error") return;
-      setStatus(applied ? describe[group.id](name) : "Para cambiar el tema, añade export { Theme } a tu ventana.");
+      if (status.dataset.state) return;
+      setStatus(applied ? describe[group.id](nameOf(group)) : "Para cambiar el tema, añade export { Theme } a tu ventana.");
     });
   }
   new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });

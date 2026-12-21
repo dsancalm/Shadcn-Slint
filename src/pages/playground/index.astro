@@ -55,7 +55,7 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
           <div>
             {group.swatches.map((s, i) => (
               <label title={s.label}>
-                <input type="radio" name={group.id} value={s.name} checked={i === 0} aria-label={s.label} />
+                <input type="radio" name={group.id} value={s.name} checked={i === 0} aria-label={s.label} autocomplete="off" />
                 <span style={`background: ${s.fill}`}></span>
               </label>
             ))}
@@ -126,7 +126,7 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
   /* El radio sigue ahí para el teclado y los lectores de pantalla; se ve la muestra. */
   .pg-swatches input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
   .pg-swatches span[style] {
-    width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); pointer-events: none;
+    width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 25%, transparent); pointer-events: none;
     transition: transform 0.15s var(--ease-out);
   }
   @media (hover: hover) { .pg-swatches label:hover span[style] { transform: scale(1.1); } }

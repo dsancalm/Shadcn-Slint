@@ -34,7 +34,7 @@ ui.global::<Theme>().set_mode(ThemeMode::Light);`} />
   ))}
 
   <h2 id="color-de-tema">Color de tema</h2>
-  <p>Con <code>Theme.theme-color</code> el color principal deja de ser gris, como la opción «theme» de shadcn/ui. Cambia <code>primary</code> y <code>primary-foreground</code> (tono 700 en claro y 800 en oscuro; lime y yellow, que son claros, 400 y 500 con texto oscuro), los cinco <code>chart-*</code> (tonos 300 a 800) y <code>sidebar-primary</code>. Con <code>ThemeColor.default</code>, el valor inicial, todo sale de la escala de grises.</p>
+  <p>Con <code>Theme.theme-color</code> el color principal deja de ser gris, como la opción «theme» de shadcn/ui. Cambia <code>primary</code> y <code>primary-foreground</code> (tono 700 en claro y 800 en oscuro; lime y yellow, que son claros, 400 y 500 con texto oscuro), los cinco <code>chart-*</code> (tonos 300 a 800) y <code>sidebar-primary</code> con su <code>-foreground</code>. Con <code>ThemeColor.default</code>, el valor inicial, todo sale de la escala de grises. A diferencia de shadcn/ui, que al elegir color de tema pasa también <code>secondary</code> a la escala zinc, aquí <code>secondary</code> sigue el color base.</p>
   <div class="swatches">
     {theme.themeColors.map((p) => {
       const c = p.colors.find((x) => x.name === "500");
