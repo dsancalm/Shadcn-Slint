@@ -6,19 +6,13 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { installOrder } from "../src/lib/registry.mjs";
 
 const ROOT = process.cwd();
 const REG = path.join(ROOT, "registry");
 const RENDERER = path.join(ROOT, "previews", "target", "release", "previews");
 const registry = JSON.parse(readFileSync(path.join(REG, "registry.json"), "utf8"));
 
-const installOrder = (name, seen = new Set(), out = []) => {
-  if (seen.has(name)) return out;
-  seen.add(name);
-  if (name !== "theme") for (const dep of registry.components[name].requires) installOrder(dep, seen, out);
-  out.push(name);
-  return out;
-};
 
 const work = mkdtempSync(path.join(tmpdir(), "check-install-"));
 const problems = [];

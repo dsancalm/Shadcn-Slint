@@ -124,10 +124,10 @@ export component Calendar inherits Rectangle {
         return a.day == b.day && a.month == b.month && a.year == b.year;
     }
 
+    // Cambia de mes y lleva el foco de teclado al mismo día del mes nuevo.
     function go-month(n: int) {
         let target = shift-month(year, month, n);
-        year = target.year;
-        month = target.month;
+        move-focus({ year: target.year, month: target.month, day: Math.min(focused.day, days-in-month(target.year, target.month)) });
     }
 
     function move-focus(d: CalendarDate) {

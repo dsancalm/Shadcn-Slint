@@ -36,6 +36,8 @@ export component Combobox inherits Rectangle {
     property <int> highlight-index: -1;
     property <bool> hovered: touch.has-hover && enabled;
     property <bool> keyboard-focus;
+    // La lista se abrió con el teclado: al cerrarse, el foco vuelve con el anillo visible.
+    property <bool> opened-by-keyboard;
 
     // Coincide si la opción contiene la búsqueda, sin distinguir mayúsculas.
     pure function matches(option: string) -> bool {
@@ -81,10 +83,13 @@ export component Combobox inherits Rectangle {
 
     focus := FocusScope {
         enabled: root.enabled;
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
+        focus-gained(reason) => {
+            root.keyboard-focus = reason == FocusReason.tab-navigation || (root.opened-by-keyboard && reason != FocusReason.pointer-click);
+        }
         focus-lost => { root.keyboard-focus = false; }
         key-pressed(event) => {
             if event.text == Key.Return || event.text == Key.Space || event.text == Key.DownArrow || event.text == Key.UpArrow {
+                root.opened-by-keyboard = true;
                 root.show-list();
                 return accept;
             }
@@ -96,6 +101,7 @@ export component Combobox inherits Rectangle {
         enabled: root.enabled;
         mouse-cursor: pointer;
         clicked => {
+            root.opened-by-keyboard = false;
             focus.focus();
             root.show-list();
         }
