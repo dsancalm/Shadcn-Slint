@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { url, repo } from "../../lib/url.mjs";
-import { items, isBlock } from "../../lib/registry.mjs";
+import { items, isBlock, theme } from "../../lib/registry.mjs";
 
 // Cada item es un ejemplo con su demo. De las directivas `//!` solo quedan `fill` y `top`,
 // que deciden cómo se coloca la demo; las demás solo sirven para la captura.
@@ -15,6 +15,9 @@ const examples = items.map((i) => ({
     .join("\n")
     .trim() + "\n",
 }));
+// Muestra de cada color base (tonos 300 y 700 de palette.slint) en sus radios: en la demo
+// el cambio es sutil (solo grises), así que la diferencia se ve antes de elegir.
+const tone = (palette, step) => palette.colors.find((c) => c.name === step).value;
 const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: examples.filter((e) => e.group === g) }));
 ---
 <Base title="Playground" description="Edita y ejecuta los componentes Slint en el navegador, sin instalar nada." current="playground">
@@ -29,15 +32,18 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
           ))}
         </select>
       </label>
-      <label class="pg-field" data-llms-skip>
-        <span>Color base</span>
-        <select id="pg-base">
-          <option value="neutral">Neutral</option>
-          <option value="zinc">Zinc</option>
-          <option value="slate">Slate</option>
-          <option value="stone">Stone</option>
-        </select>
-      </label>
+      <fieldset class="pg-field pg-base" id="pg-base" data-llms-skip>
+        <legend>Color base</legend>
+        <div class="pg-swatches">
+          {theme.palettes.map((p, i) => (
+            <label>
+              <input type="radio" name="pg-base" value={p.name} checked={i === 0} />
+              <span class="pg-swatch" style={`--tone-light: ${tone(p, "300")}; --tone-dark: ${tone(p, "700")}`} aria-hidden="true"></span>
+              {p.name[0].toUpperCase() + p.name.slice(1)}
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <div class="pg-actions">
         <button class="btn" id="pg-reset" type="button">Restablecer</button>
         <button class="btn" id="pg-share" type="button">Copiar enlace</button>
@@ -96,6 +102,23 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
   .pg-field select {
     height: 36px; min-width: 180px; padding: 0 10px; border-radius: 8px;
     border: 1px solid var(--border); background: var(--background); color: var(--foreground); font: inherit; font-size: 14px;
+  }
+  .pg-base { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .pg-base legend { padding: 0; margin-bottom: 4px; }
+  .pg-swatches { display: flex; height: 36px; padding: 3px; gap: 2px; border: 1px solid var(--border); border-radius: 8px; background: var(--background); }
+  .pg-swatches label {
+    position: relative; display: flex; align-items: center; gap: 6px; padding: 0 10px; border-radius: 5px;
+    color: var(--muted-foreground); font-size: 13px; cursor: pointer; transition: background-color 0.15s, color 0.15s;
+  }
+  .pg-swatches label:hover { color: var(--foreground); }
+  .pg-swatches label:has(:checked) { background: var(--accent); color: var(--foreground); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
+  .pg-swatches label:has(:focus-visible) { box-shadow: 0 0 0 2px color-mix(in srgb, var(--foreground) 60%, transparent); }
+  /* El radio sigue ahí para el teclado y los lectores de pantalla; se ve la etiqueta. */
+  .pg-swatches input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .pg-swatch {
+    width: 14px; height: 14px; border-radius: 50%; flex: none;
+    background: linear-gradient(135deg, var(--tone-light) 50%, var(--tone-dark) 50%);
+    box-shadow: 0 0 0 1px var(--border);
   }
   .pg-actions { display: flex; gap: 8px; margin-left: auto; }
   .pg-actions .btn { height: 36px; background: var(--background); color: var(--foreground); cursor: pointer; font: inherit; font-size: 14px; }
