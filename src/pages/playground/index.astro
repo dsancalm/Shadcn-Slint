@@ -2,7 +2,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import Base from "../../layouts/Base.astro";
-import { url } from "../../lib/url.mjs";
+import { url, repoUrl } from "../../lib/url.mjs";
 import { items, isBlock } from "../../lib/registry.mjs";
 
 // Cada item con demo es un ejemplo. De las directivas `//!` solo quedan `fill` y `top`,
@@ -76,8 +76,19 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
     <p class="pg-note">
       Los <code>import</code> se resuelven contra los ficheros del registro, como si tuvieras <code>theme/</code>, <code>components/</code> y <code>blocks/</code> copiados en tu carpeta <code>ui/</code>.
       <code>//! fill</code> hace que la demo ocupe todo el hueco y <code>//! top</code> la alinea arriba.
-      El motor es el intérprete de <a href="https://slint.dev">Slint</a> compilado a WebAssembly (licencia GPL-3.0); su código está en <a href="https://github.com/dsancalm/Shadcn-Slint/tree/main/playground"><code>playground/</code></a> y en las crates de Slint.
+      El motor es el intérprete de <a href="https://slint.dev">Slint</a> compilado a WebAssembly (licencia GPL-3.0); su código está en <a href={`${repoUrl}/tree/main/playground`}><code>playground/</code></a> y en las crates de Slint.
     </p>
+    <details class="pg-note">
+      <summary>Límites del playground</summary>
+      <ul>
+        <li>Solo se edita un fichero, <code>ui/app.slint</code>; los <code>import</code> llegan a <code>theme/</code>, <code>components/</code> y <code>blocks/</code> del registro, no a ficheros propios.</li>
+        <li>Es solo la interfaz: no hay código de Rust, C++, JavaScript ni Python detrás, así que los callbacks hacen únicamente lo que escribas en Slint.</li>
+        <li>Necesita WebGL y descarga el motor (unos 3 MB comprimidos) la primera vez.</li>
+        <li>El texto se dibuja con la Inter que trae Slint; una fuente monoespaciada (<code>Theme.font-mono</code>) se verá con Inter.</li>
+        <li>Se pinta en un <code>&lt;canvas&gt;</code>: los lectores de pantalla no leen sus controles como en una app nativa.</li>
+        <li>Si tu componente hereda de <code>Window</code>, se compila tal cual y solo sigue el tema de la web si exporta <code>Theme</code>.</li>
+      </ul>
+    </details>
   </main>
 
   <script type="application/json" id="pg-examples" set:html={JSON.stringify(examples).replace(/</g, "\\u003c")} />
@@ -137,6 +148,8 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
   .pg-placeholder[hidden] { display: none; }
   .pg-placeholder { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; color: var(--muted-foreground); font-size: 14px; }
   .pg-note { font-size: 13px; color: var(--muted-foreground); margin: 12px 2px 0; }
+  .pg-note summary { cursor: pointer; }
+  .pg-note ul { margin: 6px 0 0; padding-left: 20px; }
   @media (max-width: 900px) {
     .pg-split { grid-template-columns: minmax(0, 1fr); height: auto; }
     .pg-editor { height: 420px; }

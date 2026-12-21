@@ -10,7 +10,8 @@
     "dev": "astro dev",
     "build": "npm run registry && astro build && node scripts/check-coverage.mjs",
     "preview": "astro preview",
-    "test": "node --test"
+    "test": "node --test",
+    "check:playground": "node scripts/check-playground.mjs"
   },
   "engines": {
     "node": ">=22.23"
