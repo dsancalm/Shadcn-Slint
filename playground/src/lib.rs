@@ -1,7 +1,7 @@
 //! Puente entre la página del playground y el intérprete de Slint.
 //!
-//! La página llama a `render(source, url, load_file, canvas_id)`: compila el código,
-//! devuelve los diagnósticos y, si no hay errores, pinta el componente en el canvas.
+//! La página llama a `render(source, url, load_file, canvas_id, component)`: compila el
+//! código, devuelve los diagnósticos y, si no hay errores, pinta el componente en el canvas.
 //! Los `import` se resuelven con `load_file`, que la página implementa con `fetch`.
 #![cfg(target_arch = "wasm32")]
 
@@ -52,7 +52,8 @@ fn to_js(e: impl std::fmt::Display) -> JsValue {
     JsValue::from_str(&e.to_string())
 }
 
-/// Compila `source` (cuya ruta virtual es `url`) y, si compila, lo muestra en el canvas.
+/// Compila `source` (cuya ruta virtual es `url`) y, si compila, muestra en el canvas el
+/// componente exportado `component`.
 ///
 /// `load_file(ruta)` devuelve una promesa con el texto del fichero importado, o `null`
 /// si no existe. Devuelve la lista de diagnósticos:
@@ -63,6 +64,7 @@ pub async fn render(
     url: String,
     load_file: js_sys::Function,
     canvas_id: String,
+    component: String,
 ) -> Result<js_sys::Array, JsValue> {
     let mut compiler = Compiler::default();
     compiler.set_file_loader(move |path| {
@@ -90,9 +92,8 @@ pub async fn render(
     if has_errors {
         return Ok(diagnostics);
     }
-    // El primero exportado, como elige la página (y el renderizador de previews).
-    let Some(definition) = result.components().next() else {
-        return Err(JsValue::from_str("el código no exporta ningún componente"));
+    let Some(definition) = result.component(&component) else {
+        return Err(JsValue::from_str(&format!("el código no exporta el componente {component}")));
     };
     show(definition, canvas_id)?;
     Ok(diagnostics)

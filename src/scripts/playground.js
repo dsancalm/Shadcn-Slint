@@ -17,10 +17,10 @@ export async function createPlayground(root) {
   const base = root.dataset.base;
 
   const setStatus = (text, state = "") => {
-    status.textContent = text;
-    status.dataset.state = state;
     // Mientras compila no se anuncia nada: solo el resultado.
     status.ariaBusy = String(state === "busy");
+    status.dataset.state = state;
+    status.textContent = text;
   };
   const updateLines = () => {
     lines.textContent = Array.from({ length: source.value.split("\n").length }, (_, i) => i + 1).join("\n");
@@ -100,7 +100,7 @@ export async function createPlayground(root) {
       stage.append(canvas);
       let diagnostics;
       try {
-        diagnostics = await engine.render(entry.source, entry.path, loadFile, canvas.id);
+        diagnostics = await engine.render(entry.source, entry.path, loadFile, canvas.id, entry.component);
       } catch (e) {
         discard(canvas);
         throw e;
@@ -195,11 +195,32 @@ export async function createPlayground(root) {
       if (e.key === "Tab" && stageEscaped) {
         e.preventDefault();
         e.stopPropagation();
-        (e.shiftKey ? source : $("pg-limits")).focus();
+        focusOutside(e.shiftKey ? Node.DOCUMENT_POSITION_PRECEDING : Node.DOCUMENT_POSITION_FOLLOWING);
       }
       if (!["Shift", "Control", "Alt", "Meta"].includes(e.key)) stageEscaped = e.key === "Escape";
     },
     true,
+  );
+
+  // Siguiente (o anterior) elemento enfocable de la página fuera de la vista.
+  function focusOutside(direction) {
+    const all = [...document.querySelectorAll("a[href], button, select, textarea, input, summary")]
+      .filter((el) => !stage.contains(el) && !el.disabled && el.offsetParent !== null && stage.compareDocumentPosition(el) & direction);
+    (direction === Node.DOCUMENT_POSITION_PRECEDING ? all.at(-1) : all[0])?.focus();
+  }
+
+  // La rueda desplaza primero el hueco si la demo no cabe; el canvas se la quedaría.
+  stage.addEventListener(
+    "wheel",
+    (e) => {
+      const canX = e.deltaX < 0 ? stage.scrollLeft > 0 : e.deltaX > 0 && stage.scrollLeft + stage.clientWidth < stage.scrollWidth;
+      const canY = e.deltaY < 0 ? stage.scrollTop > 0 : e.deltaY > 0 && stage.scrollTop + stage.clientHeight < stage.scrollHeight;
+      if (!canX && !canY) return;
+      e.preventDefault();
+      e.stopPropagation();
+      stage.scrollBy(e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX, e.shiftKey && !e.deltaX ? 0 : e.deltaY);
+    },
+    { capture: true, passive: false },
   );
 
   function load(example) {

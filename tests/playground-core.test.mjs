@@ -21,13 +21,17 @@ test("se muestra el primer componente exportado, como en el renderizador de prev
 });
 
 test("las directivas fill y top cambian la colocación porque las demos de superposiciones necesitan toda la ventana", () => {
-  assert.match(entryFor(`//! fill\nexport component D { }`).source, /content := Demo \{ width: parent\.width; height: parent\.height; \}/);
+  const fill = entryFor(`//! fill\nexport component D { }`).source;
+  assert.match(fill, /Demo \{ width: parent\.width; height: parent\.height; \}/);
+  // Una demo que ocupa el hueco no tiene tamaño natural (y un PopupWindow no deja leerlo).
+  assert.doesNotMatch(fill, /natural-width/);
   assert.match(entryFor(`//! top\nexport component D { }`).source, /alignment: start/);
 });
 
 test("un código que ya es una ventana se compila tal cual (una ventana no puede ir dentro de otra)", () => {
-  const source = `export component App inherits Window { }`;
-  assert.deepEqual(entryFor(source), { path: APP, source });
+  const source = `export component App inherits Window { }\nexport component Otra inherits Window { }`;
+  // Se pide por nombre: el compilador no garantiza el orden de los componentes exportados.
+  assert.deepEqual(entryFor(source), { path: APP, source, component: "App" });
 });
 
 test("sin componente exportado no hay nada que mostrar", () => {

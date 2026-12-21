@@ -14,10 +14,17 @@ export function entryFor(source) {
   const exported = /^\s*export\s+component\s+([A-Za-z_][\w-]*)(?:\s+inherits\s+([A-Za-z_][\w-]*))?/m.exec(source);
   if (!exported) return null;
   const [, name, base] = exported;
-  if (base === "Window") return { path: APP, source };
+  if (base === "Window") return { path: APP, source, component: name };
   const directive = (d) => new RegExp(`^//! *${d} *$`, "m").test(source);
-  const body = directive("fill")
-    ? `content := Demo { width: parent.width; height: parent.height; }`
+  const fill = directive("fill");
+  // Con fill la demo mide lo que el hueco; si no, la página no hace la ventana más pequeña
+  // que su tamaño natural.
+  const natural = fill
+    ? ""
+    : `out property <length> natural-width: content.preferred-width;
+    out property <length> natural-height: content.preferred-height;`;
+  const body = fill
+    ? `Demo { width: parent.width; height: parent.height; }`
     : `content := VerticalLayout {
         alignment: ${directive("top") ? "start" : "center"};
         padding: 24px;
@@ -25,15 +32,14 @@ export function entryFor(source) {
     }`;
   return {
     path: WRAPPER,
+    component: "PlaygroundWindow",
     source: `import { Theme } from "theme/tokens.slint";
 import { ${name} as Demo } from "app.slint";
 export { Theme }
 export component PlaygroundWindow inherits Window {
     background: Theme.background;
     default-font-family: Theme.font-sans;
-    // Tamaño natural de la demo: la página no hace la ventana más pequeña que esto.
-    out property <length> natural-width: content.preferred-width;
-    out property <length> natural-height: content.preferred-height;
+    ${natural}
     ${body}
 }
 `,

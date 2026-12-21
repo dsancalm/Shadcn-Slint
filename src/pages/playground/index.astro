@@ -74,7 +74,7 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
       El motor es el intérprete de <a href="https://slint.dev">Slint</a> compilado a WebAssembly y se distribuye con licencia GPL-3.0 (<a href={url("wasm/LICENCIAS.html")}>licencias del motor y sus dependencias</a>); su código está en <a href={`${repoUrl}/tree/main/playground`}><code>playground/</code></a> y en las crates fijadas en su <code>Cargo.lock</code>.
     </p>
     <details class="pg-note">
-      <summary id="pg-limits">Límites del playground</summary>
+      <summary>Límites del playground</summary>
       <ul>
         <li>Solo se edita un fichero, <code>ui/app.slint</code>; los <code>import</code> llegan a <code>theme/</code>, <code>components/</code> y <code>blocks/</code> del registro, no a ficheros propios.</li>
         <li>Es solo la interfaz: no hay código de Rust, C++, JavaScript ni Python detrás, así que los callbacks hacen únicamente lo que escribas en Slint.</li>
@@ -145,6 +145,7 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
   .pg-diag :global(code) { background: none; padding: 0; color: var(--muted-foreground); }
   .pg-stage { position: relative; flex: 1; min-height: 0; overflow: auto; background: var(--preview-bg); }
   .pg-stage :global(canvas) { display: block; outline: none; }
+  .pg-stage :global(canvas:focus-visible) { outline: 2px solid color-mix(in srgb, var(--foreground) 35%, transparent); outline-offset: -2px; }
   .pg-placeholder[hidden] { display: none; }
   .pg-placeholder { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; color: var(--muted-foreground); font-size: 14px; }
   .pg-note { font-size: 13px; color: var(--muted-foreground); margin: 12px 2px 0; }
