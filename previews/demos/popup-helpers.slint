@@ -1,0 +1,64 @@
+//! size: 720x300
+import { CloseButton, MenuList, Overlay, PopoverSurface } from "components/popup-helpers.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component PopupHelpersDemo inherits HorizontalLayout {
+    spacing: 24px;
+    alignment: center;
+
+    // Lista de menú (la de DropdownMenu, ContextMenu y Menubar), con la segunda opción resaltada.
+    VerticalLayout {
+        alignment: center;
+        MenuList {
+            highlighted: 1;
+            options: [
+                { label: "Editar", icon: IconPaths.edit },
+                { label: "Duplicar", icon: IconPaths.copy, shortcut: "⌘D" },
+                { separator: true },
+                { label: "Eliminar", icon: IconPaths.trash, destructive: true },
+            ];
+        }
+    }
+
+    // Superficie flotante con el botón X de cierre.
+    VerticalLayout {
+        alignment: center;
+        PopoverSurface {
+            width: 200px;
+            height: 96px;
+
+            Text {
+                x: 16px;
+                y: 16px;
+                text: "Superficie flotante";
+                color: Theme.popover-foreground;
+                font-size: Theme.text-sm;
+            }
+            CloseButton {
+                x: parent.width - self.width - 12px;
+                y: 12px;
+            }
+        }
+    }
+
+    // Capa oscura sobre un contenido.
+    VerticalLayout {
+        alignment: center;
+        Rectangle {
+            width: 180px;
+            height: 120px;
+            border-radius: Theme.radius-md;
+            border-width: 1px;
+            border-color: Theme.border;
+            clip: true;
+
+            Text {
+                text: "Contenido detrás";
+                color: Theme.foreground;
+                font-size: Theme.text-sm;
+            }
+            Overlay { }
+        }
+    }
+}

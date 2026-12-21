@@ -68,6 +68,12 @@ collect(REG);
 for (const rel of slintFiles) {
   if (!isShown(readFileSync(path.join(REG, rel), "utf8"))) problems.push(`código no mostrado en la web: ${rel}`);
 }
+// The icon-paths demo is the icon catalogue: every IconPaths entry must be in it.
+const iconDemo = readFileSync(path.join(ROOT, "previews/demos/icon-paths.slint"), "utf8");
+for (const [, icon] of readFileSync(path.join(REG, "components/icon-paths.slint"), "utf8").matchAll(/out property <string> ([\w-]+):/g)) {
+  if (!iconDemo.includes(`IconPaths.${icon} `) && !iconDemo.includes(`IconPaths.${icon}}`)) problems.push(`icono sin mostrar en la demo icon-paths: ${icon}`);
+}
+
 if (problems.length) {
   console.error(`La web no cubre todo el registro:\n  - ${problems.join("\n  - ")}`);
   process.exit(1);

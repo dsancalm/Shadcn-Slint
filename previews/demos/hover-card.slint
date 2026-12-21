@@ -1,0 +1,57 @@
+//! size: 520x260
+//! top
+//! hover: 260,42
+//! hover: 260,130
+import { Avatar } from "components/avatar.slint";
+import { HoverCard } from "components/hover-card.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component HoverCardDemo inherits HorizontalLayout {
+    HoverCard {
+        trigger-text: "@lucia";
+        content-width: 320px;
+
+        HorizontalLayout {
+            spacing: 16px;
+
+            VerticalLayout {
+                alignment: start;
+                Avatar { fallback: "LM"; }
+            }
+
+            VerticalLayout {
+                spacing: 4px;
+
+                Text {
+                    text: "@lucia";
+                    color: Theme.popover-foreground;
+                    font-size: Theme.text-sm;
+                    font-weight: Theme.font-semibold;
+                }
+                Text {
+                    text: "Diseña interfaces y mantiene la librería de componentes del equipo.";
+                    color: Theme.popover-foreground;
+                    font-size: Theme.text-sm;
+                    wrap: word-wrap;
+                }
+                HorizontalLayout {
+                    spacing: 8px;
+                    padding-top: 4px;
+
+                    Icon {
+                        source: IconPaths.calendar;
+                        color: Theme.muted-foreground;
+                    }
+                    Text {
+                        text: "Se unió en marzo de 2024";
+                        color: Theme.muted-foreground;
+                        font-size: Theme.text-xs;
+                        vertical-alignment: center;
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,68 @@
+// Tarjeta flotante que aparece al dejar el ratón sobre un enlace (shadcn Hover Card), para previsualizar
+// lo que hay detrás. El disparador es un enlace con `trigger-text`; los hijos forman el contenido de la tarjeta.
+
+import { Button, ButtonVariant } from "button.slint";
+import { OverlayAlign, OverlayPlacement, OverlaySide, PopoverSurface } from "popup-helpers.slint";
+
+export { OverlayAlign, OverlaySide }
+
+export component HoverCard inherits TouchArea {
+    /// Texto del enlace que abre la tarjeta.
+    in property <string> trigger-text;
+    /// Lado del enlace en el que aparece la tarjeta.
+    in property <OverlaySide> side: OverlaySide.bottom;
+    /// Alineación con el enlace sobre ese lado.
+    in property <OverlayAlign> align: OverlayAlign.center;
+    /// Separación entre enlace y tarjeta.
+    in property <length> side-offset: 4px;
+    /// Ancho de la tarjeta.
+    in property <length> content-width: 256px;
+    /// Espera con el ratón encima antes de abrir.
+    in property <duration> open-delay: 700ms;
+    /// Espera tras salir (del enlace y de la tarjeta) antes de cerrar.
+    in property <duration> close-delay: 300ms;
+    /// Visible u oculta. Sigue al puntero con los retardos, pero también puedes abrirla o cerrarla tú.
+    in-out property <bool> open;
+    // `clicked` (heredado de TouchArea) avisa de que se pulsó el enlace.
+
+    property <bool> hovering: self.has-hover || card-area.has-hover;
+
+    Timer {
+        interval: root.open-delay;
+        running: root.hovering && !root.open;
+        triggered => { root.open = true; }
+    }
+
+    Timer {
+        interval: root.close-delay;
+        running: !root.hovering && root.open;
+        triggered => { root.open = false; }
+    }
+
+    HorizontalLayout {
+        Button {
+            text: root.trigger-text;
+            variant: ButtonVariant.link;
+            clicked => { root.clicked(); }
+        }
+    }
+
+    // Se dibuja dentro del árbol, no en un PopupWindow: un PopupWindow abierto acapara el puntero
+    // y el enlace dejaría de recibir el hover y los clics mientras se ve la tarjeta.
+    card := PopoverSurface {
+        visible: root.open;
+        width: root.content-width;
+        height: content.preferred-height;
+        x: OverlayPlacement.x(root.side, root.align, root.width, self.width, root.side-offset);
+        y: OverlayPlacement.y(root.side, root.align, root.height, self.height, root.side-offset);
+
+        // Mantiene la tarjeta abierta mientras el ratón está sobre ella.
+        card-area := TouchArea { }
+
+        content := VerticalLayout {
+            padding: 16px;
+            spacing: 8px;
+            @children
+        }
+    }
+}

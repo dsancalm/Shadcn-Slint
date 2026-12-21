@@ -79,6 +79,7 @@ FocusRing { active: focus.has-focus && root.keyboard-focus; radius: root.border-
 ## Iconos
 
 - `Icon { source: IconPaths.check; size: 16px; color: …; }`. Si falta un trazo, añádelo a `registry/components/icon-paths.slint` dibujado por ti en la cuadrícula de 24×24 (no copies paths de Lucide ni de otro set).
+- Cada icono nuevo se añade también a la demo `previews/demos/icon-paths.slint` (el catálogo de iconos); el build falla si falta.
 
 ## Demos y previews
 

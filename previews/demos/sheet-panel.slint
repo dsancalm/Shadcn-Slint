@@ -1,0 +1,31 @@
+//! size: 720x420
+import { Button, ButtonVariant } from "components/button.slint";
+import { Separator } from "components/separator.slint";
+import { SheetPanel, SheetFooter, SheetSide } from "components/sheet-panel.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component SheetPanelDemo inherits SheetPanel {
+    width: 320px;
+    height: 372px;
+    side: SheetSide.right;
+    title: "Notificaciones";
+    description: "Elige qué avisos quieres recibir.";
+
+    for notice in ["Comentarios en tus tareas", "Menciones en el chat", "Resumen semanal"]: VerticalLayout {
+        spacing: 12px;
+        Text {
+            text: notice;
+            color: Theme.foreground;
+            font-size: Theme.text-sm;
+        }
+        Separator { }
+    }
+
+    SheetFooter {
+        Button { text: "Guardar"; }
+        Button {
+            text: "Cancelar";
+            variant: ButtonVariant.outline;
+        }
+    }
+}

@@ -136,52 +136,78 @@
     "popup-helpers": {
       "type": "registry:lib",
       "title": "Popup helpers",
-      "description": "Scrim y andamiaje modal compartido por Dialog, AlertDialog y Sheet.",
+      "description": "Piezas internas de las superposiciones: capa oscura con fundido (Overlay), ámbito de Escape de los modales (ModalScope), botón X, superficie flotante, colocación junto al disparador y la lista de opciones de los menús (MenuList) con navegación por flechas.",
       "category": "internal",
       "files": [
         "components/popup-helpers.slint"
       ],
       "requires": [
-        "theme"
+        "theme",
+        "focus-ring",
+        "icon"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Enter",
+          "Space",
+          "Escape",
+          "Arrow keys",
+          "Home",
+          "End"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": true
+      }
     },
     "dialog-panel": {
       "type": "registry:ui",
       "title": "Dialog Panel",
-      "description": "Tarjeta de diálogo sin scrim ni montaje, para tu propia capa de superposición.",
+      "description": "Tarjeta de diálogo sin capa ni montaje: título, descripción, contenido libre, pie (DialogFooter) y botón X, para montarla en tu propia capa.",
       "category": "overlay",
       "files": [
         "components/dialog-panel.slint"
       ],
       "requires": [
         "theme",
-        "button",
-        "separator",
-        "icon",
-        "icon-paths"
+        "popup-helpers"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Enter",
+          "Space"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
     },
     "dialog": {
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "Ventana modal con título, descripción, botón X y cierre al pulsar fuera.",
+      "description": "Diálogo modal: capa oscura, tarjeta centrada (hasta 512px) y foco atrapado; se cierra con la X, con Escape o pulsando fuera.",
       "category": "overlay",
       "files": [
         "components/dialog.slint"
       ],
       "requires": [
-        "theme",
         "popup-helpers",
         "dialog-panel"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Tab",
+          "Escape"
+        ],
+        "focusTrap": true,
+        "escapeDismiss": true
+      }
     },
     "alert-dialog-panel": {
       "type": "registry:ui",
       "title": "Alert Dialog Panel",
-      "description": "Tarjeta de confirmación destructiva (Cancelar + Acción) para tu propia capa de superposición.",
+      "description": "Tarjeta de confirmación sin capa: título, descripción, icono opcional y botones Cancelar + Acción (variante configurable), en tamaño normal o sm centrado.",
       "category": "overlay",
       "files": [
         "components/alert-dialog-panel.slint"
@@ -189,43 +215,68 @@
       "requires": [
         "theme",
         "button",
-        "separator"
+        "icon"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Enter",
+          "Space"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
     },
     "alert-dialog": {
       "type": "registry:ui",
       "title": "Alert Dialog",
-      "description": "Modal de confirmación destructiva: Cancelar + Acción, sin cierre al pulsar el fondo.",
+      "description": "Modal de confirmación que exige respuesta: pulsar el fondo no lo cierra y Escape equivale a Cancelar; foco atrapado.",
       "category": "overlay",
       "files": [
         "components/alert-dialog.slint"
       ],
       "requires": [
-        "theme",
         "popup-helpers",
-        "button",
         "alert-dialog-panel"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Tab",
+          "Enter",
+          "Space",
+          "Escape"
+        ],
+        "focusTrap": true,
+        "escapeDismiss": true
+      }
     },
     "sheet-panel": {
       "type": "registry:ui",
       "title": "Sheet Panel",
-      "description": "Superficie de panel lateral sin scrim ni animación, para tu propia capa de superposición.",
+      "description": "Superficie de panel lateral sin capa ni animación: título, descripción, contenido, pie que se queda abajo (SheetFooter), botón X y borde en el lado interior.",
       "category": "overlay",
       "files": [
         "components/sheet-panel.slint"
       ],
       "requires": [
-        "theme"
+        "theme",
+        "popup-helpers"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Enter",
+          "Space"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
     },
     "sheet": {
       "type": "registry:ui",
       "title": "Sheet",
-      "description": "Panel lateral anclado (arriba, derecha, abajo, izquierda) con animación de deslizamiento.",
+      "description": "Panel modal anclado arriba, a la derecha, abajo o a la izquierda que entra deslizándose sobre una capa oscura; se cierra con la X, Escape o pulsando fuera.",
       "category": "overlay",
       "files": [
         "components/sheet.slint"
@@ -235,20 +286,34 @@
         "popup-helpers",
         "sheet-panel"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Tab",
+          "Escape"
+        ],
+        "focusTrap": true,
+        "escapeDismiss": true
+      }
     },
     "tooltip": {
       "type": "registry:ui",
       "title": "Tooltip",
-      "description": "Burbuja al pasar el ratón, en un PopupWindow que escapa de los límites del padre.",
+      "description": "Burbuja de ayuda con colores invertidos y flecha que aparece al pasar el ratón sobre lo que envuelve, en cualquiera de los cuatro lados.",
       "category": "overlay",
       "files": [
         "components/tooltip.slint"
       ],
       "requires": [
-        "theme"
+        "theme",
+        "popup-helpers"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": false,
+        "keyboard": [],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
     },
     "toast": {
       "type": "registry:ui",
@@ -672,67 +737,122 @@
     "popover": {
       "type": "registry:ui",
       "title": "Popover",
-      "description": "Panel flotante que se abre al pulsar y se cierra al pulsar fuera.",
+      "description": "Panel flotante con contenido libre que se abre desde su disparador, en cualquier lado y alineación, y se cierra al pulsar fuera o con Escape.",
       "category": "overlay",
       "files": [
         "components/popover.slint"
       ],
       "requires": [
-        "theme"
+        "popup-helpers"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Tab",
+          "Escape"
+        ],
+        "focusTrap": true,
+        "escapeDismiss": true
+      }
     },
     "context-menu": {
       "type": "registry:ui",
       "title": "Context Menu",
-      "description": "Menú de clic derecho sobre un área; se abre en la posición del cursor.",
+      "description": "Menú de clic derecho sobre el área que envuelve, abierto en la posición del cursor, con las mismas filas que Dropdown Menu.",
       "category": "overlay",
       "files": [
         "components/context-menu.slint"
       ],
       "requires": [
-        "theme"
+        "popup-helpers"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Arrow keys",
+          "Home",
+          "End",
+          "Enter",
+          "Space",
+          "Escape"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": true
+      }
     },
     "dropdown-menu": {
       "type": "registry:ui",
       "title": "Dropdown Menu",
-      "description": "Menú de acciones que se abre al pulsar, anclado bajo el disparador.",
+      "description": "Menú de acciones anclado a su disparador, con títulos, separadores, iconos, atajos, casillas, acciones destructivas y opciones deshabilitadas; se recorre con las flechas.",
       "category": "overlay",
       "files": [
         "components/dropdown-menu.slint"
       ],
       "requires": [
-        "theme"
+        "popup-helpers"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Arrow keys",
+          "Home",
+          "End",
+          "Enter",
+          "Space",
+          "Escape"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": true
+      }
     },
     "hover-card": {
       "type": "registry:ui",
       "title": "Hover Card",
-      "description": "Tarjeta flotante (título + descripción) que aparece al pasar el ratón.",
+      "description": "Tarjeta flotante con contenido libre que aparece al dejar el ratón sobre un enlace, con retardos de apertura y cierre, y sigue abierta mientras el ratón está encima.",
       "category": "overlay",
       "files": [
         "components/hover-card.slint"
       ],
       "requires": [
-        "theme"
+        "button",
+        "popup-helpers"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Enter",
+          "Space"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
     },
     "menubar": {
       "type": "registry:ui",
       "title": "Menubar",
-      "description": "Barra de menús horizontal (File/Edit/View); cada etiqueta abre su menú.",
+      "description": "Barra de menús horizontal: cada título abre su menú debajo y las flechas izquierda/derecha pasan de un menú a otro.",
       "category": "overlay",
       "files": [
         "components/menubar.slint"
       ],
       "requires": [
-        "theme"
+        "theme",
+        "focus-ring",
+        "popup-helpers"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "Arrow keys",
+          "Home",
+          "End",
+          "Enter",
+          "Space",
+          "Escape"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": true
+      }
     },
     "navigation-menu": {
       "type": "registry:ui",
@@ -779,16 +899,26 @@
     "command": {
       "type": "registry:ui",
       "title": "Command",
-      "description": "Paleta de comandos (⌘K): búsqueda modal sobre una lista de acciones.",
+      "description": "Paleta de comandos: campo de búsqueda y lista agrupada que se filtra al escribir, con estado vacío, atajos y elementos deshabilitados; flechas y Enter para elegir.",
       "category": "overlay",
       "files": [
         "components/command.slint"
       ],
       "requires": [
         "theme",
-        "input"
+        "input",
+        "icon"
       ],
-      "a11y": null
+      "a11y": {
+        "focusable": true,
+        "keyboard": [
+          "text entry",
+          "Arrow keys",
+          "Enter"
+        ],
+        "focusTrap": false,
+        "escapeDismiss": false
+      }
     },
     "data-table": {
       "type": "registry:ui",

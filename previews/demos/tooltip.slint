@@ -1,0 +1,37 @@
+//! size: 480x200
+//! hover: 160,108
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Tooltip, OverlaySide } from "components/tooltip.slint";
+
+export component TooltipDemo inherits HorizontalLayout {
+    spacing: 8px;
+
+    Tooltip {
+        text: "Añadir a la biblioteca";
+        Button {
+            text: "Pasa el ratón";
+            variant: ButtonVariant.outline;
+        }
+    }
+
+    Tooltip {
+        text: "Negrita";
+        side: OverlaySide.bottom;
+        Button {
+            icon: IconPaths.bold;
+            size: ButtonSize.icon;
+            variant: ButtonVariant.ghost;
+        }
+    }
+
+    Tooltip {
+        text: "Cursiva";
+        side: OverlaySide.bottom;
+        Button {
+            icon: IconPaths.italic;
+            size: ButtonSize.icon;
+            variant: ButtonVariant.ghost;
+        }
+    }
+}

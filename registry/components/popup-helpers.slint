@@ -177,7 +177,7 @@ export component MenuList inherits PopoverSurface {
         }
     }
 
-    min-width: max(root.min-menu-width, rows.min-width);
+    min-width: max(root.min-menu-width, rows.preferred-width);
     preferred-width: max(root.min-menu-width, rows.preferred-width);
     forward-focus: keys;
     accessible-role: list;
@@ -240,20 +240,23 @@ export component MenuList inherits PopoverSurface {
     rows := VerticalLayout {
         padding: 4px;
 
-        for option[i] in root.options: Rectangle {
-            height: option.separator ? 9px : 32px;
-
+        // Un layout por fila para que el ancho del menú salga del de su contenido.
+        for option[i] in root.options: VerticalLayout {
             if option.separator: Rectangle {
-                x: -4px;
-                width: parent.width + 8px;
-                height: 1px;
-                background: Theme.border;
-                accessible-role: none;
+                height: 9px;
+
+                Rectangle {
+                    x: -4px;
+                    width: parent.width + 8px;
+                    height: 1px;
+                    background: Theme.border;
+                }
             }
 
             if !option.separator: Rectangle {
                 property <bool> active: i == root.highlighted && root.navigable(option);
 
+                height: 32px;
                 border-radius: Theme.radius-sm;
                 background: !active ? transparent
                     : option.destructive ? Theme.destructive.transparentize(Theme.is-dark ? 80% : 90%)
