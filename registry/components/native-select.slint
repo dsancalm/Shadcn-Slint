@@ -15,10 +15,34 @@ export struct NativeSelectOption {
 
 export enum NativeSelectSize { default, sm }
 
+// Busca la opción habilitada más cercana a `from` en la dirección `dir` (1 o -1), sin contar `from`.
+// Slint 1.19 no tiene bucles ni recursión: el ancho mínimo de un VerticalLayout es el mayor de los
+// de sus hijos, así que cada opción candidata aporta un ancho que crece cuanto más cerca está.
+// Devuelve -1 o `options.length` si no hay ninguna. Ocupa 0×0 y no se ve.
+component EnabledOptionScan inherits Rectangle {
+    in property <[NativeSelectOption]> options;
+    in property <int> from;
+    in property <int> dir;
+    out property <int> found: dir > 0 ? options.length - scan.min-width / 1px : scan.min-width / 1px - 1;
+
+    width: 0;
+    height: 0;
+
+    scan := VerticalLayout {
+        for option[index] in root.options: Rectangle {
+            min-width: option.disabled ? 0
+                : root.dir > 0 && index > root.from ? (root.options.length - index) * 1px
+                : root.dir < 0 && index < root.from ? (index + 1) * 1px
+                : 0;
+        }
+    }
+}
+
 export component NativeSelect inherits Rectangle {
     in property <[NativeSelectOption]> options;
     /// Índice de la opción elegida.
     in-out property <int> current-index: 0;
+    /// Valor (`value`) de la opción elegida.
     out property <string> current-value: options[current-index].value;
     in property <NativeSelectSize> size: NativeSelectSize.default;
     in property <bool> enabled: true;
@@ -38,10 +62,11 @@ export component NativeSelect inherits Rectangle {
         }
     }
 
-    // Avanza a la opción vecina, saltando una desactivada.
-    function step(delta: int) {
-        select(options[current-index + delta].disabled ? current-index + 2 * delta : current-index + delta);
-    }
+    // Opciones habilitadas vecinas y extremas, saltando las desactivadas.
+    next-enabled := EnabledOptionScan { options: root.options; from: root.current-index; dir: 1; }
+    previous-enabled := EnabledOptionScan { options: root.options; from: root.current-index; dir: -1; }
+    first-enabled := EnabledOptionScan { options: root.options; from: -1; dir: 1; }
+    last-enabled := EnabledOptionScan { options: root.options; from: root.options.length; dir: -1; }
 
     height: size == NativeSelectSize.sm ? 32px : 36px;
     border-radius: Theme.radius-md;
@@ -62,11 +87,11 @@ export component NativeSelect inherits Rectangle {
         focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
         focus-lost => { root.keyboard-focus = false; }
         key-pressed(event) => {
-            if event.text == Key.UpArrow { root.step(-1); return accept; }
+            if event.text == Key.UpArrow { root.select(previous-enabled.found); return accept; }
             if event.text == Key.DownArrow && event.modifiers.alt { popup.show(); return accept; }
-            if event.text == Key.DownArrow { root.step(1); return accept; }
-            if event.text == Key.Home { root.select(0); return accept; }
-            if event.text == Key.End { root.select(root.options.length - 1); return accept; }
+            if event.text == Key.DownArrow { root.select(next-enabled.found); return accept; }
+            if event.text == Key.Home { root.select(first-enabled.found); return accept; }
+            if event.text == Key.End { root.select(last-enabled.found); return accept; }
             if event.text == Key.Escape && root.open { popup.close(); return accept; }
             if event.text == Key.Return || event.text == Key.Space {
                 if root.open { popup.close(); } else { popup.show(); }

@@ -26,7 +26,7 @@ export component ChartDemo inherits VerticalLayout {
         series: root.visitas;
         max-value: 320;
         indicator: ChartTooltipIndicator.dashed;
-        accessible-label: "Gráfico de barras de visitas por mes";
+        label: "Gráfico de barras de visitas por mes";
     }
 
     HorizontalLayout {
@@ -40,7 +40,7 @@ export component ChartDemo inherits VerticalLayout {
                 series: [root.visitas[0]];
                 max-value: 320;
                 indicator: ChartTooltipIndicator.line;
-                accessible-label: "Gráfico de área de visitas de escritorio";
+                label: "Gráfico de área de visitas de escritorio";
             }
         }
         VerticalLayout {
@@ -52,7 +52,7 @@ export component ChartDemo inherits VerticalLayout {
                 series: root.visitas;
                 max-value: 320;
                 show-y-axis: true;
-                accessible-label: "Gráfico de líneas de visitas por dispositivo";
+                label: "Gráfico de líneas de visitas por dispositivo";
             }
             ChartLegend { series: root.visitas; }
         }

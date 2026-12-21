@@ -1,5 +1,7 @@
 // Campo para códigos de un solo uso: una casilla por carácter, en grupos separados por un guion.
 // Un TextInput invisible recibe lo que se escribe; la casilla activa muestra el anillo y el cursor.
+// InputOTPGroup, InputOTPSlot e InputOTPSeparator de shadcn no se componen a mano: los grupos, casillas
+// y separadores salen de `maxlength` y `group-size`.
 
 import { Theme } from "../theme/tokens.slint";
 import { Icon, IconPaths } from "icon.slint";
@@ -16,8 +18,11 @@ component InputOTPSeparator inherits Rectangle {
 }
 
 component InputOTPGroup inherits Rectangle {
+    /// Índice global de la primera casilla del grupo.
     in property <int> start;
+    /// Casillas del grupo.
     in property <int> count;
+    /// Caracteres de todas las casillas del campo (el grupo lee de `start` a `start + count - 1`).
     in property <[string]> chars;
     /// Índice global de la casilla activa (-1 si no hay foco).
     in property <int> active;
@@ -124,6 +129,8 @@ export component InputOTP inherits Rectangle {
         input.text = "";
     }
 
+    // Slint 1.19 no puede sacar subcadenas ni recorrer un texto carácter a carácter: `is-digits` borra
+    // cada dígito con replace-all y mira si queda algo, y `head` prueba con starts-with cada dígito.
     pure function is-digits(text: string) -> bool {
         return text.replace-all("0", "").replace-all("1", "").replace-all("2", "").replace-all("3", "").replace-all("4", "")
             .replace-all("5", "").replace-all("6", "").replace-all("7", "").replace-all("8", "").replace-all("9", "") == "";

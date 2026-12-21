@@ -1177,11 +1177,12 @@
         "theme"
       ],
       "a11y": {
-        "focusable": false,
+        "focusable": true,
         "keyboard": [
-          "Escape"
+          "Escape",
+          "Tab"
         ],
-        "focusTrap": false,
+        "focusTrap": true,
         "escapeDismiss": true
       }
     },
@@ -1346,7 +1347,7 @@
     "bubble": {
       "type": "registry:ui",
       "title": "Bubble",
-      "description": "Burbuja de chat con variantes default, secondary, muted, outline, ghost y destructive, alineación inicio/fin, ancho máximo del 80 % y píldora de reacciones (BubbleReactions).",
+      "description": "Burbuja de chat con variantes default, secondary, muted, tinted, outline, ghost y destructive, alineación inicio/fin, ancho máximo del 80 % y píldora de reacciones (BubbleReactions).",
       "category": "display",
       "files": [
         "components/bubble.slint"
@@ -1424,7 +1425,8 @@
       "requires": [
         "theme",
         "focus-ring",
-        "icon"
+        "icon",
+        "spinner"
       ],
       "a11y": {
         "focusable": true,

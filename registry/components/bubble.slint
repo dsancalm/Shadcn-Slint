@@ -4,7 +4,7 @@
 import { Theme } from "../theme/tokens.slint";
 import { Icon } from "icon.slint";
 
-export enum BubbleVariant { default, secondary, muted, outline, ghost, destructive }
+export enum BubbleVariant { default, secondary, muted, tinted, outline, ghost, destructive }
 
 export enum BubbleAlign { start, end }
 
@@ -27,6 +27,8 @@ export component BubbleContent inherits Rectangle {
     background: variant == BubbleVariant.default ? Theme.primary
         : variant == BubbleVariant.secondary ? Theme.secondary
         : variant == BubbleVariant.muted ? Theme.muted
+        // tinted: el tono de primary con poco croma, muy claro (o muy oscuro en modo oscuro), como en shadcn.
+        : variant == BubbleVariant.tinted ? oklch(Theme.is-dark ? 0.3 : 0.93, Theme.primary.to-oklch().chroma * 0.4, Theme.primary.to-oklch().hue, 1)
         : variant == BubbleVariant.outline ? Theme.background
         : variant == BubbleVariant.destructive ? Theme.destructive.transparentize(Theme.is-dark ? 80% : 90%)
         : transparent;

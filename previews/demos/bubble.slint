@@ -1,4 +1,4 @@
-//! size: 720x440
+//! size: 720x520
 import { BubbleGroup, Bubble, BubbleVariant, BubbleAlign } from "components/bubble.slint";
 import { IconPaths } from "components/icon-paths.slint";
 
@@ -19,6 +19,7 @@ export component BubbleDemo inherits VerticalLayout {
         }
     }
     Bubble { text: "Secundaria"; variant: BubbleVariant.secondary; }
+    Bubble { text: "Teñida con el color principal"; variant: BubbleVariant.tinted; align: BubbleAlign.end; }
     Bubble { text: "Con borde"; variant: BubbleVariant.outline; align: BubbleAlign.end; }
     Bubble { text: "No se pudo enviar el mensaje."; variant: BubbleVariant.destructive; }
     Bubble { text: "Fantasma: sin fondo ni relleno, ideal para respuestas largas de un asistente."; variant: BubbleVariant.ghost; }

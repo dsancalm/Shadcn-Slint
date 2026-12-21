@@ -61,12 +61,16 @@ export component AttachmentMedia inherits Rectangle {
     property <bool> busy: state == AttachmentState.uploading || state == AttachmentState.processing;
     property <bool> error: state == AttachmentState.error;
     property <bool> has-image: image.width > 0;
-    property <length> side: size == AttachmentSize.sm ? 32px : size == AttachmentSize.xs ? 28px : 40px;
+    // Medidas por tamaño: lado del recuadro, radio y tamaño del icono.
+    property <{ side: length, radius: length, icon: length }> metrics:
+        size == AttachmentSize.xs ? { side: 28px, radius: Theme.radius-md, icon: 14px }
+        : size == AttachmentSize.sm ? { side: 32px, radius: Theme.radius-lg, icon: 16px }
+        : { side: 40px, radius: Theme.radius-lg, icon: 16px };
 
-    min-width: fill-width ? 0 : self.side;
-    max-width: fill-width ? 100000px : self.side;
+    min-width: fill-width ? 0 : metrics.side;
+    max-width: fill-width ? 100000px : metrics.side;
     height: self.width;
-    border-radius: size == AttachmentSize.xs ? Theme.radius-md : Theme.radius-lg;
+    border-radius: metrics.radius;
     background: error ? Theme.destructive.transparentize(90%) : Theme.muted;
     clip: true;
 
@@ -80,7 +84,7 @@ export component AttachmentMedia inherits Rectangle {
 
     if !root.has-image || root.busy: Icon {
         source: root.busy ? IconPaths.loader : root.icon;
-        size: root.fill-width ? 24px : root.size == AttachmentSize.xs ? 14px : 16px;
+        size: root.fill-width ? 24px : root.metrics.icon;
         color: root.error ? Theme.destructive : Theme.foreground;
     }
 }
@@ -216,15 +220,20 @@ export component Attachment inherits Rectangle {
     property <bool> vertical: orientation == AttachmentOrientation.vertical;
     property <bool> has-media: icon != "" || image.width > 0;
     property <bool> has-content: title != "" || description != "";
-    property <length> pad-x: has-media ? pad-y : size == AttachmentSize.xs ? 6px : size == AttachmentSize.sm ? 8px : 10px;
-    property <length> pad-y: size == AttachmentSize.xs ? 4px : size == AttachmentSize.sm ? 6px : 8px;
+    // Medidas por tamaño: relleno (y horizontal sin icono), radio y hueco entre icono y texto.
+    property <{ pad: length, pad-text: length, radius: length, gap: length }> metrics:
+        size == AttachmentSize.xs ? { pad: 4px, pad-text: 6px, radius: Theme.radius-lg, gap: 6px }
+        : size == AttachmentSize.sm ? { pad: 6px, pad-text: 8px, radius: Theme.radius-xl, gap: 10px }
+        : { pad: 8px, pad-text: 10px, radius: Theme.radius-xl, gap: 8px };
+    property <length> pad-x: has-media ? metrics.pad : metrics.pad-text;
+    property <length> pad-y: metrics.pad;
     property <color> stroke: state == AttachmentState.error ? Theme.destructive.transparentize(70%) : Theme.border;
 
     min-width: vertical ? (has-content ? 120px : 96px) : 160px;
     max-width: vertical ? self.min-width : 100000px;
     preferred-width: vertical ? self.min-width : main.preferred-width;
     max-height: main.preferred-height;
-    border-radius: size == AttachmentSize.xs ? Theme.radius-lg : Theme.radius-xl;
+    border-radius: metrics.radius;
     border-width: state == AttachmentState.idle ? 0 : 1px;
     border-color: stroke;
     background: Theme.card;
@@ -254,7 +263,7 @@ export component Attachment inherits Rectangle {
         }
 
         HorizontalLayout {
-            spacing: root.size == AttachmentSize.sm ? 10px : root.size == AttachmentSize.xs ? 6px : 8px;
+            spacing: root.metrics.gap;
             padding-left: root.vertical ? 4px : 0;
             padding-right: self.padding-left;
 

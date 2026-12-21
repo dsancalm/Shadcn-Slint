@@ -4,18 +4,17 @@
 import { Theme } from "../theme/tokens.slint";
 import { FocusRing } from "focus-ring.slint";
 import { Icon, IconPaths } from "icon.slint";
+import { Spinner } from "spinner.slint";
 
 export enum TraceStatus { default, running, error, pending }
 
-// Icono de 16px de una línea. Con `spinning` dibuja un arco que gira en lugar de `source`.
+// Icono de 16px de una línea. Con `spinning` muestra un Spinner en lugar de `source`.
 export component TraceIcon inherits Rectangle {
     /// Trazo de IconPaths.
     in property <string> source;
     in property <color> tint: Theme.muted-foreground;
+    /// Muestra un Spinner en lugar de `source` (paso en curso).
     in property <bool> spinning;
-
-    // El renderizador por software no rota elementos: el arco se recalcula en cada fotograma.
-    property <angle> start: spinning ? 360deg * mod(animation-tick(), 1s) / 1s : 0;
 
     width: 16px;
     height: 16px;
@@ -26,23 +25,18 @@ export component TraceIcon inherits Rectangle {
         size: 16px;
         color: root.tint;
     }
-    if root.spinning: Path {
-        width: 16px;
-        height: 16px;
-        viewbox-width: 24;
-        viewbox-height: 24;
-        commands: "M " + round(12 + 9 * cos(root.start)) + " " + round(12 + 9 * sin(root.start))
-            + " A 9 9 0 1 1 " + round(12 + 9 * cos(root.start + 270deg)) + " " + round(12 + 9 * sin(root.start + 270deg));
-        fill: transparent;
-        stroke: root.tint;
-        stroke-width: 1.5px;
-        stroke-line-cap: round;
+    // La línea ya anuncia el paso: el spinner no se lee aparte.
+    if root.spinning: Spinner {
+        size: 16px;
+        color: root.tint;
+        accessible-role: none;
     }
 }
 
 // Título de una línea; se recorta con «…» si no cabe. `shimmer` le pasa un brillo de izquierda a derecha.
 export component TraceTitle inherits Rectangle {
     in property <string> text;
+    /// Pasa un brillo animado por el texto (paso en curso).
     in property <bool> shimmer;
     in property <color> tint: Theme.muted-foreground;
 
@@ -100,6 +94,7 @@ component TraceRow inherits HorizontalLayout {
     in property <string> title;
     in property <string> description;
     in property <TraceStatus> status;
+    /// Color del icono y del título.
     in property <color> tint;
 
     spacing: 8px;
@@ -136,21 +131,25 @@ export component TraceLine inherits Rectangle {
     in property <TraceStatus> status: TraceStatus.default;
     /// Hace la línea pulsable: cursor de mano, realce al pasar el ratón y `clicked`.
     in property <bool> interactive;
+    /// Con `false` la línea interactiva no responde y se atenúa.
+    in property <bool> enabled: true;
     callback clicked();
 
-    property <bool> hovered: interactive && touch.has-hover;
+    property <bool> hovered: interactive && enabled && touch.has-hover;
     property <bool> keyboard-focus;
 
     max-width: row.preferred-width;
     border-radius: Theme.radius-md;
-    opacity: status == TraceStatus.pending ? 0.6 : 1;
+    opacity: (status == TraceStatus.pending ? 0.6 : 1) * (interactive && !enabled ? 0.5 : 1);
     accessible-role: list-item;
     accessible-label: description != "" ? title + ", " + description : title;
 
     // Solo las líneas interactivas reciben foco y se anuncian como botón.
     if root.interactive: FocusScope {
+        enabled: root.enabled;
         accessible-role: button;
         accessible-label: root.title;
+        accessible-enabled: root.enabled;
         accessible-action-default => { root.clicked(); }
         focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
         focus-lost => { root.keyboard-focus = false; }
@@ -164,7 +163,7 @@ export component TraceLine inherits Rectangle {
     }
 
     touch := TouchArea {
-        enabled: root.interactive;
+        enabled: root.interactive && root.enabled;
         mouse-cursor: root.interactive ? pointer : default;
         clicked => { root.clicked(); }
     }
@@ -189,11 +188,13 @@ export component TraceCollapsible inherits VerticalLayout {
     in property <string> description;
     in property <string> icon;
     in property <TraceStatus> status: TraceStatus.default;
+    /// Si el detalle está desplegado.
     in-out property <bool> open;
+    in property <bool> enabled: true;
     callback toggled(bool);
 
     property <bool> keyboard-focus;
-    property <color> tint: status == TraceStatus.error ? Theme.destructive : touch.has-hover ? Theme.foreground : Theme.muted-foreground;
+    property <color> tint: status == TraceStatus.error ? Theme.destructive : touch.has-hover && enabled ? Theme.foreground : Theme.muted-foreground;
 
     function toggle() {
         root.open = !root.open;
@@ -205,14 +206,16 @@ export component TraceCollapsible inherits VerticalLayout {
     trigger := Rectangle {
         max-width: trigger-row.preferred-width;
         border-radius: Theme.radius-md;
-        opacity: root.status == TraceStatus.pending ? 0.6 : 1;
+        opacity: (root.status == TraceStatus.pending ? 0.6 : 1) * (root.enabled ? 1 : 0.5);
         accessible-role: button;
         accessible-label: root.title;
+        accessible-enabled: root.enabled;
         accessible-expandable: true;
         accessible-expanded: root.open;
         accessible-action-default => { root.toggle(); }
 
         focus := FocusScope {
+            enabled: root.enabled;
             focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
             focus-lost => { root.keyboard-focus = false; }
             key-pressed(event) => {
@@ -225,6 +228,7 @@ export component TraceCollapsible inherits VerticalLayout {
         }
 
         touch := TouchArea {
+            enabled: root.enabled;
             mouse-cursor: pointer;
             clicked => { root.toggle(); }
         }
@@ -253,9 +257,10 @@ export component TraceCollapsible inherits VerticalLayout {
         }
     }
 
-    // Detalle: se despliega animando la altura.
+    // Detalle: se despliega animando la altura. Al terminar de plegarse se oculta, así sus hijos no reciben foco.
     Rectangle {
         height: root.open ? detail.preferred-height : 0;
+        visible: root.open || self.height > 0;
         clip: true;
         animate height { duration: Theme.duration-normal; easing: ease-out; }
 

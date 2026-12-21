@@ -74,6 +74,7 @@ export component QuestionnaireItem inherits VerticalLayout {
 export component QuestionnaireChoice inherits Rectangle {
     in property <string> label;
     in property <string> description;
+    /// Tecla de atajo que se muestra a la derecha (la gestiona QuestionnaireChoices).
     in property <string> shortcut;
     in property <QuestionnaireChoiceType> type: QuestionnaireChoiceType.radio;
     in property <bool> checked;
@@ -213,6 +214,28 @@ export component QuestionnaireChoices inherits Rectangle {
     // Última tecla pulsada y un contador que cambia en cada pulsación, para que cada opción compruebe su atajo.
     property <string> typed;
     property <int> presses;
+    // Recorrido de las flechas: Slint no tiene bucles, así que `changed scan` avanza una opción
+    // cada vez hasta dar con una activa o volver al punto de partida.
+    property <int> scan: -1;
+    property <int> scan-from;
+    property <int> scan-step;
+
+    changed scan => {
+        if root.scan < 0 {
+            return;
+        }
+        if root.choices[root.scan].disabled && root.scan != root.scan-from {
+            root.scan = mod(root.scan + root.scan-step + root.choices.length, root.choices.length);
+            return;
+        }
+        if !root.choices[root.scan].disabled {
+            root.focus-index = root.scan;
+            if !root.multiple {
+                root.choose(root.scan);
+            }
+        }
+        root.scan = -1;
+    }
 
     function choose(i: int) {
         if !root.enabled || i < 0 || i >= root.choices.length || root.choices[i].disabled {
@@ -227,11 +250,14 @@ export component QuestionnaireChoices inherits Rectangle {
             root.selected(i);
         }
     }
+    // Mueve el foco a la siguiente opción activa en la dirección `delta`, dando la vuelta y saltando las desactivadas.
     function move(delta: int) {
-        root.focus-index = mod(root.focus-index + delta + root.choices.length, root.choices.length);
-        if !root.multiple {
-            root.choose(root.focus-index);
+        if root.choices.length == 0 {
+            return;
         }
+        root.scan-from = mod(root.focus-index, root.choices.length);
+        root.scan-step = delta;
+        root.scan = mod(root.scan-from + delta + root.choices.length, root.choices.length);
     }
 
     min-height: list.min-height;

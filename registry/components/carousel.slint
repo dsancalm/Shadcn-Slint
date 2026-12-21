@@ -27,6 +27,8 @@ export component CarouselContent inherits Rectangle {
     in property <int> slides-per-view: 1;
     /// Hueco entre diapositivas.
     in property <length> gap: 16px;
+    /// Si es false no responde al arrastre.
+    in property <bool> enabled: true;
 
     property <bool> horizontal: orientation == Orientation.horizontal;
     property <length> viewport: horizontal ? root.width : root.height;
@@ -41,6 +43,7 @@ export component CarouselContent inherits Rectangle {
     animate position { duration: Theme.duration-normal; easing: ease-out; }
 
     swipe := SwipeGestureHandler {
+        enabled: root.enabled;
         handle-swipe-left: root.horizontal && root.current-index < root.last-index;
         handle-swipe-right: root.horizontal && root.current-index > 0;
         handle-swipe-up: !root.horizontal && root.current-index < root.last-index;
@@ -116,6 +119,9 @@ export component Carousel inherits Rectangle {
     in property <length> gap: 16px;
     /// Muestra los botones anterior/siguiente.
     in property <bool> show-controls: true;
+    /// Nombre accesible del carrusel (p. ej. «Galería de fotos»).
+    in property <string> label;
+    in property <bool> enabled: true;
     /// Etiquetas accesibles de los botones.
     in property <string> previous-label;
     in property <string> next-label;
@@ -137,9 +143,13 @@ export component Carousel inherits Rectangle {
         }
     }
 
+    opacity: enabled ? 1 : 0.5;
     accessible-role: groupbox;
+    accessible-label: label;
+    accessible-enabled: enabled;
 
     focus := FocusScope {
+        enabled: root.enabled;
         focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
         focus-lost => { root.keyboard-focus = false; }
         key-pressed(event) => {
@@ -160,6 +170,7 @@ export component Carousel inherits Rectangle {
             current-index <=> root.current-index;
             slides-per-view: root.slides-per-view;
             gap: root.gap;
+            enabled: root.enabled;
             @children
         }
 
@@ -167,7 +178,7 @@ export component Carousel inherits Rectangle {
             x: root.horizontal ? -48px : (root.width - self.width) / 2;
             y: root.horizontal ? (root.height - self.height) / 2 : -48px;
             orientation: root.orientation;
-            enabled: root.can-scroll-prev;
+            enabled: root.enabled && root.can-scroll-prev;
             accessible-label: root.previous-label;
             clicked => { root.scroll-prev(); }
         }
@@ -176,7 +187,7 @@ export component Carousel inherits Rectangle {
             x: root.horizontal ? root.width + 48px - self.width : (root.width - self.width) / 2;
             y: root.horizontal ? (root.height - self.height) / 2 : root.height + 48px - self.height;
             orientation: root.orientation;
-            enabled: root.can-scroll-next;
+            enabled: root.enabled && root.can-scroll-next;
             accessible-label: root.next-label;
             clicked => { root.scroll-next(); }
         }

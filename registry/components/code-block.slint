@@ -98,7 +98,7 @@ export component CodeBlockActions inherits Rectangle {
     }
 }
 
-// Botón de copiar: emite `copied(value)` (copia al portapapeles desde tu código) y muestra un check 2 s.
+// Botón de copiar: copia `value` al portapapeles, emite `copied(value)` y muestra un check 2 s.
 export component CodeBlockCopyButton inherits Rectangle {
     /// Texto que se copia.
     in property <string> value;
@@ -114,8 +114,16 @@ export component CodeBlockCopyButton inherits Rectangle {
     property <bool> keyboard-focus;
 
     function copy() {
+        clipboard.select-all();
+        clipboard.copy();
         root.copied(root.value);
-        root.done = true;
+        // Si el check ya se veía, los 2 s vuelven a empezar.
+        if root.done {
+            timer.restart();
+        } else {
+            root.done = true;
+            timer.start();
+        }
     }
 
     width: 24px;
@@ -128,10 +136,22 @@ export component CodeBlockCopyButton inherits Rectangle {
     accessible-enabled: enabled;
     accessible-action-default => { copy(); }
 
-    Timer {
+    timer := Timer {
         interval: 2s;
-        running: root.done;
-        triggered => { root.done = false; }
+        running: false;
+        triggered => {
+            root.done = false;
+            self.stop();
+        }
+    }
+
+    // Slint no expone el portapapeles en .slint: un TextInput oculto con `value` hace la copia.
+    clipboard := TextInput {
+        visible: false;
+        text: root.value;
+        read-only: true;
+        single-line: false;
+        accessible-role: none;
     }
 
     focus := FocusScope {
