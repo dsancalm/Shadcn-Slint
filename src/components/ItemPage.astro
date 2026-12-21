@@ -34,7 +34,7 @@ const schema = {
 ---
 <Docs title={item.title} description={item.description} path={itemPath(item)} toc={toc} section={isBlock ? "blocks" : "components"} crumbs={crumbs} image={`previews/${name}-dark.png`} schema={schema}>
   <div class="crumbs">
-    {crumbs.slice(0, -1).map((c) => <><a href={url(c.path)}>{c.name}</a><span>›</span></>)}
+    {crumbs.slice(0, -1).map((c) => <><a href={url(c.path)}>{c.name}</a><svg class="crumb-sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></>)}
     <span>{item.title}</span>
   </div>
   <h1>{item.title}</h1>
@@ -70,7 +70,7 @@ const schema = {
       <div class="table-wrap"><table>
         <tbody>
           <tr><th>Enfocable</th><td>{item.a11y.focusable ? "Sí" : "No"}</td></tr>
-          <tr><th>Teclado</th><td>{keyboard.length ? keyboard.map((k: string, i: number) => <>{i > 0 && " "}<kbd class="pill">{keys[k] ?? k}</kbd></>) : "—"}</td></tr>
+          <tr><th>Teclado</th><td>{keyboard.length ? keyboard.map((k: string, i: number) => <>{i > 0 && " "}<kbd>{keys[k] ?? k}</kbd></>) : "—"}</td></tr>
           <tr><th>Atrapa el foco</th><td>{item.a11y.focusTrap ? "Sí" : "No"}</td></tr>
           <tr><th>Se cierra con Escape</th><td>{item.a11y.escapeDismiss ? "Sí" : "No"}</td></tr>
         </tbody>
@@ -78,8 +78,8 @@ const schema = {
     </>
   )}
 
-  <div class="meta-row" style="justify-content:space-between;margin-top:48px">
-    {prev ? <a class="btn" href={url(itemPath(prev))}>← {prev.title}</a> : <span />}
-    {next && <a class="btn" href={url(itemPath(next))}>{next.title} →</a>}
-  </div>
+  <nav class="pagers" aria-label="Anterior y siguiente">
+    {prev ? <a class="pager prev" href={url(itemPath(prev))}><span>Anterior</span><strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6" /></svg>{prev.title}</strong></a> : <span />}
+    {next && <a class="pager next" href={url(itemPath(next))}><span>Siguiente</span><strong>{next.title}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></strong></a>}
+  </nav>
 </Docs>
