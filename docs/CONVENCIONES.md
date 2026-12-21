@@ -31,7 +31,7 @@ previews/demos/<nombre>.slint   # una demo por item, obligatoria
 "button": {
   "type": "registry:ui",                // registry:ui | registry:lib (interno) | registry:block
   "title": "Button",
-  "description": "Frase en castellano: qué es y qué ofrece.",
+  "description": "Una o dos frases en castellano: qué es y qué ofrece.",
   "category": "actions",                // actions, form, layout, display, overlay, feedback, navigation, data, media, typography, hud, internal, block
   "files": ["components/button.slint"],
   "requires": ["theme", "focus-ring", "icon"],   // items que importa directamente
@@ -96,6 +96,7 @@ Vale para la web, las descripciones de `registry.json`, los comentarios `///` y 
 - Di qué es y qué hace. Nada de «bonito», «potente», «listo para», «sin esfuerzo» ni frases de anuncio.
 - Sin «no es X, es Y» ni «sin X ni Y» cuando nadie ha dicho X. Si la diferencia importa, cuéntala una vez.
 - Sin listas de tres por costumbre («accesibles, personalizables y libres») ni remates que repiten la frase anterior.
-- Los dos puntos y las rayas, cuando unen dos ideas de verdad; no para crear expectación.
+- Usa los dos puntos y las rayas solo cuando unen dos ideas.
 - La negrita, solo para lo que hay que ver de un vistazo. Los encabezados dicen lo que hay debajo.
-- Nombres de componentes, propiedades y comandos tal cual, en inglés y entre comillas invertidas. Ortografía y tildes correctas siempre.
+- Nombres de componentes, propiedades y comandos tal cual, en inglés. En la documentación y los `///`, entre comillas invertidas; en las descripciones de `registry.json`, sin ellas, porque la web las muestra como texto plano.
+- Ortografía y tildes correctas siempre.
