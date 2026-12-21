@@ -66,7 +66,8 @@ export async function createPlayground(root) {
     return cache.get(href);
   };
 
-  const theme = () => engine.set_theme(document.documentElement.classList.contains("dark") ? "dark" : "light", baseColor.value);
+  const chosenBase = () => baseColor.querySelector("input:checked");
+  const theme = () => engine.set_theme(document.documentElement.classList.contains("dark") ? "dark" : "light", chosenBase().value);
   const fit = () => engine.resize(stage.clientWidth, stage.clientHeight);
   // Quitar un canvas no libera su contexto WebGL hasta que lo recoge el GC, y el navegador
   // solo admite unos pocos a la vez.
@@ -245,7 +246,18 @@ export async function createPlayground(root) {
     }
     setTimeout(() => (e.target.textContent = "Copiar enlace"), 2000);
   });
-  baseColor.addEventListener("change", theme);
+  // El color base solo cambia los grises del tema, así que se dice qué ha cambiado
+  // (sin tapar los errores del código si los hay).
+  baseColor.addEventListener("change", () => {
+    const applied = theme();
+    if (status.dataset.state === "error") return;
+    const name = chosenBase().parentElement.textContent.trim();
+    setStatus(
+      applied
+        ? `Color base: ${name}. Cambia los grises del tema (texto, botones y superficies); en modo claro el fondo sigue blanco, así que se nota menos.`
+        : "Para cambiar el color base, añade export { Theme } a tu ventana.",
+    );
+  });
   new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   new ResizeObserver(fit).observe(stage);
 
