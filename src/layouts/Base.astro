@@ -65,13 +65,13 @@ const jsonLd = {
     <link rel="icon" href={url("favicon.svg")} type="image/svg+xml" />
     <script is:inline>
       (() => {
+        // Apple uses ⌘ for shortcuts; Windows, Linux and the rest use Ctrl (iPadOS reports itself as Mac).
+        const platform = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent;
+        document.documentElement.classList.toggle("mac", /mac|iphone|ipad|ipod/i.test(platform));
         const stored = localStorage.getItem("theme");
         const dark = stored ? stored === "dark" : true;
         document.documentElement.classList.toggle("dark", dark);
         document.querySelector('meta[name="theme-color"]').content = dark ? "#0a0a0a" : "#ffffff";
-        // Apple uses ⌘ for shortcuts; Windows, Linux and the rest use Ctrl (iPadOS reports itself as Mac).
-        const platform = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent;
-        document.documentElement.classList.toggle("mac", /mac|iphone|ipad|ipod/i.test(platform));
       })();
     </script>
   </head>
