@@ -40,6 +40,7 @@ Las primeras líneas `//!` de cada demo controlan la captura y no aparecen en la
 //! fill              la demo ocupa todo el lienzo (diálogos, sheets)
 //! set: open=true    binding aplicado solo en la captura
 //! click: 360,42     clic izquierdo (abre popups); también rclick y hover
+//! key: Tab          pulsa una tecla (Tab, Enter, Space, Escape, Up, Down, Left, Right, Home, End, PageUp, PageDown o un carácter)
 ```
 
 ## Desarrollo local

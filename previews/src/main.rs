@@ -16,6 +16,9 @@
 //!   //! click: 360,180         left click at a logical position (opens popups)
 //!   //! rclick: 360,180        right click (context menus)
 //!   //! hover: 360,180         move the pointer there (hover cards, tooltips)
+//!   //! key: Tab               press and release a key (Tab, Enter, Space, Escape,
+//!                            Up, Down, Left, Right, Home, End, PageUp, PageDown
+//!                            or a single character) to show keyboard states
 //!   //! fill                   the demo fills the whole canvas (full-window overlays)
 //!   //! top                    pin the demo to the top (room for a popup below it)
 
@@ -50,11 +53,32 @@ impl Platform for SharedPlatform {
     }
 }
 
-/// Pointer input replayed before the frame is taken; no button = hover only.
-struct Action {
-    button: Option<slint::platform::PointerEventButton>,
-    x: f32,
-    y: f32,
+/// Input replayed before the frame is taken, in directive order.
+enum Action {
+    /// Pointer move, plus a click when `button` is set (no button = hover only).
+    Pointer { button: Option<slint::platform::PointerEventButton>, x: f32, y: f32 },
+    Key(slint::SharedString),
+}
+
+fn key_text(name: &str) -> Option<slint::SharedString> {
+    use slint::platform::Key as K;
+    let key = match name {
+        "Tab" => K::Tab,
+        "Enter" => K::Return,
+        "Space" => K::Space,
+        "Escape" => K::Escape,
+        "Up" => K::UpArrow,
+        "Down" => K::DownArrow,
+        "Left" => K::LeftArrow,
+        "Right" => K::RightArrow,
+        "Home" => K::Home,
+        "End" => K::End,
+        "PageUp" => K::PageUp,
+        "PageDown" => K::PageDown,
+        _ if name.chars().count() == 1 => return Some(name.into()),
+        _ => return None,
+    };
+    Some(key.into())
 }
 
 struct Demo {
@@ -85,13 +109,16 @@ fn parse_demo(name: &str, src: &str) -> Result<Demo, String> {
             } else if let Some(set) = d.strip_prefix("set:") {
                 let (k, v) = set.trim().split_once('=').ok_or(format!("{name}: bad set"))?;
                 demo.bindings.push(format!("{}: {};", k.trim(), v.trim()));
+            } else if let Some(key) = d.strip_prefix("key:") {
+                let text = key_text(key.trim()).ok_or(format!("{name}: unknown key `{}`", key.trim()))?;
+                demo.actions.push(Action::Key(text));
             } else if let Some((kind, pos)) = d.split_once(':').filter(|(k, _)| ["click", "rclick", "hover"].contains(k)) {
                 let (x, y) = pos.trim().split_once(',').ok_or(format!("{name}: bad {kind}"))?;
                 let x = x.trim().parse().map_err(|_| format!("{name}: bad x"))?;
                 let y = y.trim().parse().map_err(|_| format!("{name}: bad y"))?;
                 use slint::platform::PointerEventButton as B;
                 let button = match kind { "click" => Some(B::Left), "rclick" => Some(B::Right), _ => None };
-                demo.actions.push(Action { button, x, y });
+                demo.actions.push(Action::Pointer { button, x, y });
             } else {
                 return Err(format!("{name}: unknown directive `//! {d}`"));
             }
@@ -197,14 +224,23 @@ fn render(platform: &SnapshotPlatform, ui: &Path, demo: &Demo, out: &Path) -> Re
         instance.show().map_err(|e| e.to_string())?;
         settle(platform);
         for action in &demo.actions {
-            let position = slint::LogicalPosition::new(action.x, action.y);
-            window.dispatch_event(WindowEvent::PointerMoved { position });
-            settle(platform);
-            if let Some(button) = action.button {
-                window.dispatch_event(WindowEvent::PointerPressed { position, button });
-                settle(platform);
-                window.dispatch_event(WindowEvent::PointerReleased { position, button });
-                settle(platform);
+            match action {
+                Action::Pointer { button, x, y } => {
+                    let position = slint::LogicalPosition::new(*x, *y);
+                    window.dispatch_event(WindowEvent::PointerMoved { position });
+                    settle(platform);
+                    if let Some(button) = *button {
+                        window.dispatch_event(WindowEvent::PointerPressed { position, button });
+                        settle(platform);
+                        window.dispatch_event(WindowEvent::PointerReleased { position, button });
+                        settle(platform);
+                    }
+                }
+                Action::Key(text) => {
+                    window.dispatch_event(WindowEvent::KeyPressed { text: text.clone() });
+                    window.dispatch_event(WindowEvent::KeyReleased { text: text.clone() });
+                    settle(platform);
+                }
             }
         }
         let mut buffer = vec![Rgb8Pixel::default(); (pw * ph) as usize];
