@@ -71,7 +71,8 @@ try {
   await page.check('#pg-base input[value="slate"]');
   await page.waitForTimeout(300);
   const after = await background();
-  if (before === after) failures.push(`color base: elegir Slate no cambia el fondo (#${before})`);
+  // #020617 es el tono 950 de slate en registry/theme/palette.slint.
+  if (after !== "020617") failures.push(`color base: con Slate el fondo es #${after} (antes #${before}), no #020617`);
   else console.log(`Playground: el color base cambia el fondo de #${before} a #${after}.`);
 } finally {
   await browser.close();

@@ -15,7 +15,8 @@ const examples = items.map((i) => ({
     .join("\n")
     .trim() + "\n",
 }));
-// Muestra de cada color base: sus tonos 300 y 700, leídos de palette.slint.
+// Muestra de cada color base (tonos 300 y 700 de palette.slint) en sus radios: en la demo
+// el cambio es sutil (solo grises), así que la diferencia se ve antes de elegir.
 const tone = (palette, step) => palette.colors.find((c) => c.name === step).value;
 const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: examples.filter((e) => e.group === g) }));
 ---
@@ -31,8 +32,6 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
           ))}
         </select>
       </label>
-      <!-- Botones con una muestra de cada escala: el cambio en la demo es sutil (solo grises),
-           así que la diferencia se ve aquí antes de elegir. -->
       <fieldset class="pg-field pg-base" id="pg-base" data-llms-skip>
         <legend>Color base</legend>
         <div class="pg-swatches">
@@ -112,7 +111,7 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
     color: var(--muted-foreground); font-size: 13px; cursor: pointer; transition: background-color 0.15s, color 0.15s;
   }
   .pg-swatches label:hover { color: var(--foreground); }
-  .pg-swatches label:has(:checked) { background: var(--accent); color: var(--foreground); }
+  .pg-swatches label:has(:checked) { background: var(--accent); color: var(--foreground); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
   .pg-swatches label:has(:focus-visible) { box-shadow: 0 0 0 2px color-mix(in srgb, var(--foreground) 60%, transparent); }
   /* El radio sigue ahí para el teclado y los lectores de pantalla; se ve la etiqueta. */
   .pg-swatches input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }

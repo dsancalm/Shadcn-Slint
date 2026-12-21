@@ -246,12 +246,15 @@ export async function createPlayground(root) {
     }
     setTimeout(() => (e.target.textContent = "Copiar enlace"), 2000);
   });
-  // El color base solo cambia los grises del tema, así que se dice qué ha cambiado.
+  // El color base solo cambia los grises del tema, así que se dice qué ha cambiado
+  // (sin tapar los errores del código si los hay).
   baseColor.addEventListener("change", () => {
+    const applied = theme();
+    if (status.dataset.state === "error") return;
     const name = chosenBase().parentElement.textContent.trim();
     setStatus(
-      theme()
-        ? `Color base: ${name}. Cambia los grises del tema (bordes, texto secundario y botones; en modo oscuro, también el fondo).`
+      applied
+        ? `Color base: ${name}. Cambia los grises del tema (texto, botones y superficies); en modo claro el fondo sigue blanco, así que se nota menos.`
         : "Para cambiar el color base, añade export { Theme } a tu ventana.",
     );
   });
