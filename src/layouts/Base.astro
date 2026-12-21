@@ -115,15 +115,28 @@ const jsonLd = {
 
     <footer class="site-footer">
       <div class="inner">
-        Componentes Slint con licencia <a href={`${repo}/blob/main/LICENSE`}>MIT-0</a>: úsalos como quieras, sin atribución ·
-        Código fuente en <a href={repo}>GitHub</a>.
+        <div class="footer-brand">
+          <a class="logo" href={url()}><span class="logo-mark">S</span><span>shadcn-slint</span></a>
+          <p>Componentes Slint con licencia <a href={`${repo}/blob/main/LICENSE`}>MIT-0</a>: úsalos como quieras, sin atribución.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Pie de página">
+          <a href={url("docs/")}>Docs</a>
+          <a href={url("docs/components/")}>Componentes</a>
+          <a href={url("docs/blocks/")}>Bloques</a>
+          <a href={url("playground/")}>Playground</a>
+          <a href={repo}>GitHub</a>
+        </nav>
       </div>
     </footer>
 
     <dialog class="search" id="search-dialog" aria-label="Buscar">
-      <input type="search" aria-label="Buscar" placeholder="Escribe un componente o una página…" autocomplete="off" />
-      <ul></ul>
+      <div class="search-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <input type="search" role="combobox" aria-label="Buscar" aria-expanded="true" aria-controls="search-results" aria-autocomplete="list" placeholder="Escribe un componente o una página…" autocomplete="off" />
+      </div>
+      <ul id="search-results" role="listbox" aria-label="Resultados"></ul>
       <div class="empty" hidden>Sin resultados.</div>
+      <div class="search-foot" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> navegar <kbd>↵</kbd> abrir <kbd>Esc</kbd> cerrar</div>
     </dialog>
     <script type="application/json" id="search-index" set:html={JSON.stringify(searchIndex)} />
 
@@ -251,10 +264,15 @@ const jsonLd = {
       const mac = document.documentElement.classList.contains("mac");
       document.getElementById("search-btn")?.setAttribute("aria-keyshortcuts", mac ? "Meta+K" : "Control+K");
       let active = 0;
-      const mark = () => list.querySelectorAll("a").forEach((a, i) => {
-        a.classList.toggle("active", i === active);
-        if (i === active) a.scrollIntoView({ block: "nearest" });
-      });
+      const mark = () => {
+        list.querySelectorAll("a").forEach((a, i) => {
+          a.classList.toggle("active", i === active);
+          a.setAttribute("aria-selected", String(i === active));
+          if (i === active) a.scrollIntoView({ block: "nearest" });
+        });
+        if (list.children.length) input.setAttribute("aria-activedescendant", `search-hit-${active}`);
+        else input.removeAttribute("aria-activedescendant");
+      };
       const render = () => {
         const q = input.value.trim().toLowerCase();
         const hits = index.filter((e) => !q || e.label.toLowerCase().includes(q) || e.group.toLowerCase().includes(q)).slice(0, 50);
@@ -262,7 +280,11 @@ const jsonLd = {
         list.replaceChildren(
           ...hits.map((h, i) => {
             const li = document.createElement("li");
+            li.setAttribute("role", "none");
             const a = document.createElement("a");
+            a.id = `search-hit-${i}`;
+            a.setAttribute("role", "option");
+            a.tabIndex = -1;
             a.href = h.href;
             a.textContent = h.label;
             a.addEventListener("pointermove", () => { if (active !== i) { active = i; mark(); } });
@@ -276,7 +298,10 @@ const jsonLd = {
         mark();
         empty.hidden = hits.length > 0;
       };
-      const open = () => { setNav(false); input.value = ""; active = 0; render(); dialog.showModal(); input.focus(); };
+      const open = () => {
+        if (dialog.open) return input.select();
+        setNav(false); input.value = ""; active = 0; render(); dialog.showModal(); input.focus();
+      };
       document.getElementById("search-btn")?.addEventListener("click", open);
       document.addEventListener("keydown", (e) => {
         if ((mac ? e.metaKey : e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); open(); }
@@ -287,6 +312,7 @@ const jsonLd = {
         if (e.key === "ArrowDown") { active = Math.min(active + 1, links.length - 1); mark(); e.preventDefault(); }
         if (e.key === "ArrowUp") { active = Math.max(active - 1, 0); mark(); e.preventDefault(); }
         if (e.key === "Enter" && links[active]) location.href = (links[active] as HTMLAnchorElement).href;
+        if (e.key === "Escape") { e.preventDefault(); dialog.close(); }
       });
       dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
 
