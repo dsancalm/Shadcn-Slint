@@ -1,0 +1,22 @@
+// Anillo de foco que solo se ve cuando el foco llega con el teclado (como :focus-visible).
+// Ponlo como último hijo del control (fuera de layouts): ocupa su tamaño y dibuja el anillo 3px por fuera.
+
+import { Theme } from "../theme/tokens.slint";
+
+export component FocusRing inherits Rectangle {
+    /// true cuando el control tiene el foco y llegó por teclado.
+    in property <bool> active;
+    /// Radio del control que rodea.
+    in property <length> radius: Theme.radius-md;
+
+    Rectangle {
+        x: -3px;
+        y: -3px;
+        width: parent.width + 6px;
+        height: parent.height + 6px;
+        border-radius: root.radius + 3px;
+        border-width: 3px;
+        border-color: Theme.ring.transparentize(50%);
+        visible: root.active;
+    }
+}

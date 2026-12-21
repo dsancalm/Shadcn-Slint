@@ -1,0 +1,92 @@
+// Tokens semánticos del tema, con los mismos nombres que las variables CSS de shadcn/ui.
+// Cambia `Theme.mode` y `Theme.base-color` (desde Slint o desde tu código) y toda la UI se adapta.
+
+import { Palette, ColorScale } from "palette.slint";
+
+export { ColorScale }
+
+export enum ThemeMode { light, dark }
+
+export enum BaseColor { neutral, zinc, slate, stone }
+
+export global Theme {
+    in-out property <ThemeMode> mode: ThemeMode.dark;
+    in-out property <BaseColor> base-color: BaseColor.neutral;
+
+    out property <bool> is-dark: mode == ThemeMode.dark;
+    out property <ColorScale> scale: base-color == BaseColor.zinc ? Palette.zinc
+        : base-color == BaseColor.slate ? Palette.slate
+        : base-color == BaseColor.stone ? Palette.stone
+        : Palette.neutral;
+
+    // Superficies y texto
+    out property <color> background: is-dark ? scale.c950 : #ffffff;
+    out property <color> foreground: is-dark ? scale.c50 : scale.c950;
+    out property <color> card: is-dark ? scale.c900 : #ffffff;
+    out property <color> card-foreground: foreground;
+    out property <color> popover: is-dark ? scale.c900 : #ffffff;
+    out property <color> popover-foreground: foreground;
+
+    // Roles
+    out property <color> primary: is-dark ? scale.c200 : scale.c900;
+    out property <color> primary-foreground: is-dark ? scale.c900 : scale.c50;
+    out property <color> secondary: is-dark ? scale.c800 : scale.c100;
+    out property <color> secondary-foreground: is-dark ? scale.c50 : scale.c900;
+    out property <color> muted: is-dark ? scale.c800 : scale.c100;
+    out property <color> muted-foreground: is-dark ? scale.c400 : scale.c500;
+    out property <color> accent: is-dark ? scale.c800 : scale.c100;
+    out property <color> accent-foreground: is-dark ? scale.c50 : scale.c900;
+    out property <color> destructive: is-dark ? #f87171 : #dc2626;
+    out property <color> destructive-foreground: #ffffff;
+
+    // Bordes y foco
+    out property <color> border: is-dark ? #ffffff1a : scale.c200;
+    out property <color> input: is-dark ? #ffffff26 : scale.c200;
+    out property <color> ring: is-dark ? scale.c500 : scale.c400;
+
+    // Capa bajo diálogos y paneles (bg-black/50 en shadcn)
+    out property <color> overlay: #00000080;
+
+    // Gráficos
+    out property <color> chart-1: is-dark ? #1447e6 : #f54a00;
+    out property <color> chart-2: is-dark ? #00bc7d : #009689;
+    out property <color> chart-3: is-dark ? #fe9a00 : #104e64;
+    out property <color> chart-4: is-dark ? #ad46ff : #ffb900;
+    out property <color> chart-5: is-dark ? #ff2056 : #fe9a00;
+
+    // Barra lateral
+    out property <color> sidebar: is-dark ? scale.c900 : scale.c50;
+    out property <color> sidebar-foreground: foreground;
+    out property <color> sidebar-primary: is-dark ? #1447e6 : scale.c900;
+    out property <color> sidebar-primary-foreground: scale.c50;
+    out property <color> sidebar-accent: is-dark ? scale.c800 : scale.c100;
+    out property <color> sidebar-accent-foreground: is-dark ? scale.c50 : scale.c900;
+    out property <color> sidebar-border: border;
+    out property <color> sidebar-ring: ring;
+
+    // Radios (--radius: 0.625rem en shadcn)
+    out property <length> radius-sm: 6px;
+    out property <length> radius-md: 8px;
+    out property <length> radius-lg: 10px;
+    out property <length> radius-xl: 14px;
+
+    // Tipografía
+    out property <string> font-sans: "Inter";
+    out property <string> font-mono: "JetBrains Mono";
+    out property <length> text-xs: 12px;
+    out property <length> text-sm: 14px;
+    out property <length> text-base: 16px;
+    out property <length> text-lg: 18px;
+    out property <length> text-xl: 20px;
+    out property <length> text-2xl: 24px;
+    out property <length> text-3xl: 30px;
+    out property <length> text-4xl: 36px;
+    out property <int> font-normal: 400;
+    out property <int> font-medium: 500;
+    out property <int> font-semibold: 600;
+    out property <int> font-bold: 700;
+
+    // Movimiento
+    out property <duration> duration-fast: 150ms;
+    out property <duration> duration-normal: 200ms;
+}

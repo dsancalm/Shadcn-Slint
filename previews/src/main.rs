@@ -1,12 +1,13 @@
 //! Renders every demo in `previews/demos/` to PNG (dark + light) with Slint's
 //! software renderer, so the docs site can show real Slint output.
 //!
-//! Usage: slintcn-previews <registry-dir> <demos-dir> <out-dir> [only-name...]
+//! Usage: previews <registry-dir> <demos-dir> <out-dir> [only-name...]
 //!
-//! `<registry-dir>` is `node_modules/slintcn/registry/default`. It is copied to
-//! `<work>/ui/slintcn/` (the layout `slintcn add` produces), each demo is copied
-//! next to it as `<work>/ui/<name>.slint`, so demo imports read exactly like the
-//! user's own `ui/app.slint`: `import { Button } from "slintcn/components/button.slint";`
+//! `<registry-dir>` is the repo's `registry/`. Its contents are copied to
+//! `<work>/ui/` (the layout a user gets by copying the files into their `ui/`),
+//! and each demo is copied next to them as `<work>/ui/<name>.slint`, so demo
+//! imports read exactly like the user's own `ui/app.slint`:
+//! `import { Button } from "components/button.slint";`
 //!
 //! Demo header directives (comment lines starting with `//!`):
 //!   //! size: 720x360          canvas size in logical px (default 720x360)
@@ -118,13 +119,13 @@ fn wrapper_source(d: &Demo) -> String {
         )
     };
     format!(
-        r#"import {{ Theme, Tokens }} from "slintcn/theme/tokens.slint";
+        r#"import {{ Theme }} from "theme/tokens.slint";
 import {{ {comp} }} from "{name}.slint";
 export {{ Theme }}
 export component Snapshot inherits Window {{
     width: {w}px;
     height: {h}px;
-    background: Tokens.color-background;
+    background: Theme.background;
     default-font-family: "Inter";
     {body}
 }}
@@ -223,15 +224,15 @@ fn render(platform: &SnapshotPlatform, ui: &Path, demo: &Demo, out: &Path) -> Re
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     if args.len() < 4 {
-        eprintln!("usage: slintcn-previews <registry-dir> <demos-dir> <out-dir> [only-name...]");
+        eprintln!("usage: previews <registry-dir> <demos-dir> <out-dir> [only-name...]");
         std::process::exit(2);
     }
     let (registry, demos, out) = (PathBuf::from(&args[1]), PathBuf::from(&args[2]), PathBuf::from(&args[3]));
     let only: Vec<&String> = args[4..].iter().collect();
 
-    let work = std::env::temp_dir().join(format!("slintcn-previews-{}", std::process::id()));
+    let work = std::env::temp_dir().join(format!("shadcn-slint-previews-{}", std::process::id()));
     let ui = work.join("ui");
-    copy_dir(&registry, &ui.join("slintcn")).expect("copy registry");
+    copy_dir(&registry, &ui).expect("copy registry");
     std::fs::create_dir_all(&out).expect("create out dir");
 
     let platform = Rc::new(SnapshotPlatform { window: RefCell::new(None), time: Cell::new(Duration::ZERO) });

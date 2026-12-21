@@ -1,7 +1,0 @@
-//! size: 720x200
-import { Slider } from "slintcn/components/slider.slint";
-
-export component SliderDemo inherits VerticalLayout {
-    in-out property <float> volume: 60;
-    Slider { width: 320px; value <=> root.volume; minimum: 0; maximum: 100; }
-}
