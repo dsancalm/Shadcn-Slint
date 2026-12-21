@@ -34,10 +34,17 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-inter fontconfig libfontconfig1-dev pkg-config
 
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
 
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: previews
+          workspaces: |
+            previews
+            playground
+
+      - name: Tests de la lógica del playground
+        run: npm test
 
       - name: Renderizar previews de los componentes
         run: npm run previews
@@ -45,6 +52,18 @@ jobs:
       # Cada item debe compilar solo con lo que descarga su comando de instalación.
       - name: Comprobar las dependencias de instalación
         run: npm run check-install
+
+      # wasm-bindgen (CLI) tiene que ser la misma versión que la crate del Cargo.lock.
+      - name: Versión de wasm-bindgen
+        id: wasm-bindgen
+        run: echo "version=$(grep -A1 '^name = "wasm-bindgen"$' playground/Cargo.lock | sed -n 's/^version = "\(.*\)"$/\1/p')" >> "$GITHUB_OUTPUT"
+
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@${{ steps.wasm-bindgen.outputs.version }},cargo-about@0.9.3
+
+      - name: Compilar el motor del playground (Slint en WebAssembly)
+        run: npm run playground
 
       - name: Construir la web y el registro
         run: npm run build
@@ -54,6 +73,9 @@ jobs:
 
       - name: Comprobar accesibilidad (WCAG 2.2 AA, temas claro y oscuro)
         run: npm run check-a11y
+
+      - name: Comprobar que cada ejemplo funciona en el playground
+        run: npm run check-playground
 
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'

@@ -20,8 +20,10 @@ export const license = registry.license;
 /** All registry items except the theme, with their resolved docs data. */
 export const items = Object.entries(registry.components).map(([name, spec]) => {
   const files = spec.files.map((rel) => ({ path: rel, content: read(path.join(REGISTRY_DIR, rel)) }));
-  // Every item has a demo; its `//!` directives only drive the screenshot.
-  const demo = read(path.join(DEMOS, `${name}.slint`)).split("\n").filter((l) => !l.startsWith("//!")).join("\n").trim() + "\n";
+  // Every item has a demo; its `//!` directives only drive the screenshot (and the
+  // playground's layout), so the docs show it without them.
+  const demoSource = read(path.join(DEMOS, `${name}.slint`));
+  const demo = demoSource.split("\n").filter((l) => !l.startsWith("//!")).join("\n").trim() + "\n";
   const api = files.map((f) => parseSlintApi(f.content));
   // "Uso": the import line for everything the item's files export.
   const usage = files.map((f, i) => {
@@ -38,6 +40,7 @@ export const items = Object.entries(registry.components).map(([name, spec]) => {
     requires: spec.requires ?? [],
     files,
     demo,
+    demoSource,
     usage: usage || null,
     a11y: spec.a11y ?? null,
     api: {

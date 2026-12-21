@@ -12,6 +12,7 @@ const size = previewSize(name);
     <button type="button" role="tab" data-tab="preview" aria-selected="true">Vista previa</button>
     <button type="button" role="tab" data-tab="code" aria-selected="false">Código</button>
   </div>
+  <a class="pill" style="float:right;margin-top:6px" href={url(`playground/?demo=${name}`)}>Editar en el playground</a>
   <div data-panel="preview">
     <div class="preview">
       {size ? (

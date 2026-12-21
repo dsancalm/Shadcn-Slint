@@ -2,7 +2,9 @@ node_modules/
 dist/
 .astro/
 previews/target/
+playground/target/
 
 # Generados en el build (npm run previews / npm run build)
 public/previews/
 public/r/
+public/wasm/

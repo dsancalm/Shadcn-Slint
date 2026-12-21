@@ -14,9 +14,9 @@ updates:
         patterns: ["astro", "@astrojs/*", "shiki", "@shikijs/*"]
         update-types: [minor, patch]
 
-  # Renderizador de previews (Slint)
+  # Renderizador de previews y motor del playground (Slint): suben juntos.
   - package-ecosystem: cargo
-    directory: /previews
+    directories: [/previews, /playground]
     schedule:
       interval: weekly
       day: monday
@@ -25,6 +25,8 @@ updates:
     groups:
       slint:
         patterns: ["slint", "slint-*", "i-slint-*"]
+      wasm-bindgen:
+        patterns: ["wasm-bindgen*", "js-sys", "web-sys"]
 
   - package-ecosystem: github-actions
     directory: /
