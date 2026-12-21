@@ -6,7 +6,7 @@ import { parseSlintApi } from "./slint-api.mjs";
 import { categories, categoryOrder } from "../data/es.mjs";
 
 const ROOT = process.cwd();
-export const REGISTRY_DIR = path.join(ROOT, "registry");
+const REGISTRY_DIR = path.join(ROOT, "registry");
 const DEMOS = path.join(ROOT, "previews", "demos");
 
 const read = (p) => readFileSync(p, "utf8");

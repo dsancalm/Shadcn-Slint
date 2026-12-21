@@ -165,7 +165,7 @@ export component Toaster inherits Rectangle {
     /// Muestra un botón para cerrar cada aviso.
     in property <bool> close-button;
     /// Nombre del botón de cerrar para lectores de pantalla.
-    in property <string> close-label: "Cerrar";
+    in property <string> close-label: "Close";
     /// El aviso `index` ha terminado de desvanecerse: quítalo de tu modelo.
     callback dismissed(index: int);
     /// Se ha pulsado la acción del aviso `index` (después se cierra solo).
