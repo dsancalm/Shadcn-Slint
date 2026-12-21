@@ -1,12 +1,12 @@
-// Fails the build if the site stops being 1:1 with the slintcn package:
+// Fails the build if the site stops being 1:1 with registry/:
 // every registry item needs its page (showing its full source and usage), its
-// demo and both previews (the renderer itself rejects blank frames), and every
-// .slint and config file the package ships must appear in a code block.
+// demo, both previews (the renderer itself rejects blank frames) and its
+// published JSON and raw files, and every .slint file must appear in a code block.
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import path from "node:path";
 
 const ROOT = process.cwd();
-const REG = path.join(ROOT, "node_modules/slintcn/registry/default");
+const REG = path.join(ROOT, "registry");
 const DIST = path.join(ROOT, "dist");
 const registry = JSON.parse(readFileSync(path.join(REG, "registry.json"), "utf8"));
 const problems = [];
@@ -27,9 +27,6 @@ const decode = (t) => t.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&qu
 const codeIn = (pageHtml) => [...pageHtml.matchAll(/<template>([\s\S]*?)<\/template>/g)].map((m) => decode(m[1]).trim());
 const shows = (codes, content) => codes.some((c) => c.includes(content.trim()));
 
-const PKG = path.join(ROOT, "node_modules/slintcn");
-const { usage } = await import(path.join(PKG, "scripts/docs-usage.mjs"));
-
 for (const [name, spec] of Object.entries(registry.components)) {
   const section = spec.type === "registry:block" ? "blocks" : "components";
   const page = path.join(DIST, "docs", section, name, "index.html");
@@ -41,15 +38,19 @@ for (const [name, spec] of Object.entries(registry.components)) {
     for (const rel of spec.files) {
       if (!shows(codes, readFileSync(path.join(REG, rel), "utf8"))) problems.push(`${name}: su página no muestra ${rel}`);
     }
-    if (usage[name] && !shows(codes, usage[name])) problems.push(`${name}: su página no muestra el snippet de uso`);
+    if (!codes.some((c) => c.includes(`from "${spec.files[0]}"`))) problems.push(`${name}: su página no muestra el import de uso`);
   }
   if (!existsSync(path.join(ROOT, "previews/demos", `${name}.slint`))) problems.push(`sin demo: ${name}`);
   for (const mode of ["dark", "light"]) {
     if (!existsSync(path.join(DIST, "previews", `${name}-${mode}.png`))) problems.push(`sin preview ${mode}: ${name}`);
   }
   if (!existsSync(path.join(DIST, "r", `${name}.json`))) problems.push(`sin item de registro: ${name}`);
+  for (const rel of spec.files) {
+    if (!existsSync(path.join(DIST, "r", "files", rel))) problems.push(`sin fichero descargable: r/files/${rel}`);
+  }
 }
 if (!existsSync(path.join(DIST, "r", "theme.json"))) problems.push("sin item de registro: theme");
+if (!existsSync(path.join(DIST, "r", "registry.json"))) problems.push("sin índice del registro: r/registry.json");
 
 const shownCode = codeIn(allHtml);
 const isShown = (content) => shows(shownCode, content);
@@ -67,13 +68,14 @@ collect(REG);
 for (const rel of slintFiles) {
   if (!isShown(readFileSync(path.join(REG, rel), "utf8"))) problems.push(`código no mostrado en la web: ${rel}`);
 }
-const extraFiles = ["templates/slintcn.json", "schema/registry.schema.json", "registry/directory.json"];
-for (const rel of extraFiles) {
-  if (!isShown(readFileSync(path.join(PKG, rel), "utf8"))) problems.push(`fichero del paquete no mostrado en la web: ${rel}`);
+// The icon-paths demo is the icon catalogue: every IconPaths entry must be in it.
+const iconDemo = readFileSync(path.join(ROOT, "previews/demos/icon-paths.slint"), "utf8");
+for (const [, icon] of readFileSync(path.join(REG, "components/icon-paths.slint"), "utf8").matchAll(/out property <string> ([\w-]+):/g)) {
+  if (!iconDemo.includes(`IconPaths.${icon} `) && !iconDemo.includes(`IconPaths.${icon}}`)) problems.push(`icono sin mostrar en la demo icon-paths: ${icon}`);
 }
 
 if (problems.length) {
-  console.error(`La web no cubre todo el paquete slintcn:\n  - ${problems.join("\n  - ")}`);
+  console.error(`La web no cubre todo el registro:\n  - ${problems.join("\n  - ")}`);
   process.exit(1);
 }
-console.log(`Cobertura OK: ${Object.keys(registry.components).length} items + tema, ${slintFiles.length} ficheros .slint con su código, ${Object.keys(usage).length} snippets de uso, ${extraFiles.length} ficheros de configuración, previews claro/oscuro.`);
+console.log(`Cobertura OK: ${Object.keys(registry.components).length} items + tema, ${slintFiles.length} ficheros .slint con su código y su descarga, previews claro/oscuro.`);

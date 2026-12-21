@@ -1,0 +1,96 @@
+// Tabla de datos: Table con borde, ordenación por cabecera y paginación en el cliente.
+// Slint no ordena modelos desde .slint: el componente lleva el estado de orden y tú reordenas `rows` en `sort-changed`.
+// Tus hijos van encima de la tabla (filtros, acciones).
+
+import { Theme } from "../theme/tokens.slint";
+import { Table, TableColumn } from "table.slint";
+import { Pagination } from "pagination.slint";
+
+export { TableColumn }
+
+export component DataTable inherits VerticalLayout {
+    in property <[TableColumn]> columns;
+    /// Filas ya ordenadas, una lista de textos por fila en el orden de `columns`.
+    in property <[[string]]> rows;
+    /// Filas por página (0 = sin paginar).
+    in property <int> page-size: 10;
+    /// Página visible, empezando en 1.
+    in-out property <int> current-page: 1;
+    /// Columna de orden (-1 = ninguna). Cambia al pulsar una cabecera `sortable`.
+    in-out property <int> sort-column: -1;
+    in-out property <bool> sort-ascending: true;
+    /// Fila elegida (índice en `rows`, -1 = ninguna).
+    in-out property <int> current-row: -1;
+    /// Texto a la izquierda de la paginación, p. ej. «3 de 20 filas».
+    in property <string> summary;
+    /// Mensaje cuando no hay filas.
+    in property <string> empty-text: "No results.";
+    in property <string> previous-text: "Previous";
+    in property <string> next-text: "Next";
+    out property <int> total-pages: page-size <= 0 ? 1 : Math.max(1, Math.ceil(rows.length / page-size));
+    /// El usuario pide otro orden: reordena `rows` según `column` y `ascending`.
+    callback sort-changed(column: int, ascending: bool);
+    /// Se pulsa o se activa con Enter una fila (índice en `rows`).
+    callback row-clicked(row: int);
+    callback page-changed(page: int);
+
+    spacing: 16px;
+
+    @children
+
+    Rectangle {
+        border-width: 1px;
+        border-color: Theme.border;
+        border-radius: Theme.radius-md;
+        clip: true;
+
+        VerticalLayout {
+            padding: 1px;
+            Table {
+                columns: root.columns;
+                rows: root.rows;
+                selectable: true;
+                current-row <=> root.current-row;
+                first-row: root.page-size <= 0 ? 0 : (root.current-page - 1) * root.page-size;
+                row-limit: root.page-size <= 0 ? -1 : root.page-size;
+                sort-column: root.sort-column;
+                sort-ascending: root.sort-ascending;
+                header-clicked(column) => {
+                    root.sort-ascending = column == root.sort-column ? !root.sort-ascending : true;
+                    root.sort-column = column;
+                    root.current-page = 1;
+                    root.sort-changed(column, root.sort-ascending);
+                }
+                row-clicked(row) => { root.row-clicked(row); }
+            }
+            if root.rows.length == 0: Text {
+                height: 96px;
+                text: root.empty-text;
+                color: Theme.muted-foreground;
+                font-size: Theme.text-sm;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
+    }
+
+    HorizontalLayout {
+        spacing: 8px;
+        Text {
+            text: root.summary;
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+            vertical-alignment: center;
+            horizontal-stretch: 1;
+            overflow: elide;
+        }
+        if root.page-size > 0: Pagination {
+            horizontal-stretch: 0;
+            total-pages: root.total-pages;
+            current-page <=> root.current-page;
+            previous-text: root.previous-text;
+            next-text: root.next-text;
+            page-changed(page) => { root.page-changed(page); }
+        }
+    }
+}

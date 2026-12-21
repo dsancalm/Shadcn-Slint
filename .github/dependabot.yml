@@ -1,7 +1,6 @@
 version: 2
 updates:
-  # Web (Astro, Shiki) y el propio paquete slintcn: una versión nueva de
-  # slintcn regenera previews, docs y registro en el PR de Dependabot.
+  # Web (Astro, Shiki)
   - package-ecosystem: npm
     directory: /
     schedule:

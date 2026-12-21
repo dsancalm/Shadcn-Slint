@@ -1,14 +1,10 @@
-//! size: 720x520
-import { SignIn } from "slintcn/blocks/sign-in.slint";
+//! size: 640x600
+import { SignIn } from "blocks/sign-in.slint";
 
-export component SignInBlockDemo inherits HorizontalLayout {
-    in-out property <string> email;
-    in-out property <string> password;
-    SignIn {
-        email <=> root.email;
-        password <=> root.password;
-        submit => { /* authenticate */ }
-        forgot => { /* … */ }
-        create-account => { /* … */ }
+export component SignInDemo inherits SignIn {
+    email: "lucia@ejemplo.com";
+    password: "contraseña";
+    submitted(email, password, remember) => {
+        debug("Entrar como", email, "recordar:", remember);
     }
 }

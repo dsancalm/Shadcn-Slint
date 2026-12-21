@@ -1,16 +1,36 @@
-//! size: 720x320
-import { AspectRatio } from "slintcn/components/aspect-ratio.slint";
-import { Text as Typography, TextTone } from "slintcn/components/text.slint";
+//! size: 560x300
+import { AspectRatio } from "components/aspect-ratio.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
 
-export component AspectRatioDemo inherits VerticalLayout {
+// Marco de imagen: en una app real el hijo suele ser
+// `Image { source: @image-url("portada.jpg"); image-fit: cover; }`.
+component Frame inherits Rectangle {
+    in property <string> label;
+    background: Theme.muted;
+    VerticalLayout {
+        alignment: center;
+        spacing: 8px;
+        HorizontalLayout { alignment: center; Icon { source: IconPaths.image; size: 32px; color: Theme.muted-foreground; } }
+        Text { text: root.label; color: Theme.muted-foreground; font-size: Theme.text-sm; horizontal-alignment: center; }
+    }
+}
+
+export component AspectRatioDemo inherits HorizontalLayout {
+    spacing: 24px;
+    alignment: center;
+    cross-axis-alignment: center;
     AspectRatio {
-        width: 400px;
+        width: 320px;
         ratio: 16 / 9;
-        // Usually an Image { source: @image-url("hero.png"); image-fit: cover; }
-        Rectangle {
-            border-radius: 8px;
-            background: @linear-gradient(135deg, #3f3f46 0%, #18181b 100%);
-            Typography { text: "16 : 9"; tone: TextTone.muted; }
-        }
+        border-radius: Theme.radius-lg;
+        Frame { label: "16 : 9"; }
+    }
+    AspectRatio {
+        width: 120px;
+        ratio: 1;
+        border-radius: Theme.radius-lg;
+        Frame { label: "1 : 1"; }
     }
 }

@@ -1,9 +1,39 @@
-//! size: 720x200
-import { Switch } from "slintcn/components/switch.slint";
+//! size: 640x240
+import { Theme } from "theme/tokens.slint";
+import { Switch, SwitchSize } from "components/switch.slint";
 
-export component SwitchDemo inherits VerticalLayout {
-    spacing: 12px;
-    in-out property <bool> airplane: true;
-    Switch { label: "Airplane mode"; checked <=> root.airplane; }
-    Switch { label: "Notifications"; }
+export component SwitchDemo inherits HorizontalLayout {
+    spacing: 48px;
+
+    VerticalLayout {
+        spacing: 16px;
+        alignment: start;
+        Switch { text: "Modo avión"; }
+        Switch { text: "Wi-Fi"; checked: true; }
+        Switch { text: "Compacto"; size: SwitchSize.sm; checked: true; }
+        Switch { text: "Bluetooth (no disponible)"; enabled: false; }
+    }
+
+    // Fila de ajustes: texto a la izquierda, interruptor a la derecha.
+    VerticalLayout {
+        alignment: start;
+        Rectangle {
+            width: 300px;
+            border-radius: Theme.radius-lg;
+            border-width: 1px;
+            border-color: Theme.border;
+
+            HorizontalLayout {
+                padding: 16px;
+                spacing: 16px;
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    spacing: 4px;
+                    Text { text: "Correos de marketing"; color: Theme.foreground; font-size: Theme.text-sm; font-weight: Theme.font-medium; }
+                    Text { text: "Recibe novedades y ofertas."; color: Theme.muted-foreground; font-size: Theme.text-sm; wrap: word-wrap; }
+                }
+                Switch { checked: true; accessible-label: "Correos de marketing"; }
+            }
+        }
+    }
 }

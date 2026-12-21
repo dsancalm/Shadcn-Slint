@@ -1,15 +1,24 @@
-//! size: 720x200
-import { Icon } from "slintcn/components/icon.slint";
-import { LucidePaths } from "slintcn/components/lucide-paths.slint";
+//! size: 560x160
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
 
-export component IconDemo inherits HorizontalLayout {
+export component IconDemo inherits VerticalLayout {
     spacing: 20px;
-    Icon { commands: LucidePaths.check; size: 24px; }
-    Icon { commands: LucidePaths.x-mark; size: 24px; }
-    Icon { commands: LucidePaths.plus; size: 24px; }
-    Icon { commands: LucidePaths.minus; size: 24px; }
-    Icon { commands: LucidePaths.chevron-down; size: 24px; }
-    Icon { commands: LucidePaths.chevron-right; size: 24px; }
-    Icon { commands: LucidePaths.arrow-right; size: 24px; }
-    Icon { commands: LucidePaths.arrow-left; size: 24px; }
+    HorizontalLayout {
+        spacing: 20px;
+        alignment: center;
+        Icon { y: (parent.height - self.height) / 2; source: IconPaths.home; size: 16px; }
+        Icon { y: (parent.height - self.height) / 2; source: IconPaths.search; size: 20px; }
+        Icon { y: (parent.height - self.height) / 2; source: IconPaths.bell; size: 24px; }
+        Icon { y: (parent.height - self.height) / 2; source: IconPaths.settings; size: 32px; }
+    }
+    HorizontalLayout {
+        spacing: 20px;
+        alignment: center;
+        Icon { y: (parent.height - self.height) / 2; source: IconPaths.check-circle; size: 24px; color: Theme.primary; }
+        Icon { y: (parent.height - self.height) / 2; source: IconPaths.info; size: 24px; color: Theme.muted-foreground; }
+        Icon { y: (parent.height - self.height) / 2; source: IconPaths.alert-triangle; size: 24px; color: Theme.destructive; }
+        Icon { y: (parent.height - self.height) / 2; source: IconPaths.heart; size: 24px; color: Theme.chart-5; }
+        Icon { y: (parent.height - self.height) / 2; source: IconPaths.star; size: 24px; color: Theme.chart-3; }
+    }
 }

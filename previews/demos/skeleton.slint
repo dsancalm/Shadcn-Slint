@@ -1,14 +1,24 @@
-//! size: 720x200
-import { Skeleton } from "slintcn/components/skeleton.slint";
+//! size: 480x300
+import { Skeleton } from "components/skeleton.slint";
 
-export component SkeletonDemo inherits HorizontalLayout {
-    spacing: 16px;
+export component SkeletonDemo inherits VerticalLayout {
+    spacing: 32px;
     alignment: center;
-    Skeleton { width: 48px; height: 48px; radius: 24px; }
-    VerticalLayout {
+    HorizontalLayout {
+        spacing: 16px;
         alignment: center;
-        spacing: 8px;
+        Skeleton { width: 48px; height: 48px; border-radius: 24px; }
+        VerticalLayout {
+            spacing: 8px;
+            alignment: center;
+            Skeleton { width: 250px; height: 16px; }
+            Skeleton { width: 200px; height: 16px; }
+        }
+    }
+    VerticalLayout {
+        spacing: 12px;
+        width: 314px;
+        Skeleton { height: 125px; border-radius: 12px; }
         Skeleton { width: 250px; height: 16px; }
-        Skeleton { width: 200px; height: 16px; }
     }
 }

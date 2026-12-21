@@ -1,0 +1,136 @@
+// Deslizador horizontal de un valor: pista, tramo relleno y pulgar que se arrastra.
+// Teclado: flechas (un paso), Re Pág/Av Pág (diez pasos), Inicio y Fin.
+
+import { Theme } from "../theme/tokens.slint";
+import { FocusRing } from "focus-ring.slint";
+
+export component Slider inherits Rectangle {
+    in-out property <float> value;
+    in property <float> minimum: 0;
+    in property <float> maximum: 100;
+    /// Incremento de cada paso; el valor siempre cae en un múltiplo desde `minimum`.
+    in property <float> step: 1;
+    in property <bool> enabled: true;
+    /// El valor cambió por arrastre, clic o teclado.
+    callback changed(value: float);
+    /// El usuario soltó el pulgar (o cambió el valor con el teclado): valor definitivo.
+    callback released(value: float);
+
+    property <length> thumb-size: 16px;
+    property <float> ratio: maximum > minimum ? (clamp(value, minimum, maximum) - minimum) / (maximum - minimum) : 0;
+    property <bool> keyboard-focus;
+
+    function set-value(raw: float) {
+        if !root.enabled {
+            return;
+        }
+        let snapped = clamp(root.minimum + Math.round((raw - root.minimum) / root.step) * root.step, root.minimum, root.maximum);
+        if snapped != root.value {
+            root.value = snapped;
+            root.changed(snapped);
+        }
+    }
+
+    function set-from-x(x: length) {
+        root.set-value(root.minimum + clamp((x - root.thumb-size / 2) / (root.width - root.thumb-size), 0, 1) * (root.maximum - root.minimum));
+    }
+
+    function nudge(steps: float) {
+        root.set-value(root.value + steps * root.step);
+        root.released(root.value);
+    }
+
+    min-width: 80px;
+    height: thumb-size;
+    horizontal-stretch: 1;
+    vertical-stretch: 0;
+    opacity: enabled ? 1 : 0.5;
+
+    accessible-role: slider;
+    accessible-value: value;
+    accessible-value-minimum: minimum;
+    accessible-value-maximum: maximum;
+    accessible-value-step: step;
+    accessible-enabled: enabled;
+    accessible-action-increment => { nudge(1); }
+    accessible-action-decrement => { nudge(-1); }
+    accessible-action-set-value(v) => { if v.is-float() { set-value(v.to-float()); } }
+
+    focus := FocusScope {
+        enabled: root.enabled;
+        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
+        focus-lost => { root.keyboard-focus = false; }
+        key-pressed(event) => {
+            if event.text == Key.RightArrow || event.text == Key.UpArrow {
+                root.nudge(1);
+            } else if event.text == Key.LeftArrow || event.text == Key.DownArrow {
+                root.nudge(-1);
+            } else if event.text == Key.PageUp {
+                root.nudge(10);
+            } else if event.text == Key.PageDown {
+                root.nudge(-10);
+            } else if event.text == Key.Home {
+                root.set-value(root.minimum);
+                root.released(root.value);
+            } else if event.text == Key.End {
+                root.set-value(root.maximum);
+                root.released(root.value);
+            } else {
+                return reject;
+            }
+            root.keyboard-focus = true;
+            accept
+        }
+    }
+
+    touch := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: pointer;
+        pointer-event(event) => {
+            if event.button == PointerEventButton.left && event.kind == PointerEventKind.down {
+                focus.focus();
+                root.set-from-x(self.mouse-x);
+            } else if event.button == PointerEventButton.left && event.kind == PointerEventKind.up {
+                root.released(root.value);
+            }
+        }
+        moved => {
+            if self.pressed {
+                root.set-from-x(self.mouse-x);
+            }
+        }
+    }
+
+    // Pista
+    Rectangle {
+        x: 0;
+        width: root.width;
+        height: 6px;
+        border-radius: self.height / 2;
+        background: Theme.muted;
+        clip: true;
+
+        // Tramo relleno hasta el pulgar (sin meterse debajo: con opacidad se vería a través).
+        Rectangle {
+            x: 0;
+            width: thumb.x + 1px;
+            background: Theme.primary;
+        }
+    }
+
+    thumb := Rectangle {
+        x: root.ratio * (root.width - root.thumb-size);
+        width: root.thumb-size;
+        height: root.thumb-size;
+        border-radius: self.height / 2;
+        border-width: 1px;
+        border-color: Theme.primary;
+        // Blanco en los dos modos, como el pulgar de shadcn.
+        background: Theme.is-dark ? Theme.foreground : Theme.background;
+
+        FocusRing {
+            active: (focus.has-focus && root.keyboard-focus) || (touch.has-hover && root.enabled);
+            radius: thumb.border-radius;
+        }
+    }
+}

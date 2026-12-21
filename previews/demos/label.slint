@@ -1,11 +1,23 @@
-//! size: 720x200
-import { Label, LabelVariant } from "slintcn/components/label.slint";
-import { Input } from "slintcn/components/input.slint";
+//! size: 480x200
+import { Label } from "components/label.slint";
+import { Theme } from "theme/tokens.slint";
 
 export component LabelDemo inherits VerticalLayout {
-    width: 320px;
-    spacing: 8px;
-    Label { text: "Email"; variant: LabelVariant.required; }
-    Input { placeholder: "you@example.com"; }
-    Label { text: "We'll never share your email."; variant: LabelVariant.muted; }
+    spacing: 16px;
+    width: 280px;
+    VerticalLayout {
+        spacing: 4px;
+        Label { text: "Nombre"; }
+        Text { text: "Como aparecerá en tu perfil."; color: Theme.muted-foreground; font-size: Theme.text-sm; }
+    }
+    VerticalLayout {
+        spacing: 4px;
+        Label { text: "Correo electrónico"; required: true; }
+        Text { text: "Campo obligatorio."; color: Theme.muted-foreground; font-size: Theme.text-sm; }
+    }
+    VerticalLayout {
+        spacing: 4px;
+        Label { text: "Empresa"; required: true; disabled: true; }
+        Text { text: "Lo gestiona tu organización."; color: Theme.muted-foreground; font-size: Theme.text-sm; }
+    }
 }

@@ -1,23 +1,24 @@
-//! size: 720x320
-import { ScrollArea } from "slintcn/components/scroll-area.slint";
-import { Separator } from "slintcn/components/separator.slint";
-import { Text as Typography, TextVariant } from "slintcn/components/text.slint";
+//! size: 400x340
+import { ScrollArea } from "components/scroll-area.slint";
+import { Separator } from "components/separator.slint";
+import { Theme } from "theme/tokens.slint";
 
-export component ScrollAreaDemo inherits VerticalLayout {
-    ScrollArea {
-        width: 240px;
-        height: 240px;
-        content-height: 520px;
-        VerticalLayout {
-            height: 520px;
-            padding: 16px;
-            spacing: 10px;
-            Typography { text: "Tags"; variant: TextVariant.title; }
-            for i in 12: VerticalLayout {
-                spacing: 10px;
-                Typography { text: "v1.2.0-beta." + (12 - i); }
-                Separator { }
-            }
+export component ScrollAreaDemo inherits ScrollArea {
+    width: 192px;
+    height: 288px;
+    border-radius: Theme.radius-md;
+    border-width: 1px;
+    border-color: Theme.border;
+
+    VerticalLayout {
+        padding: 16px;
+        spacing: 8px;
+        Text { text: "Versiones"; color: Theme.foreground; font-size: Theme.text-sm; font-weight: Theme.font-medium; }
+        Rectangle { height: 8px; }
+        for i in 40: VerticalLayout {
+            spacing: 8px;
+            Text { text: "v1.2.0-beta.\{40 - i}"; color: Theme.foreground; font-size: Theme.text-sm; }
+            Separator { }
         }
     }
 }

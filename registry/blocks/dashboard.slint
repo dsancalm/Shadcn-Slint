@@ -1,0 +1,140 @@
+// Panel de control: cabecera, cuatro tarjetas de métricas con su variación y una tarjeta de actividad reciente.
+// Métricas y actividad entran por `metrics` y `activity`.
+
+import { Theme } from "../theme/tokens.slint";
+import { Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter } from "../components/card.slint";
+import { Badge, BadgeVariant } from "../components/badge.slint";
+import { Button, ButtonVariant } from "../components/button.slint";
+import { Separator } from "../components/separator.slint";
+import { Icon, IconPaths } from "../components/icon.slint";
+
+export struct DashboardMetric {
+    title: string,
+    /// Valor ya formateado ("12.480 €").
+    value: string,
+    /// Variación ya formateada ("+12,5 %").
+    change: string,
+    /// La variación es buena noticia (flecha hacia arriba).
+    positive: bool,
+    /// Nota bajo el valor.
+    note: string,
+}
+
+export struct DashboardActivity {
+    /// Trazo de IconPaths.
+    icon: string,
+    title: string,
+    detail: string,
+    time: string,
+}
+
+export component Dashboard inherits VerticalLayout {
+    in property <string> title: "Panel";
+    in property <string> description: "Resumen de los últimos 30 días.";
+    in property <[DashboardMetric]> metrics: [
+        { title: "Ingresos", value: "12.480 €", change: "+12,5 %", positive: true, note: "Mejor mes del trimestre" },
+        { title: "Clientes nuevos", value: "1.234", change: "-4,2 %", positive: false, note: "Baja la captación" },
+        { title: "Cuentas activas", value: "8.920", change: "+3,1 %", positive: true, note: "Buena retención" },
+        { title: "Conversión", value: "4,6 %", change: "+0,8 %", positive: true, note: "Por encima del objetivo" },
+    ];
+    in property <[DashboardActivity]> activity: [
+        { icon: IconPaths.credit-card, title: "Pago recibido", detail: "Lucía Martín · 249 €", time: "Hace 5 min" },
+        { icon: IconPaths.user, title: "Nuevo cliente", detail: "Javier Ruiz se ha registrado", time: "Hace 1 h" },
+        { icon: IconPaths.file, title: "Factura enviada", detail: "F-2024-118 a Nube Verde S.L.", time: "Hace 3 h" },
+        { icon: IconPaths.alert-triangle, title: "Pago rechazado", detail: "Tarjeta caducada de Ana Gil", time: "Ayer" },
+    ];
+    /// El usuario pidió ver toda la actividad.
+    callback view-all();
+
+    spacing: 24px;
+
+    VerticalLayout {
+        spacing: 4px;
+        Text {
+            text: root.title;
+            color: Theme.foreground;
+            font-size: Theme.text-2xl;
+            font-weight: Theme.font-bold;
+        }
+        Text {
+            text: root.description;
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+        }
+    }
+
+    HorizontalLayout {
+        spacing: 16px;
+
+        for metric in root.metrics: Card {
+            width: (root.width - (root.metrics.length - 1) * 16px) / root.metrics.length;
+
+            CardHeader {
+                spacing: 4px;
+                CardDescription { text: metric.title; padding-top: 0; }
+                CardTitle {
+                    text: metric.value;
+                    font-size: Theme.text-2xl;
+                    wrap: no-wrap;
+                }
+            }
+            CardFooter {
+                VerticalLayout {
+                    spacing: 8px;
+                    Badge {
+                        text: metric.change;
+                        icon: metric.positive ? IconPaths.trending-up : IconPaths.trending-down;
+                        variant: BadgeVariant.outline;
+                    }
+                    Text {
+                        text: metric.note;
+                        color: Theme.muted-foreground;
+                        font-size: Theme.text-sm;
+                        overflow: elide;
+                    }
+                }
+            }
+        }
+    }
+
+    Card {
+        CardHeader {
+            CardTitle { text: "Actividad reciente"; }
+            CardDescription { text: "Lo último que ha pasado en tu cuenta."; }
+            CardAction {
+                Button { text: "Ver todo"; variant: ButtonVariant.outline; clicked => { root.view-all(); } }
+            }
+        }
+        CardContent {
+            spacing: 12px;
+            for item[i] in root.activity: VerticalLayout {
+                spacing: 12px;
+                if i > 0: Separator { }
+                HorizontalLayout {
+                    spacing: 12px;
+                    Rectangle {
+                        width: 36px;
+                        height: 36px;
+                        border-radius: 18px;
+                        background: Theme.muted;
+                        Icon { source: item.icon; color: Theme.foreground; }
+                    }
+                    VerticalLayout {
+                        horizontal-stretch: 1;
+                        alignment: center;
+                        spacing: 2px;
+                        Text { text: item.title; color: Theme.card-foreground; font-size: Theme.text-sm; font-weight: Theme.font-medium; }
+                        Text { text: item.detail; color: Theme.muted-foreground; font-size: Theme.text-sm; overflow: elide; }
+                    }
+                    Text {
+                        text: item.time;
+                        color: Theme.muted-foreground;
+                        font-size: Theme.text-sm;
+                        vertical-alignment: center;
+                        horizontal-stretch: 0;
+                    }
+                }
+            }
+        }
+    }
+}

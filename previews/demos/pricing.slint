@@ -1,6 +1,7 @@
-//! size: 760x460
-import { Pricing } from "slintcn/blocks/pricing.slint";
+//! size: 960x640
+import { Pricing } from "blocks/pricing.slint";
 
-export component PricingBlockDemo inherits HorizontalLayout {
-    Pricing { chosen: 1; pick(i) => { /* … */ } }
+export component PricingDemo inherits Pricing {
+    width: 880px;
+    plan-selected(index) => { debug("Plan elegido:", self.plans[index].name); }
 }

@@ -1,15 +1,8 @@
-//! size: 720x560
-import { Profile } from "slintcn/blocks/profile.slint";
+//! size: 680x720
+import { Profile } from "blocks/profile.slint";
 
-export component ProfileBlockDemo inherits HorizontalLayout {
-    in-out property <string> name: "Sofia Davis";
-    in-out property <string> email: "sofia@acme.dev";
-    in-out property <string> bio: "Product designer. Building tools for makers.";
-    Profile {
-        display-name <=> root.name;
-        email <=> root.email;
-        bio <=> root.bio;
-        save => { /* … */ }
-        cancel => { /* … */ }
-    }
+export component ProfileDemo inherits Profile {
+    change-photo => { debug("Abrir el selector de imágenes"); }
+    saved(name, email, bio) => { debug("Guardar perfil de", name); }
+    cancelled => { debug("Descartar cambios"); }
 }

@@ -1,18 +1,35 @@
-//! size: 720x320
+//! size: 560x360
 //! top
-//! click: 360,42
-import { Select, SelectItem } from "slintcn/components/select.slint";
+//! click: 160,60
+import { Select, SelectSize } from "components/select.slint";
+import { Label } from "components/label.slint";
 
 export component SelectDemo inherits HorizontalLayout {
-    in-out property <int> fruit: 1;
-    Select {
-        items: [
-            { value: "apple", label: "Apple" },
-            { value: "banana", label: "Banana" },
-            { value: "blueberry", label: "Blueberry" },
-            { value: "grapes", label: "Grapes" },
-        ];
-        selected-index <=> root.fruit;
-        changed(i) => { /* … */ }
+    spacing: 32px;
+
+    VerticalLayout {
+        width: 200px;
+        spacing: 8px;
+        alignment: start;
+        Label { text: "Fruta"; }
+        Select {
+            placeholder: "Elige una fruta";
+            options: ["Manzana", "Plátano", "Arándanos", "Uvas", "Piña"];
+            current-index: 2;
+        }
+    }
+
+    VerticalLayout {
+        width: 200px;
+        spacing: 8px;
+        alignment: start;
+        Label { text: "Zona horaria"; }
+        Select { placeholder: "Elige una zona"; options: ["Madrid (CET)", "Londres (GMT)", "Nueva York (EST)"]; }
+        Rectangle { height: 8px; }
+        Label { text: "Prioridad"; }
+        Select { size: SelectSize.sm; options: ["Baja", "Media", "Alta"]; current-index: 1; }
+        Rectangle { height: 8px; }
+        Label { text: "País"; disabled: true; }
+        Select { placeholder: "No disponible"; enabled: false; }
     }
 }

@@ -1,26 +1,33 @@
-# slintcn/ui
+# shadcn-slint
 
-Web de documentación, al estilo de [ui.shadcn.com](https://ui.shadcn.com), de todos los componentes del paquete npm [`slintcn`](https://www.npmjs.com/package/slintcn): componentes copy-paste para apps nativas hechas con [Slint](https://slint.dev).
+Componentes de interfaz para [Slint](https://slint.dev) al estilo de [shadcn/ui](https://ui.shadcn.com), y su web de documentación. No es una dependencia: copias los ficheros `.slint` en tu proyecto y son tuyos.
 
 **Web:** https://dsancalm.github.io/Shadcn-Slint/
 
 Cada componente y bloque tiene:
 
 - **Vista previa** renderizada con el motor real de Slint (claro y oscuro) y el código de la demo.
-- **Instalación** con npm, cargo, por URL desde el registro de esta web, o manual (código fuente completo con sus dependencias).
+- **Instalación** con un comando `curl` que descarga el tema, el componente y sus dependencias, o el código completo para copiarlo a mano.
 - **Uso**, **API** (propiedades, callbacks, enums y structs extraídos del código) y **accesibilidad**.
+
+## Licencia
+
+[MIT-0](LICENSE): úsalo, cópialo, modifícalo y redistribúyelo como quieras, sin atribución. Todo el código se escribió desde cero para este repo ([ADR 3](docs/adr/0003-reescritura-en-sala-limpia.md)).
 
 ## Cómo funciona
 
-Todo sale del paquete `slintcn` instalado en `node_modules`: cuando Dependabot sube su versión, el build regenera previews, páginas y registro.
-
 | Pieza | Dónde |
 |---|---|
-| Datos de componentes (registro, a11y, snippets de uso) | `src/lib/registry.mjs` |
-| Demos de cada componente (lo que se ve en «Vista previa» y «Código») | `previews/demos/<nombre>.slint` |
+| Componentes, bloques y tema (fuente única) | `registry/` (índice en `registry/registry.json`) |
+| Reglas para escribir componentes | `docs/CONVENCIONES.md` |
+| Decisiones de diseño | `docs/adr/`, glosario en `CONTEXT.md` |
+| Demos de cada item (lo que se ve en «Vista previa» y «Código») | `previews/demos/<nombre>.slint` |
 | Renderizador de previews (Rust + `slint-interpreter` + software renderer) | `previews/src/main.rs` |
+| Datos de la web (lee `registry/`) | `src/lib/registry.mjs` |
 | Web (Astro, resaltado con Shiki y gramática Slint propia) | `src/` |
-| Registro remoto (`slintcn build`) publicado en `/r/` | `scripts/build-registry.mjs` |
+| Registro descargable (`/r/files/…`, `/r/<nombre>.json`, `/r/registry.json`) | `scripts/build-registry.mjs` |
+| Comprobación de que la web cubre todo el registro | `scripts/check-coverage.mjs` |
+| Comprobación de que cada item compila solo con lo que instala su comando | `scripts/check-install.mjs` (`npm run check-install`, tras las previews) |
 | Playground: intérprete de Slint compilado a WebAssembly (crate propia) | `playground/src/lib.rs` |
 | Playground: página, editor y lógica (`npm test` prueba la lógica) | `src/pages/playground/`, `src/scripts/playground*.js` |
 | Despliegue a GitHub Pages | `.github/workflows/pages.yml` |
@@ -36,6 +43,7 @@ Las primeras líneas `//!` de cada demo controlan la captura y no aparecen en la
 //! fill              la demo ocupa todo el lienzo (diálogos, sheets)
 //! set: open=true    binding aplicado solo en la captura
 //! click: 360,42     clic izquierdo (abre popups); también rclick y hover
+//! key: Tab          pulsa una tecla (Tab, Enter, Space, Escape, Up, Down, Left, Right, Home, End, PageUp, PageDown o un carácter)
 ```
 
 ## Desarrollo local
@@ -56,10 +64,6 @@ El playground (`/playground/`) compila en el navegador el código del editor con
 
 ## Publicación
 
-El workflow despliega en cada push a `main` (y se puede lanzar a mano). En los pull requests solo construye, así los PR de Dependabot comprueban que las demos siguen compilando con la nueva versión.
+El workflow despliega en cada push a `main` (y se puede lanzar a mano). En los pull requests solo construye, así cualquier cambio comprueba que todas las demos compilan y se renderizan.
 
 Requiere una vez: **Settings → Pages → Source: GitHub Actions**.
-
-## Créditos y licencia
-
-Los componentes son de Steve Kwon, publicados con licencia MIT en [`slintcn`](https://github.com/zero-sq/slintcn). Esta web es una documentación independiente y no oficial.

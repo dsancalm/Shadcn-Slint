@@ -1,22 +1,45 @@
-//! size: 720x420
+//! size: 720x480
 //! fill
-//! set: sheet-open=true
-import { Sheet, SheetSide } from "slintcn/components/sheet.slint";
-import { Button, ButtonVariant } from "slintcn/components/button.slint";
+//! click: 360,240
+import { Button, ButtonVariant } from "components/button.slint";
+import { Input } from "components/input.slint";
+import { Label } from "components/label.slint";
+import { Sheet, SheetFooter } from "components/sheet.slint";
 
 export component SheetDemo inherits Rectangle {
-    in-out property <bool> sheet-open: false;
-    Button {
-        text: "Open sheet";
-        variant: ButtonVariant.outline;
-        clicked => { root.sheet-open = true; }
+    VerticalLayout {
+        alignment: center;
+        HorizontalLayout {
+            alignment: center;
+            Button {
+                text: "Abrir panel";
+                variant: ButtonVariant.outline;
+                clicked => { sheet.open = true; }
+            }
+        }
     }
-    Sheet {
-        width: parent.width;
-        height: parent.height;
-        open <=> root.sheet-open;
-        side: SheetSide.right;
-        title: "Filters";
-        description: "Refine your results.";
+
+    sheet := Sheet {
+        title: "Editar perfil";
+        description: "Cambia los datos de tu perfil y pulsa Guardar cuando termines.";
+
+        VerticalLayout {
+            spacing: 12px;
+            Label { text: "Nombre"; }
+            Input { text: "Lucía Martín"; }
+        }
+        VerticalLayout {
+            spacing: 12px;
+            Label { text: "Usuario"; }
+            Input { text: "@lucia"; }
+        }
+        SheetFooter {
+            Button { text: "Guardar cambios"; }
+            Button {
+                text: "Cerrar";
+                variant: ButtonVariant.outline;
+                clicked => { sheet.open = false; }
+            }
+        }
     }
 }

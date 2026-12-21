@@ -1,13 +1,40 @@
-//! size: 720x320
+//! size: 420x380
 //! top
-//! click: 360,42
-import { DropdownMenu, DropdownMenuItem } from "slintcn/components/dropdown-menu.slint";
-import { Button, ButtonVariant } from "slintcn/components/button.slint";
+//! click: 210,42
+//! hover: 240,125
+import { Button, ButtonVariant } from "components/button.slint";
+import { DropdownMenu, MenuOption, OverlayAlign } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
 
-export component DropdownMenuDemo inherits HorizontalLayout {
-    DropdownMenu {
-        items: [{ label: "Profile" }, { label: "Billing" }, { label: "Settings" }, { label: "Sign out" }];
-        selected(i) => { /* … */ }
-        Button { text: "Open menu"; variant: ButtonVariant.outline; haspopup: true; }
+export component DropdownMenuDemo inherits VerticalLayout {
+    in-out property <bool> show-status-bar: true;
+
+    trigger := Button {
+        text: "Abrir menú";
+        variant: ButtonVariant.outline;
+        clicked => { menu.open = true; }
+
+        menu := DropdownMenu {
+            align: OverlayAlign.start;
+            min-menu-width: 224px;
+            items: [
+                { label: "Mi cuenta", heading: true },
+                { separator: true },
+                { label: "Perfil", icon: IconPaths.user, shortcut: "⇧⌘P" },
+                { label: "Facturación", icon: IconPaths.credit-card, shortcut: "⌘B" },
+                { label: "Ajustes", icon: IconPaths.settings, shortcut: "⌘S" },
+                { label: "Barra de estado", checkable: true, checked: root.show-status-bar },
+                { separator: true },
+                { label: "Equipo", icon: IconPaths.users },
+                { label: "API", disabled: true },
+                { separator: true },
+                { label: "Cerrar sesión", icon: IconPaths.log-out, shortcut: "⇧⌘Q", destructive: true },
+            ];
+            selected(index) => {
+                if index == 5 {
+                    root.show-status-bar = !root.show-status-bar;
+                }
+            }
+        }
     }
 }

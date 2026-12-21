@@ -1,0 +1,91 @@
+// Panel modal anclado a un lado de la ventana (shadcn Sheet) que entra deslizándose sobre una capa oscura.
+// Se cierra con la X, con Escape o pulsando fuera. Colócalo como último hijo de la ventana, ocupando todo su tamaño.
+
+import { Theme } from "../theme/tokens.slint";
+import { ModalScope, Overlay } from "popup-helpers.slint";
+import { SheetPanel, SheetFooter, SheetSide } from "sheet-panel.slint";
+
+export { SheetPanel, SheetFooter, SheetSide }
+
+export component Sheet inherits Rectangle {
+    /// Abierto o cerrado. El panel lo pone a false al cerrarse.
+    in-out property <bool> open;
+    /// Lado de la ventana desde el que entra.
+    in property <SheetSide> side: SheetSide.right;
+    in property <string> title;
+    in property <string> description;
+    /// Muestra la X de cierre en la esquina superior derecha.
+    in property <bool> show-close-button: true;
+    /// Nombre accesible de la X.
+    in property <string> close-label: "Close";
+    /// Ancho máximo en los lados izquierdo y derecho; nunca pasa de 3/4 de la ventana.
+    in property <length> panel-width: 384px;
+
+    changed open => {
+        if open {
+            popup.show();
+        } else {
+            popup.close();
+        }
+    }
+    init => {
+        if open {
+            popup.show();
+        }
+    }
+
+    popup := PopupWindow {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        close-policy: PopupClosePolicy.no-auto-close;
+        forward-focus: scope;
+
+        scope := ModalScope {
+            dismissed => { root.open = false; }
+
+            Overlay {
+                clicked => { root.open = false; }
+            }
+
+            // Bajo el panel, para que un clic en él no llegue a la capa.
+            TouchArea {
+                x: panel.x;
+                y: panel.y;
+                width: panel.width;
+                height: panel.height;
+            }
+
+            panel := SheetPanel {
+                // Pasa a true al montarse: el cambio anima la entrada desde fuera de la ventana.
+                property <bool> shown;
+                property <bool> vertical-edge: root.side == SheetSide.left || root.side == SheetSide.right;
+
+                width: vertical-edge ? min(root.panel-width, root.width * 0.75) : root.width;
+                height: vertical-edge ? root.height : self.preferred-height;
+                x: root.side == SheetSide.right ? root.width - (shown ? self.width : 0)
+                    : root.side == SheetSide.left ? (shown ? 0 : -self.width)
+                    : 0;
+                y: root.side == SheetSide.bottom ? root.height - (shown ? self.height : 0)
+                    : root.side == SheetSide.top ? (shown ? 0 : -self.height)
+                    : 0;
+                side: root.side;
+                title: root.title;
+                description: root.description;
+                show-close-button: root.show-close-button;
+                close-label: root.close-label;
+                close-requested => { root.open = false; }
+
+                animate x, y { duration: Theme.duration-normal; easing: ease-out; }
+                init => { shown = true; }
+
+                VerticalLayout {
+                    spacing: 16px;
+                    vertical-stretch: 1;
+                    @children
+                }
+            }
+        }
+    }
+}

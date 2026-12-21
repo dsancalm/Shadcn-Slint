@@ -49,6 +49,10 @@ jobs:
       - name: Renderizar previews de los componentes
         run: npm run previews
 
+      # Cada item debe compilar solo con lo que descarga su comando de instalación.
+      - name: Comprobar las dependencias de instalación
+        run: npm run check-install
+
       # wasm-bindgen (CLI) tiene que ser la misma versión que la crate del Cargo.lock.
       - name: Versión de wasm-bindgen
         id: wasm-bindgen

@@ -1,13 +1,10 @@
-//! size: 720x500
-import { Settings } from "slintcn/blocks/settings.slint";
+//! size: 760x640
+//! top
+//! set: current-index=1
+import { Settings } from "blocks/settings.slint";
 
-export component SettingsBlockDemo inherits HorizontalLayout {
-    in-out property <string> name: "Sofia Davis";
-    in-out property <string> email: "sofia@acme.dev";
-    Settings {
-        width: 480px;
-        display-name <=> root.name;
-        email <=> root.email;
-        save => { /* … */ }
-    }
+export component SettingsDemo inherits Settings {
+    width: 600px;
+    saved(name, email) => { debug("Guardar", name, email); }
+    notification-toggled(index, enabled) => { debug("Aviso", index, enabled); }
 }
