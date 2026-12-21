@@ -27,6 +27,7 @@ Cada componente y bloque tiene:
 | Web (Astro, resaltado con Shiki y gramática Slint propia) | `src/` |
 | Registro descargable (`/r/files/…`, `/r/<nombre>.json`, `/r/registry.json`) | `scripts/build-registry.mjs` |
 | Comprobación de que la web cubre todo el registro | `scripts/check-coverage.mjs` |
+| Comprobación de que cada item compila solo con lo que instala su comando | `scripts/check-install.mjs` (`npm run check-install`, tras las previews) |
 | Despliegue a GitHub Pages | `.github/workflows/pages.yml` |
 | Actualizaciones automáticas (npm, cargo, Actions) | `.github/dependabot.yml` |
 
