@@ -34,14 +34,18 @@ struct SnapshotPlatform {
     time: Cell<Duration>,
 }
 
-impl Platform for SnapshotPlatform {
+/// Slint takes ownership of the platform, so it gets a shared handle and the
+/// renderer keeps another one to reach the window and the mocked clock.
+struct SharedPlatform(Rc<SnapshotPlatform>);
+
+impl Platform for SharedPlatform {
     fn create_window_adapter(&self) -> Result<Rc<dyn WindowAdapter>, slint::PlatformError> {
         let w = MinimalSoftwareWindow::new(RepaintBufferType::NewBuffer);
-        *self.window.borrow_mut() = Some(w.clone());
+        *self.0.window.borrow_mut() = Some(w.clone());
         Ok(w)
     }
     fn duration_since_start(&self) -> Duration {
-        self.time.get()
+        self.0.time.get()
     }
 }
 
@@ -219,16 +223,7 @@ fn main() {
     std::fs::create_dir_all(&out).expect("create out dir");
 
     let platform = Rc::new(SnapshotPlatform { window: RefCell::new(None), time: Cell::new(Duration::ZERO) });
-    struct Shared(Rc<SnapshotPlatform>);
-    impl Platform for Shared {
-        fn create_window_adapter(&self) -> Result<Rc<dyn WindowAdapter>, slint::PlatformError> {
-            self.0.create_window_adapter()
-        }
-        fn duration_since_start(&self) -> Duration {
-            self.0.duration_since_start()
-        }
-    }
-    slint::platform::set_platform(Box::new(Shared(platform.clone()))).expect("set platform");
+    slint::platform::set_platform(Box::new(SharedPlatform(platform.clone()))).expect("set platform");
 
     let mut entries: Vec<PathBuf> = std::fs::read_dir(&demos)
         .expect("read demos dir")
