@@ -42,6 +42,10 @@ jobs:
       - name: Renderizar previews de los componentes
         run: npm run previews
 
+      # Cada item debe compilar solo con lo que descarga su comando de instalación.
+      - name: Comprobar las dependencias de instalación
+        run: npm run check-install
+
       - name: Construir la web y el registro
         run: npm run build
 
