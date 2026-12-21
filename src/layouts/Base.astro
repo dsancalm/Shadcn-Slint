@@ -44,9 +44,9 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
     {indexable ? (
       <>
+        <link rel="canonical" href={canonical} />
         <link rel="alternate" type="text/markdown" href={`${canonical}index.md`} title="Esta página en Markdown" />
         <link rel="describedby" type="text/plain" href={absoluteUrl("llms.txt")} title="llms.txt" />
         <link rel="sitemap" type="application/xml" href={absoluteUrl("sitemap.xml")} />
@@ -57,10 +57,10 @@ const jsonLd = {
     <meta property="og:locale" content="es_ES" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {indexable && <meta property="og:url" content={canonical} />}
     {imageUrl && <meta property="og:image" content={imageUrl} />}
     <meta name="twitter:card" content={imageUrl ? "summary_large_image" : "summary"} />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {indexable && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <meta name="theme-color" content="#0a0a0a" />
     <link rel="icon" href={url("favicon.svg")} type="image/svg+xml" />
     <script is:inline>

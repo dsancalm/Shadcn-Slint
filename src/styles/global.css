@@ -402,6 +402,7 @@ td.desc { color: var(--muted-foreground); min-width: 220px; }
   font: inherit; font-size: 12px; padding: 5px 8px; border-radius: 7px; cursor: pointer;
 }
 .stage-foot .motion-toggle:hover, .motion-toggle[aria-pressed="true"] { color: var(--foreground); }
+.motion-toggle[hidden] { display: none; } /* .btn would otherwise keep it shown */
 .stage-chips button[aria-pressed="true"] { color: var(--foreground); background: var(--accent); }
 /* time left before the demo moves on */
 .stage-chips button::after {
