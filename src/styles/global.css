@@ -24,6 +24,8 @@
      animation-timeline into the animation shorthand, which browsers then drop. */
   --on-scroll: scroll(root);
   --on-view: view();
+  /* same, measured against the whole viewport (view() alone discounts the header's scroll-padding) */
+  --on-view-full: view(0px);
   color-scheme: light;
 }
 
@@ -283,11 +285,17 @@ a.pill:hover { background: var(--accent); border-color: var(--ring); }
 .code-expand:hover { background: var(--accent); }
 
 /* ---------- steps (manual install) ---------- */
-.steps { position: relative; counter-reset: step; border-left: 1px solid var(--border); margin-left: 12px; padding-left: 28px; }
+.steps { counter-reset: step; margin-left: 12px; padding-left: 28px; }
 @property --lit { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --fill { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
 .step { position: relative; counter-increment: step; padding-bottom: 8px; }
+/* the track: each step draws its stretch of line, from its number down to the next one */
+.step:not(:last-child)::after {
+  content: ""; position: absolute; left: -29px; top: 0; bottom: 0; width: 1px;
+  background: linear-gradient(var(--foreground) var(--fill), var(--border) 0);
+}
 .step::before {
-  content: counter(step); position: absolute; left: -43px; top: 0;
+  content: counter(step); position: absolute; left: -43px; top: 0; z-index: 1;
   width: 30px; height: 30px; border-radius: 999px; display: grid; place-items: center;
   /* the number keeps its colour (always readable); the disc tints and a ring lights up */
   background: color-mix(in srgb, var(--foreground) calc(var(--lit) * 12%), var(--muted));
@@ -502,7 +510,7 @@ dialog.search .empty { padding: 24px; text-align: center; color: var(--muted-for
 @keyframes unmask { from { clip-path: inset(0 0 100% 0); translate: 0 0.35em; } to { clip-path: inset(0 0 -0.2em 0); } }
 @keyframes settle { from { scale: 1.08; } }
 @keyframes light-up { to { --lit: 1; } }
-@keyframes draw { from { transform: scaleY(0); } }
+@keyframes fill { to { --fill: 100%; } }
 @keyframes shine { to { translate: 100% 0; } }
 @keyframes drift { from { transform: translate3d(-7%, -3%, 0); } to { transform: translate3d(7%, 5%, 0) scale(1.12); } }
 @keyframes vt-out { to { opacity: 0; } }
@@ -534,23 +542,17 @@ dialog.search .empty { padding: 24px; text-align: center; color: var(--muted-for
 
   /* cards and steps settle into place as they scroll into view */
   @supports (animation-timeline: view()) {
-    .grid > .card-link, .bento > .card-link, .landing-section .step, .section-head p, .section-head .btn-row {
+    .grid > .card-link, .bento > .card-link, .landing-section .step > *, .section-head p, .section-head .btn-row {
       animation: rise linear both; animation-timeline: var(--on-view); animation-range: entry 0% entry 70%;
     }
     /* section titles rise out of their own baseline */
     .section-head h2 { animation: unmask linear both; animation-timeline: var(--on-view); animation-range: entry 10% entry 90%; }
     /* block renders settle from a slight zoom as their card arrives (scale, so the hover transform still adds) */
     .bento .thumb img { animation: settle linear both; animation-timeline: var(--on-view); animation-range: entry 0% cover 50%; }
-    /* the step track fills with the reading; each number lights up once reached */
-    .steps::after {
-      content: ""; position: absolute; left: -1px; top: 0; bottom: 0; width: 1px; background: var(--foreground);
-      transform-origin: 50% 0; animation: draw linear both; animation-timeline: var(--on-view); animation-range: cover 15% cover 65%;
-    }
-    .step { animation: light-up linear both; animation-timeline: var(--on-view); animation-range: cover 0% cover 35%; }
-    .landing-section .step {
-      animation: rise linear both, light-up linear both; animation-timeline: var(--on-view), var(--on-view);
-      animation-range: entry 0% entry 70%, cover 0% cover 35%;
-    }
+    /* the track fills with the reading: its tip sits on a line at 70% of the viewport,
+       and each number lights up as the tip reaches it */
+    .step::after { animation: fill linear both; animation-timeline: var(--on-view-full); animation-range: cover 30vh cover calc(100% - 70vh); }
+    .step { animation: light-up linear both; animation-timeline: var(--on-view-full); animation-range: cover 30vh cover calc(30vh + 24px); }
   }
 
   /* page-to-page: chrome stays put, content slides in, a card grows into its preview */
