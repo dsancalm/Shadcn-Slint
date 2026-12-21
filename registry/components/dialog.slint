@@ -1,7 +1,7 @@
 // Diálogo modal (shadcn Dialog): capa oscura, tarjeta centrada y foco atrapado dentro.
 // Se cierra con la X, con Escape o pulsando fuera. Colócalo como último hijo de la ventana, ocupando todo su tamaño.
 
-import { ModalScope, Overlay } from "popup-helpers.slint";
+import { Modal } from "popup-helpers.slint";
 import { DialogPanel, DialogFooter } from "dialog-panel.slint";
 
 export { DialogPanel, DialogFooter }
@@ -18,47 +18,17 @@ export component Dialog inherits Rectangle {
     /// Ancho máximo de la tarjeta; nunca supera el ancho de la ventana menos 32px.
     in property <length> max-panel-width: 512px;
 
-    changed open => {
-        if open {
-            popup.show();
-        } else {
-            popup.close();
-        }
-    }
-    init => {
-        if open {
-            popup.show();
-        }
-    }
+    Modal {
+        open <=> root.open;
 
-    popup := PopupWindow {
-        x: 0;
-        y: 0;
-        width: root.width;
-        height: root.height;
-        close-policy: PopupClosePolicy.no-auto-close;
-        forward-focus: scope;
-
-        scope := ModalScope {
-            dismissed => { root.open = false; }
-
-            Overlay {
-                clicked => { root.open = false; }
-            }
-
-            // Bajo la tarjeta, para que un clic en ella no llegue a la capa.
-            TouchArea {
-                x: panel.x;
-                y: panel.y;
-                width: panel.width;
-                height: panel.height;
-            }
+        // Absorbe los clics en la tarjeta para que no lleguen a la capa.
+        TouchArea {
+            width: min(root.max-panel-width, root.width - 32px);
+            height: panel.preferred-height;
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
 
             panel := DialogPanel {
-                width: min(root.max-panel-width, root.width - 32px);
-                height: self.preferred-height;
-                x: (parent.width - self.width) / 2;
-                y: (parent.height - self.height) / 2;
                 title: root.title;
                 description: root.description;
                 show-close-button: root.show-close-button;

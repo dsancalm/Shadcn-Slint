@@ -26,6 +26,7 @@ export const keys = {
   End: "Fin",
   PageUp: "Re Pág",
   PageDown: "Av Pág",
+  Backspace: "Retroceso",
   Tab: "Tab",
   "text entry": "Escritura de texto",
   "Arrow keys": "Flechas",

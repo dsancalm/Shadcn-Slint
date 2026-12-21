@@ -1,5 +1,5 @@
-// Piezas compartidas por las superposiciones: capa oscura y ámbito de teclado de los modales,
-// botón X, superficie flotante, colocación junto al disparador y lista de opciones de los menús.
+// Piezas compartidas por las superposiciones: capa oscura, ámbito de teclado y montaje de los modales, botón X,
+// disparador de los selectores, superficie flotante, colocación junto al disparador y lista de opciones de los menús.
 
 import { Theme } from "../theme/tokens.slint";
 import { FocusRing } from "focus-ring.slint";
@@ -62,6 +62,59 @@ export component ModalScope inherits FocusScope {
     }
 }
 
+// Montaje común de Dialog, AlertDialog y Sheet: PopupWindow a toda la ventana con la capa oscura y el
+// ámbito de Escape. Los hijos (el panel) van encima de la capa; envuélvelos en un TouchArea para que
+// un clic en el panel no llegue a la capa.
+export component Modal inherits Rectangle {
+    /// Abierto o cerrado. Se pone a false con Escape o, si `dismissible`, al pulsar la capa.
+    in-out property <bool> open;
+    /// Pulsar la capa cierra el modal.
+    in property <bool> dismissible: true;
+    /// Se cerró con Escape o pulsando la capa.
+    callback dismissed();
+
+    function dismiss() {
+        root.open = false;
+        root.dismissed();
+    }
+
+    changed open => {
+        if open {
+            popup.show();
+        } else {
+            popup.close();
+        }
+    }
+    init => {
+        if open {
+            popup.show();
+        }
+    }
+
+    popup := PopupWindow {
+        x: 0;
+        y: 0;
+        width: root.width;
+        height: root.height;
+        close-policy: PopupClosePolicy.no-auto-close;
+        forward-focus: scope;
+
+        scope := ModalScope {
+            dismissed => { root.dismiss(); }
+
+            Overlay {
+                clicked => {
+                    if root.dismissible {
+                        root.dismiss();
+                    }
+                }
+            }
+
+            @children
+        }
+    }
+}
+
 // Botón X de cierre (16px, 70 % de opacidad hasta que se pasa el ratón o recibe el foco).
 export component CloseButton inherits Rectangle {
     /// Nombre accesible del botón.
@@ -105,6 +158,103 @@ export component CloseButton inherits Rectangle {
     Icon {
         source: IconPaths.x;
         color: Theme.foreground;
+    }
+
+    FocusRing {
+        active: focus.has-focus && root.keyboard-focus;
+        radius: root.border-radius;
+    }
+}
+
+// Disparador de Select, Combobox, DatePicker y NativeSelect: borde según `invalid` y foco, fondo al pasar
+// el ratón, icono, texto, chevron y anillo de foco. Un clic, Enter, Espacio o las flechas piden abrir la lista.
+export component PickerTrigger inherits Rectangle {
+    in property <bool> enabled: true;
+    in property <bool> invalid;
+    /// Valor elegido; si está vacío se ve `placeholder`, atenuado.
+    in property <string> text;
+    in property <string> placeholder;
+    /// Icono delante del texto (un trazo de IconPaths); vacío, ninguno.
+    in property <string> icon;
+    /// Chevron del final; vacío, ninguno.
+    in property <string> indicator: IconPaths.chevron-down;
+    /// Aspecto de botón outline (fondo accent al pasar el ratón), como el Combobox y el DatePicker de shadcn;
+    /// si no, el de Input, como su Select.
+    in property <bool> outline;
+    callback open-requested();
+    /// Recibe antes las teclas; devuelve `accept` para que no abran la lista.
+    callback key-pressed(event: KeyEvent) -> EventResult;
+
+    property <bool> hovered: touch.has-hover && enabled;
+    property <bool> keyboard-focus;
+    // La lista se abrió con el teclado: al cerrarse, el foco vuelve con el anillo visible.
+    property <bool> opened-by-keyboard;
+    property <color> content-color: text == "" ? Theme.muted-foreground : outline && hovered ? Theme.accent-foreground : Theme.foreground;
+
+    forward-focus: focus;
+    border-radius: Theme.radius-md;
+    border-width: 1px;
+    border-color: invalid ? Theme.destructive : focus.has-focus && keyboard-focus ? Theme.ring : Theme.input;
+    background: outline ? (hovered ? Theme.accent : Theme.is-dark ? Theme.input.transparentize(70%) : Theme.background)
+        : hovered && Theme.is-dark ? Theme.input.transparentize(50%) : Theme.input-background;
+    opacity: enabled ? 1 : 0.5;
+
+    focus := FocusScope {
+        enabled: root.enabled;
+        focus-gained(reason) => {
+            root.keyboard-focus = reason == FocusReason.tab-navigation || (root.opened-by-keyboard && reason != FocusReason.pointer-click);
+        }
+        focus-lost => { root.keyboard-focus = false; }
+        key-pressed(event) => {
+            if root.key-pressed(event) == EventResult.accept {
+                return accept;
+            }
+            if event.text == Key.Return || event.text == Key.Space || event.text == Key.DownArrow || event.text == Key.UpArrow {
+                root.opened-by-keyboard = true;
+                root.open-requested();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    touch := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: pointer;
+        clicked => {
+            root.opened-by-keyboard = false;
+            focus.focus();
+            root.open-requested();
+        }
+    }
+
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 12px;
+        spacing: 8px;
+
+        if root.icon != "": Icon {
+            y: (parent.height - self.height) / 2;
+            source: root.icon;
+            color: root.content-color;
+            accessible-role: none;
+        }
+        Text {
+            horizontal-stretch: 1;
+            text: root.text != "" ? root.text : root.placeholder;
+            color: root.content-color;
+            font-size: Theme.text-sm;
+            vertical-alignment: center;
+            overflow: elide;
+            accessible-role: none;
+        }
+        if root.indicator != "": Icon {
+            y: (parent.height - self.height) / 2;
+            source: root.indicator;
+            color: Theme.muted-foreground;
+            opacity: 0.5;
+            accessible-role: none;
+        }
     }
 
     FocusRing {

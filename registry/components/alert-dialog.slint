@@ -1,7 +1,7 @@
 // Modal de confirmación (shadcn Alert Dialog): exige una respuesta, así que pulsar el fondo no lo cierra.
 // Escape equivale a Cancelar. Colócalo como último hijo de la ventana, ocupando todo su tamaño.
 
-import { ModalScope, Overlay } from "popup-helpers.slint";
+import { Modal } from "popup-helpers.slint";
 import { AlertDialogPanel, AlertDialogSize, ButtonVariant } from "alert-dialog-panel.slint";
 
 export { AlertDialogPanel, AlertDialogSize, ButtonVariant }
@@ -24,56 +24,31 @@ export component AlertDialog inherits Rectangle {
     /// Se pulsó el botón de acción.
     callback confirmed();
 
-    changed open => {
-        if open {
-            popup.show();
-        } else {
-            popup.close();
-        }
-    }
-    init => {
-        if open {
-            popup.show();
-        }
-    }
+    Modal {
+        open <=> root.open;
+        // Exige una respuesta: la capa absorbe los clics sin cerrar el modal.
+        dismissible: false;
+        dismissed => { root.cancelled(); }
 
-    popup := PopupWindow {
-        x: 0;
-        y: 0;
-        width: root.width;
-        height: root.height;
-        close-policy: PopupClosePolicy.no-auto-close;
-        forward-focus: scope;
-
-        scope := ModalScope {
-            dismissed => {
+        panel := AlertDialogPanel {
+            width: min(self.preferred-width, root.width - 32px);
+            height: self.preferred-height;
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            title: root.title;
+            description: root.description;
+            icon: root.icon;
+            size: root.size;
+            cancel-text: root.cancel-text;
+            action-text: root.action-text;
+            action-variant: root.action-variant;
+            cancelled => {
                 root.open = false;
                 root.cancelled();
             }
-
-            // La capa absorbe los clics sin cerrar el modal.
-            Overlay { }
-
-            panel := AlertDialogPanel {
-                width: min(self.preferred-width, root.width - 32px);
-                height: self.preferred-height;
-                x: (parent.width - self.width) / 2;
-                y: (parent.height - self.height) / 2;
-                title: root.title;
-                description: root.description;
-                icon: root.icon;
-                size: root.size;
-                cancel-text: root.cancel-text;
-                action-text: root.action-text;
-                action-variant: root.action-variant;
-                cancelled => {
-                    root.open = false;
-                    root.cancelled();
-                }
-                confirmed => {
-                    root.open = false;
-                    root.confirmed();
-                }
+            confirmed => {
+                root.open = false;
+                root.confirmed();
             }
         }
     }

@@ -221,8 +221,10 @@ export component Command inherits Rectangle {
                                     accessible-enabled: !item.disabled;
                                     accessible-item-selected: active;
                                     accessible-action-default => {
-                                        root.highlighted = g * 1000 + k;
-                                        root.choose();
+                                        if !item.disabled {
+                                            root.highlighted = g * 1000 + k;
+                                            root.choose();
+                                        }
                                     }
 
                                     TouchArea {

@@ -39,7 +39,7 @@ previews/demos/<nombre>.slint   # una demo por item, obligatoria
 }
 ```
 
-`requires` lista solo las importaciones directas (la web resuelve el resto). `a11y` describe el comportamiento real del componente; teclas con su nombre en inglés (`Enter`, `Space`, `Escape`, `Tab`, `Arrow keys`, `Home`, `End`, `text entry`).
+`requires` lista solo las importaciones directas (la web resuelve el resto). `a11y` describe el comportamiento real del componente; teclas con su nombre en inglés (`Enter`, `Space`, `Escape`, `Tab`, `Arrow keys`, `Home`, `End`, `PageUp`, `PageDown`, `Backspace`, `text entry`).
 
 ## API
 

@@ -1,8 +1,9 @@
 // Pila de notificaciones al estilo de sonner: se apilan en una esquina y se despliegan al pasar el ratón.
+// Entran deslizándose, se cierran solas (o con su botón o Escape) y se desvanecen; los lectores de pantalla las anuncian.
 // Ponlo como último hijo de la ventana; los datos llegan como modelo `[SonnerToast]` y tú quitas cada toast en `dismissed`.
 
 import { Theme } from "../theme/tokens.slint";
-import { FocusRing } from "focus-ring.slint";
+import { Button, ButtonVariant, ButtonSize } from "button.slint";
 import { Icon, IconPaths } from "icon.slint";
 
 export enum SonnerType { default, success, info, warning, error, loading }
@@ -17,67 +18,6 @@ export struct SonnerToast {
     action: string,
 }
 
-// Botón pequeño de los toasts (acción y cierre).
-component SonnerButton inherits Rectangle {
-    in property <string> text;
-    in property <string> icon;
-    in property <bool> enabled: true;
-    callback clicked();
-
-    property <bool> keyboard-focus;
-
-    min-width: label.preferred-width + 16px;
-    opacity: enabled ? 1 : 0.5;
-    accessible-role: button;
-    accessible-label: text;
-    accessible-enabled: enabled;
-    accessible-action-default => { clicked(); }
-
-    focus := FocusScope {
-        enabled: root.enabled;
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => { root.keyboard-focus = false; }
-        key-pressed(event) => {
-            if event.text == Key.Return || event.text == Key.Space {
-                root.clicked();
-                return accept;
-            }
-            reject
-        }
-    }
-
-    touch := TouchArea {
-        enabled: root.enabled;
-        mouse-cursor: pointer;
-        clicked => { root.clicked(); }
-    }
-
-    label := Text {
-        x: 8px;
-        width: parent.width - 16px;
-        height: parent.height;
-        text: root.text;
-        color: Theme.popover;
-        font-size: Theme.text-xs;
-        font-weight: Theme.font-medium;
-        horizontal-alignment: center;
-        vertical-alignment: center;
-    }
-
-    if root.icon != "": Icon {
-        x: (parent.width - self.width) / 2;
-        y: (parent.height - self.height) / 2;
-        source: root.icon;
-        size: 12px;
-        color: Theme.popover-foreground;
-    }
-
-    FocusRing {
-        active: focus.has-focus && root.keyboard-focus;
-        radius: root.border-radius;
-    }
-}
-
 export component Toaster inherits Rectangle {
     /// Toasts en orden de llegada: el último es el más reciente y va delante.
     in property <[SonnerToast]> toasts;
@@ -86,30 +26,24 @@ export component Toaster inherits Rectangle {
     in property <bool> expand;
     /// Muestra un botón de cierre en cada toast.
     in property <bool> close-button;
-    /// Tiempo hasta que un toast pide cerrarse (`dismissed`); los de tipo loading no caducan.
+    /// Tiempo en pantalla antes de cerrarse solos (pausa al pasar el ratón); 0s los deja hasta que se cierran a mano.
+    /// Los de tipo loading no caducan.
     in property <duration> duration: 4s;
     /// Máximo de toasts visibles a la vez.
     in property <int> visible-toasts: 3;
     /// Etiqueta accesible del botón de cierre.
-    in property <string> close-label;
-    /// Se pulsó el botón de acción del toast `index`.
+    in property <string> close-label: "Close";
+    /// Se pulsó el botón de acción del toast `index` (después se cierra solo, como en sonner).
     callback action-clicked(index: int);
-    /// El toast `index` debe quitarse del modelo (caducó o se cerró).
+    /// El toast `index` terminó de desvanecerse (caducó o se cerró): quítalo del modelo.
     callback dismissed(index: int);
 
-    // Medidas de sonner: ancho 356px, hueco 14px, margen 24px a los bordes.
-    property <length> toast-width: 356px;
-    property <length> gap: 14px;
+    // Medidas de sonner: ancho 356px (menos si la ventana no da), hueco 14px, margen 24px a los bordes.
     property <length> offset: 24px;
+    property <length> toast-width: min(356px, root.width - 2 * root.offset);
+    property <length> gap: 14px;
     property <bool> top: position == SonnerPosition.top-left || position == SonnerPosition.top-center || position == SonnerPosition.top-right;
     property <bool> expanded: expand || stack.has-hover;
-    property <SonnerToast> front: toasts[toasts.length - 1];
-    property <length> front-height: toast-height(front);
-
-    // Alto de un toast: 16px de relleno arriba y abajo, título de 20px y descripción de 20px (una línea cada uno).
-    function toast-height(toast: SonnerToast) -> length {
-        return 32px + max(toast.description != "" ? 42px : 20px, toast.action != "" ? 24px : 0);
-    }
 
     stack := TouchArea {
         x: root.position == SonnerPosition.top-left || root.position == SonnerPosition.bottom-left ? root.offset
@@ -133,18 +67,30 @@ export component Toaster inherits Rectangle {
                 property <int> before: root.toasts.length - 1 - index;
                 property <bool> is-front: before == 0;
                 property <bool> shown: before < root.visible-toasts;
-                property <length> full-height: root.toast-height(toast);
+                property <length> full-height: content.preferred-height;
                 property <length> gap-after: is-front ? 0 : root.gap;
+                property <bool> entered;
+                property <bool> leaving;
+                property <bool> done;
 
                 // Plegada, solo ocupa sitio el de delante; desplegada, cada uno más su hueco.
-                height: !shown ? 0 : root.expanded ? full-height + gap-after : is-front ? full-height : 0;
+                height: !shown || leaving ? 0 : root.expanded ? full-height + gap-after : is-front ? full-height : 0;
                 animate height { duration: Theme.duration-normal; easing: ease-out; }
 
+                init => { self.entered = true; }
+
+                // Cierre automático; se detiene mientras el puntero está encima.
                 Timer {
                     interval: root.duration;
-                    running: toast.type != SonnerType.loading && !stack.has-hover;
+                    running: root.duration > 0 && toast.type != SonnerType.loading && !slot.leaving && !stack.has-hover;
+                    triggered => { slot.leaving = true; }
+                }
+                // Avisa cuando termina el desvanecimiento.
+                Timer {
+                    interval: Theme.duration-normal;
+                    running: slot.leaving && !slot.done;
                     triggered => {
-                        self.running = false;
+                        slot.done = true;
                         root.dismissed(index);
                     }
                 }
@@ -152,14 +98,18 @@ export component Toaster inherits Rectangle {
                 card := Rectangle {
                     // Plegada, los de detrás asoman 14px por cada toast y se estrechan un 5 % cada uno.
                     property <float> scale: root.expanded ? 1 : 1 - 0.05 * slot.before;
-                    x: (slot.width - self.width) / 2;
-                    width: slot.width * scale;
-                    y: root.expanded ? (root.top ? slot.gap-after : 0)
+                    x: (root.toast-width - self.width) / 2;
+                    width: root.toast-width * scale;
+                    // Plegados, de cada uno de detrás quedan 32px tapados (menos que el toast más bajo).
+                    // Al entrar, llega 16px desde el borde de la ventana.
+                    property <length> peek: root.gap * slot.before;
+                    y: (root.expanded ? (root.top ? slot.gap-after : 0)
                         : slot.is-front ? 0
-                        : root.top ? -root.front-height + root.gap * slot.before
-                        : -root.gap * slot.before;
-                    height: root.expanded || slot.is-front ? slot.full-height : root.front-height;
-                    opacity: slot.shown ? 1 : 0;
+                        : root.top ? self.peek - self.height
+                        : -self.peek)
+                        + (slot.entered ? 0 : root.top ? -16px : 16px);
+                    height: root.expanded || slot.is-front ? slot.full-height : self.peek + 32px;
+                    opacity: slot.shown && slot.entered && !slot.leaving ? 1 : 0;
                     background: Theme.popover;
                     border-width: 1px;
                     border-color: Theme.border;
@@ -170,75 +120,88 @@ export component Toaster inherits Rectangle {
                     accessible-role: groupbox;
                     accessible-label: toast.title;
                     accessible-description: toast.description;
+                    accessible-live-region: toast.type == SonnerType.error ? AccessibleLiveness.assertive : AccessibleLiveness.polite;
                     animate x, y, width, height, opacity { duration: Theme.duration-normal; easing: ease-out; }
 
-                    HorizontalLayout {
-                        // Plegada, el contenido de los de detrás no se ve.
-                        opacity: root.expanded || slot.is-front ? 1 : 0;
-                        animate opacity { duration: Theme.duration-normal; }
-                        padding-left: toast.type == SonnerType.default ? 16px : 13px;
-                        padding-right: 16px;
-                        spacing: 10px;
-
-                        if toast.type != SonnerType.default: Icon {
-                            y: (parent.height - self.height) / 2;
-                            source: toast.type == SonnerType.success ? IconPaths.check-circle
-                                : toast.type == SonnerType.info ? IconPaths.info
-                                : toast.type == SonnerType.warning ? IconPaths.alert-triangle
-                                : toast.type == SonnerType.error ? IconPaths.octagon-x
-                                : IconPaths.loader;
-                            color: Theme.popover-foreground;
-                            transform-rotation: toast.type == SonnerType.loading ? mod(animation-tick() / 1ms, 1000) * 0.36deg : 0;
+                    // Escape cierra el toast cuando el foco está en uno de sus botones.
+                    FocusScope {
+                        focus-on-click: false;
+                        focus-on-tab-navigation: false;
+                        key-pressed(event) => {
+                            if event.text == Key.Escape {
+                                slot.leaving = true;
+                                return accept;
+                            }
+                            reject
                         }
 
-                        VerticalLayout {
-                            alignment: center;
-                            spacing: 2px;
-                            horizontal-stretch: 1;
-                            Text {
-                                text: toast.title;
+                        content := HorizontalLayout {
+                            // Plegada, el contenido de los de detrás no se ve.
+                            opacity: root.expanded || slot.is-front ? 1 : 0;
+                            animate opacity { duration: Theme.duration-normal; }
+                            padding: 16px;
+                            padding-left: toast.type == SonnerType.default ? 16px : 13px;
+                            spacing: 10px;
+
+                            if toast.type != SonnerType.default: Icon {
+                                y: (parent.height - self.height) / 2;
+                                source: toast.type == SonnerType.success ? IconPaths.check-circle
+                                    : toast.type == SonnerType.info ? IconPaths.info
+                                    : toast.type == SonnerType.warning ? IconPaths.alert-triangle
+                                    : toast.type == SonnerType.error ? IconPaths.octagon-x
+                                    : IconPaths.loader;
                                 color: Theme.popover-foreground;
-                                font-size: 13px;
-                                font-weight: Theme.font-medium;
-                                overflow: elide;
-                                height: 20px;
-                                vertical-alignment: center;
+                                transform-rotation: toast.type == SonnerType.loading ? mod(animation-tick() / 1ms, 1000) * 0.36deg : 0;
                             }
-                            if toast.description != "": Text {
-                                text: toast.description;
-                                color: Theme.muted-foreground;
-                                font-size: 13px;
-                                overflow: elide;
-                                height: 20px;
-                                vertical-alignment: center;
+
+                            VerticalLayout {
+                                alignment: center;
+                                spacing: 2px;
+                                horizontal-stretch: 1;
+                                Text {
+                                    text: toast.title;
+                                    color: Theme.popover-foreground;
+                                    font-size: 13px;
+                                    font-weight: Theme.font-medium;
+                                    wrap: word-wrap;
+                                }
+                                if toast.description != "": Text {
+                                    text: toast.description;
+                                    color: Theme.muted-foreground;
+                                    font-size: 13px;
+                                    wrap: word-wrap;
+                                }
+                            }
+
+                            if toast.action != "": VerticalLayout {
+                                alignment: center;
+                                horizontal-stretch: 0;
+                                Button {
+                                    text: toast.action;
+                                    size: ButtonSize.xs;
+                                    clicked => {
+                                        root.action-clicked(index);
+                                        slot.leaving = true;
+                                    }
+                                }
                             }
                         }
 
-                        if toast.action != "": VerticalLayout {
-                            alignment: center;
-                            horizontal-stretch: 0;
-                            SonnerButton {
-                                text: toast.action;
-                                height: 24px;
-                                border-radius: 4px;
-                                background: Theme.popover-foreground;
-                                clicked => { root.action-clicked(index); }
-                            }
+                        if root.close-button && toast.type != SonnerType.loading && (root.expanded || slot.is-front): Button {
+                            x: -7px;
+                            y: -7px;
+                            width: 20px;
+                            height: 20px;
+                            icon: IconPaths.x;
+                            variant: ButtonVariant.ghost;
+                            size: ButtonSize.icon-xs;
+                            accessible-label: root.close-label;
+                            border-radius: 10px;
+                            border-width: 1px;
+                            border-color: Theme.border;
+                            background: Theme.popover;
+                            clicked => { slot.leaving = true; }
                         }
-                    }
-
-                    if root.close-button && toast.type != SonnerType.loading && (root.expanded || slot.is-front): SonnerButton {
-                        x: -7px;
-                        y: -7px;
-                        width: 20px;
-                        height: 20px;
-                        icon: IconPaths.x;
-                        accessible-label: root.close-label;
-                        border-radius: 10px;
-                        border-width: 1px;
-                        border-color: Theme.border;
-                        background: Theme.popover;
-                        clicked => { root.dismissed(index); }
                     }
                 }
             }

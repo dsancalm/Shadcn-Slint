@@ -2,7 +2,7 @@
 // Se cierra con la X, con Escape o pulsando fuera. Colócalo como último hijo de la ventana, ocupando todo su tamaño.
 
 import { Theme } from "../theme/tokens.slint";
-import { ModalScope, Overlay } from "popup-helpers.slint";
+import { Modal } from "popup-helpers.slint";
 import { SheetPanel, SheetFooter, SheetSide } from "sheet-panel.slint";
 
 export { SheetPanel, SheetFooter, SheetSide }
@@ -21,64 +21,36 @@ export component Sheet inherits Rectangle {
     /// Ancho máximo en los lados izquierdo y derecho; nunca pasa de 3/4 de la ventana.
     in property <length> panel-width: 384px;
 
-    changed open => {
-        if open {
-            popup.show();
-        } else {
-            popup.close();
-        }
-    }
-    init => {
-        if open {
-            popup.show();
-        }
-    }
+    // `mounted` pasa a true al montarse el panel; ese cambio, y los de `open`, animan la entrada desde
+    // fuera de la ventana. Viven aquí porque Slint no deja declarar propiedades en los hijos de un PopupWindow.
+    property <bool> mounted;
+    property <bool> shown: mounted && open;
+    property <bool> vertical-edge: side == SheetSide.left || side == SheetSide.right;
 
-    popup := PopupWindow {
-        x: 0;
-        y: 0;
-        width: root.width;
-        height: root.height;
-        close-policy: PopupClosePolicy.no-auto-close;
-        forward-focus: scope;
+    Modal {
+        open <=> root.open;
 
-        scope := ModalScope {
-            dismissed => { root.open = false; }
+        // Absorbe los clics en el panel para que no lleguen a la capa.
+        TouchArea {
+            width: root.vertical-edge ? min(root.panel-width, root.width * 0.75) : root.width;
+            height: root.vertical-edge ? root.height : panel.preferred-height;
+            x: root.side == SheetSide.right ? root.width - (root.shown ? self.width : 0)
+                : root.side == SheetSide.left ? (root.shown ? 0 : -self.width)
+                : 0;
+            y: root.side == SheetSide.bottom ? root.height - (root.shown ? self.height : 0)
+                : root.side == SheetSide.top ? (root.shown ? 0 : -self.height)
+                : 0;
 
-            Overlay {
-                clicked => { root.open = false; }
-            }
-
-            // Bajo el panel, para que un clic en él no llegue a la capa.
-            TouchArea {
-                x: panel.x;
-                y: panel.y;
-                width: panel.width;
-                height: panel.height;
-            }
+            animate x, y { duration: Theme.duration-normal; easing: ease-out; }
+            init => { root.mounted = true; }
 
             panel := SheetPanel {
-                // Pasa a true al montarse: el cambio anima la entrada desde fuera de la ventana.
-                property <bool> shown;
-                property <bool> vertical-edge: root.side == SheetSide.left || root.side == SheetSide.right;
-
-                width: vertical-edge ? min(root.panel-width, root.width * 0.75) : root.width;
-                height: vertical-edge ? root.height : self.preferred-height;
-                x: root.side == SheetSide.right ? root.width - (shown ? self.width : 0)
-                    : root.side == SheetSide.left ? (shown ? 0 : -self.width)
-                    : 0;
-                y: root.side == SheetSide.bottom ? root.height - (shown ? self.height : 0)
-                    : root.side == SheetSide.top ? (shown ? 0 : -self.height)
-                    : 0;
                 side: root.side;
                 title: root.title;
                 description: root.description;
                 show-close-button: root.show-close-button;
                 close-label: root.close-label;
                 close-requested => { root.open = false; }
-
-                animate x, y { duration: Theme.duration-normal; easing: ease-out; }
-                init => { shown = true; }
 
                 VerticalLayout {
                     spacing: 16px;

@@ -22,7 +22,8 @@ export component ToggleGroup inherits Rectangle {
     in property <ToggleGroupType> type: ToggleGroupType.single;
     /// Item pulsado en modo `single`; -1 si ninguno. Pulsar el activo lo suelta.
     in-out property <int> current-index: -1;
-    /// Estado de cada item en modo `multiple` (mismo orden que `items`).
+    /// Estado de cada item en modo `multiple` (mismo orden que `items`). Obligatorio en modo `multiple`:
+    /// un bool por item, p. ej. `[false, false, false]`; si falta, pulsar no hace nada.
     in-out property <[bool]> checked;
     in property <ToggleVariant> variant: ToggleVariant.default;
     in property <ToggleSize> size: ToggleSize.default;
