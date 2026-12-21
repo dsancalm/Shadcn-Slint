@@ -1,0 +1,22 @@
+//! size: 400x160
+import { Kbd, KbdGroup } from "components/kbd.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component KbdDemo inherits VerticalLayout {
+    spacing: 16px;
+    alignment: center;
+
+    KbdGroup {
+        alignment: center;
+        Kbd { text: "⌘"; }
+        Kbd { text: "⇧"; }
+        Kbd { text: "⌥"; }
+        Kbd { text: "⌃"; }
+    }
+    KbdGroup {
+        alignment: center;
+        Kbd { text: "Ctrl"; }
+        Text { text: "+"; color: Theme.foreground; font-size: Theme.text-sm; vertical-alignment: center; }
+        Kbd { text: "B"; }
+    }
+}

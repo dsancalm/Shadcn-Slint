@@ -1,0 +1,44 @@
+//! size: 720x400
+import { Theme } from "theme/tokens.slint";
+import { Carousel, CarouselItem } from "components/carousel.slint";
+
+export component CarouselDemo inherits Rectangle {
+    width: 320px;
+    height: 320px;
+
+    Carousel {
+        count: 5;
+        label: "Galería de diapositivas";
+        previous-label: "Diapositiva anterior";
+        next-label: "Diapositiva siguiente";
+
+        for index in 5: CarouselItem {
+            accessible-label: "Diapositiva " + (index + 1) + " de 5";
+            Rectangle {
+                x: 4px;
+                y: 4px;
+                width: parent.width - 8px;
+                height: parent.height - 8px;
+                background: Theme.card;
+                border-radius: Theme.radius-xl;
+                border-width: 1px;
+                border-color: Theme.border;
+                drop-shadow-blur: 2px;
+                drop-shadow-offset-y: 1px;
+                drop-shadow-color: #0000000d;
+                Text {
+                    x: 0;
+                    y: 0;
+                    width: parent.width;
+                    height: parent.height;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                    text: index + 1;
+                    color: Theme.card-foreground;
+                    font-size: Theme.text-4xl;
+                    font-weight: Theme.font-semibold;
+                }
+            }
+        }
+    }
+}

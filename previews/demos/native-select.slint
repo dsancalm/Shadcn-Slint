@@ -1,0 +1,33 @@
+//! size: 480x320
+//! top
+//! click: 240,42
+//! hover: 160,116
+import { NativeSelect, NativeSelectOption, NativeSelectSize } from "components/native-select.slint";
+
+export component NativeSelectDemo inherits HorizontalLayout {
+    spacing: 16px;
+    alignment: start;
+
+    NativeSelect {
+        label: "Estado";
+        options: [
+            { value: "", label: "Elige un estado" },
+            { value: "pendiente", label: "Pendiente" },
+            { value: "en-curso", label: "En curso" },
+            { value: "hecho", label: "Hecho" },
+            { value: "cancelado", label: "Cancelado", disabled: true },
+        ];
+    }
+
+    NativeSelect {
+        label: "Departamento";
+        size: NativeSelectSize.sm;
+        current-index: 1;
+        options: [
+            { value: "ingenieria", label: "Ingeniería", group: "Producto" },
+            { value: "diseno", label: "Diseño", group: "Producto" },
+            { value: "ventas", label: "Ventas", group: "Negocio" },
+            { value: "marketing", label: "Marketing", group: "Negocio" },
+        ];
+    }
+}

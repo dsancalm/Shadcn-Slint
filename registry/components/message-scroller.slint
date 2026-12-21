@@ -1,0 +1,109 @@
+// Lista de mensajes con desplazamiento vertical que sigue pegada al final cuando llegan mensajes nuevos.
+// Si el usuario sube, deja de seguir y aparece un botón flotante para volver al final.
+
+import { Theme } from "../theme/tokens.slint";
+import { FocusRing } from "focus-ring.slint";
+import { Button, ButtonVariant, ButtonSize } from "button.slint";
+import { IconPaths } from "icon.slint";
+
+// Envoltorio de cada mensaje o bloque de la conversación.
+export component MessageScrollerItem inherits VerticalLayout {}
+
+// Los hijos (normalmente `MessageScrollerItem` en un `for`) se apilan con 32px de separación.
+export component MessageScroller inherits Rectangle {
+    /// Margen interior alrededor de los mensajes.
+    in property <length> content-padding;
+    /// Texto del botón «ir al final» para lectores de pantalla.
+    in property <string> scroll-button-label: "Scroll to bottom";
+    /// true mientras la vista muestra el final de la conversación.
+    out property <bool> at-end: flick.content-y <= self.end-y + 1px;
+
+    // Sigue el final mientras sea true; el usuario lo desactiva al desplazarse hacia arriba.
+    property <bool> following: true;
+    property <length> end-y: min(0, flick.height - flick.content-height);
+    property <bool> keyboard-focus;
+
+    /// Baja al último mensaje y vuelve a seguir el final.
+    public function scroll-to-end() {
+        root.following = true;
+        flick.scroll-to({ x: 0, y: flick.content-height }, ScrollBehavior.smooth);
+    }
+
+    /// Sube al primer mensaje.
+    public function scroll-to-start() {
+        root.following = false;
+        flick.scroll-to({ x: 0, y: 0 }, ScrollBehavior.smooth);
+    }
+
+    function scroll-by(delta: length) {
+        flick.content-y = max(root.end-y, min(0, flick.content-y - delta));
+        root.following = root.at-end;
+    }
+
+    function stick() {
+        if root.following {
+            flick.content-y = root.end-y;
+        }
+    }
+
+    accessible-role: list;
+    init => { stick(); }
+
+    focus := FocusScope {
+        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
+        focus-lost => { root.keyboard-focus = false; }
+        key-pressed(event) => {
+            if event.text == Key.UpArrow { scroll-by(-40px); return accept; }
+            if event.text == Key.DownArrow { scroll-by(40px); return accept; }
+            if event.text == Key.PageUp { scroll-by(-(flick.height - 40px)); return accept; }
+            if event.text == Key.PageDown || event.text == Key.Space { scroll-by(flick.height - 40px); return accept; }
+            if event.text == Key.Home { scroll-to-start(); return accept; }
+            if event.text == Key.End { scroll-to-end(); return accept; }
+            reject
+        }
+    }
+
+    flick := Flickable {
+        content-width: self.width;
+        content-height: content.preferred-height;
+        flicked => { root.following = root.at-end; }
+        changed content-height => { root.stick(); }
+        changed height => { root.stick(); }
+
+        content := VerticalLayout {
+            width: parent.width;
+            padding: root.content-padding;
+            spacing: 32px;
+            alignment: start;
+            @children
+        }
+    }
+
+    // Botón flotante «ir al final»: aparece al dejar de ver el final.
+    scroll-button := Rectangle {
+        property <bool> shown: !root.at-end;
+
+        x: (root.width - self.width) / 2;
+        y: root.height - self.height - 16px + (shown ? 0 : self.height);
+        width: 32px;
+        height: 32px;
+        border-radius: Theme.radius-md;
+        background: Theme.background;
+        opacity: shown ? 1 : 0;
+        visible: self.opacity > 0;
+        animate y, opacity { duration: Theme.duration-normal; easing: ease-out; }
+
+        Button {
+            variant: ButtonVariant.secondary;
+            size: ButtonSize.icon-sm;
+            icon: IconPaths.arrow-down;
+            accessible-label: root.scroll-button-label;
+            clicked => { root.scroll-to-end(); }
+        }
+    }
+
+    FocusRing {
+        active: focus.has-focus && root.keyboard-focus;
+        radius: root.border-radius;
+    }
+}
