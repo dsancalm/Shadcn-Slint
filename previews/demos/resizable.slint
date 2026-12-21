@@ -1,0 +1,53 @@
+//! size: 720x320
+import { Theme } from "theme/tokens.slint";
+import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "components/resizable.slint";
+
+component PanelLabel inherits Text {
+    color: Theme.foreground;
+    font-weight: Theme.font-semibold;
+    horizontal-alignment: center;
+    vertical-alignment: center;
+}
+
+export component ResizableDemo inherits Rectangle {
+    width: 450px;
+    height: 200px;
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: Theme.border;
+    clip: true;
+
+    group := ResizablePanelGroup {
+        one := ResizablePanel {
+            default-size: 50;
+            min-size: 25;
+            PanelLabel { text: "Uno"; }
+        }
+        ResizableHandle {
+            with-handle: true;
+            group-length: group.width;
+            previous <=> one.size;
+            next <=> right.size;
+        }
+        right := ResizablePanel {
+            default-size: 50;
+            min-size: 25;
+            column := ResizablePanelGroup {
+                orientation: vertical;
+                two := ResizablePanel {
+                    default-size: 25;
+                    PanelLabel { text: "Dos"; }
+                }
+                ResizableHandle {
+                    group-length: column.height;
+                    previous <=> two.size;
+                    next <=> three.size;
+                }
+                three := ResizablePanel {
+                    default-size: 75;
+                    PanelLabel { text: "Tres"; }
+                }
+            }
+        }
+    }
+}

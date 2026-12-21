@@ -1,0 +1,18 @@
+//! size: 720x400
+//! fill
+//! hover: 520,340
+import { Toaster, SonnerToast, SonnerType } from "components/sonner.slint";
+
+export component SonnerDemo inherits Rectangle {
+    // En una app real el modelo es un VecModel que tu código amplía al notificar
+    // y del que quita el toast `index` cuando llega `dismissed(index)`.
+    in-out property <[SonnerToast]> toasts: [
+        { type: SonnerType.success, title: "Cambios guardados", description: "Tu perfil se ha actualizado." },
+        { type: SonnerType.loading, title: "Subiendo archivo…" },
+        { title: "Evento creado", description: "Domingo, 3 de diciembre a las 9:00", action: "Deshacer" },
+    ];
+
+    Toaster {
+        toasts: root.toasts;
+    }
+}

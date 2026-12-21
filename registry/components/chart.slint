@@ -1,0 +1,386 @@
+// Gráficos de barras, líneas y áreas dibujados con Path, sin librerías externas.
+// ChartContainer pinta rejilla, ejes y tooltip al pasar el ratón; ChartLegend y ChartTooltip se pueden usar aparte.
+
+import { Theme } from "../theme/tokens.slint";
+import { FocusRing } from "focus-ring.slint";
+
+export enum ChartType { bar, line, area }
+
+/// Forma de las líneas y áreas: `natural` (curva suave) o `linear` (tramos rectos).
+export enum ChartCurve { natural, linear }
+
+export enum ChartTooltipIndicator { dot, line, dashed }
+
+/// Una serie de datos: un valor por cada etiqueta del eje X.
+export struct ChartSeries {
+    label: string,
+    /// Normalmente `Theme.chart-1` … `Theme.chart-5`.
+    color: color,
+    values: [float],
+}
+
+// Marca de color de una serie en el tooltip.
+component ChartIndicator inherits Rectangle {
+    in property <ChartTooltipIndicator> indicator;
+    in property <color> tint;
+
+    width: indicator == ChartTooltipIndicator.dot ? 10px : indicator == ChartTooltipIndicator.line ? 4px : 3px;
+    min-height: indicator == ChartTooltipIndicator.dot ? 10px : 12px;
+    max-height: indicator == ChartTooltipIndicator.dot ? 10px : 1000px;
+    border-radius: indicator == ChartTooltipIndicator.dashed ? 0 : 2px;
+    background: indicator == ChartTooltipIndicator.dashed ? transparent : tint;
+
+    // Slint no tiene bordes discontinuos: la variante `dashed` se dibuja con trazos de 3px.
+    if indicator == ChartTooltipIndicator.dashed: VerticalLayout {
+        spacing: 2px;
+        for i in max(1, floor((root.height + 2px) / 5px)): Rectangle {
+            height: 3px;
+            background: root.tint;
+        }
+    }
+}
+
+// Tarjeta del tooltip: etiqueta de la categoría y el valor de cada serie en `index`.
+export component ChartTooltip inherits Rectangle {
+    /// Título del tooltip (la etiqueta de la categoría).
+    in property <string> label;
+    in property <[ChartSeries]> series;
+    /// Posición del valor que se muestra dentro de cada serie.
+    in property <int> index;
+    in property <ChartTooltipIndicator> indicator: ChartTooltipIndicator.dot;
+    in property <bool> hide-label;
+    in property <bool> hide-indicator;
+
+    // Con una sola serie y un indicador que no es punto, la etiqueta va dentro de la fila.
+    property <bool> nest-label: series.length == 1 && indicator != ChartTooltipIndicator.dot;
+
+    min-width: 128px;
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: Theme.border.transparentize(50%);
+    background: Theme.background;
+    drop-shadow-blur: 16px;
+    drop-shadow-offset-y: 8px;
+    drop-shadow-color: #0000001f;
+    accessible-role: none;
+
+    VerticalLayout {
+        padding-left: 10px;
+        padding-right: 10px;
+        padding-top: 6px;
+        padding-bottom: 6px;
+        spacing: 6px;
+
+        if !root.nest-label && !root.hide-label: Text {
+            text: root.label;
+            color: Theme.foreground;
+            font-size: Theme.text-xs;
+            font-weight: Theme.font-medium;
+        }
+
+        for s in root.series: HorizontalLayout {
+            spacing: 8px;
+
+            if !root.hide-indicator: VerticalLayout {
+                alignment: root.indicator == ChartTooltipIndicator.dot ? center : stretch;
+                ChartIndicator {
+                    indicator: root.indicator;
+                    tint: s.color;
+                }
+            }
+            VerticalLayout {
+                alignment: end;
+                spacing: 6px;
+                if root.nest-label && !root.hide-label: Text {
+                    text: root.label;
+                    color: Theme.foreground;
+                    font-size: Theme.text-xs;
+                    font-weight: Theme.font-medium;
+                }
+                Text {
+                    text: s.label;
+                    color: Theme.muted-foreground;
+                    font-size: Theme.text-xs;
+                }
+            }
+            Rectangle { horizontal-stretch: 1; }
+            VerticalLayout {
+                alignment: end;
+                Text {
+                    text: round(s.values[root.index]);
+                    color: Theme.foreground;
+                    font-size: Theme.text-xs;
+                    font-weight: Theme.font-medium;
+                    font-family: Theme.font-mono;
+                }
+            }
+        }
+    }
+}
+
+// Leyenda: un cuadrado de color y la etiqueta de cada serie, centrados.
+export component ChartLegend inherits HorizontalLayout {
+    in property <[ChartSeries]> series;
+
+    alignment: center;
+    spacing: 16px;
+    accessible-role: list;
+
+    for s in root.series: HorizontalLayout {
+        spacing: 6px;
+        accessible-role: list-item;
+        accessible-label: s.label;
+        VerticalLayout {
+            alignment: center;
+            Rectangle {
+                width: 8px;
+                height: 8px;
+                border-radius: 2px;
+                background: s.color;
+            }
+        }
+        Text {
+            text: s.label;
+            color: Theme.foreground;
+            font-size: Theme.text-xs;
+            vertical-alignment: center;
+        }
+    }
+}
+
+// Lienzo del gráfico. Dale un alto (y un ancho si no está en un layout).
+export component ChartContainer inherits Rectangle {
+    in property <ChartType> type: ChartType.bar;
+    in property <ChartCurve> curve: ChartCurve.natural;
+    /// Etiquetas del eje X, una por categoría.
+    in property <[string]> labels;
+    /// Series a dibujar; cada una con tantos valores como `labels`.
+    in property <[ChartSeries]> series;
+    /// Valor del borde superior del eje Y (Slint no puede calcular el máximo de un modelo).
+    in property <float> max-value: 100;
+    /// Número de intervalos de la rejilla horizontal.
+    in property <int> ticks: 4;
+    in property <bool> show-grid: true;
+    in property <bool> show-x-axis: true;
+    in property <bool> show-y-axis;
+    in property <bool> show-tooltip: true;
+    /// Sombrea la categoría (barras) o traza una línea vertical (líneas y áreas) bajo el puntero.
+    in property <bool> show-cursor: true;
+    /// Dibuja un punto en cada valor de las líneas y áreas.
+    in property <bool> show-dots;
+    in property <ChartTooltipIndicator> indicator: ChartTooltipIndicator.dot;
+    /// Categoría resaltada: la que está bajo el puntero o la elegida con las flechas; -1 si ninguna.
+    out property <int> active-index: hover-index >= 0 ? hover-index : keyboard-focus ? key-index : -1;
+
+    property <int> count: labels.length;
+    property <bool> is-bar: type == ChartType.bar;
+    property <length> pad-top: 8px;
+    property <length> axis-x-height: show-x-axis ? 24px : 0;
+    property <length> axis-y-width: show-y-axis ? 40px : 0;
+    property <length> pad-x: is-bar ? 0 : 12px;
+    property <length> plot-x: axis-y-width + pad-x;
+    property <length> plot-width: max(0, root.width - plot-x - pad-x);
+    property <length> plot-height: max(0, root.height - pad-top - axis-x-height);
+    property <length> band: count > 0 ? plot-width / count : 0;
+    property <length> step: count > 1 ? plot-width / (count - 1) : 0;
+    property <int> bars: series.length;
+    property <length> bar-width: bars > 0 ? max(1px, (band * 0.8 - 4px * (bars - 1)) / bars) : 0;
+    property <int> key-index;
+    property <bool> keyboard-focus;
+    property <int> hover-index: touch.has-hover && count > 0 ? index-at(touch.mouse-x) : -1;
+
+    // Centro de la categoría `i` en px: centro de la banda (barras) o punto de la línea.
+    pure function cx(i: int) -> length {
+        is-bar ? plot-x + band * (i + 0.5) : plot-x + step * i
+    }
+    pure function vy(v: float) -> length {
+        pad-top + plot-height * (1 - clamp(v / max-value, 0, 1))
+    }
+    pure function index-at(x: length) -> int {
+        is-bar ? clamp(floor((x - plot-x) / band), 0, count - 1) : clamp(round((x - plot-x) / step), 0, count - 1)
+    }
+    // Coordenadas redondeadas a px enteros: evita separadores decimales del idioma y costuras entre tramos.
+    pure function px(l: length) -> string {
+        let n: int = round(l / 1px);
+        n
+    }
+    // Comando que dibuja el tramo hasta `values[i + 1]`: recta o curva cúbica (Catmull-Rom) con los vecinos.
+    pure function curve-to(values: [float], i: int) -> string {
+        let last = values.length - 1;
+        let x1 = cx(i);
+        let y1 = vy(values[i]);
+        let x2 = cx(i + 1);
+        let y2 = vy(values[i + 1]);
+        if curve == ChartCurve.linear {
+            return " L " + px(x2) + " " + px(y2);
+        }
+        let x0 = cx(max(i - 1, 0));
+        let y0 = vy(values[max(i - 1, 0)]);
+        let x3 = cx(min(i + 2, last));
+        let y3 = vy(values[min(i + 2, last)]);
+        " C " + px(x1 + (x2 - x0) / 6) + " " + px(y1 + (y2 - y0) / 6)
+            + " " + px(x2 - (x3 - x1) / 6) + " " + px(y2 - (y3 - y1) / 6)
+            + " " + px(x2) + " " + px(y2)
+    }
+    pure function segment(values: [float], i: int) -> string {
+        "M " + px(cx(i)) + " " + px(vy(values[i])) + curve-to(values, i)
+    }
+    // El mismo tramo cerrado contra la base, para rellenar el área.
+    pure function area-segment(values: [float], i: int) -> string {
+        let base = px(pad-top + plot-height);
+        "M " + px(cx(i)) + " " + base + " L " + px(cx(i)) + " " + px(vy(values[i]))
+            + curve-to(values, i) + " L " + px(cx(i + 1)) + " " + base + " Z"
+    }
+
+    min-height: 120px;
+    accessible-role: image;
+    accessible-value: active-index >= 0 ? labels[active-index] : "";
+
+    focus := FocusScope {
+        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
+        focus-lost => { root.keyboard-focus = false; }
+        key-pressed(event) => {
+            if event.text == Key.RightArrow {
+                root.key-index = min(root.key-index + 1, root.count - 1);
+                return accept;
+            }
+            if event.text == Key.LeftArrow {
+                root.key-index = max(root.key-index - 1, 0);
+                return accept;
+            }
+            if event.text == Key.Home {
+                root.key-index = 0;
+                return accept;
+            }
+            if event.text == Key.End {
+                root.key-index = root.count - 1;
+                return accept;
+            }
+            reject
+        }
+    }
+
+    // Rejilla horizontal y eje Y.
+    if root.show-grid: Rectangle {
+        for t in root.ticks + 1: Rectangle {
+            x: root.plot-x - root.pad-x;
+            y: root.vy(root.max-value * t / root.ticks);
+            width: root.plot-width + 2 * root.pad-x;
+            height: 1px;
+            background: Theme.border.transparentize(50%);
+        }
+    }
+    if root.show-y-axis: Rectangle {
+        for t in root.ticks + 1: Text {
+            x: 0;
+            y: root.vy(root.max-value * t / root.ticks) - self.height / 2;
+            width: root.axis-y-width - 8px;
+            text: round(root.max-value * t / root.ticks);
+            color: Theme.muted-foreground;
+            font-size: Theme.text-xs;
+            horizontal-alignment: right;
+        }
+    }
+
+    // Cursor bajo el puntero.
+    if root.show-cursor && root.show-tooltip && root.active-index >= 0: Rectangle {
+        x: root.is-bar ? root.plot-x + root.band * root.active-index : root.cx(root.active-index);
+        y: root.pad-top;
+        width: root.is-bar ? root.band : 1px;
+        height: root.plot-height;
+        background: root.is-bar ? Theme.muted : Theme.border;
+    }
+
+    // Barras agrupadas: 10 % de hueco a cada lado de la banda y 4px entre barras.
+    if root.is-bar: Rectangle {
+        for s[si] in root.series: Rectangle {
+            for v[i] in s.values: Rectangle {
+                x: root.plot-x + root.band * i + root.band * 0.1 + (root.bar-width + 4px) * si;
+                y: root.vy(v);
+                width: root.bar-width;
+                height: root.pad-top + root.plot-height - self.y;
+                border-radius: min(4px, self.width / 2, self.height / 2);
+                background: s.color;
+            }
+        }
+    }
+
+    // Líneas y áreas: un Path por tramo (Slint no permite construir un trazo recorriendo un modelo).
+    if !root.is-bar: Rectangle {
+        for s in root.series: Rectangle {
+            for i in max(0, s.values.length - 1): Rectangle {
+                if root.type == ChartType.area: Path {
+                    x: 0;
+                    y: 0;
+                    width: root.width;
+                    height: root.height;
+                    viewbox-width: root.width / 1px;
+                    viewbox-height: root.height / 1px;
+                    commands: root.area-segment(s.values, i);
+                    fill: s.color.transparentize(60%);
+                    stroke: transparent;
+                }
+                Path {
+                    x: 0;
+                    y: 0;
+                    width: root.width;
+                    height: root.height;
+                    viewbox-width: root.width / 1px;
+                    viewbox-height: root.height / 1px;
+                    commands: root.segment(s.values, i);
+                    fill: transparent;
+                    stroke: s.color;
+                    stroke-width: root.type == ChartType.line ? 2px : 1px;
+                    stroke-line-cap: round;
+                }
+            }
+            for v[i] in s.values: Rectangle {
+                property <bool> active: i == root.active-index && root.show-tooltip;
+                property <length> size: active ? 8px : root.show-dots ? 6px : 0;
+                visible: self.size > 0;
+                x: root.cx(i) - self.size / 2;
+                y: root.vy(v) - self.size / 2;
+                width: self.size;
+                height: self.size;
+                border-radius: self.size / 2;
+                background: s.color;
+            }
+        }
+    }
+
+    // Eje X: etiquetas sin línea de eje, como en shadcn.
+    if root.show-x-axis: Rectangle {
+        for label[i] in root.labels: Text {
+            x: root.cx(i) - self.width / 2;
+            y: root.pad-top + root.plot-height + 8px;
+            width: max(root.is-bar ? root.band : root.step, self.preferred-width);
+            text: label;
+            color: Theme.muted-foreground;
+            font-size: Theme.text-xs;
+            horizontal-alignment: center;
+        }
+    }
+
+    touch := TouchArea {
+        x: root.plot-x;
+        width: root.plot-width;
+    }
+
+    if root.show-tooltip && root.active-index >= 0: ChartTooltip {
+        property <length> anchor-x: root.hover-index >= 0 ? touch.mouse-x + touch.x : root.cx(root.active-index);
+        property <length> anchor-y: root.hover-index >= 0 ? touch.mouse-y : root.pad-top;
+        x: self.anchor-x + 12px + self.width <= root.width ? self.anchor-x + 12px : max(0, self.anchor-x - 12px - self.width);
+        y: clamp(self.anchor-y + 12px, 0, max(0, root.height - self.height));
+        width: self.preferred-width;
+        height: self.preferred-height;
+        label: root.labels[root.active-index];
+        series: root.series;
+        index: root.active-index;
+        indicator: root.indicator;
+    }
+
+    FocusRing {
+        active: focus.has-focus && root.keyboard-focus;
+        radius: Theme.radius-md;
+    }
+}

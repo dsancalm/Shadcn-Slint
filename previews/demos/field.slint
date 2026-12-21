@@ -1,0 +1,88 @@
+//! size: 560x780
+import { Button, ButtonVariant } from "components/button.slint";
+import { InputGroup, InputGroupInput } from "components/input-group.slint";
+import { NativeSelect } from "components/native-select.slint";
+import { Field, FieldContent, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldLegendVariant, FieldSeparator, FieldSet, FieldTitle, HorizontalField } from "components/field.slint";
+
+export component FieldDemo inherits FieldGroup {
+    width: 448px;
+
+    FieldSet {
+        FieldLegend {
+            text: "Método de pago";
+            description: "Todas las transacciones son seguras y van cifradas";
+        }
+
+        FieldGroup {
+            Field {
+                FieldLabel { text: "Nombre en la tarjeta"; }
+                InputGroup {
+                    focused: name.has-focus;
+                    name := InputGroupInput { label: "Nombre en la tarjeta"; placeholder: "Ana García"; }
+                }
+            }
+
+            Field {
+                FieldLabel { text: "Número de tarjeta"; }
+                InputGroup {
+                    focused: number.has-focus;
+                    number := InputGroupInput { label: "Número de tarjeta"; placeholder: "1234 5678 9012 3456"; }
+                }
+                FieldDescription { text: "Introduce los 16 dígitos de tu tarjeta"; }
+            }
+
+            HorizontalLayout {
+                spacing: 16px;
+
+                Field {
+                    FieldLabel { text: "Mes"; }
+                    NativeSelect {
+                        accessible-label: "Mes";
+                        options: [{ label: "MM" }, { value: "01", label: "01" }, { value: "02", label: "02" }, { value: "12", label: "12" }];
+                    }
+                }
+                Field {
+                    FieldLabel { text: "Año"; }
+                    NativeSelect {
+                        accessible-label: "Año";
+                        options: [{ label: "AAAA" }, { value: "2026", label: "2026" }, { value: "2027", label: "2027" }];
+                    }
+                }
+                Field {
+                    FieldLabel { text: "CVV"; invalid: true; }
+                    InputGroup {
+                        invalid: true;
+                        focused: cvv.has-focus;
+                        cvv := InputGroupInput { label: "CVV"; placeholder: "123"; }
+                    }
+                    FieldError { text: "Faltan dígitos"; }
+                }
+            }
+        }
+    }
+
+    FieldSeparator { text: "Plan"; }
+
+    FieldSet {
+        FieldLegend {
+            text: "Elige un plan";
+            variant: FieldLegendVariant.label;
+        }
+
+        FieldLabel {
+            card: true;
+            checked: true;
+            HorizontalField {
+                FieldContent {
+                    FieldTitle { text: "Pro"; }
+                    FieldDescription { text: "Para equipos que necesitan más espacio y soporte prioritario."; }
+                }
+            }
+        }
+    }
+
+    HorizontalField {
+        Button { text: "Enviar"; }
+        Button { text: "Cancelar"; variant: ButtonVariant.outline; }
+    }
+}

@@ -1,0 +1,62 @@
+//! size: 480x380
+//! click: 240,64
+import { Theme } from "theme/tokens.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Icon } from "components/icon.slint";
+import { Separator, SeparatorOrientation } from "components/separator.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupText, InputGroupButton, InputGroupButtonSize, InputGroupInput, InputGroupTextarea, ButtonVariant } from "components/input-group.slint";
+
+export component InputGroupDemo inherits VerticalLayout {
+    width: 384px;
+    spacing: 24px;
+
+    InputGroup {
+        focused: search.has-focus;
+        InputGroupAddon { InputGroupText { icon: IconPaths.search; } }
+        search := InputGroupInput { placeholder: "Buscar…"; }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            InputGroupText { text: "12 resultados"; }
+        }
+    }
+
+    InputGroup {
+        focused: url.has-focus;
+        InputGroupAddon { InputGroupText { text: "https://"; } }
+        url := InputGroupInput { placeholder: "ejemplo.com"; }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            InputGroupButton { icon: IconPaths.info; label: "Más información"; size: InputGroupButtonSize.icon-xs; radius: self.height / 2; }
+        }
+    }
+
+    InputGroup {
+        focused: prompt.has-focus;
+        prompt := InputGroupTextarea { placeholder: "Pregunta, busca o conversa…"; }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.block-end;
+            InputGroupButton { icon: IconPaths.plus; label: "Adjuntar"; variant: ButtonVariant.outline; size: InputGroupButtonSize.icon-xs; radius: self.height / 2; }
+            InputGroupButton { text: "Auto"; }
+            Rectangle { horizontal-stretch: 1; }
+            InputGroupText { text: "52 % usado"; }
+            Separator { orientation: SeparatorOrientation.vertical; height: 16px; y: (parent.height - self.height) / 2; }
+            InputGroupButton { icon: IconPaths.arrow-up; label: "Enviar"; variant: ButtonVariant.default; size: InputGroupButtonSize.icon-xs; radius: self.height / 2; enabled: false; }
+        }
+    }
+
+    InputGroup {
+        focused: user.has-focus;
+        user := InputGroupInput { placeholder: "@usuario"; }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            Rectangle {
+                width: 16px;
+                height: 16px;
+                y: (parent.height - self.height) / 2;
+                border-radius: 8px;
+                background: Theme.primary;
+                Icon { source: IconPaths.check; size: 12px; color: Theme.primary-foreground; }
+            }
+        }
+    }
+}

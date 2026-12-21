@@ -1,0 +1,201 @@
+// Select con el aspecto del <select> nativo de shadcn/ui: disparador con chevron y lista de opciones desplegable.
+// Las opciones entran como modelo; las que comparten `group` se muestran bajo su cabecera, como un <optgroup>.
+
+import { Theme } from "../theme/tokens.slint";
+import { FocusRing } from "focus-ring.slint";
+import { Icon, IconPaths } from "icon.slint";
+
+export struct NativeSelectOption {
+    value: string,
+    label: string,
+    disabled: bool,
+    /// Grupo de la opción (cabecera de <optgroup>). Las opciones de un grupo van seguidas.
+    group: string,
+}
+
+export enum NativeSelectSize { default, sm }
+
+export component NativeSelect inherits Rectangle {
+    in property <[NativeSelectOption]> options;
+    /// Índice de la opción elegida.
+    in-out property <int> current-index: 0;
+    out property <string> current-value: options[current-index].value;
+    in property <NativeSelectSize> size: NativeSelectSize.default;
+    in property <bool> enabled: true;
+    /// Marca el select como no válido (borde destructivo), como `aria-invalid` en shadcn.
+    in property <bool> invalid;
+    /// El usuario eligió otra opción.
+    callback selected(index: int);
+
+    property <bool> open: popup.is-open;
+    property <bool> keyboard-focus;
+    property <bool> hovered: touch.has-hover && enabled;
+
+    function select(index: int) {
+        if index >= 0 && index < options.length && !options[index].disabled && index != current-index {
+            current-index = index;
+            selected(index);
+        }
+    }
+
+    // Avanza a la opción vecina, saltando una desactivada.
+    function step(delta: int) {
+        select(options[current-index + delta].disabled ? current-index + 2 * delta : current-index + delta);
+    }
+
+    height: size == NativeSelectSize.sm ? 32px : 36px;
+    border-radius: Theme.radius-md;
+    border-width: 1px;
+    border-color: invalid ? Theme.destructive : focus.has-focus && keyboard-focus ? Theme.ring : Theme.input;
+    background: !Theme.is-dark ? transparent : hovered ? Theme.input.transparentize(50%) : Theme.input.transparentize(70%);
+    opacity: enabled ? 1 : 0.5;
+
+    accessible-role: combobox;
+    accessible-value: options[current-index].label;
+    accessible-enabled: enabled;
+    accessible-expandable: true;
+    accessible-expanded: open;
+    accessible-action-default => { popup.show(); }
+
+    focus := FocusScope {
+        enabled: root.enabled;
+        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
+        focus-lost => { root.keyboard-focus = false; }
+        key-pressed(event) => {
+            if event.text == Key.UpArrow { root.step(-1); return accept; }
+            if event.text == Key.DownArrow && event.modifiers.alt { popup.show(); return accept; }
+            if event.text == Key.DownArrow { root.step(1); return accept; }
+            if event.text == Key.Home { root.select(0); return accept; }
+            if event.text == Key.End { root.select(root.options.length - 1); return accept; }
+            if event.text == Key.Escape && root.open { popup.close(); return accept; }
+            if event.text == Key.Return || event.text == Key.Space {
+                if root.open { popup.close(); } else { popup.show(); }
+                return accept;
+            }
+            reject
+        }
+    }
+
+    touch := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: pointer;
+        clicked => {
+            focus.focus();
+            popup.show();
+        }
+    }
+
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 36px;
+
+        Rectangle {
+            // Todas las etiquetas, invisibles y sin alto: dan al select el ancho de la más larga (w-fit).
+            VerticalLayout {
+                for option in root.options: Text {
+                    height: 0;
+                    visible: false;
+                    text: option.label;
+                    font-size: Theme.text-sm;
+                }
+            }
+
+            Text {
+                width: parent.width;
+                height: parent.height;
+                text: root.options[root.current-index].label;
+                color: Theme.foreground;
+                font-size: Theme.text-sm;
+                vertical-alignment: center;
+                overflow: elide;
+            }
+        }
+    }
+
+    Icon {
+        x: parent.width - 14px - self.width;
+        y: (parent.height - self.height) / 2;
+        source: IconPaths.chevron-down;
+        color: Theme.muted-foreground;
+        opacity: 0.5;
+        accessible-role: none;
+    }
+
+    popup := PopupWindow {
+        x: 0;
+        y: root.height + 4px;
+        width: max(root.width, panel.preferred-width);
+
+        panel := Rectangle {
+            background: Theme.popover;
+            border-radius: Theme.radius-md;
+            border-width: 1px;
+            border-color: Theme.border;
+            accessible-role: list;
+
+            VerticalLayout {
+                padding: 4px;
+
+                for option[index] in root.options: VerticalLayout {
+                    property <bool> header: option.group != "" && (index == 0 || root.options[index - 1].group != option.group);
+
+                    if header: Text {
+                        height: 28px;
+                        text: option.group;
+                        color: Theme.muted-foreground;
+                        font-size: Theme.text-xs;
+                        font-weight: Theme.font-semibold;
+                        vertical-alignment: center;
+                        x: 8px;
+                    }
+
+                    Rectangle {
+                        height: 32px;
+                        border-radius: Theme.radius-sm;
+                        background: item.has-hover ? Theme.accent : transparent;
+                        opacity: option.disabled ? 0.5 : 1;
+                        accessible-role: list-item;
+                        accessible-label: option.label;
+                        accessible-enabled: !option.disabled;
+                        accessible-item-selectable: true;
+                        accessible-item-selected: index == root.current-index;
+                        accessible-item-index: index;
+                        accessible-item-count: root.options.length;
+                        accessible-action-default => { root.select(index); }
+
+                        item := TouchArea {
+                            enabled: !option.disabled;
+                            mouse-cursor: pointer;
+                            clicked => { root.select(index); }
+                        }
+
+                        HorizontalLayout {
+                            padding-left: option.group != "" ? 16px : 8px;
+                            padding-right: 8px;
+                            spacing: 8px;
+
+                            Text {
+                                text: option.label;
+                                color: item.has-hover ? Theme.accent-foreground : Theme.popover-foreground;
+                                font-size: Theme.text-sm;
+                                vertical-alignment: center;
+                                overflow: elide;
+                            }
+                            Icon {
+                                y: (parent.height - self.height) / 2;
+                                source: IconPaths.check;
+                                color: Theme.popover-foreground;
+                                visible: index == root.current-index;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    FocusRing {
+        active: focus.has-focus && root.keyboard-focus;
+        radius: root.border-radius;
+    }
+}

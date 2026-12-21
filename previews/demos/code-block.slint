@@ -1,0 +1,58 @@
+//! size: 640x520
+//! hover: 580,119
+import { Theme } from "theme/tokens.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import {
+    CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockActions, CodeBlockCopyButton,
+    CodeBlockContent, CodeBlockFooter, CodeBlockLineVariant,
+    CodeBlockVariant, CodeBlockSize,
+} from "components/code-block.slint";
+
+export component CodeBlockDemo inherits VerticalLayout {
+    width: 560px;
+    spacing: 16px;
+
+    CodeBlock {
+        CodeBlockHeader {
+            CodeBlockTitle { text: "ui/app.slint"; icon: IconPaths.file; }
+            CodeBlockActions {
+                CodeBlockCopyButton {
+                    label: "Copiar";
+                    copied-label: "Copiado";
+                    value: "import { Button } from \"components/button.slint\";";
+                    // Copia `texto` al portapapeles desde tu código (Rust, C++…).
+                    copied(texto) => { }
+                }
+            }
+        }
+        CodeBlockContent {
+            line-numbers: true;
+            lines: [
+                { spans: [{ text: "import", color: Theme.chart-1 }, { text: " { Button } " }, { text: "from", color: Theme.chart-1 }, { text: " \"components/button.slint\";", color: Theme.chart-2 }] },
+                { text: "" },
+                { spans: [{ text: "export component", color: Theme.chart-1 }, { text: " App " }, { text: "inherits", color: Theme.chart-1 }, { text: " Window {" }] },
+                { text: "    Button { text: \"Guardar\"; }", variant: CodeBlockLineVariant.removed },
+                { text: "    Button { text: \"Guardar cambios\"; }", variant: CodeBlockLineVariant.added },
+                { text: "    // Esta línea está resaltada", variant: CodeBlockLineVariant.highlighted },
+                { text: "}" },
+            ];
+        }
+    }
+
+    CodeBlock {
+        variant: CodeBlockVariant.destructive;
+        CodeBlockHeader {
+            size: CodeBlockSize.sm;
+            CodeBlockTitle { text: "Error de compilación"; icon: IconPaths.alert-circle; variant: CodeBlockVariant.destructive; size: CodeBlockSize.sm; }
+        }
+        CodeBlockContent {
+            variant: CodeBlockVariant.destructive;
+            size: CodeBlockSize.sm;
+            code: "app.slint:4: Unknown property 'txt' in Button\napp.slint:7: Expected '}'";
+        }
+        CodeBlockFooter {
+            size: CodeBlockSize.sm;
+            Text { text: "2 errores"; color: Theme.muted-foreground; font-size: Theme.text-xs; }
+        }
+    }
+}

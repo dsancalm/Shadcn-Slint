@@ -1,0 +1,45 @@
+//! size: 720x440
+import { MessageGroup, Message, MessageAlign, MessageContent, MessageHeader, MessageFooter } from "components/message.slint";
+import { Bubble, BubbleGroup, BubbleVariant, BubbleAlign } from "components/bubble.slint";
+
+export component MessageDemo inherits MessageGroup {
+    width: 560px;
+    spacing: 24px;
+
+    Message {
+        avatar: "LM";
+        has-footer: true;
+        MessageContent {
+            MessageHeader { text: "Lucía Martín"; }
+            BubbleGroup {
+                Bubble { text: "¿Has podido mirar el diseño de la pantalla de pagos?"; variant: BubbleVariant.muted; }
+                Bubble { text: "Me gustaría cerrarlo hoy."; variant: BubbleVariant.muted; }
+            }
+            MessageFooter { text: "10:24"; }
+        }
+    }
+
+    Message {
+        align: MessageAlign.end;
+        avatar: "TÚ";
+        has-footer: true;
+        MessageContent {
+            Bubble {
+                text: "Sí, me encaja. Solo cambiaría el texto del botón principal.";
+                align: BubbleAlign.end;
+            }
+            MessageFooter { text: "Leído · 10:26"; align: MessageAlign.end; }
+        }
+    }
+
+    Message {
+        avatar: "IA";
+        MessageContent {
+            MessageHeader { text: "Asistente"; ghost: true; }
+            Bubble {
+                text: "Propuesta: «Confirmar pago» deja más claro qué ocurre al pulsar y encaja con el resto de la interfaz.";
+                variant: BubbleVariant.ghost;
+            }
+        }
+    }
+}
