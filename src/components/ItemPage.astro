@@ -6,6 +6,7 @@ import CodeBlock from "./CodeBlock.astro";
 import ApiTables from "./ApiTables.astro";
 import { url } from "../lib/url.mjs";
 import { byName, isBlock as isBlockItem, itemPath } from "../lib/registry.mjs";
+import { keys } from "../data/es.mjs";
 
 interface Props { name: string; prev?: any; next?: any }
 const { name, prev, next } = Astro.props;
@@ -59,7 +60,7 @@ const keyboard = item.a11y?.keyboard ?? [];
       <div class="table-wrap"><table>
         <tbody>
           <tr><th>Enfocable</th><td>{item.a11y.focusable ? "Sí" : "No"}</td></tr>
-          <tr><th>Teclado</th><td>{keyboard.length ? keyboard.map((k: string, i: number) => <>{i > 0 && " "}<kbd class="pill">{k}</kbd></>) : "—"}</td></tr>
+          <tr><th>Teclado</th><td>{keyboard.length ? keyboard.map((k: string, i: number) => <>{i > 0 && " "}<kbd class="pill">{keys[k] ?? k}</kbd></>) : "—"}</td></tr>
           <tr><th>Atrapa el foco</th><td>{item.a11y.focusTrap ? "Sí" : "No"}</td></tr>
           <tr><th>Se cierra con Escape</th><td>{item.a11y.escapeDismiss ? "Sí" : "No"}</td></tr>
         </tbody>

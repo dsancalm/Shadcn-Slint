@@ -211,6 +211,9 @@ fn render(platform: &SnapshotPlatform, ui: &Path, demo: &Demo, out: &Path) -> Re
         window.draw_if_needed(|r| {
             r.render(&mut buffer, pw as usize);
         });
+        if buffer.iter().all(|p| *p == buffer[0]) {
+            return Err(format!("{}: {mode} render is blank", demo.name));
+        }
         write_png(&out.join(format!("{}-{}.png", demo.name, mode)), pw, ph, &buffer)?;
         instance.hide().map_err(|e| e.to_string())?;
     }

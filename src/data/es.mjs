@@ -17,6 +17,13 @@ export const categories = {
   block: "Bloques",
 };
 
+// Teclas del contrato de accesibilidad (a11y.json).
+export const keys = {
+  Space: "Espacio",
+  "text entry": "Escritura de texto",
+  "Arrow keys": "Flechas",
+};
+
 export const categoryOrder = [
   "actions", "form", "layout", "display", "overlay", "feedback",
   "navigation", "data", "media", "typography", "hud", "internal",
