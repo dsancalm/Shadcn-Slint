@@ -1,0 +1,13 @@
+//! size: 720x320
+//! top
+//! click: 360,42
+import { DropdownMenu, DropdownMenuItem } from "slintcn/components/dropdown-menu.slint";
+import { Button, ButtonVariant } from "slintcn/components/button.slint";
+
+export component DropdownMenuDemo inherits HorizontalLayout {
+    DropdownMenu {
+        items: [{ label: "Profile" }, { label: "Billing" }, { label: "Settings" }, { label: "Sign out" }];
+        selected(i) => { /* … */ }
+        Button { text: "Open menu"; variant: ButtonVariant.outline; haspopup: true; }
+    }
+}

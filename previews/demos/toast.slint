@@ -1,0 +1,20 @@
+//! size: 720x300
+//! fill
+import { Toaster, ToastQueue, ToastVariant } from "slintcn/components/toast.slint";
+import { Button, ButtonVariant } from "slintcn/components/button.slint";
+
+export component ToastDemo inherits Rectangle {
+    Button {
+        text: "Show toast";
+        variant: ButtonVariant.outline;
+        clicked => { ToastQueue.show("Event created", ToastVariant.success); }
+    }
+    // Mount once at the Window root. The queue itself lives in Rust (see the
+    // ToastQueue docs); here it is pre-filled so the preview shows a toast.
+    Toaster { width: parent.width; height: parent.height; }
+    init => {
+        ToastQueue.items = [
+            { id: 1, text: "Event created", variant: ToastVariant.success, dismissed: false },
+        ];
+    }
+}

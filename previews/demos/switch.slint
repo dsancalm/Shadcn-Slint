@@ -1,0 +1,9 @@
+//! size: 720x200
+import { Switch } from "slintcn/components/switch.slint";
+
+export component SwitchDemo inherits VerticalLayout {
+    spacing: 12px;
+    in-out property <bool> airplane: true;
+    Switch { label: "Airplane mode"; checked <=> root.airplane; }
+    Switch { label: "Notifications"; }
+}

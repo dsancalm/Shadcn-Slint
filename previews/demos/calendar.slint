@@ -1,0 +1,15 @@
+//! size: 720x400
+import { Calendar } from "slintcn/components/calendar.slint";
+
+export component CalendarDemo inherits HorizontalLayout {
+    in-out property <int> day: 14;
+    Calendar {
+        month-label: "May 2026";
+        days-in-month: 31;
+        first-day-offset: 5; // 1 May 2026 is a Friday
+        selected-day <=> root.day;
+        day-selected(d) => { root.day = d; }
+        prev-month => { /* roll your model back one month */ }
+        next-month => { /* roll your model forward one month */ }
+    }
+}

@@ -1,0 +1,11 @@
+//! size: 720x200
+import { Label, LabelVariant } from "slintcn/components/label.slint";
+import { Input } from "slintcn/components/input.slint";
+
+export component LabelDemo inherits VerticalLayout {
+    width: 320px;
+    spacing: 8px;
+    Label { text: "Email"; variant: LabelVariant.required; }
+    Input { placeholder: "you@example.com"; }
+    Label { text: "We'll never share your email."; variant: LabelVariant.muted; }
+}

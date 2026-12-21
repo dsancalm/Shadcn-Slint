@@ -1,0 +1,21 @@
+//! size: 720x260
+import { Tabs, TabsVariant } from "slintcn/components/tabs.slint";
+import { Text as Typography, TextTone } from "slintcn/components/text.slint";
+
+export component TabsDemo inherits VerticalLayout {
+    width: 360px;
+    spacing: 16px;
+    in-out property <int> tab: 0;
+    Tabs {
+        items: [{ label: "Account" }, { label: "Password" }];
+        current <=> root.tab;
+    }
+    if root.tab == 0: Typography {
+        text: "Make changes to your account here.";
+        tone: TextTone.muted;
+    }
+    Tabs {
+        items: [{ label: "Overview" }, { label: "Analytics" }, { label: "Reports" }];
+        variant: TabsVariant.line;
+    }
+}

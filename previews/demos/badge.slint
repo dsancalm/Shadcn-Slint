@@ -1,0 +1,11 @@
+//! size: 720x200
+import { Badge, BadgeVariant } from "slintcn/components/badge.slint";
+
+export component BadgeDemo inherits HorizontalLayout {
+    spacing: 8px;
+    Badge { text: "Badge"; }
+    Badge { text: "Secondary"; variant: BadgeVariant.secondary; }
+    Badge { text: "Outline"; variant: BadgeVariant.outline; }
+    Badge { text: "Destructive"; variant: BadgeVariant.destructive; }
+    Badge { text: "Ghost"; variant: BadgeVariant.ghost; }
+}

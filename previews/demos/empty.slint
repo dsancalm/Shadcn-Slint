@@ -1,0 +1,14 @@
+//! size: 720x340
+import { Empty } from "slintcn/components/empty.slint";
+import { LucidePaths } from "slintcn/components/lucide-paths.slint";
+
+export component EmptyDemo inherits VerticalLayout {
+    Empty {
+        width: 420px;
+        icon: LucidePaths.plus;
+        title: "No customers yet";
+        description: "Invite your first customer to get started.";
+        action-label: "Invite customer";
+        action-clicked => { /* … */ }
+    }
+}

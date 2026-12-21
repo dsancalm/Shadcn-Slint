@@ -1,0 +1,14 @@
+//! size: 720x260
+import { Collapsible } from "slintcn/components/collapsible.slint";
+import { Text as Typography, TextTone } from "slintcn/components/text.slint";
+
+export component CollapsibleDemo inherits VerticalLayout {
+    in-out property <bool> show-advanced: true;
+    Collapsible {
+        width: 360px;
+        title: "Advanced settings";
+        open <=> root.show-advanced;
+        toggled(o) => { /* … */ }
+        Typography { text: "Hidden by default; click the title to reveal."; tone: TextTone.muted; }
+    }
+}

@@ -1,0 +1,52 @@
+---
+import CodeBlock from "./CodeBlock.astro";
+import { absoluteUrl, url } from "../lib/url.mjs";
+import { byName, installOrder, installedPath } from "../lib/registry.mjs";
+
+interface Props { name: string }
+const { name } = Astro.props;
+const order = installOrder(name);
+const deps = order.filter((n) => n !== name);
+const files = order.flatMap((n) => (n === "theme" ? [] : byName[n].files.map((f) => ({ ...f, owner: n }))));
+const registryUrl = absoluteUrl(`r/${name}.json`);
+---
+<div data-tabs>
+  <div class="tabs-list" role="tablist">
+    <button type="button" role="tab" data-tab="npm" aria-selected="true">npm</button>
+    <button type="button" role="tab" data-tab="cargo" aria-selected="false">cargo</button>
+    <button type="button" role="tab" data-tab="url" aria-selected="false">Desde esta web</button>
+    <button type="button" role="tab" data-tab="manual" aria-selected="false">Manual</button>
+  </div>
+  <div data-panel="npm">
+    <CodeBlock lang="bash" code={`npx slintcn@latest add ${name}`} />
+  </div>
+  <div data-panel="cargo" hidden>
+    <CodeBlock lang="bash" code={`cargo install slintcn\nslintcn add ${name}`} />
+  </div>
+  <div data-panel="url" hidden>
+    <CodeBlock lang="bash" code={`npx slintcn@latest add ${registryUrl}`} />
+    <p>Esta web publica su propio registro en <code>/r/</code>. El CLI descarga el JSON, resuelve las dependencias (<code>registryDependencies</code>) en la misma carpeta y reescribe los imports para tu proyecto.</p>
+  </div>
+  <div data-panel="manual" hidden>
+    <div class="steps">
+      <div class="step">
+        <h3>Instala el tema si aún no lo tienes</h3>
+        <p>Copia <code>palette.slint</code> y <code>tokens.slint</code> desde la página <a href={url("docs/theming/")}>Tema y colores</a> a <code>ui/slintcn/theme/</code>.</p>
+      </div>
+      {deps.filter((d) => d !== "theme").length > 0 && (
+        <div class="step">
+          <h3>Dependencias</h3>
+          <p>{name} necesita también: {deps.filter((d) => d !== "theme").map((d, i) => <>{i > 0 && ", "}<code>{d}</code></>)}. Sus ficheros van incluidos abajo.</p>
+        </div>
+      )}
+      <div class="step">
+        <h3>Copia y pega el código en tu proyecto</h3>
+        {files.map((f) => <CodeBlock code={f.content} title={installedPath(f.path)} collapse />)}
+      </div>
+      <div class="step">
+        <h3>Ajusta las rutas de import si cambias la estructura</h3>
+        <p>Los ficheros importan el tema con rutas relativas (<code>../theme/tokens.slint</code>), igual que los deja <code>slintcn add</code>.</p>
+      </div>
+    </div>
+  </div>
+</div>

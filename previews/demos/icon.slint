@@ -1,0 +1,15 @@
+//! size: 720x200
+import { Icon } from "slintcn/components/icon.slint";
+import { LucidePaths } from "slintcn/components/lucide-paths.slint";
+
+export component IconDemo inherits HorizontalLayout {
+    spacing: 20px;
+    Icon { commands: LucidePaths.check; size: 24px; }
+    Icon { commands: LucidePaths.x-mark; size: 24px; }
+    Icon { commands: LucidePaths.plus; size: 24px; }
+    Icon { commands: LucidePaths.minus; size: 24px; }
+    Icon { commands: LucidePaths.chevron-down; size: 24px; }
+    Icon { commands: LucidePaths.chevron-right; size: 24px; }
+    Icon { commands: LucidePaths.arrow-right; size: 24px; }
+    Icon { commands: LucidePaths.arrow-left; size: 24px; }
+}

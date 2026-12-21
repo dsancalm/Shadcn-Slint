@@ -1,0 +1,22 @@
+//! size: 720x420
+//! fill
+//! set: alert-open=true
+import { AlertDialog } from "slintcn/components/alert-dialog.slint";
+import { Button, ButtonVariant } from "slintcn/components/button.slint";
+
+export component AlertDialogDemo inherits Rectangle {
+    in-out property <bool> alert-open: false;
+    Button {
+        text: "Delete account";
+        variant: ButtonVariant.destructive;
+        clicked => { root.alert-open = true; }
+    }
+    AlertDialog {
+        width: parent.width;
+        height: parent.height;
+        open <=> root.alert-open;
+        title: "Are you absolutely sure?";
+        description: "This action cannot be undone. This will permanently delete your account.";
+        confirmed => { /* delete */ }
+    }
+}

@@ -1,0 +1,13 @@
+//! size: 720x500
+import { Settings } from "slintcn/blocks/settings.slint";
+
+export component SettingsBlockDemo inherits HorizontalLayout {
+    in-out property <string> name: "Sofia Davis";
+    in-out property <string> email: "sofia@acme.dev";
+    Settings {
+        width: 480px;
+        display-name <=> root.name;
+        email <=> root.email;
+        save => { /* … */ }
+    }
+}

@@ -1,0 +1,13 @@
+---
+import ItemPage from "../../../components/ItemPage.astro";
+import { blocks } from "../../../lib/registry.mjs";
+
+export function getStaticPaths() {
+  return blocks.map((item, i) => ({
+    params: { name: item.name },
+    props: { prev: blocks[i - 1], next: blocks[i + 1] },
+  }));
+}
+const { name } = Astro.params;
+---
+<ItemPage name={name} prev={Astro.props.prev} next={Astro.props.next} />

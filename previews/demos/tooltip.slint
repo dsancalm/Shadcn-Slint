@@ -1,0 +1,12 @@
+//! size: 720x240
+//! hover: 360,135
+import { Tooltip, TooltipSide } from "slintcn/components/tooltip.slint";
+import { Button, ButtonVariant } from "slintcn/components/button.slint";
+
+export component TooltipDemo inherits HorizontalLayout {
+    Tooltip {
+        text: "Add to library";
+        side: TooltipSide.top;
+        Button { text: "Hover me"; variant: ButtonVariant.outline; }
+    }
+}

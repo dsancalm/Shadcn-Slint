@@ -1,0 +1,18 @@
+//! size: 720x200
+import { Hotbar, HotbarSlot } from "slintcn/components/hotbar.slint";
+import { SlotTileTone } from "slintcn/components/slot-tile.slint";
+
+export component HotbarDemo inherits HorizontalLayout {
+    in-out property <int> slot: 1;
+    Hotbar {
+        slots: [
+            { tone: SlotTileTone.stone, label: "1" },
+            { tone: SlotTileTone.accent, label: "2" },
+            { tone: SlotTileTone.stone, label: "3" },
+            { tone: SlotTileTone.empty, label: "4" },
+            { tone: SlotTileTone.empty, label: "5" },
+        ];
+        active <=> root.slot;
+        selected(i) => { /* equip slot i */ }
+    }
+}

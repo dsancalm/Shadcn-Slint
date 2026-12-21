@@ -1,0 +1,36 @@
+version: 2
+updates:
+  # Web (Astro, Shiki) y el propio paquete slintcn: una versión nueva de
+  # slintcn regenera previews, docs y registro en el PR de Dependabot.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Europe/Madrid
+    open-pull-requests-limit: 10
+    groups:
+      astro:
+        patterns: ["astro", "@astrojs/*", "shiki", "@shikijs/*"]
+        update-types: [minor, patch]
+
+  # Renderizador de previews (Slint)
+  - package-ecosystem: cargo
+    directory: /previews
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Europe/Madrid
+    groups:
+      slint:
+        patterns: ["slint", "slint-*", "i-slint-*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Europe/Madrid

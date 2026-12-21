@@ -1,0 +1,15 @@
+---
+import { highlight } from "../lib/highlight.mjs";
+
+interface Props { code: string; lang?: string; title?: string; collapse?: boolean }
+const { code, lang = "slint", title, collapse = false } = Astro.props;
+const html = highlight(code, lang);
+const long = collapse && code.split("\n").length > 18;
+---
+<div class:list={["code", { collapsed: long }]}>
+  {title && <div class="code-title">{title}</div>}
+  <button class="copy-btn" type="button">Copiar</button>
+  <template>{code}</template>
+  <Fragment set:html={html} />
+  {long && <button class="code-expand" type="button">Ver todo el código</button>}
+</div>

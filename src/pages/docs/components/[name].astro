@@ -1,0 +1,14 @@
+---
+import ItemPage from "../../../components/ItemPage.astro";
+import { componentGroups } from "../../../lib/registry.mjs";
+
+export function getStaticPaths() {
+  const ordered = componentGroups.flatMap((g) => g.items);
+  return ordered.map((item, i) => ({
+    params: { name: item.name },
+    props: { prev: ordered[i - 1], next: ordered[i + 1] },
+  }));
+}
+const { name } = Astro.params;
+---
+<ItemPage name={name} prev={Astro.props.prev} next={Astro.props.next} />

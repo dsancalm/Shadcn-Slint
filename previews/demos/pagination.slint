@@ -1,0 +1,7 @@
+//! size: 720x200
+import { Pagination } from "slintcn/components/pagination.slint";
+
+export component PaginationDemo inherits HorizontalLayout {
+    in-out property <int> page: 1;
+    Pagination { total: 5; current <=> root.page; changed(p) => { /* load page p */ } }
+}

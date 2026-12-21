@@ -1,0 +1,43 @@
+---
+import Base from "./Base.astro";
+import { url } from "../lib/url.mjs";
+import { componentGroups, blocks } from "../lib/registry.mjs";
+
+interface Props { title: string; description?: string; path: string; toc?: { id: string; label: string }[]; section?: string }
+const { title, description, path, toc = [], section = "docs" } = Astro.props;
+const here = url(path);
+const current = (p: string) => (url(p) === here ? "page" : undefined);
+const gettingStarted = [
+  { label: "Introducción", path: "docs/" },
+  { label: "Instalación", path: "docs/installation/" },
+  { label: "Tema y colores", path: "docs/theming/" },
+  { label: "CLI y registro", path: "docs/cli/" },
+  { label: "Todos los componentes", path: "docs/components/" },
+  { label: "Bloques", path: "docs/blocks/" },
+];
+---
+<Base title={title} description={description} current={section}>
+  <div class="shell">
+    <aside class="sidebar">
+      <h4>Primeros pasos</h4>
+      <ul>{gettingStarted.map((l) => <li><a href={url(l.path)} aria-current={current(l.path)}>{l.label}</a></li>)}</ul>
+      {componentGroups.map((g) => (
+        <>
+          <h4>{g.label}</h4>
+          <ul>{g.items.map((i) => <li><a href={url(`docs/components/${i.name}/`)} aria-current={current(`docs/components/${i.name}/`)}>{i.title}</a></li>)}</ul>
+        </>
+      ))}
+      <h4>Bloques</h4>
+      <ul>{blocks.map((b) => <li><a href={url(`docs/blocks/${b.name}/`)} aria-current={current(`docs/blocks/${b.name}/`)}>{b.title}</a></li>)}</ul>
+    </aside>
+    <div class:list={["page", { "no-toc": toc.length === 0 }]}>
+      <main class="content"><slot /></main>
+      {toc.length > 0 && (
+        <nav class="toc" aria-label="En esta página">
+          <p>En esta página</p>
+          {toc.map((t) => <a href={`#${t.id}`}>{t.label}</a>)}
+        </nav>
+      )}
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,10 @@
+//! size: 720x200
+import { CompassStrip } from "slintcn/components/compass-strip.slint";
+
+export component CompassStripDemo inherits HorizontalLayout {
+    in-out property <float> player-heading: 30;
+    CompassStrip {
+        heading-deg <=> root.player-heading; // 0 = N, 90 = E, 180 = S, 270 = W
+        strip-width: 320px;
+    }
+}

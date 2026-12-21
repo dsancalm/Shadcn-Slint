@@ -1,0 +1,102 @@
+{
+  "name": "slint",
+  "scopeName": "source.slint",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#directives" },
+    { "include": "#colors" },
+    { "include": "#numbers" },
+    { "include": "#declarations" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#properties" },
+    { "include": "#elements" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.double-slash.slint", "match": "//.*$" },
+        { "name": "comment.block.slint", "begin": "/\\*", "end": "\\*/" }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.slint",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        { "name": "constant.character.escape.slint", "match": "\\\\." },
+        { "name": "meta.interpolation.slint", "begin": "\\\\\\{", "end": "\\}" }
+      ]
+    },
+    "directives": {
+      "name": "support.function.builtin.slint",
+      "match": "@[a-z][a-z-]*"
+    },
+    "colors": {
+      "name": "constant.other.color.slint",
+      "match": "#[0-9a-fA-F]{3,8}\\b"
+    },
+    "numbers": {
+      "match": "\\b(\\d+(?:\\.\\d+)?)(px|phx|pt|in|mm|cm|rem|%|ms|s|deg|rad|turn)?\\b",
+      "captures": {
+        "1": { "name": "constant.numeric.slint" },
+        "2": { "name": "keyword.other.unit.slint" }
+      }
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "match": "\\b(component|global|struct|enum)\\s+([A-Za-z_][\\w-]*)(?:\\s+(inherits)\\s+([A-Za-z_][\\w-]*))?",
+          "captures": {
+            "1": { "name": "storage.type.slint" },
+            "2": { "name": "entity.name.type.slint" },
+            "3": { "name": "storage.modifier.slint" },
+            "4": { "name": "entity.other.inherited-class.slint" }
+          }
+        },
+        {
+          "match": "\\b(property)\\s*(<[^>]*(?:>[^>]*)?>)?\\s*([a-z_][\\w-]*)",
+          "captures": {
+            "1": { "name": "storage.type.slint" },
+            "2": { "name": "support.type.slint" },
+            "3": { "name": "variable.other.property.slint" }
+          }
+        },
+        {
+          "match": "\\b(callback|function)\\s+([a-z_][\\w-]*)",
+          "captures": {
+            "1": { "name": "storage.type.slint" },
+            "2": { "name": "entity.name.function.slint" }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        { "name": "keyword.control.import.slint", "match": "\\b(import|from|export|as)\\b" },
+        { "name": "storage.modifier.slint", "match": "\\b(in-out|in|out|private|public|pure|protected)\\b(?=\\s+(property|function|callback))" },
+        { "name": "keyword.control.slint", "match": "\\b(if|else|for|in|return|animate|states|transitions|when|changed)\\b" },
+        { "name": "variable.language.slint", "match": "\\b(root|self|parent)\\b" },
+        { "name": "constant.language.slint", "match": "\\b(true|false)\\b" }
+      ]
+    },
+    "types": {
+      "name": "support.type.primitive.slint",
+      "match": "\\b(int|float|string|bool|length|physical-length|relative-font-size|color|brush|duration|angle|percent|image|easing)\\b"
+    },
+    "properties": {
+      "match": "\\b([a-z_][\\w-]*)\\s*(?=:(?!:)|<=>|=>)",
+      "captures": { "1": { "name": "variable.other.property.slint" } }
+    },
+    "elements": {
+      "name": "entity.name.type.slint",
+      "match": "\\b[A-Z][\\w-]*\\b"
+    },
+    "operators": {
+      "name": "keyword.operator.slint",
+      "match": "<=>|=>|->|:=|==|!=|&&|\\|\\||[+\\-*/=<>!?]"
+    }
+  }
+}

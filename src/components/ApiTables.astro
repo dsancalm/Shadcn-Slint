@@ -1,0 +1,46 @@
+---
+interface Props { api: { enums: any[]; structs: any[]; components: any[] } }
+const { api } = Astro.props;
+const dirLabel = { in: "in", out: "out", "in-out": "in-out" } as Record<string, string>;
+---
+{api.components.map((c) => (
+  <>
+    <h3><code>{c.name}</code>{c.inherits && <span style="font-weight:400;color:var(--muted-foreground)"> hereda de <code>{c.inherits}</code></span>}</h3>
+    {c.properties.length > 0 && (
+      <div class="table-wrap"><table>
+        <thead><tr><th>Propiedad</th><th>Tipo</th><th>Por defecto</th><th>Descripción</th></tr></thead>
+        <tbody>{c.properties.map((p: any) => (
+          <tr><td class="name"><code>{p.name}</code> <span class="pill">{dirLabel[p.dir]}</span></td><td><code>{p.type}</code></td><td>{p.default ? <code>{p.default}</code> : "—"}</td><td class="desc">{p.doc || "—"}</td></tr>
+        ))}</tbody>
+      </table></div>
+    )}
+    {(c.callbacks.length > 0 || c.functions.length > 0) && (
+      <div class="table-wrap"><table>
+        <thead><tr><th>Callback / función</th><th>Descripción</th></tr></thead>
+        <tbody>
+          {c.callbacks.map((cb: any) => <tr><td><code>{`callback ${cb.name}${cb.args}${cb.ret ? ` -> ${cb.ret}` : ""}`}</code></td><td class="desc">{cb.doc || "—"}</td></tr>)}
+          {c.functions.map((fn: any) => <tr><td><code>{`function ${fn.name}${fn.args}`}</code></td><td class="desc">{fn.doc || "—"}</td></tr>)}
+        </tbody>
+      </table></div>
+    )}
+    {c.properties.length === 0 && c.callbacks.length === 0 && <p>Sin propiedades públicas: se usa como contenedor y se configura con sus hijos.</p>}
+  </>
+))}
+{api.enums.length > 0 && (
+  <>
+    <h3>Enums</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Enum</th><th>Valores</th></tr></thead>
+      <tbody>{api.enums.map((e) => <tr><td><code>{e.name}</code></td><td>{e.values.map((v: string, i: number) => <>{i > 0 && " "}<code>{v}</code></>)}</td></tr>)}</tbody>
+    </table></div>
+  </>
+)}
+{api.structs.length > 0 && (
+  <>
+    <h3>Structs</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Struct</th><th>Campos</th></tr></thead>
+      <tbody>{api.structs.map((s) => <tr><td><code>{s.name}</code></td><td>{s.fields.map((f: any, i: number) => <>{i > 0 && " "}<code>{`${f.name}: ${f.type}`}</code></>)}</td></tr>)}</tbody>
+    </table></div>
+  </>
+)}

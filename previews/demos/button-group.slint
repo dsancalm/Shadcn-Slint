@@ -1,0 +1,11 @@
+//! size: 720x200
+import { ButtonGroup } from "slintcn/components/button-group.slint";
+import { Button, ButtonVariant } from "slintcn/components/button.slint";
+
+export component ButtonGroupDemo inherits HorizontalLayout {
+    ButtonGroup {
+        Button { variant: ButtonVariant.outline; text: "Day"; }
+        Button { variant: ButtonVariant.outline; text: "Week"; }
+        Button { variant: ButtonVariant.outline; text: "Month"; }
+    }
+}

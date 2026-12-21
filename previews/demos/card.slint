@@ -1,0 +1,27 @@
+//! size: 720x440
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "slintcn/components/card.slint";
+import { Input } from "slintcn/components/input.slint";
+import { Label } from "slintcn/components/label.slint";
+import { Button, ButtonVariant } from "slintcn/components/button.slint";
+
+export component CardDemo inherits Card {
+    width: 360px;
+    VerticalLayout {
+        padding: parent.padding-l;
+        spacing: parent.gap-l;
+        CardHeader {
+            CardTitle { text: "Create project"; }
+            CardDescription { text: "Deploy your new project in one click."; }
+        }
+        CardContent {
+            spacing: 8px;
+            Label { text: "Name"; }
+            Input { placeholder: "Name of your project"; }
+        }
+        CardFooter {
+            alignment: space-between;
+            Button { text: "Cancel"; variant: ButtonVariant.outline; }
+            Button { text: "Deploy"; }
+        }
+    }
+}

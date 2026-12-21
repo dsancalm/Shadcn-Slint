@@ -1,0 +1,10 @@
+//! size: 720x200
+import { Toggle, ToggleVariant } from "slintcn/components/toggle.slint";
+
+export component ToggleDemo inherits HorizontalLayout {
+    spacing: 8px;
+    in-out property <bool> bold: true;
+    Toggle { text: "Bold"; pressed <=> root.bold; }
+    Toggle { text: "Italic"; }
+    Toggle { text: "Underline"; variant: ToggleVariant.outline; }
+}

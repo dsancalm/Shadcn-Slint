@@ -1,0 +1,18 @@
+//! size: 720x320
+//! top
+//! click: 360,42
+import { Select, SelectItem } from "slintcn/components/select.slint";
+
+export component SelectDemo inherits HorizontalLayout {
+    in-out property <int> fruit: 1;
+    Select {
+        items: [
+            { value: "apple", label: "Apple" },
+            { value: "banana", label: "Banana" },
+            { value: "blueberry", label: "Blueberry" },
+            { value: "grapes", label: "Grapes" },
+        ];
+        selected-index <=> root.fruit;
+        changed(i) => { /* … */ }
+    }
+}

@@ -1,0 +1,81 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import CodeBlock from "../../components/CodeBlock.astro";
+import { url, absoluteUrl } from "../../lib/url.mjs";
+import { slintVersion } from "../../lib/registry.mjs";
+---
+<Docs title="Instalación" path="docs/installation/" toc={[{ id: "requisitos", label: "Requisitos" }, { id: "inicializar", label: "Inicializar" }, { id: "anadir", label: "Añadir componentes" }, { id: "usar", label: "Usarlos" }, { id: "rust", label: "Proyecto Rust" }, { id: "config", label: "slintcn.json" }]}>
+  <h1>Instalación</h1>
+  <p class="lead">Cómo instalar y configurar slintcn en tu proyecto Slint.</p>
+
+  <h2 id="requisitos">Requisitos</h2>
+  <ul>
+    <li>Un proyecto con Slint {slintVersion} (Rust, C++, JavaScript o Python).</li>
+    <li>Node 20 o superior para el CLI de npm, o Rust/cargo para el CLI de cargo. Los dos instalan los mismos ficheros y comparten <code>slintcn.json</code>.</li>
+  </ul>
+
+  <h2 id="inicializar">Inicializar</h2>
+  <div data-tabs>
+    <div class="tabs-list" role="tablist">
+      <button type="button" data-tab="npm" aria-selected="true">npm</button>
+      <button type="button" data-tab="cargo" aria-selected="false">cargo</button>
+    </div>
+    <div data-panel="npm"><CodeBlock lang="bash" code={"cd tu-app-slint\nnpx slintcn@latest init --base-color zinc"} /></div>
+    <div data-panel="cargo" hidden><CodeBlock lang="bash" code={"cargo install slintcn\ncd tu-app-slint\nslintcn init --base-color zinc"} /></div>
+  </div>
+  <p>Crea <code>slintcn.json</code> e instala el tema en <code>ui/slintcn/theme/</code>. <code>--base-color</code> acepta <code>neutral</code> (por defecto), <code>zinc</code>, <code>slate</code> o <code>stone</code>.</p>
+
+  <h2 id="anadir">Añadir componentes</h2>
+  <CodeBlock lang="bash" code={"npx slintcn@latest add button card input dialog"} />
+  <p>O directamente desde el registro de esta web:</p>
+  <CodeBlock lang="bash" code={`npx slintcn@latest add ${absoluteUrl("r/button.json")}`} />
+
+  <h2 id="usar">Usarlos</h2>
+  <CodeBlock title="ui/app.slint" code={`import { Button, ButtonVariant } from "slintcn/components/button.slint";
+import { Card } from "slintcn/components/card.slint";
+import { Tokens, Theme, ThemeMode } from "slintcn/theme/tokens.slint";
+
+export component AppWindow inherits Window {
+    background: Tokens.color-background;
+    Card {
+        VerticalLayout {
+            padding: parent.padding-l;
+            Button {
+                text: "Cambiar tema";
+                variant: ButtonVariant.outline;
+                clicked => {
+                    Theme.mode = Theme.mode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+                }
+            }
+        }
+    }
+}
+`} />
+
+  <h2 id="rust">Proyecto Rust</h2>
+  <p>Compila <code>ui/app.slint</code> como siempre con <code>slint-build</code>:</p>
+  <CodeBlock title="build.rs" lang="rust" code={`fn main() {
+    slint_build::compile("ui/app.slint").unwrap();
+}
+`} />
+  <CodeBlock title="Cargo.toml" lang="toml" code={`[dependencies]
+slint = "1"
+
+[build-dependencies]
+slint-build = "1"
+`} />
+  <div class="callout"><strong>Toast necesita un poco de Rust</strong>La cola de <a href={url("docs/components/toast/")}>Toast</a> vive en un <code>VecModel</code> de Rust; el comentario de cabecera de <code>toast.slint</code> trae la implementación de referencia.</div>
+
+  <h2 id="config">slintcn.json</h2>
+  <CodeBlock title="slintcn.json" lang="json" code={`{
+  "style": "default",
+  "baseColor": "neutral",
+  "outDir": "ui/slintcn",
+  "themeDir": "ui/slintcn/theme",
+  "componentsDir": "ui/slintcn/components",
+  "blocksDir": "ui/slintcn/blocks",
+  "registries": {}
+}
+`} />
+  <p>Cambia los directorios y el CLI reescribe los imports relativos para que sigan funcionando. Consulta <a href={url("docs/cli/")}>CLI y registro</a> para las opciones de adopción en un design system existente.</p>
+</Docs>

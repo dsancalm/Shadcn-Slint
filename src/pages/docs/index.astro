@@ -1,0 +1,34 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import { url } from "../../lib/url.mjs";
+import { components, blocks, version, slintVersion, upstream } from "../../lib/registry.mjs";
+const visible = components.filter((c) => c.category !== "internal");
+---
+<Docs title="Introducción" path="docs/" toc={[{ id: "que-es", label: "¿Qué es?" }, { id: "como-funciona", label: "Cómo funciona" }, { id: "que-incluye", label: "Qué incluye" }, { id: "creditos", label: "Créditos" }]}>
+  <h1>Introducción</h1>
+  <p class="lead">Componentes Slint bien diseñados que copias en tu proyecto. Accesibles, personalizables y de código abierto.</p>
+
+  <h2 id="que-es">¿Qué es?</h2>
+  <p><strong>Esto no es una librería de componentes</strong>, igual que shadcn/ui. Es una colección de componentes reutilizables escritos en el lenguaje <code>.slint</code> que copias y pegas en tu app. No se instalan como dependencia: el CLI de <a href="https://www.npmjs.com/package/slintcn">slintcn</a> escribe los ficheros en <code>ui/slintcn/</code> y a partir de ahí <strong>son tuyos</strong>.</p>
+  <p>Esta web documenta todos los componentes del paquete npm <code>slintcn</code> v{version} (requiere Slint {slintVersion}): vista previa renderizada con Slint real, código de la demo, comandos de instalación, código fuente completo para instalación manual y la API de cada componente.</p>
+
+  <h2 id="como-funciona">Cómo funciona</h2>
+  <ol>
+    <li>Inicializa tu proyecto con <code>npx slintcn@latest init</code> (o <code>slintcn init</code> con cargo). Se crea <code>slintcn.json</code> y el tema (<code>palette.slint</code> + <code>tokens.slint</code>).</li>
+    <li>Añade componentes: <code>npx slintcn@latest add button card</code>. Las dependencias (por ejemplo <code>focus-ring</code>) se instalan solas.</li>
+    <li>Impórtalos desde tu <code>ui/app.slint</code>: <code>import {"{ Button }"} from "slintcn/components/button.slint";</code></li>
+    <li>Personaliza colores en <code>tokens.slint</code> y cambia claro/oscuro en tiempo de ejecución con <code>Theme.mode</code>.</li>
+  </ol>
+  <p>Sigue la guía de <a href={url("docs/installation/")}>Instalación</a> para el detalle.</p>
+
+  <h2 id="que-incluye">Qué incluye</h2>
+  <ul>
+    <li><a href={url("docs/components/")}>{visible.length} componentes</a> de formularios, superposiciones, navegación, datos y HUD para juegos.</li>
+    <li><a href={url("docs/blocks/")}>{blocks.length} bloques</a> compuestos (login, precios, dashboard, ajustes…).</li>
+    <li>Un <a href={url("docs/theming/")}>sistema de tema</a> con 4 colores base (neutral, zinc, slate, stone) y modo claro/oscuro.</li>
+    <li>Un <a href={url("docs/cli/")}>registro estático</a> publicado en esta web para instalar por URL.</li>
+  </ul>
+
+  <h2 id="creditos">Créditos</h2>
+  <p>Los componentes son obra de {upstream.author} y se distribuyen con licencia {upstream.license} en el paquete <a href="https://www.npmjs.com/package/slintcn">slintcn</a> (<a href={upstream.repository}>repositorio original</a>, <a href={upstream.homepage}>docs oficiales</a>). Esta web es una documentación independiente en castellano que se regenera automáticamente cuando sale una versión nueva del paquete.</p>
+</Docs>

@@ -1,0 +1,12 @@
+//! size: 720x360
+import { SheetPanel } from "slintcn/components/sheet-panel.slint";
+
+// You position and size the panel inside your own overlay root.
+export component SheetPanelDemo inherits VerticalLayout {
+    SheetPanel {
+        width: 320px;
+        height: 300px;
+        title: "Filters";
+        description: "Refine your results.";
+    }
+}

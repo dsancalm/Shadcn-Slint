@@ -1,0 +1,10 @@
+//! size: 720x200
+import { Checkbox } from "slintcn/components/checkbox.slint";
+
+export component CheckboxDemo inherits VerticalLayout {
+    spacing: 12px;
+    in-out property <bool> accepted: true;
+    Checkbox { label: "Accept terms and conditions"; checked <=> root.accepted; }
+    Checkbox { label: "Send me product updates"; }
+    Checkbox { label: "Disabled option"; disabled: true; }
+}

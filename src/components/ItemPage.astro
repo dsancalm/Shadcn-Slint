@@ -1,0 +1,75 @@
+---
+import Docs from "../layouts/Docs.astro";
+import Preview from "./Preview.astro";
+import InstallTabs from "./InstallTabs.astro";
+import CodeBlock from "./CodeBlock.astro";
+import ApiTables from "./ApiTables.astro";
+import { url } from "../lib/url.mjs";
+import { byName } from "../lib/registry.mjs";
+
+interface Props { name: string; prev?: any; next?: any }
+const { name, prev, next } = Astro.props;
+const item = byName[name];
+const isBlock = item.type === "registry:block";
+const base = isBlock ? "docs/blocks/" : "docs/components/";
+const toc = [
+  { id: "vista-previa", label: "Vista previa" },
+  { id: "instalacion", label: "Instalación" },
+  ...(item.usage ? [{ id: "uso", label: "Uso" }] : []),
+  { id: "api", label: "API" },
+  ...(item.a11y ? [{ id: "accesibilidad", label: "Accesibilidad" }] : []),
+];
+const keyboard = item.a11y?.keyboard ?? [];
+---
+<Docs title={item.title} description={item.description} path={`${base}${name}/`} toc={toc} section={isBlock ? "blocks" : "components"}>
+  <div class="crumbs">
+    <a href={url("docs/")}>Docs</a><span>›</span>
+    <a href={url(base)}>{isBlock ? "Bloques" : "Componentes"}</a><span>›</span>
+    <span>{item.title}</span>
+  </div>
+  <h1>{item.title}</h1>
+  <p class="lead">{item.description}</p>
+  <div class="meta-row">
+    <span class="pill">{item.categoryLabel}</span>
+    <span class="pill"><code style="background:none;padding:0">{item.files.map((f: any) => f.path).join(", ")}</code></span>
+    {item.requires.filter((r: string) => r !== "theme").map((r: string) => (
+      <a class="pill" href={url(`${byName[r]?.type === "registry:block" ? "docs/blocks/" : "docs/components/"}${r}/`)}>requiere {r}</a>
+    ))}
+  </div>
+
+  <h2 id="vista-previa">Vista previa</h2>
+  <Preview name={name} title={item.title} demo={item.demo} />
+
+  <h2 id="instalacion">Instalación</h2>
+  <InstallTabs name={name} />
+
+  {item.usage && (
+    <>
+      <h2 id="uso">Uso</h2>
+      <CodeBlock code={item.usage} />
+    </>
+  )}
+
+  <h2 id="api">API</h2>
+  <p>Extraída del código fuente. Las descripciones son los comentarios originales del autor (en inglés).</p>
+  <ApiTables api={item.api} />
+
+  {item.a11y && (
+    <>
+      <h2 id="accesibilidad">Accesibilidad</h2>
+      <div class="table-wrap"><table>
+        <tbody>
+          <tr><th>Enfocable</th><td>{item.a11y.focusable ? "Sí" : "No"}</td></tr>
+          <tr><th>Teclado</th><td>{keyboard.length ? keyboard.map((k: string, i: number) => <>{i > 0 && " "}<kbd class="pill">{k}</kbd></>) : "—"}</td></tr>
+          <tr><th>Atrapa el foco</th><td>{item.a11y.focusTrap ? "Sí" : "No"}</td></tr>
+          <tr><th>Se cierra con Escape</th><td>{item.a11y.escapeDismiss ? "Sí" : "No"}</td></tr>
+        </tbody>
+      </table></div>
+    </>
+  )}
+
+  <div class="meta-row" style="justify-content:space-between;margin-top:48px">
+    {prev ? <a class="btn" href={url(`${base}${prev.name}/`)}>← {prev.title}</a> : <span />}
+    {next && <a class="btn" href={url(`${base}${next.name}/`)}>{next.title} →</a>}
+  </div>
+</Docs>

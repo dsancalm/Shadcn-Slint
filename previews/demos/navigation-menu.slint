@@ -1,0 +1,11 @@
+//! size: 720x200
+import { NavigationMenu, NavigationItem } from "slintcn/components/navigation-menu.slint";
+
+export component NavigationMenuDemo inherits HorizontalLayout {
+    in-out property <int> page: 0;
+    NavigationMenu {
+        items: [{ label: "Overview" }, { label: "Customers" }, { label: "Products" }, { label: "Settings" }];
+        active <=> root.page;
+        navigate(i) => { /* route to page i */ }
+    }
+}

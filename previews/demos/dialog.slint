@@ -1,0 +1,22 @@
+//! size: 720x420
+//! fill
+//! set: dialog-open=true
+import { Dialog } from "slintcn/components/dialog.slint";
+import { Button, ButtonVariant } from "slintcn/components/button.slint";
+
+export component DialogDemo inherits Rectangle {
+    in-out property <bool> dialog-open: false;
+    Button {
+        text: "Open dialog";
+        variant: ButtonVariant.outline;
+        clicked => { root.dialog-open = true; }
+    }
+    // Mount as the LAST child so the scrim covers everything.
+    Dialog {
+        width: parent.width;
+        height: parent.height;
+        open <=> root.dialog-open;
+        title: "Edit profile";
+        description: "Make changes to your profile here. Click save when you're done.";
+    }
+}

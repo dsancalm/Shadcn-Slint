@@ -1,0 +1,267 @@
+//! Renders every demo in `previews/demos/` to PNG (dark + light) with Slint's
+//! software renderer, so the docs site can show real Slint output.
+//!
+//! Usage: slintcn-previews <registry-dir> <demos-dir> <out-dir> [only-name...]
+//!
+//! `<registry-dir>` is `node_modules/slintcn/registry/default`. It is copied to
+//! `<work>/ui/slintcn/` (the layout `slintcn add` produces), each demo is copied
+//! next to it as `<work>/ui/<name>.slint`, so demo imports read exactly like the
+//! user's own `ui/app.slint`: `import { Button } from "slintcn/components/button.slint";`
+//!
+//! Demo header directives (comment lines starting with `//!`):
+//!   //! size: 720x360          canvas size in logical px (default 720x360)
+//!   //! set: open=true         property binding applied to the demo instance
+//!                            (so the shown code keeps realistic defaults)
+//!   //! click: 360,180         left click at a logical position (opens popups)
+//!   //! rclick: 360,180        right click (context menus)
+//!   //! hover: 360,180         move the pointer there (hover cards, tooltips)
+//!   //! fill                   the demo fills the whole canvas (full-window overlays)
+//!   //! top                    pin the demo to the top (room for a popup below it)
+
+use slint::platform::software_renderer::{MinimalSoftwareWindow, RepaintBufferType};
+use slint::platform::{Platform, WindowAdapter, WindowEvent};
+use slint::{PhysicalSize, Rgb8Pixel};
+use slint_interpreter::{Compiler, ComponentHandle, Value};
+use std::cell::{Cell, RefCell};
+use std::path::{Path, PathBuf};
+use std::rc::Rc;
+use std::time::Duration;
+
+const SCALE: f32 = 2.0;
+
+struct SnapshotPlatform {
+    window: RefCell<Option<Rc<MinimalSoftwareWindow>>>,
+    time: Cell<Duration>,
+}
+
+impl Platform for SnapshotPlatform {
+    fn create_window_adapter(&self) -> Result<Rc<dyn WindowAdapter>, slint::PlatformError> {
+        let w = MinimalSoftwareWindow::new(RepaintBufferType::NewBuffer);
+        *self.window.borrow_mut() = Some(w.clone());
+        Ok(w)
+    }
+    fn duration_since_start(&self) -> Duration {
+        self.time.get()
+    }
+}
+
+struct Demo {
+    name: String,
+    component: String,
+    width: u32,
+    height: u32,
+    bindings: Vec<String>,
+    actions: Vec<(Option<slint::platform::PointerEventButton>, f32, f32)>,
+    fill: bool,
+    top: bool,
+}
+
+fn parse_demo(name: &str, src: &str) -> Result<Demo, String> {
+    let mut demo = Demo { name: name.into(), component: String::new(), width: 720, height: 360, bindings: vec![], actions: vec![], fill: false, top: false };
+    for line in src.lines() {
+        let line = line.trim();
+        if let Some(d) = line.strip_prefix("//!") {
+            let d = d.trim();
+            if d == "fill" {
+                demo.fill = true;
+            } else if d == "top" {
+                demo.top = true;
+            } else if let Some(size) = d.strip_prefix("size:") {
+                let (w, h) = size.trim().split_once('x').ok_or(format!("{name}: bad size"))?;
+                demo.width = w.parse().map_err(|_| format!("{name}: bad width"))?;
+                demo.height = h.parse().map_err(|_| format!("{name}: bad height"))?;
+            } else if let Some(set) = d.strip_prefix("set:") {
+                let (k, v) = set.trim().split_once('=').ok_or(format!("{name}: bad set"))?;
+                demo.bindings.push(format!("{}: {};", k.trim(), v.trim()));
+            } else if let Some((kind, pos)) = d.split_once(':').filter(|(k, _)| ["click", "rclick", "hover"].contains(k)) {
+                let (x, y) = pos.trim().split_once(',').ok_or(format!("{name}: bad {kind}"))?;
+                let x = x.trim().parse().map_err(|_| format!("{name}: bad x"))?;
+                let y = y.trim().parse().map_err(|_| format!("{name}: bad y"))?;
+                use slint::platform::PointerEventButton as B;
+                let button = match kind { "click" => Some(B::Left), "rclick" => Some(B::Right), _ => None };
+                demo.actions.push((button, x, y));
+            }
+        } else if demo.component.is_empty() {
+            if let Some(rest) = line.strip_prefix("export component ") {
+                demo.component = rest.split(|c: char| c.is_whitespace() || c == '{').next().unwrap().to_string();
+            }
+        }
+    }
+    if demo.component.is_empty() {
+        return Err(format!("{name}: no `export component` found"));
+    }
+    Ok(demo)
+}
+
+fn wrapper_source(d: &Demo) -> String {
+    let body = if d.fill {
+        format!("{} {{ width: parent.width; height: parent.height; {} }}", d.component, d.bindings.join(" "))
+    } else {
+        format!(
+            "VerticalLayout {{ alignment: {}; padding: 24px; HorizontalLayout {{ alignment: center; {} {{ {} }} }} }}",
+            if d.top { "start" } else { "center" },
+            d.component,
+            d.bindings.join(" ")
+        )
+    };
+    format!(
+        r#"import {{ Theme, Tokens }} from "slintcn/theme/tokens.slint";
+import {{ {comp} }} from "{name}.slint";
+export {{ Theme }}
+export component Snapshot inherits Window {{
+    width: {w}px;
+    height: {h}px;
+    background: Tokens.color-background;
+    default-font-family: "Inter";
+    {body}
+}}
+"#,
+        comp = d.component,
+        name = d.name,
+        w = d.width,
+        h = d.height,
+    )
+}
+
+fn copy_dir(src: &Path, dst: &Path) -> std::io::Result<()> {
+    std::fs::create_dir_all(dst)?;
+    for entry in std::fs::read_dir(src)? {
+        let entry = entry?;
+        let to = dst.join(entry.file_name());
+        if entry.file_type()?.is_dir() {
+            copy_dir(&entry.path(), &to)?;
+        } else {
+            std::fs::copy(entry.path(), to)?;
+        }
+    }
+    Ok(())
+}
+
+fn write_png(path: &Path, w: u32, h: u32, pixels: &[Rgb8Pixel]) -> Result<(), String> {
+    let file = std::fs::File::create(path).map_err(|e| e.to_string())?;
+    let mut enc = png::Encoder::new(std::io::BufWriter::new(file), w, h);
+    enc.set_color(png::ColorType::Rgb);
+    enc.set_depth(png::BitDepth::Eight);
+    let mut writer = enc.write_header().map_err(|e| e.to_string())?;
+    let bytes: Vec<u8> = pixels.iter().flat_map(|p| [p.r, p.g, p.b]).collect();
+    writer.write_image_data(&bytes).map_err(|e| e.to_string())
+}
+
+/// Advances the mocked clock so every animation and timer reaches its end state.
+fn settle(platform: &SnapshotPlatform) {
+    for _ in 0..12 {
+        platform.time.set(platform.time.get() + Duration::from_millis(250));
+        slint::platform::update_timers_and_animations();
+    }
+}
+
+fn render(platform: &SnapshotPlatform, ui: &Path, demo: &Demo, out: &Path) -> Result<(), String> {
+    let wrapper = ui.join(format!("__snapshot_{}.slint", demo.name));
+    std::fs::write(&wrapper, wrapper_source(demo)).map_err(|e| e.to_string())?;
+
+    let compiler = Compiler::default();
+    let result = spin_on::spin_on(compiler.build_from_path(&wrapper));
+    let errors: Vec<String> = result
+        .diagnostics()
+        .filter(|d| d.level() == slint_interpreter::DiagnosticLevel::Error)
+        .map(|d| d.to_string())
+        .collect();
+    if !errors.is_empty() {
+        return Err(errors.join("\n"));
+    }
+    let def = result.component("Snapshot").ok_or("Snapshot component missing")?;
+
+    for mode in ["dark", "light"] {
+        let instance = def.create().map_err(|e| e.to_string())?;
+        instance
+            .set_global_property("Theme", "mode", Value::EnumerationValue("ThemeMode".into(), mode.into()))
+            .map_err(|e| format!("{e:?}"))?;
+        let window = platform.window.borrow().clone().ok_or("no window")?;
+        let (pw, ph) = ((demo.width as f32 * SCALE) as u32, (demo.height as f32 * SCALE) as u32);
+        window.dispatch_event(WindowEvent::ScaleFactorChanged { scale_factor: SCALE });
+        window.set_size(PhysicalSize::new(pw, ph));
+        instance.show().map_err(|e| e.to_string())?;
+        settle(platform);
+        for &(button, x, y) in &demo.actions {
+            let position = slint::LogicalPosition::new(x, y);
+            window.dispatch_event(WindowEvent::PointerMoved { position });
+            settle(platform);
+            if let Some(button) = button {
+                window.dispatch_event(WindowEvent::PointerPressed { position, button });
+                settle(platform);
+                window.dispatch_event(WindowEvent::PointerReleased { position, button });
+                settle(platform);
+            }
+        }
+        let mut buffer = vec![Rgb8Pixel::default(); (pw * ph) as usize];
+        window.request_redraw();
+        window.draw_if_needed(|r| {
+            r.render(&mut buffer, pw as usize);
+        });
+        write_png(&out.join(format!("{}-{}.png", demo.name, mode)), pw, ph, &buffer)?;
+        instance.hide().map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    if args.len() < 4 {
+        eprintln!("usage: slintcn-previews <registry-dir> <demos-dir> <out-dir> [only-name...]");
+        std::process::exit(2);
+    }
+    let (registry, demos, out) = (PathBuf::from(&args[1]), PathBuf::from(&args[2]), PathBuf::from(&args[3]));
+    let only: Vec<&String> = args[4..].iter().collect();
+
+    let work = std::env::temp_dir().join(format!("slintcn-previews-{}", std::process::id()));
+    let ui = work.join("ui");
+    copy_dir(&registry, &ui.join("slintcn")).expect("copy registry");
+    std::fs::create_dir_all(&out).expect("create out dir");
+
+    let platform = Rc::new(SnapshotPlatform { window: RefCell::new(None), time: Cell::new(Duration::ZERO) });
+    struct Shared(Rc<SnapshotPlatform>);
+    impl Platform for Shared {
+        fn create_window_adapter(&self) -> Result<Rc<dyn WindowAdapter>, slint::PlatformError> {
+            self.0.create_window_adapter()
+        }
+        fn duration_since_start(&self) -> Duration {
+            self.0.duration_since_start()
+        }
+    }
+    slint::platform::set_platform(Box::new(Shared(platform.clone()))).expect("set platform");
+
+    let mut entries: Vec<PathBuf> = std::fs::read_dir(&demos)
+        .expect("read demos dir")
+        .filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| p.extension().is_some_and(|x| x == "slint"))
+        .collect();
+    entries.sort();
+
+    let mut failed = vec![];
+    let mut done = 0;
+    for path in entries {
+        let name = path.file_stem().unwrap().to_string_lossy().to_string();
+        if !only.is_empty() && !only.iter().any(|o| **o == name) {
+            continue;
+        }
+        let src = std::fs::read_to_string(&path).expect("read demo");
+        std::fs::write(ui.join(format!("{name}.slint")), &src).expect("copy demo");
+        let res = parse_demo(&name, &src).and_then(|d| render(&platform, &ui, &d, &out));
+        match res {
+            Ok(()) => {
+                done += 1;
+                println!("ok    {name}");
+            }
+            Err(e) => {
+                eprintln!("FAIL  {name}\n{e}\n");
+                failed.push(name);
+            }
+        }
+    }
+    let _ = std::fs::remove_dir_all(&work);
+    println!("\n{done} rendered, {} failed", failed.len());
+    if !failed.is_empty() {
+        eprintln!("failed: {}", failed.join(", "));
+        std::process::exit(1);
+    }
+}

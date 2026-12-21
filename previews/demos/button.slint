@@ -1,0 +1,12 @@
+//! size: 720x200
+import { Button, ButtonVariant } from "slintcn/components/button.slint";
+
+export component ButtonDemo inherits HorizontalLayout {
+    spacing: 8px;
+    alignment: center;
+    Button { text: "Default"; }
+    Button { text: "Secondary"; variant: ButtonVariant.secondary; }
+    Button { text: "Outline"; variant: ButtonVariant.outline; }
+    Button { text: "Ghost"; variant: ButtonVariant.ghost; }
+    Button { text: "Destructive"; variant: ButtonVariant.destructive; }
+}

@@ -1,0 +1,15 @@
+//! size: 720x220
+import { RadioGroup, RadioOrientation } from "slintcn/components/radio-group.slint";
+
+export component RadioGroupDemo inherits VerticalLayout {
+    in-out property <int> tier: 1;
+    RadioGroup {
+        width: 200px;
+        items: [
+            { value: "free", label: "Free" },
+            { value: "pro", label: "Pro" },
+            { value: "team", label: "Team" },
+        ];
+        selected <=> root.tier;
+    }
+}

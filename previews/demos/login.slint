@@ -1,0 +1,13 @@
+//! size: 720x520
+import { Login } from "slintcn/blocks/login.slint";
+
+export component LoginBlockDemo inherits HorizontalLayout {
+    in-out property <string> email;
+    in-out property <string> password;
+    Login {
+        email <=> root.email;
+        password <=> root.password;
+        submit => { /* … */ }
+        sso => { /* … */ }
+    }
+}

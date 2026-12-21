@@ -1,0 +1,52 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import CodeBlock from "../../components/CodeBlock.astro";
+import { absoluteUrl } from "../../lib/url.mjs";
+---
+<Docs title="CLI y registro" path="docs/cli/" toc={[{ id: "comandos", label: "Comandos" }, { id: "adopcion", label: "Adopción" }, { id: "registro", label: "Registro de esta web" }]}>
+  <h1>CLI y registro</h1>
+  <p class="lead">Referencia del CLI <code>slintcn</code> y del registro estático que publica esta web.</p>
+
+  <h2 id="comandos">Comandos</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Comando</th><th>Qué hace</th></tr></thead>
+    <tbody>
+      <tr><td><code>slintcn init</code></td><td class="desc">Crea <code>slintcn.json</code> e instala el tema.</td></tr>
+      <tr><td><code>slintcn add &lt;nombre…&gt;</code></td><td class="desc">Copia componentes y sus dependencias.</td></tr>
+      <tr><td><code>slintcn add &lt;url&gt;</code></td><td class="desc">Instala un item de un registro remoto.</td></tr>
+      <tr><td><code>slintcn add @ns/nombre</code></td><td class="desc">Instala desde un namespace configurado en <code>registries</code>.</td></tr>
+      <tr><td><code>slintcn list [--json]</code></td><td class="desc">Lista los componentes por categoría.</td></tr>
+      <tr><td><code>slintcn view &lt;nombre&gt; [--files]</code></td><td class="desc">Metadatos, dependencias y ficheros de un item.</td></tr>
+      <tr><td><code>slintcn diff &lt;nombre&gt;</code></td><td class="desc">Compara lo instalado con el registro.</td></tr>
+      <tr><td><code>slintcn export &lt;nombre&gt; [--stdout]</code></td><td class="desc">Emite el JSON resuelto de un item (para generadores).</td></tr>
+      <tr><td><code>slintcn build [-o &lt;dir&gt;]</code></td><td class="desc">Genera un registro estático (<code>registry.json</code> + <code>r/*.json</code>).</td></tr>
+    </tbody>
+  </table></div>
+  <p>El CLI de cargo cubre <code>init</code>, <code>add</code>, <code>list</code> y <code>view</code>; el de npm incluye además las herramientas de adopción.</p>
+
+  <h2 id="adopcion">Adopción en un design system existente</h2>
+  <CodeBlock lang="bash" code={`npx slintcn@latest add button \\
+  --external-tokens ./generated/tokens.slint \\
+  --filename-style snake \\
+  --dry-run`} />
+  <ul>
+    <li><code>--external-tokens &lt;ruta&gt;</code>: no instala el tema e importa <code>Tokens</code> de tu fichero.</li>
+    <li><code>--external-enums &lt;dir&gt;</code>: quita los enums locales y los importa de <code>&lt;dir&gt;/&lt;nombre&gt;.slint</code>.</li>
+    <li><code>--components-dir &lt;dir&gt;</code>: dónde se escriben los componentes.</li>
+    <li><code>--filename-style snake</code>: <code>slot-tile.slint</code> pasa a <code>slot_tile.slint</code>.</li>
+    <li><code>--import-map &lt;fichero.json&gt;</code>: sustituciones arbitrarias de imports.</li>
+    <li><code>--dry-run</code> y <code>--no-overwrite</code>.</li>
+  </ul>
+
+  <h2 id="registro">Registro de esta web</h2>
+  <p>En cada despliegue se ejecuta <code>slintcn build</code> y se publica el resultado. Así puedes instalar por URL:</p>
+  <CodeBlock lang="bash" code={`npx slintcn@latest add ${absoluteUrl("r/data-table.json")}`} />
+  <p>O registrarlo como namespace en <code>slintcn.json</code>:</p>
+  <CodeBlock lang="json" title="slintcn.json" code={`{
+  "registries": {
+    "web": "${absoluteUrl("").replace(/\/$/, "")}"
+  }
+}`} />
+  <CodeBlock lang="bash" code={"npx slintcn@latest add @web/data-table"} />
+  <p>El índice completo está en <a href={absoluteUrl("registry.json")}><code>registry.json</code></a>.</p>
+</Docs>

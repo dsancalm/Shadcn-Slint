@@ -1,0 +1,30 @@
+---
+import Docs from "../../../layouts/Docs.astro";
+import { url } from "../../../lib/url.mjs";
+import { componentGroups } from "../../../lib/registry.mjs";
+import { previewSize } from "../../../lib/previews.mjs";
+---
+<Docs title="Componentes" path="docs/components/" section="components" toc={componentGroups.map((g) => ({ id: g.category, label: g.label }))}>
+  <h1>Componentes</h1>
+  <p class="lead">Todos los componentes del paquete slintcn, agrupados por categoría.</p>
+  {componentGroups.map((g) => (
+    <>
+      <h2 id={g.category}>{g.label}</h2>
+      <div class="grid">
+        {g.items.map((c) => (
+          <a class="card-link" href={url(`docs/components/${c.name}/`)}>
+            <div class="thumb">
+              {previewSize(c.name) ? (
+                <>
+                  <img class="only-dark" src={url(`previews/${c.name}-dark.png`)} alt="" loading="lazy" />
+                  <img class="only-light" src={url(`previews/${c.name}-light.png`)} alt="" loading="lazy" />
+                </>
+              ) : <span>{c.title}</span>}
+            </div>
+            <div class="body"><strong>{c.title}</strong><span>{c.description}</span></div>
+          </a>
+        ))}
+      </div>
+    </>
+  ))}
+</Docs>
