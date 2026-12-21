@@ -61,7 +61,7 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
       </section>
 
       <section class="pg-preview" aria-label="Resultado">
-        <div class="pg-head"><span>Resultado</span><span class="pg-hint">Sigue el tema claro u oscuro de la web</span></div>
+        <div class="pg-head"><span>Resultado</span><span class="pg-hint">Sigue el tema de la web · <kbd>Esc</kbd> y <kbd>Tab</kbd> para salir</span></div>
         <div class="pg-stage" id="pg-stage">
           <p class="pg-placeholder" id="pg-placeholder">Cargando…</p>
         </div>
@@ -71,16 +71,16 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
     <p class="pg-note">
       Los <code>import</code> se resuelven contra los ficheros del registro, como si tuvieras <code>theme/</code>, <code>components/</code> y <code>blocks/</code> copiados en tu carpeta <code>ui/</code>.
       <code>//! fill</code> hace que la demo ocupe todo el hueco y <code>//! top</code> la alinea arriba.
-      El motor es el intérprete de <a href="https://slint.dev">Slint</a> compilado a WebAssembly (licencia GPL-3.0); su código está en <a href={`${repoUrl}/tree/main/playground`}><code>playground/</code></a> y en las crates de Slint.
+      El motor es el intérprete de <a href="https://slint.dev">Slint</a> compilado a WebAssembly y se distribuye con licencia GPL-3.0 (<a href={url("wasm/LICENCIAS.html")}>licencias del motor y sus dependencias</a>); su código está en <a href={`${repoUrl}/tree/main/playground`}><code>playground/</code></a> y en las crates fijadas en su <code>Cargo.lock</code>.
     </p>
     <details class="pg-note">
-      <summary>Límites del playground</summary>
+      <summary id="pg-limits">Límites del playground</summary>
       <ul>
         <li>Solo se edita un fichero, <code>ui/app.slint</code>; los <code>import</code> llegan a <code>theme/</code>, <code>components/</code> y <code>blocks/</code> del registro, no a ficheros propios.</li>
         <li>Es solo la interfaz: no hay código de Rust, C++, JavaScript ni Python detrás, así que los callbacks hacen únicamente lo que escribas en Slint.</li>
         <li>Necesita WebGL y descarga el motor (unos 3 MB comprimidos) la primera vez.</li>
         <li>El texto se dibuja con la Inter que trae Slint; una fuente monoespaciada (<code>Theme.font-mono</code>) se verá con Inter.</li>
-        <li>Se pinta en un <code>&lt;canvas&gt;</code>: los lectores de pantalla no leen sus controles como en una app nativa.</li>
+        <li>Se pinta en un <code>&lt;canvas&gt;</code>: los lectores de pantalla no leen sus controles como en una app nativa. El componente recibe todas las teclas; <kbd>Esc</kbd> y <kbd>Tab</kbd> salen de él.</li>
         <li>Si tu componente hereda de <code>Window</code>, se compila tal cual y solo sigue el tema de la web si exporta <code>Theme</code>.</li>
       </ul>
     </details>
@@ -127,16 +127,21 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
   .pg-code:focus-within { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--foreground) 25%, transparent); }
   .pg-diag { flex: none; max-height: 30%; overflow: auto; border-top: 1px solid var(--border); padding: 8px 12px; font-size: 13px; }
   .pg-status { margin: 0; color: var(--muted-foreground); }
-  .pg-status[data-state="error"] { color: #ef4444; }
+  /* Rojo y ámbar con contraste 4.5:1 sobre el fondo de cada tema. */
+  .pg-status[data-state="error"], .pg-diag :global(.error)::before { color: #dc2626; }
+  .pg-diag :global(.warning)::before { color: #a16207; }
+  :global(:root.dark) .pg-status[data-state="error"], :global(:root.dark) .pg-diag :global(.error)::before { color: #f87171; }
+  :global(:root.dark) .pg-diag :global(.warning)::before { color: #facc15; }
   .pg-diag ul { list-style: none; margin: 4px 0 0; padding: 0; }
   /* La lista se rellena desde JS: sus elementos no llevan el atributo de los estilos con ámbito. */
-  .pg-diag :global(button) {
+  .pg-diag :global(button), .pg-diag :global(span) {
     display: block; width: 100%; text-align: left; border: 0; background: none; color: inherit; font: inherit;
     padding: 3px 6px; border-radius: 6px; cursor: pointer;
   }
   .pg-diag :global(button:hover) { background: var(--accent); }
-  .pg-diag :global(.error)::before { content: "error "; color: #ef4444; font-weight: 600; }
-  .pg-diag :global(.warning)::before { content: "aviso "; color: #eab308; font-weight: 600; }
+  .pg-diag :global(span) { cursor: default; }
+  .pg-diag :global(.error)::before { content: "error "; font-weight: 600; }
+  .pg-diag :global(.warning)::before { content: "aviso "; font-weight: 600; }
   .pg-diag :global(code) { background: none; padding: 0; color: var(--muted-foreground); }
   .pg-stage { position: relative; flex: 1; min-height: 0; overflow: auto; background: var(--preview-bg); }
   .pg-stage :global(canvas) { display: block; outline: none; }

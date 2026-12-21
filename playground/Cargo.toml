@@ -3,6 +3,7 @@ name = "shadcn-slint-playground"
 version = "0.1.0"
 edition = "2021"
 publish = false
+license = "MIT-0"
 description = "Compila y ejecuta código Slint en el navegador para el playground de la web"
 
 [lib]

@@ -17,8 +17,8 @@ export function entryFor(source) {
   if (base === "Window") return { path: APP, source };
   const directive = (d) => new RegExp(`^//! *${d} *$`, "m").test(source);
   const body = directive("fill")
-    ? `Demo { width: parent.width; height: parent.height; }`
-    : `VerticalLayout {
+    ? `content := Demo { width: parent.width; height: parent.height; }`
+    : `content := VerticalLayout {
         alignment: ${directive("top") ? "start" : "center"};
         padding: 24px;
         HorizontalLayout { alignment: center; Demo { } }
@@ -31,6 +31,9 @@ export { Theme }
 export component PlaygroundWindow inherits Window {
     background: Theme.background;
     default-font-family: Theme.font-sans;
+    // Tamaño natural de la demo: la página no hace la ventana más pequeña que esto.
+    out property <length> natural-width: content.preferred-width;
+    out property <length> natural-height: content.preferred-height;
     ${body}
 }
 `,

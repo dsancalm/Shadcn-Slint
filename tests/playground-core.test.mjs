@@ -11,6 +11,8 @@ test("una demo se envuelve en una ventana con el tema, para poder cambiar claro/
   // Con alias: el nombre del usuario no choca con los del envoltorio.
   assert.match(entry.source, /import \{ ButtonDemo as Demo \} from "app\.slint"/);
   assert.match(entry.source, /alignment: center/);
+  // La página lee el tamaño natural para no aplastar demos más grandes que el hueco.
+  assert.match(entry.source, /out property <length> natural-width: content\.preferred-width;/);
 });
 
 test("se muestra el primer componente exportado, como en el renderizador de previews (previews/src/main.rs)", () => {
@@ -19,7 +21,7 @@ test("se muestra el primer componente exportado, como en el renderizador de prev
 });
 
 test("las directivas fill y top cambian la colocación porque las demos de superposiciones necesitan toda la ventana", () => {
-  assert.match(entryFor(`//! fill\nexport component D { }`).source, /Demo \{ width: parent\.width; height: parent\.height; \}/);
+  assert.match(entryFor(`//! fill\nexport component D { }`).source, /content := Demo \{ width: parent\.width; height: parent\.height; \}/);
   assert.match(entryFor(`//! top\nexport component D { }`).source, /alignment: start/);
 });
 

@@ -19,6 +19,8 @@ export async function createPlayground(root) {
   const setStatus = (text, state = "") => {
     status.textContent = text;
     status.dataset.state = state;
+    // Mientras compila no se anuncia nada: solo el resultado.
+    status.ariaBusy = String(state === "busy");
   };
   const updateLines = () => {
     lines.textContent = Array.from({ length: source.value.split("\n").length }, (_, i) => i + 1).join("\n");
@@ -31,12 +33,14 @@ export async function createPlayground(root) {
   let selected = byName[params.get("demo")] ?? byName.button ?? examples[0];
   select.value = selected.name;
   source.value = selected.code;
+  // Aviso que acompaña al estado del primer resultado.
+  let notice = "";
   const shared = new URLSearchParams(location.hash.slice(1)).get("code");
   if (shared) {
     try {
       source.value = await decodeShare(shared);
     } catch {
-      setStatus("El enlace compartido no es válido; se muestra el ejemplo.", "error");
+      notice = "El enlace compartido no es válido; se muestra el ejemplo. ";
     }
   }
   updateLines();
@@ -64,6 +68,12 @@ export async function createPlayground(root) {
 
   const theme = () => engine.set_theme(document.documentElement.classList.contains("dark") ? "dark" : "light", baseColor.value);
   const fit = () => engine.resize(stage.clientWidth, stage.clientHeight);
+  // Quitar un canvas no libera su contexto WebGL hasta que lo recoge el GC, y el navegador
+  // solo admite unos pocos a la vez.
+  const discard = (canvas) => {
+    (canvas.getContext("webgl2") ?? canvas.getContext("webgl"))?.getExtension("WEBGL_lose_context")?.loseContext();
+    canvas.remove();
+  };
 
   let canvasId = 0;
   let running = false;
@@ -75,7 +85,7 @@ export async function createPlayground(root) {
     if (running) return void (rerunPending = true);
     running = true;
     const started = performance.now();
-    setStatus("Compilando…");
+    setStatus("Compilando…", "busy");
     try {
       const entry = entryFor(source.value);
       if (!entry) {
@@ -92,16 +102,16 @@ export async function createPlayground(root) {
       try {
         diagnostics = await engine.render(entry.source, entry.path, loadFile, canvas.id);
       } catch (e) {
-        canvas.remove();
+        discard(canvas);
         throw e;
       }
       showDiagnostics(diagnostics, started);
       if (diagnostics.some((d) => d.level === "error")) {
-        canvas.remove();
+        discard(canvas);
         // Se sigue viendo el último resultado bueno; si no lo hay, se explica por qué.
         placeholder.textContent = "Corrige los errores para ver el resultado.";
       } else {
-        old?.remove();
+        if (old) discard(old);
         placeholder.hidden = true;
         fit();
         if (!theme()) setStatus(`${status.textContent} · Para que siga el tema de la web, añade export { Theme } a tu ventana.`);
@@ -125,23 +135,27 @@ export async function createPlayground(root) {
     const errors = shown.filter((d) => d.level === "error").length;
     list.replaceChildren(
       ...shown.map((d) => {
+        // Solo los de app.slint llevan a su línea; los demás son texto.
         const li = document.createElement("li");
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = d.level;
-        button.append(`${d.message} `);
+        const item = document.createElement(d.file === "app.slint" ? "button" : "span");
+        item.className = d.level;
+        item.append(`${d.message} `);
         if (d.file) {
           const where = document.createElement("code");
           where.textContent = `${d.file}:${d.line}:${d.column}`;
-          button.append(where);
+          item.append(where);
         }
-        if (d.file === "app.slint") button.addEventListener("click", () => goTo(d.line, d.column));
-        li.append(button);
+        if (item instanceof HTMLButtonElement) {
+          item.type = "button";
+          item.addEventListener("click", () => goTo(d.line, d.column));
+        }
+        li.append(item);
         return li;
       }),
     );
-    if (errors) setStatus(errors === 1 ? "1 error" : `${errors} errores`, "error");
-    else setStatus(`Listo en ${Math.round(performance.now() - started)} ms`);
+    if (errors) setStatus(notice + (errors === 1 ? "1 error" : `${errors} errores`), "error");
+    else setStatus(`${notice}Listo en ${Math.round(performance.now() - started)} ms`);
+    notice = "";
   }
 
   function goTo(line, column) {
@@ -171,6 +185,22 @@ export async function createPlayground(root) {
     }
     escaped = false;
   });
+
+  // Vista: el componente se queda las teclas (también Tab), así que Esc y luego Tab sale
+  // de ella hacia delante y Esc y Mayús+Tab vuelve al editor.
+  let stageEscaped = false;
+  stage.addEventListener(
+    "keydown",
+    (e) => {
+      if (e.key === "Tab" && stageEscaped) {
+        e.preventDefault();
+        e.stopPropagation();
+        (e.shiftKey ? source : $("pg-limits")).focus();
+      }
+      if (!["Shift", "Control", "Alt", "Meta"].includes(e.key)) stageEscaped = e.key === "Escape";
+    },
+    true,
+  );
 
   function load(example) {
     selected = example;

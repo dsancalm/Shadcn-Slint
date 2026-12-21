@@ -53,14 +53,14 @@ Requisitos: Node 22.23+, Rust estable, la fuente Inter y las cabeceras de fontco
 ```bash
 npm ci
 npm run previews   # renderiza public/previews/*.png (todas las demos)
-npm run playground # motor del playground en public/wasm (necesita el target wasm32-unknown-unknown y wasm-bindgen-cli de la misma versión que playground/Cargo.lock)
+npm run playground # motor del playground en public/wasm (necesita el target wasm32-unknown-unknown, wasm-bindgen-cli de la misma versión que playground/Cargo.lock y cargo-about)
 npm run dev        # http://localhost:4321/Shadcn-Slint/
 npm run build      # registro en public/r + web estática en dist/
 ```
 
 Para renderizar solo algunas demos: `npm run previews -- button card`.
 
-El playground (`/playground/`) compila en el navegador el código del editor con el intérprete de Slint. Envuelve la demo en una ventana con el tema (como el renderizador de previews), resuelve los `import` contra los ficheros crudos del registro publicados en `/r/files/` y respeta las directivas `fill` y `top`. El binario WebAssembly incluye Slint, que se distribuye aquí bajo GPL-3.0: su código es `playground/` más las crates de Slint fijadas en `playground/Cargo.lock`. `npm run check:playground` abre cada ejemplo en Chrome después del build (en CI también) y falla si alguno no compila. Los límites (un solo fichero, sin código nativo detrás, WebGL, fuente Inter, canvas sin lector de pantalla) están explicados en la propia página.
+El playground (`/playground/`) compila en el navegador el código del editor con el intérprete de Slint. Envuelve la demo en una ventana con el tema (como el renderizador de previews), resuelve los `import` contra los ficheros crudos del registro publicados en `/r/files/` y respeta las directivas `fill` y `top`. El binario WebAssembly incluye Slint, que se distribuye aquí bajo GPL-3.0: su código es `playground/` más las crates de Slint fijadas en `playground/Cargo.lock`, y `npm run playground` genera con `cargo about` (`playground/about.toml`, `playground/about.hbs`) el aviso `public/wasm/LICENCIAS.html` con el texto de la GPL-3.0 y las licencias de todas las dependencias. `npm run check:playground` abre cada ejemplo en Chrome después del build (en CI también) y falla si alguno no compila. Los límites (un solo fichero, sin código nativo detrás, WebGL, fuente Inter, canvas sin lector de pantalla) están explicados en la propia página.
 
 ## Publicación
 

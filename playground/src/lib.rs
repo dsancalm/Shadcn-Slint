@@ -90,7 +90,8 @@ pub async fn render(
     if has_errors {
         return Ok(diagnostics);
     }
-    let Some(definition) = result.components().last() else {
+    // El primero exportado, como elige la página (y el renderizador de previews).
+    let Some(definition) = result.components().next() else {
         return Err(JsValue::from_str("el código no exporta ningún componente"));
     };
     show(definition, canvas_id)?;
@@ -145,12 +146,17 @@ pub fn set_theme(mode: String, base_color: String) -> bool {
     })
 }
 
-/// Ajusta la ventana del componente al tamaño lógico del hueco donde se muestra.
+/// Ajusta la ventana al hueco donde se muestra (`width` × `height`, px lógicos), sin bajar
+/// del tamaño natural de la demo si el envoltorio lo expone: lo que no quepa, se desplaza.
 #[wasm_bindgen]
 pub fn resize(width: f32, height: f32) {
     CURRENT.with(|c| {
-        if let Some(instance) = c.borrow().as_ref() {
-            instance.window().set_size(slint::LogicalSize::new(width, height));
-        }
-    });
+        let Some(instance) = c.borrow().as_ref().map(|i| i.clone_strong()) else { return };
+        let natural = |prop: &str| match instance.get_property(prop) {
+            Ok(slint_interpreter::Value::Number(n)) => n as f32,
+            _ => 0.,
+        };
+        let size = slint::LogicalSize::new(width.max(natural("natural-width")), height.max(natural("natural-height")));
+        instance.window().set_size(size);
+    })
 }
