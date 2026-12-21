@@ -9,7 +9,7 @@ const { api } = Astro.props;
       <div class="table-wrap"><table>
         <thead><tr><th>Propiedad</th><th>Tipo</th><th>Por defecto</th><th>Descripción</th></tr></thead>
         <tbody>{c.properties.map((p: any) => (
-          <tr><td class="name"><code>{p.name}</code> <span class="pill">{p.dir}</span></td><td><code>{p.type}</code></td><td>{p.default ? <code>{p.default}</code> : "—"}</td><td class="desc">{p.doc || "—"}</td></tr>
+          <tr><td class="name"><code>{p.name}</code> <span class="dir">{p.dir}</span></td><td><code>{p.type}</code></td><td>{p.default ? <code>{p.default}</code> : <span class="none">—</span>}</td><td class="desc">{p.doc || <span class="none">—</span>}</td></tr>
         ))}</tbody>
       </table></div>
     )}
@@ -17,8 +17,8 @@ const { api } = Astro.props;
       <div class="table-wrap"><table>
         <thead><tr><th>Callback / función</th><th>Descripción</th></tr></thead>
         <tbody>
-          {c.callbacks.map((cb: any) => <tr><td><code>{`callback ${cb.name}${cb.args}${cb.ret ? ` -> ${cb.ret}` : ""}`}</code></td><td class="desc">{cb.doc || "—"}</td></tr>)}
-          {c.functions.map((fn: any) => <tr><td><code>{`function ${fn.name}${fn.args}`}</code></td><td class="desc">{fn.doc || "—"}</td></tr>)}
+          {c.callbacks.map((cb: any) => <tr><td><code>{`callback ${cb.name}${cb.args}${cb.ret ? ` -> ${cb.ret}` : ""}`}</code></td><td class="desc">{cb.doc || <span class="none">—</span>}</td></tr>)}
+          {c.functions.map((fn: any) => <tr><td><code>{`function ${fn.name}${fn.args}`}</code></td><td class="desc">{fn.doc || <span class="none">—</span>}</td></tr>)}
         </tbody>
       </table></div>
     )}

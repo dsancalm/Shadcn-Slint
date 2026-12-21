@@ -67,7 +67,9 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
           <p>Cada miniatura es el componente renderizado con el motor de Slint, no una maqueta en HTML. Pulsa cualquiera para ver su código y su API.</p>
         </div>
         <div class="btn-row">
-          <button class="btn motion-toggle" type="button" aria-pressed="false" data-motion>Pausar animación</button>
+          <button class="icon-btn motion-toggle" type="button" aria-pressed="false" aria-label="Pausar animación" title="Pausar animación" data-motion>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="pause" d="M9 5v14M15 5v14" /><path class="play" d="M8 5.5v13l10.5-6.5Z" /></svg>
+          </button>
           <a class="btn" href={url("docs/components/")}>Ver todos</a>
         </div>
       </div>
@@ -137,8 +139,12 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
 <script>
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // The entrance (headline, numbers) plays on the first visit of the session only.
+  const seen = document.documentElement.classList.contains("hero-seen");
+  sessionStorage.setItem("hero-seen", "1");
+
   // The announce numbers count up once, on arrival.
-  if (!calm) for (const el of document.querySelectorAll<HTMLElement>(".announce .count")) {
+  if (!calm && !seen) for (const el of document.querySelectorAll<HTMLElement>(".announce .count")) {
     const end = Number(el.textContent);
     const start = performance.now() + 250;
     const tick = (now: number) => {
@@ -186,9 +192,16 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
   const row = chips[0].parentElement!;
   const more = () => row.toggleAttribute("data-more", row.scrollLeft + row.clientWidth < row.scrollWidth - 1);
   row.addEventListener("scroll", more, { passive: true });
-  addEventListener("resize", more);
-  document.fonts.ready.then(more);
+  addEventListener("resize", () => { more(); pill(); });
+  document.fonts.ready.then(() => { more(); pill(); });
   more();
+  // the selected chip's pill slides like the tabs; widths change with the font and the window
+  const pill = () => {
+    const on = chips[current];
+    row.style.setProperty("--tab-x", `${on.offsetLeft}px`);
+    row.style.setProperty("--tab-w", `${on.offsetWidth}px`);
+    row.classList.add("has-indicator");
+  };
   const DWELL = 3200;
   stage.style.setProperty("--dwell", `${DWELL}ms`);
 
@@ -201,6 +214,7 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
     current = i;
     const { name, path } = chips[i].dataset;
     chips.forEach((c, j) => c.setAttribute("aria-pressed", String(j === i)));
+    pill();
     const box = chips[i].parentElement!; // keep the current chip in view on narrow screens
     box.scrollTo({ left: chips[i].offsetLeft - (box.clientWidth - chips[i].offsetWidth) / 2, behavior: calm ? "auto" : "smooth" });
     shots.forEach((s, j) => s.classList.toggle("active", j === i));
@@ -232,7 +246,10 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
     btn.addEventListener("click", () => {
       paused = !paused;
       document.documentElement.toggleAttribute("data-paused", paused);
-      motion.forEach((b) => b.setAttribute("aria-pressed", String(paused)));
+      motion.forEach((b) => {
+        b.setAttribute("aria-pressed", String(paused));
+        if (b.title) b.title = paused ? "Reanudar animación" : "Pausar animación";
+      });
       update();
     });
   });
