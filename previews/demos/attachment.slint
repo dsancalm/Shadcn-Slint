@@ -1,0 +1,67 @@
+//! size: 720x460
+import { Attachment, AttachmentAction, AttachmentGroup, AttachmentSize, AttachmentOrientation, AttachmentState } from "components/attachment.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component AttachmentDemo inherits VerticalLayout {
+    width: 640px;
+    spacing: 24px;
+
+    AttachmentGroup {
+        Attachment {
+            title: "informe.pdf";
+            description: "PDF · 2,4 MB";
+            icon: IconPaths.file;
+            AttachmentAction { icon: IconPaths.x; label: "Quitar archivo"; }
+        }
+        Attachment {
+            title: "captura.png";
+            description: "Subiendo… 64 %";
+            icon: IconPaths.image;
+            state: AttachmentState.uploading;
+            AttachmentAction { icon: IconPaths.x; label: "Cancelar subida"; }
+        }
+        Attachment {
+            title: "presupuesto.xlsx";
+            description: "No se pudo subir";
+            icon: IconPaths.file;
+            state: AttachmentState.error;
+            AttachmentAction { icon: IconPaths.refresh; label: "Reintentar"; }
+        }
+    }
+
+    HorizontalLayout {
+        spacing: 12px;
+        alignment: start;
+        Attachment { title: "contrato.pdf"; description: "180 KB"; icon: IconPaths.file; size: AttachmentSize.sm; }
+        Attachment { title: "notas.txt"; icon: IconPaths.file; size: AttachmentSize.xs; }
+        Attachment {
+            title: "Añadir archivo";
+            description: "Arrastra o haz clic";
+            icon: IconPaths.plus;
+            state: AttachmentState.idle;
+        }
+    }
+
+    HorizontalLayout {
+        spacing: 12px;
+        alignment: start;
+        Attachment {
+            orientation: AttachmentOrientation.vertical;
+            title: "playa.jpg";
+            description: "1,2 MB";
+            icon: IconPaths.image;
+            AttachmentAction { icon: IconPaths.x; label: "Quitar archivo"; }
+        }
+        Attachment {
+            orientation: AttachmentOrientation.vertical;
+            title: "vídeo.mp4";
+            description: "Subiendo…";
+            icon: IconPaths.file;
+            state: AttachmentState.uploading;
+        }
+        Attachment {
+            orientation: AttachmentOrientation.vertical;
+            icon: IconPaths.folder;
+        }
+    }
+}

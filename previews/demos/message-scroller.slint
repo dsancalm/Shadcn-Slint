@@ -1,0 +1,58 @@
+//! size: 720x460
+import { MessageScroller, MessageScrollerItem } from "components/message-scroller.slint";
+import { Message, MessageAlign, MessageContent, MessageHeader, MessageFooter } from "components/message.slint";
+import { Bubble, BubbleAlign, BubbleVariant } from "components/bubble.slint";
+import { Theme } from "theme/tokens.slint";
+
+struct ChatMessage {
+    author: string,
+    initials: string,
+    text: string,
+    time: string,
+    mine: bool,
+}
+
+export component MessageScrollerDemo inherits Rectangle {
+    in property <[ChatMessage]> messages: [
+        { author: "Lucía Martín", initials: "LM", text: "¡Buenos días! ¿Cómo va la migración de la base de datos?", time: "09:02" },
+        { author: "Tú", initials: "TÚ", text: "Bien, ya están copiadas las tablas de usuarios y pedidos.", time: "09:05", mine: true },
+        { author: "Lucía Martín", initials: "LM", text: "Perfecto. ¿Y los índices? La última vez tardaron bastante en reconstruirse.", time: "09:06" },
+        { author: "Tú", initials: "TÚ", text: "Los lanzo ahora; calculo una media hora.", time: "09:08", mine: true },
+        { author: "Lucía Martín", initials: "LM", text: "Genial. Avísame cuando terminen y hacemos la prueba de carga juntas.", time: "09:09" },
+        { author: "Tú", initials: "TÚ", text: "¡Hecho! Ya han terminado y todo responde por debajo de 50 ms.", time: "09:41", mine: true },
+    ];
+
+    width: 560px;
+    height: 400px;
+    border-radius: Theme.radius-xl;
+    border-width: 1px;
+    border-color: Theme.border;
+    background: Theme.card;
+    clip: true;
+
+    MessageScroller {
+        content-padding: 16px;
+        scroll-button-label: "Ir al final";
+
+        for message in root.messages: MessageScrollerItem {
+            Message {
+                align: message.mine ? MessageAlign.end : MessageAlign.start;
+                avatar: message.initials;
+                has-footer: true;
+
+                MessageContent {
+                    if !message.mine: MessageHeader { text: message.author; }
+                    Bubble {
+                        text: message.text;
+                        variant: message.mine ? BubbleVariant.default : BubbleVariant.muted;
+                        align: message.mine ? BubbleAlign.end : BubbleAlign.start;
+                    }
+                    MessageFooter {
+                        text: message.time;
+                        align: message.mine ? MessageAlign.end : MessageAlign.start;
+                    }
+                }
+            }
+        }
+    }
+}

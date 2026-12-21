@@ -1,0 +1,26 @@
+//! size: 720x520
+import { BubbleGroup, Bubble, BubbleVariant, BubbleAlign } from "components/bubble.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component BubbleDemo inherits VerticalLayout {
+    width: 520px;
+    spacing: 24px;
+
+    BubbleGroup {
+        Bubble { text: "¡Hola! ¿Tienes un momento para revisar el informe?"; variant: BubbleVariant.muted; }
+        Bubble { text: "Lo he subido a la carpeta compartida esta mañana."; variant: BubbleVariant.muted; }
+    }
+    BubbleGroup {
+        Bubble {
+            text: "Claro, le echo un vistazo ahora mismo y te digo algo antes de la reunión.";
+            align: BubbleAlign.end;
+            reactions: "2";
+            reactions-icon: IconPaths.heart;
+        }
+    }
+    Bubble { text: "Secundaria"; variant: BubbleVariant.secondary; }
+    Bubble { text: "Teñida con el color principal"; variant: BubbleVariant.tinted; align: BubbleAlign.end; }
+    Bubble { text: "Con borde"; variant: BubbleVariant.outline; align: BubbleAlign.end; }
+    Bubble { text: "No se pudo enviar el mensaje."; variant: BubbleVariant.destructive; }
+    Bubble { text: "Fantasma: sin fondo ni relleno, ideal para respuestas largas de un asistente."; variant: BubbleVariant.ghost; }
+}
