@@ -3,7 +3,7 @@ import Docs from "../../layouts/Docs.astro";
 import CodeBlock from "../../components/CodeBlock.astro";
 import { absoluteUrl } from "../../lib/url.mjs";
 ---
-<Docs title="CLI y registro" path="docs/cli/" toc={[{ id: "comandos", label: "Comandos" }, { id: "adopcion", label: "Adopción" }, { id: "registro", label: "Registro de esta web" }]}>
+<Docs title="CLI y registro" path="docs/cli/" toc={[{ id: "comandos", label: "Comandos" }, { id: "adopcion", label: "Adopción" }, { id: "registro", label: "Registro de esta web" }, { id: "mcp", label: "Servidor MCP" }]}>
   <h1>CLI y registro</h1>
   <p class="lead">Referencia del CLI <code>slintcn</code> y del registro estático que publica esta web.</p>
 
@@ -49,4 +49,12 @@ import { absoluteUrl } from "../../lib/url.mjs";
 }`} />
   <CodeBlock lang="bash" code={"npx slintcn@latest add @web/data-table"} />
   <p>El índice completo está en <a href={absoluteUrl("registry.json")}><code>registry.json</code></a>.</p>
+
+  <h2 id="mcp">Servidor MCP</h2>
+  <p>El paquete trae también <code>slintcn-mcp</code>, un servidor MCP por stdio para agentes de IA (Claude Desktop, Cursor, Windsurf…). Expone <code>list_components</code>, <code>list_blocks</code>, <code>view_component</code> e <code>install_command</code>.</p>
+  <CodeBlock lang="json" code={`{
+  "mcpServers": {
+    "slintcn": { "command": "npx", "args": ["-y", "slintcn-mcp"] }
+  }
+}`} />
 </Docs>

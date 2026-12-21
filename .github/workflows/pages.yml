@@ -29,8 +29,8 @@ jobs:
 
       # Las previews se pintan con el software renderer de Slint: Inter da el
       # mismo resultado que en local.
-      - name: Fuente Inter para las previews
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-inter fontconfig
+      - name: Fuente Inter y fontconfig para las previews
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-inter fontconfig libfontconfig1-dev pkg-config
 
       - uses: dtolnay/rust-toolchain@stable
 

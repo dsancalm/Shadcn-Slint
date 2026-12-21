@@ -1,0 +1,21 @@
+//! size: 720x200
+import { FocusRing } from "slintcn/components/focus-ring.slint";
+import { Tokens } from "slintcn/theme/tokens.slint";
+import { Text as Typography } from "slintcn/components/text.slint";
+
+// A custom control that shows the shared ring while it has keyboard focus.
+// Real controls guard it with `scope.has-focus && !root.pointer-focus`;
+// here it is forced on so the ring is visible.
+export component FocusRingDemo inherits Rectangle {
+    in property <bool> show-ring: true;
+    width: 160px;
+    height: 36px;
+    border-radius: Tokens.radius-md;
+    border-width: 1px;
+    border-color: Tokens.color-border-hairline-strong;
+    Typography { text: "Keyboard focus"; }
+    if root.show-ring: FocusRing {
+        host-width: parent.width;
+        host-height: parent.height;
+    }
+}

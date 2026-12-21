@@ -7,7 +7,7 @@
     "previews": "cargo run --release --manifest-path previews/Cargo.toml -- node_modules/slintcn/registry/default previews/demos public/previews",
     "registry": "node scripts/build-registry.mjs",
     "dev": "astro dev",
-    "build": "npm run registry && astro build",
+    "build": "npm run registry && astro build && node scripts/check-coverage.mjs",
     "preview": "astro preview"
   },
   "engines": {

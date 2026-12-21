@@ -1,0 +1,29 @@
+//! size: 720x280
+//! fill
+//! set: overlay-open=true
+import { Scrim } from "slintcn/components/popup-helpers.slint";
+import { Card, CardHeader, CardTitle, CardDescription } from "slintcn/components/card.slint";
+import { Text as Typography, TextTone } from "slintcn/components/text.slint";
+
+// Scrim is the dimmed backdrop Dialog, AlertDialog and Sheet are built on.
+export component PopupHelpersDemo inherits Rectangle {
+    in-out property <bool> overlay-open: false;
+    Typography { text: "Main UI under the scrim"; tone: TextTone.muted; }
+    Scrim {
+        width: parent.width;
+        height: parent.height;
+        shown: root.overlay-open;
+        clicked => { root.overlay-open = false; }
+    }
+    if root.overlay-open: Card {
+        width: 320px;
+        height: 110px;
+        VerticalLayout {
+            padding: parent.padding-l;
+            CardHeader {
+                CardTitle { text: "Your overlay"; }
+                CardDescription { text: "Click the scrim to close it."; }
+            }
+        }
+    }
+}

@@ -32,4 +32,7 @@ ui.global::<Theme>().set_mode(ThemeMode::Light);`} />
 
   <h2 id="codigo">Código del tema</h2>
   {theme.files.map((f) => <CodeBlock code={f.content} title={`ui/slintcn/${f.path}`} collapse />)}
+  <h3>Variantes de color base</h3>
+  <p>Con <code>--base-color</code> el CLI instala una de estas en lugar de la paleta neutral, siempre con el nombre <code>palette.slint</code>.</p>
+  {theme.palettes.filter((p) => p.name !== "neutral").map((p) => <CodeBlock code={p.content} title={`${p.file} → ui/slintcn/theme/palette.slint (--base-color ${p.name})`} collapse />)}
 </Docs>

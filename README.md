@@ -38,7 +38,7 @@ Las primeras líneas `//!` de cada demo controlan la captura y no aparecen en la
 
 ## Desarrollo local
 
-Requisitos: Node 22.23+, Rust estable y la fuente Inter (`fonts-inter` en Debian/Ubuntu).
+Requisitos: Node 22.23+, Rust estable, la fuente Inter y las cabeceras de fontconfig (`fonts-inter libfontconfig1-dev pkg-config` en Debian/Ubuntu).
 
 ```bash
 npm ci
