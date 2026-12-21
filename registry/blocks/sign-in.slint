@@ -1,0 +1,101 @@
+// Tarjeta de acceso: correo, contraseña, «Recordarme» y botón de entrar, con enlaces para
+// recuperar la contraseña y crear una cuenta. Enter en la contraseña también envía.
+
+import { Theme } from "../theme/tokens.slint";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "../components/card.slint";
+import { Input } from "../components/input.slint";
+import { Label } from "../components/label.slint";
+import { Checkbox } from "../components/checkbox.slint";
+import { Button, ButtonVariant, ButtonSize } from "../components/button.slint";
+
+export component SignIn inherits Card {
+    in-out property <string> email;
+    in-out property <string> password;
+    in-out property <bool> remember: true;
+    /// Mensaje de error bajo el formulario (credenciales incorrectas…); vacío lo oculta.
+    in property <string> error;
+    callback submitted(email: string, password: string, remember: bool);
+    callback forgot-password();
+    callback sign-up();
+
+    function submit() {
+        root.submitted(root.email, root.password, root.remember);
+    }
+
+    width: 384px;
+
+    CardHeader {
+        CardTitle { text: "Inicia sesión en tu cuenta"; }
+        CardDescription { text: "Escribe tu correo y tu contraseña para entrar."; }
+    }
+
+    CardContent {
+        spacing: 20px;
+
+        VerticalLayout {
+            spacing: 8px;
+            Label { text: "Correo electrónico"; }
+            Input {
+                text <=> root.email;
+                placeholder: "nombre@ejemplo.com";
+                accessible-label: "Correo electrónico";
+                accepted => { password-input.focus(); }
+            }
+        }
+
+        VerticalLayout {
+            spacing: 8px;
+            HorizontalLayout {
+                // Compensa el relleno del botón link para alinear el enlace con el borde del campo.
+                padding-right: -12px;
+                Label { text: "Contraseña"; }
+                Rectangle { horizontal-stretch: 1; }
+                Button {
+                    text: "¿Has olvidado la contraseña?";
+                    variant: ButtonVariant.link;
+                    size: ButtonSize.sm;
+                    height: 20px;
+                    clicked => { root.forgot-password(); }
+                }
+            }
+            password-input := Input {
+                text <=> root.password;
+                input-type: InputType.password;
+                accessible-label: "Contraseña";
+                accepted => { root.submit(); }
+            }
+        }
+
+        Checkbox { text: "Recordarme"; checked <=> root.remember; }
+
+        if root.error != "": Text {
+            text: root.error;
+            color: Theme.destructive;
+            font-size: Theme.text-sm;
+            wrap: word-wrap;
+        }
+    }
+
+    CardFooter {
+        alignment: stretch;
+        Button { text: "Entrar"; clicked => { root.submit(); } }
+    }
+
+    CardFooter {
+        alignment: center;
+        spacing: 0;
+        Text {
+            text: "¿No tienes cuenta?";
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+            vertical-alignment: center;
+        }
+        Button {
+            text: "Regístrate";
+            variant: ButtonVariant.link;
+            size: ButtonSize.sm;
+            height: 20px;
+            clicked => { root.sign-up(); }
+        }
+    }
+}

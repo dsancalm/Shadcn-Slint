@@ -1,7 +1,21 @@
-//! size: 720x200
-import { Pagination } from "slintcn/components/pagination.slint";
+//! size: 560x180
+import { Pagination } from "components/pagination.slint";
 
-export component PaginationDemo inherits HorizontalLayout {
-    in-out property <int> page: 1;
-    Pagination { total: 5; current <=> root.page; changed(p) => { /* load page p */ } }
+export component PaginationDemo inherits VerticalLayout {
+    spacing: 24px;
+    alignment: center;
+
+    Pagination {
+        total-pages: 10;
+        current-page: 5;
+        previous-text: "Anterior";
+        next-text: "Siguiente";
+        page-changed(page) => { debug("Página", page); }
+    }
+    Pagination {
+        total-pages: 3;
+        current-page: 1;
+        previous-text: "";
+        next-text: "";
+    }
 }

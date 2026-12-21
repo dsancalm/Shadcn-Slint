@@ -1,14 +1,28 @@
-//! size: 720x260
-import { Collapsible } from "slintcn/components/collapsible.slint";
-import { Text as Typography, TextTone } from "slintcn/components/text.slint";
+//! size: 480x300
+//! set: open=true
+//! top
+import { Collapsible } from "components/collapsible.slint";
+import { Theme } from "theme/tokens.slint";
 
-export component CollapsibleDemo inherits VerticalLayout {
-    in-out property <bool> show-advanced: true;
-    Collapsible {
-        width: 360px;
-        title: "Advanced settings";
-        open <=> root.show-advanced;
-        toggled(o) => { /* … */ }
-        Typography { text: "Hidden by default; click the title to reveal."; tone: TextTone.muted; }
+component Repo inherits Rectangle {
+    in property <string> name;
+    border-radius: Theme.radius-md;
+    border-width: 1px;
+    border-color: Theme.border;
+    height: 36px;
+    Text {
+        x: 16px;
+        text: root.name;
+        color: Theme.foreground;
+        font-size: Theme.text-sm;
+        font-family: Theme.font-mono;
     }
+}
+
+export component CollapsibleDemo inherits Collapsible {
+    width: 350px;
+    title: "Lucía ha marcado 3 repositorios";
+    Repo { name: "slint-ui/slint"; }
+    Repo { name: "rust-lang/rust"; }
+    Repo { name: "tokio-rs/tokio"; }
 }

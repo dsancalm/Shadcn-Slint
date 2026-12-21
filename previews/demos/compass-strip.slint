@@ -1,10 +1,27 @@
-//! size: 720x200
-import { CompassStrip } from "slintcn/components/compass-strip.slint";
+//! size: 560x240
+import { CompassStrip } from "components/compass-strip.slint";
+import { Theme } from "theme/tokens.slint";
 
-export component CompassStripDemo inherits HorizontalLayout {
-    in-out property <float> player-heading: 30;
-    CompassStrip {
-        heading-deg <=> root.player-heading; // 0 = N, 90 = E, 180 = S, 270 = W
-        strip-width: 320px;
+// La escena del juego va detrás; aquí la simula un degradado.
+export component CompassStripDemo inherits Rectangle {
+    width: 480px;
+    height: 180px;
+    border-radius: Theme.radius-lg;
+    background: @linear-gradient(135deg, Theme.chart-1.transparentize(40%) 0%, Theme.chart-2.transparentize(50%) 100%);
+
+    VerticalLayout {
+        padding: 20px;
+        spacing: 20px;
+        alignment: center;
+        CompassStrip {
+            heading: 32;
+            labels: ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
+        }
+        CompassStrip {
+            heading: 250;
+            field-of-view: 180;
+            show-value: false;
+            labels: ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
+        }
     }
 }

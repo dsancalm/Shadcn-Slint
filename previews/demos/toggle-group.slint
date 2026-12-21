@@ -1,10 +1,48 @@
-//! size: 720x200
-import { ToggleGroup, ToggleGroupItem } from "slintcn/components/toggle-group.slint";
+//! size: 560x240
+import { ToggleGroup, ToggleGroupItem, ToggleGroupType, ToggleVariant, ToggleSize } from "components/toggle-group.slint";
+import { IconPaths } from "components/icon-paths.slint";
 
-export component ToggleGroupDemo inherits HorizontalLayout {
-    in-out property <int> align: 1;
-    ToggleGroup {
-        items: [{ label: "Left" }, { label: "Center" }, { label: "Right" }];
-        selected <=> root.align;
+export component ToggleGroupDemo inherits VerticalLayout {
+    spacing: 20px;
+    alignment: center;
+
+    // Formato de texto: varios a la vez.
+    HorizontalLayout {
+        alignment: center;
+        ToggleGroup {
+            type: ToggleGroupType.multiple;
+            variant: ToggleVariant.outline;
+            items: [
+                { icon: IconPaths.bold, label: "Negrita" },
+                { icon: IconPaths.italic, label: "Cursiva" },
+                { icon: IconPaths.underline, label: "Subrayado" },
+            ];
+            checked: [true, false, true];
+        }
+    }
+
+    // Alineación: solo una.
+    HorizontalLayout {
+        alignment: center;
+        ToggleGroup {
+            items: [
+                { icon: IconPaths.align-left, label: "Izquierda" },
+                { icon: IconPaths.align-center, label: "Centro" },
+                { icon: IconPaths.align-right, label: "Derecha" },
+            ];
+            current-index: 1;
+        }
+    }
+
+    // Con texto y separación entre items.
+    HorizontalLayout {
+        alignment: center;
+        ToggleGroup {
+            variant: ToggleVariant.outline;
+            size: ToggleSize.sm;
+            spacing: 8px;
+            items: [{ text: "Día" }, { text: "Semana" }, { text: "Mes" }];
+            current-index: 2;
+        }
     }
 }

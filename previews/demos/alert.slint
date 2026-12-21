@@ -1,19 +1,23 @@
-//! size: 720x280
-import { Alert, AlertVariant } from "slintcn/components/alert.slint";
-import { LucidePaths } from "slintcn/components/lucide-paths.slint";
+//! size: 560x330
+import { Alert, AlertVariant } from "components/alert.slint";
+import { IconPaths } from "components/icon-paths.slint";
 
 export component AlertDemo inherits VerticalLayout {
-    width: 440px;
-    spacing: 12px;
+    width: 480px;
+    spacing: 16px;
     Alert {
-        icon: LucidePaths.check;
-        title: "Deployed";
-        description: "Your changes are live.";
+        icon: IconPaths.check-circle;
+        title: "Cambios guardados";
+        description: "Tus preferencias se aplicarán la próxima vez que inicies sesión.";
     }
     Alert {
-        icon: LucidePaths.x-mark;
-        title: "Build failed";
-        description: "Check the logs and try again.";
+        icon: IconPaths.info;
+        title: "Hay una nueva versión disponible.";
+    }
+    Alert {
+        icon: IconPaths.alert-circle;
+        title: "No se ha podido procesar el pago.";
+        description: "Revisa los datos de tu tarjeta e inténtalo de nuevo. Si el problema continúa, contacta con tu banco.";
         variant: AlertVariant.destructive;
     }
 }

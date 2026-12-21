@@ -1,12 +1,13 @@
 //! Renders every demo in `previews/demos/` to PNG (dark + light) with Slint's
 //! software renderer, so the docs site can show real Slint output.
 //!
-//! Usage: slintcn-previews <registry-dir> <demos-dir> <out-dir> [only-name...]
+//! Usage: previews <registry-dir> <demos-dir> <out-dir> [only-name...]
 //!
-//! `<registry-dir>` is `node_modules/slintcn/registry/default`. It is copied to
-//! `<work>/ui/slintcn/` (the layout `slintcn add` produces), each demo is copied
-//! next to it as `<work>/ui/<name>.slint`, so demo imports read exactly like the
-//! user's own `ui/app.slint`: `import { Button } from "slintcn/components/button.slint";`
+//! `<registry-dir>` is the repo's `registry/`. Its contents are copied to
+//! `<work>/ui/` (the layout a user gets by copying the files into their `ui/`),
+//! and each demo is copied next to them as `<work>/ui/<name>.slint`, so demo
+//! imports read exactly like the user's own `ui/app.slint`:
+//! `import { Button } from "components/button.slint";`
 //!
 //! Demo header directives (comment lines starting with `//!`):
 //!   //! size: 720x360          canvas size in logical px (default 720x360)
@@ -15,6 +16,9 @@
 //!   //! click: 360,180         left click at a logical position (opens popups)
 //!   //! rclick: 360,180        right click (context menus)
 //!   //! hover: 360,180         move the pointer there (hover cards, tooltips)
+//!   //! key: Tab               press and release a key (Tab, Enter, Space, Escape,
+//!                            Up, Down, Left, Right, Home, End, PageUp, PageDown
+//!                            or a single character) to show keyboard states
 //!   //! fill                   the demo fills the whole canvas (full-window overlays)
 //!   //! top                    pin the demo to the top (room for a popup below it)
 
@@ -49,11 +53,32 @@ impl Platform for SharedPlatform {
     }
 }
 
-/// Pointer input replayed before the frame is taken; no button = hover only.
-struct Action {
-    button: Option<slint::platform::PointerEventButton>,
-    x: f32,
-    y: f32,
+/// Input replayed before the frame is taken, in directive order.
+enum Action {
+    /// Pointer move, plus a click when `button` is set (no button = hover only).
+    Pointer { button: Option<slint::platform::PointerEventButton>, x: f32, y: f32 },
+    Key(slint::SharedString),
+}
+
+fn key_text(name: &str) -> Option<slint::SharedString> {
+    use slint::platform::Key as K;
+    let key = match name {
+        "Tab" => K::Tab,
+        "Enter" => K::Return,
+        "Space" => K::Space,
+        "Escape" => K::Escape,
+        "Up" => K::UpArrow,
+        "Down" => K::DownArrow,
+        "Left" => K::LeftArrow,
+        "Right" => K::RightArrow,
+        "Home" => K::Home,
+        "End" => K::End,
+        "PageUp" => K::PageUp,
+        "PageDown" => K::PageDown,
+        _ if name.chars().count() == 1 => return Some(name.into()),
+        _ => return None,
+    };
+    Some(key.into())
 }
 
 struct Demo {
@@ -84,13 +109,16 @@ fn parse_demo(name: &str, src: &str) -> Result<Demo, String> {
             } else if let Some(set) = d.strip_prefix("set:") {
                 let (k, v) = set.trim().split_once('=').ok_or(format!("{name}: bad set"))?;
                 demo.bindings.push(format!("{}: {};", k.trim(), v.trim()));
+            } else if let Some(key) = d.strip_prefix("key:") {
+                let text = key_text(key.trim()).ok_or(format!("{name}: unknown key `{}`", key.trim()))?;
+                demo.actions.push(Action::Key(text));
             } else if let Some((kind, pos)) = d.split_once(':').filter(|(k, _)| ["click", "rclick", "hover"].contains(k)) {
                 let (x, y) = pos.trim().split_once(',').ok_or(format!("{name}: bad {kind}"))?;
                 let x = x.trim().parse().map_err(|_| format!("{name}: bad x"))?;
                 let y = y.trim().parse().map_err(|_| format!("{name}: bad y"))?;
                 use slint::platform::PointerEventButton as B;
                 let button = match kind { "click" => Some(B::Left), "rclick" => Some(B::Right), _ => None };
-                demo.actions.push(Action { button, x, y });
+                demo.actions.push(Action::Pointer { button, x, y });
             } else {
                 return Err(format!("{name}: unknown directive `//! {d}`"));
             }
@@ -118,13 +146,13 @@ fn wrapper_source(d: &Demo) -> String {
         )
     };
     format!(
-        r#"import {{ Theme, Tokens }} from "slintcn/theme/tokens.slint";
+        r#"import {{ Theme }} from "theme/tokens.slint";
 import {{ {comp} }} from "{name}.slint";
 export {{ Theme }}
 export component Snapshot inherits Window {{
     width: {w}px;
     height: {h}px;
-    background: Tokens.color-background;
+    background: Theme.background;
     default-font-family: "Inter";
     {body}
 }}
@@ -196,14 +224,23 @@ fn render(platform: &SnapshotPlatform, ui: &Path, demo: &Demo, out: &Path) -> Re
         instance.show().map_err(|e| e.to_string())?;
         settle(platform);
         for action in &demo.actions {
-            let position = slint::LogicalPosition::new(action.x, action.y);
-            window.dispatch_event(WindowEvent::PointerMoved { position });
-            settle(platform);
-            if let Some(button) = action.button {
-                window.dispatch_event(WindowEvent::PointerPressed { position, button });
-                settle(platform);
-                window.dispatch_event(WindowEvent::PointerReleased { position, button });
-                settle(platform);
+            match action {
+                Action::Pointer { button, x, y } => {
+                    let position = slint::LogicalPosition::new(*x, *y);
+                    window.dispatch_event(WindowEvent::PointerMoved { position });
+                    settle(platform);
+                    if let Some(button) = *button {
+                        window.dispatch_event(WindowEvent::PointerPressed { position, button });
+                        settle(platform);
+                        window.dispatch_event(WindowEvent::PointerReleased { position, button });
+                        settle(platform);
+                    }
+                }
+                Action::Key(text) => {
+                    window.dispatch_event(WindowEvent::KeyPressed { text: text.clone() });
+                    window.dispatch_event(WindowEvent::KeyReleased { text: text.clone() });
+                    settle(platform);
+                }
             }
         }
         let mut buffer = vec![Rgb8Pixel::default(); (pw * ph) as usize];
@@ -223,15 +260,15 @@ fn render(platform: &SnapshotPlatform, ui: &Path, demo: &Demo, out: &Path) -> Re
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     if args.len() < 4 {
-        eprintln!("usage: slintcn-previews <registry-dir> <demos-dir> <out-dir> [only-name...]");
+        eprintln!("usage: previews <registry-dir> <demos-dir> <out-dir> [only-name...]");
         std::process::exit(2);
     }
     let (registry, demos, out) = (PathBuf::from(&args[1]), PathBuf::from(&args[2]), PathBuf::from(&args[3]));
     let only: Vec<&String> = args[4..].iter().collect();
 
-    let work = std::env::temp_dir().join(format!("slintcn-previews-{}", std::process::id()));
+    let work = std::env::temp_dir().join(format!("shadcn-slint-previews-{}", std::process::id()));
     let ui = work.join("ui");
-    copy_dir(&registry, &ui.join("slintcn")).expect("copy registry");
+    copy_dir(&registry, &ui).expect("copy registry");
     std::fs::create_dir_all(&out).expect("create out dir");
 
     let platform = Rc::new(SnapshotPlatform { window: RefCell::new(None), time: Cell::new(Duration::ZERO) });

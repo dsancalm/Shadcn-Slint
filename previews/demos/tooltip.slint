@@ -1,12 +1,37 @@
-//! size: 720x240
-//! hover: 360,135
-import { Tooltip, TooltipSide } from "slintcn/components/tooltip.slint";
-import { Button, ButtonVariant } from "slintcn/components/button.slint";
+//! size: 480x200
+//! hover: 160,108
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Tooltip, OverlaySide } from "components/tooltip.slint";
 
 export component TooltipDemo inherits HorizontalLayout {
+    spacing: 8px;
+
     Tooltip {
-        text: "Add to library";
-        side: TooltipSide.top;
-        Button { text: "Hover me"; variant: ButtonVariant.outline; }
+        text: "Añadir a la biblioteca";
+        Button {
+            text: "Pasa el ratón";
+            variant: ButtonVariant.outline;
+        }
+    }
+
+    Tooltip {
+        text: "Negrita";
+        side: OverlaySide.bottom;
+        Button {
+            icon: IconPaths.bold;
+            size: ButtonSize.icon;
+            variant: ButtonVariant.ghost;
+        }
+    }
+
+    Tooltip {
+        text: "Cursiva";
+        side: OverlaySide.bottom;
+        Button {
+            icon: IconPaths.italic;
+            size: ButtonSize.icon;
+            variant: ButtonVariant.ghost;
+        }
     }
 }

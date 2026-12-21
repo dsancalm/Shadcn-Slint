@@ -1,0 +1,93 @@
+//! size: 912x656
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+// Todos los trazos de IconPaths con su nombre (Icon { source: IconPaths.<nombre>; }).
+export component IconPathsDemo inherits GridLayout {
+    spacing: 4px;
+    property <[{ name: string, path: string }]> icons: [
+        { name: "check", path: IconPaths.check },
+        { name: "x", path: IconPaths.x },
+        { name: "plus", path: IconPaths.plus },
+        { name: "minus", path: IconPaths.minus },
+        { name: "chevron-down", path: IconPaths.chevron-down },
+        { name: "chevron-up", path: IconPaths.chevron-up },
+        { name: "chevron-left", path: IconPaths.chevron-left },
+        { name: "chevron-right", path: IconPaths.chevron-right },
+        { name: "chevrons-up-down", path: IconPaths.chevrons-up-down },
+        { name: "arrow-left", path: IconPaths.arrow-left },
+        { name: "arrow-right", path: IconPaths.arrow-right },
+        { name: "arrow-up", path: IconPaths.arrow-up },
+        { name: "arrow-down", path: IconPaths.arrow-down },
+        { name: "arrow-up-down", path: IconPaths.arrow-up-down },
+        { name: "more-horizontal", path: IconPaths.more-horizontal },
+        { name: "menu", path: IconPaths.menu },
+        { name: "search", path: IconPaths.search },
+        { name: "circle", path: IconPaths.circle },
+        { name: "dot", path: IconPaths.dot },
+        { name: "info", path: IconPaths.info },
+        { name: "alert-circle", path: IconPaths.alert-circle },
+        { name: "alert-triangle", path: IconPaths.alert-triangle },
+        { name: "check-circle", path: IconPaths.check-circle },
+        { name: "calendar", path: IconPaths.calendar },
+        { name: "clock", path: IconPaths.clock },
+        { name: "home", path: IconPaths.home },
+        { name: "user", path: IconPaths.user },
+        { name: "users", path: IconPaths.users },
+        { name: "mail", path: IconPaths.mail },
+        { name: "bell", path: IconPaths.bell },
+        { name: "settings", path: IconPaths.settings },
+        { name: "file", path: IconPaths.file },
+        { name: "folder", path: IconPaths.folder },
+        { name: "inbox", path: IconPaths.inbox },
+        { name: "copy", path: IconPaths.copy },
+        { name: "trash", path: IconPaths.trash },
+        { name: "edit", path: IconPaths.edit },
+        { name: "log-out", path: IconPaths.log-out },
+        { name: "star", path: IconPaths.star },
+        { name: "heart", path: IconPaths.heart },
+        { name: "eye", path: IconPaths.eye },
+        { name: "bold", path: IconPaths.bold },
+        { name: "italic", path: IconPaths.italic },
+        { name: "underline", path: IconPaths.underline },
+        { name: "image", path: IconPaths.image },
+        { name: "chart", path: IconPaths.chart },
+        { name: "credit-card", path: IconPaths.credit-card },
+        { name: "loader", path: IconPaths.loader },
+        { name: "slash", path: IconPaths.slash },
+        { name: "panel-left", path: IconPaths.panel-left },
+        { name: "bookmark", path: IconPaths.bookmark },
+        { name: "align-left", path: IconPaths.align-left },
+        { name: "align-center", path: IconPaths.align-center },
+        { name: "align-right", path: IconPaths.align-right },
+        { name: "lock", path: IconPaths.lock },
+        { name: "trending-up", path: IconPaths.trending-up },
+        { name: "trending-down", path: IconPaths.trending-down },
+        { name: "octagon-x", path: IconPaths.octagon-x },
+        { name: "smile", path: IconPaths.smile },
+        { name: "calculator", path: IconPaths.calculator }
+    ];
+    for icon[i] in root.icons: Rectangle {
+        row: i / 7;
+        col: Math.mod(i, 7);
+        width: 120px;
+        height: 64px;
+        border-radius: Theme.radius-md;
+        background: Theme.muted.transparentize(50%);
+        VerticalLayout {
+            alignment: center;
+            spacing: 8px;
+            HorizontalLayout {
+                alignment: center;
+                Icon { source: icon.path; size: 20px; }
+            }
+            Text {
+                text: icon.name;
+                horizontal-alignment: center;
+                color: Theme.muted-foreground;
+                font-size: Theme.text-xs;
+                overflow: elide;
+            }
+        }
+    }
+}

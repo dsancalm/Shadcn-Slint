@@ -1,9 +1,9 @@
 [package]
-name = "slintcn-previews"
+name = "previews"
 version = "0.1.0"
 edition = "2021"
 publish = false
-description = "Renders PNG previews of every slintcn demo with Slint's software renderer"
+description = "Renders PNG previews of every component demo with Slint's software renderer"
 
 [dependencies]
 slint = { version = "1.19", default-features = false, features = ["std", "compat-1-2", "renderer-software", "software-renderer-systemfonts"] }

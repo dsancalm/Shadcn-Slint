@@ -1,39 +1,37 @@
 ---
 import Docs from "../../layouts/Docs.astro";
 import CodeBlock from "../../components/CodeBlock.astro";
-import { theme } from "../../lib/registry.mjs";
+import { theme, installedPath } from "../../lib/registry.mjs";
 ---
 <Docs title="Tema y colores" path="docs/theming/" section="theming" toc={[{ id: "modo", label: "Claro / oscuro" }, { id: "tokens", label: "Tokens" }, { id: "colores-base", label: "Colores base" }, { id: "codigo", label: "Código del tema" }]}>
   <h1>Tema y colores</h1>
-  <p class="lead">Dos capas: <code>Palette</code> (valores de color) y <code>Tokens</code> (roles semánticos). Los componentes solo leen <code>Tokens</code>.</p>
+  <p class="lead">Dos ficheros: <code>palette.slint</code> (escalas de color) y <code>tokens.slint</code> (el global <code>Theme</code> con los roles semánticos). Los componentes solo leen <code>Theme</code>.</p>
 
   <h2 id="modo">Claro / oscuro</h2>
   <p>El global <code>Theme</code> decide de qué escala sale cada rol. Cambiarlo en tiempo de ejecución actualiza todos los bindings de forma reactiva.</p>
-  <CodeBlock code={`import { Theme, ThemeMode } from "slintcn/theme/tokens.slint";
+  <CodeBlock code={`import { Theme, ThemeMode, BaseColor } from "theme/tokens.slint";
 
 // desde Slint
-Theme.mode = ThemeMode.light;`} />
-  <p>Para usarlo desde Rust, C++, JavaScript o Python, re-exporta el global en el fichero de tu componente principal: <code>export {"{ Theme, ThemeMode }"}</code> (solo los globals exportados desde ese fichero llegan a la API generada).</p>
+Theme.mode = ThemeMode.light;
+Theme.base-color = BaseColor.zinc;`} />
+  <p>Para usarlo desde Rust, C++, JavaScript o Python, re-exporta el global en el fichero de tu componente principal: <code>export {"{ Theme, ThemeMode, BaseColor }"}</code> (solo los globals exportados desde ese fichero llegan a la API generada).</p>
   <CodeBlock lang="rust" code={`// desde Rust (con Theme y ThemeMode re-exportados en ui/app.slint)
 ui.global::<Theme>().set_mode(ThemeMode::Light);`} />
 
   <h2 id="tokens">Tokens</h2>
-  <p>Para retocar un <strong>valor</strong>, edita <code>palette.slint</code>. Para reasignar un <strong>rol</strong> (por ejemplo, qué gris usa <code>color-muted</code>), edita <code>tokens.slint</code>. Incluye colores, radios (<code>radius-sm…xl</code>), espaciado, densidad de controles, tipografía, sombras y movimiento.</p>
+  <p>Los nombres son los de las variables CSS de shadcn/ui: <code>background</code>, <code>foreground</code>, <code>card</code>, <code>popover</code>, <code>primary</code>, <code>secondary</code>, <code>muted</code>, <code>accent</code>, <code>destructive</code>, <code>border</code>, <code>input</code>, <code>ring</code>, <code>chart-1…5</code> y <code>sidebar-*</code>, cada uno con su <code>-foreground</code> cuando aplica. Además hay radios (<code>radius-sm…xl</code>), tipografía (<code>text-xs…4xl</code>, <code>font-normal…bold</code>) y duraciones. Para reasignar un rol, edita <code>tokens.slint</code>; para cambiar un valor de la escala, <code>palette.slint</code>.</p>
 
   <h2 id="colores-base">Colores base</h2>
-  <p>Elige la escala de grises con <code>--base-color</code> al hacer <code>init</code>. Solo cambia la escala neutral; acentos y transparencias son comunes.</p>
+  <p>Elige la escala de grises con <code>Theme.base-color</code>. Solo cambia la escala neutral; el destructivo y los colores de gráficos son comunes.</p>
   {theme.palettes.map((p) => (
     <>
       <h3>{p.name}</h3>
       <div class="swatches">
-        {p.colors.map((c) => <div class="swatch"><div style={`background:${c.value}`} /><span>{c.name.replace("neutral-", "")}</span><span>{c.value}</span></div>)}
+        {p.colors.map((c) => <div class="swatch"><div style={`background:${c.value}`} /><span>{c.name}</span><span>{c.value}</span></div>)}
       </div>
     </>
   ))}
 
   <h2 id="codigo">Código del tema</h2>
-  {theme.files.map((f) => <CodeBlock code={f.content} title={`ui/slintcn/${f.path}`} collapse />)}
-  <h3>Variantes de color base</h3>
-  <p>Con <code>--base-color</code> el CLI instala una de estas en lugar de la paleta neutral, siempre con el nombre <code>palette.slint</code>.</p>
-  {theme.palettes.filter((p) => p.name !== "neutral").map((p) => <CodeBlock code={p.content} title={`${p.file} → ui/slintcn/theme/palette.slint (--base-color ${p.name})`} collapse />)}
+  {theme.files.map((f) => <CodeBlock code={f.content} title={installedPath(f.path)} collapse />)}
 </Docs>

@@ -1,27 +1,50 @@
-//! size: 720x440
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "slintcn/components/card.slint";
-import { Input } from "slintcn/components/input.slint";
-import { Label } from "slintcn/components/label.slint";
-import { Button, ButtonVariant } from "slintcn/components/button.slint";
+//! size: 520x420
+import { Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter } from "components/card.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+struct Notice { title: string, time: string }
 
 export component CardDemo inherits Card {
-    width: 360px;
-    VerticalLayout {
-        padding: parent.padding-l;
-        spacing: parent.gap-l;
-        CardHeader {
-            CardTitle { text: "Create project"; }
-            CardDescription { text: "Deploy your new project in one click."; }
+    in property <[Notice]> notices: [
+        { title: "Tu reunión de las 10:00 se ha confirmado.", time: "Hace 1 hora" },
+        { title: "Tienes un mensaje nuevo de Lucía.", time: "Hace 2 horas" },
+        { title: "Tu suscripción vence pronto.", time: "Hace 3 horas" },
+    ];
+
+    width: 380px;
+
+    CardHeader {
+        CardTitle { text: "Notificaciones"; }
+        CardDescription { text: "Tienes 3 mensajes sin leer."; }
+        CardAction {
+            Button { text: "Ver todo"; variant: ButtonVariant.link; }
         }
-        CardContent {
-            spacing: 8px;
-            Label { text: "Name"; }
-            Input { placeholder: "Name of your project"; }
+    }
+    CardContent {
+        spacing: 16px;
+        for notice in root.notices: HorizontalLayout {
+            spacing: 12px;
+            VerticalLayout {
+                padding-top: 6px;
+                Rectangle {
+                    width: 8px;
+                    height: 8px;
+                    border-radius: 4px;
+                    background: Theme.chart-2;
+                }
+            }
+            VerticalLayout {
+                spacing: 4px;
+                Text { text: notice.title; color: Theme.card-foreground; font-size: Theme.text-sm; font-weight: Theme.font-medium; wrap: word-wrap; }
+                Text { text: notice.time; color: Theme.muted-foreground; font-size: Theme.text-sm; }
+            }
         }
-        CardFooter {
-            alignment: space-between;
-            Button { text: "Cancel"; variant: ButtonVariant.outline; }
-            Button { text: "Deploy"; }
-        }
+    }
+    CardFooter {
+        alignment: stretch;
+        Button { text: "Marcar todo como leído"; icon: IconPaths.check; }
     }
 }

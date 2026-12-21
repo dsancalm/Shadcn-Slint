@@ -1,10 +1,25 @@
-//! size: 720x200
-import { Toggle, ToggleVariant } from "slintcn/components/toggle.slint";
+//! size: 560x200
+import { Toggle, ToggleVariant, ToggleSize } from "components/toggle.slint";
+import { IconPaths } from "components/icon-paths.slint";
 
-export component ToggleDemo inherits HorizontalLayout {
-    spacing: 8px;
-    in-out property <bool> bold: true;
-    Toggle { text: "Bold"; pressed <=> root.bold; }
-    Toggle { text: "Italic"; }
-    Toggle { text: "Underline"; variant: ToggleVariant.outline; }
+export component ToggleDemo inherits VerticalLayout {
+    spacing: 16px;
+
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: center;
+        Toggle { icon: IconPaths.bold; accessible-label: "Negrita"; checked: true; }
+        Toggle { icon: IconPaths.italic; accessible-label: "Cursiva"; }
+        Toggle { icon: IconPaths.underline; accessible-label: "Subrayado"; variant: ToggleVariant.outline; }
+        Toggle { icon: IconPaths.underline; accessible-label: "Subrayado"; variant: ToggleVariant.outline; checked: true; }
+    }
+
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: center;
+        Toggle { text: "Pequeño"; icon: IconPaths.star; size: ToggleSize.sm; variant: ToggleVariant.outline; }
+        Toggle { text: "Favorito"; icon: IconPaths.heart; checked: true; }
+        Toggle { text: "Grande"; icon: IconPaths.bookmark; size: ToggleSize.lg; variant: ToggleVariant.outline; }
+        Toggle { text: "Desactivado"; enabled: false; }
+    }
 }

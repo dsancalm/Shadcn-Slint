@@ -1,12 +1,24 @@
-//! size: 720x360
-import { Text as Typography, TextVariant, TextTone } from "slintcn/components/text.slint";
+//! size: 640x600
+import { Typography, TypographyVariant } from "components/text.slint";
 
 export component TextDemo inherits VerticalLayout {
-    spacing: 8px;
-    Typography { text: "Display"; variant: TextVariant.display; }
-    Typography { text: "Headline"; variant: TextVariant.headline; }
-    Typography { text: "Title"; variant: TextVariant.title; }
-    Typography { text: "Body — the quick brown fox jumps over the lazy dog."; variant: TextVariant.body; }
-    Typography { text: "Muted body text"; tone: TextTone.muted; }
-    Typography { text: "Danger caption"; variant: TextVariant.caption; tone: TextTone.danger; }
+    width: 560px;
+    spacing: 16px;
+    Typography { text: "Los impuestos del rey bromista"; variant: TypographyVariant.h1; }
+    Typography { text: "Un reino sin dinero"; variant: TypographyVariant.h2; }
+    Typography {
+        text: "Hace mucho tiempo, un rey perezoso pasaba los días en su trono. Una mañana, sus consejeros le contaron que las arcas estaban vacías.";
+    }
+    Typography { text: "«Al fin y al cabo», dijo el rey, «todo el mundo disfruta de un buen chiste; lo justo es que paguen por ello»."; variant: TypographyVariant.blockquote; }
+    Typography { text: "El plan del rey"; variant: TypographyVariant.h3; }
+    Typography { text: "Un impuesto por cada chiste"; variant: TypographyVariant.h4; }
+    Typography { text: "Una ley que nadie se tomó en serio."; variant: TypographyVariant.lead; }
+    HorizontalLayout {
+        spacing: 16px;
+        cross-axis-alignment: center;
+        Typography { text: "¿Pagamos?"; variant: TypographyVariant.large; }
+        Typography { text: "Plazo: 30 días"; variant: TypographyVariant.small; }
+        Typography { text: "Actualizado ayer"; variant: TypographyVariant.muted; }
+        Typography { text: "impuesto_chiste()"; variant: TypographyVariant.code; }
+    }
 }

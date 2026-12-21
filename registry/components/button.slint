@@ -1,0 +1,105 @@
+// Botón con las variantes y tamaños de shadcn/ui.
+
+import { Theme } from "../theme/tokens.slint";
+import { FocusRing } from "focus-ring.slint";
+import { Icon } from "icon.slint";
+
+export enum ButtonVariant { default, destructive, outline, secondary, ghost, link }
+
+export enum ButtonSize { default, sm, lg, icon, icon-sm, icon-lg }
+
+export component Button inherits Rectangle {
+    /// Texto del botón. Vacío en los tamaños de solo icono.
+    in property <string> text;
+    /// Icono opcional delante del texto (un trazo de IconPaths).
+    in property <string> icon;
+    in property <ButtonVariant> variant: ButtonVariant.default;
+    in property <ButtonSize> size: ButtonSize.default;
+    in property <bool> enabled: true;
+    out property <bool> pressed: touch.pressed;
+    callback clicked();
+
+    property <bool> icon-only: size == ButtonSize.icon || size == ButtonSize.icon-sm || size == ButtonSize.icon-lg;
+    property <length> box: size == ButtonSize.sm || size == ButtonSize.icon-sm ? 32px
+        : size == ButtonSize.lg || size == ButtonSize.icon-lg ? 40px
+        : 36px;
+    property <length> pad-x: icon-only ? 0 : size == ButtonSize.sm ? 12px : size == ButtonSize.lg ? 24px : 16px;
+    property <bool> hovered: touch.has-hover && enabled;
+    property <bool> keyboard-focus;
+    property <color> fg: variant == ButtonVariant.default ? Theme.primary-foreground
+        : variant == ButtonVariant.destructive ? Theme.destructive-foreground
+        : variant == ButtonVariant.secondary ? Theme.secondary-foreground
+        : variant == ButtonVariant.link ? Theme.primary
+        : hovered ? Theme.accent-foreground : Theme.foreground;
+
+    min-width: icon-only ? box : 0;
+    height: box;
+    border-radius: Theme.radius-md;
+    opacity: enabled ? 1 : 0.5;
+    background: variant == ButtonVariant.default ? (hovered ? Theme.primary.transparentize(10%) : Theme.primary)
+        : variant == ButtonVariant.destructive ? (hovered ? Theme.destructive.transparentize(10%) : Theme.destructive)
+        : variant == ButtonVariant.secondary ? (hovered ? Theme.secondary.transparentize(20%) : Theme.secondary)
+        : variant == ButtonVariant.outline ? (hovered ? Theme.accent : Theme.is-dark ? Theme.input.transparentize(70%) : Theme.background)
+        : variant == ButtonVariant.ghost ? (hovered ? Theme.accent : transparent)
+        : transparent;
+    border-width: variant == ButtonVariant.outline ? 1px : 0;
+    border-color: Theme.input;
+
+    accessible-role: button;
+    accessible-label: text;
+    accessible-enabled: enabled;
+    accessible-action-default => { clicked(); }
+
+    focus := FocusScope {
+        enabled: root.enabled;
+        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
+        focus-lost => { root.keyboard-focus = false; }
+        key-pressed(event) => {
+            if event.text == Key.Return || event.text == Key.Space {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    touch := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+
+    HorizontalLayout {
+        padding-left: root.pad-x;
+        padding-right: root.pad-x;
+        spacing: 8px;
+        alignment: center;
+
+        if root.icon != "": Icon {
+            y: (parent.height - self.height) / 2;
+            source: root.icon;
+            color: root.fg;
+        }
+        if root.text != "": Text {
+            text: root.text;
+            color: root.fg;
+            font-size: Theme.text-sm;
+            font-weight: Theme.font-medium;
+            vertical-alignment: center;
+        }
+    }
+
+    // Subrayado de la variante link al pasar el ratón.
+    if variant == ButtonVariant.link && hovered: Rectangle {
+        x: root.pad-x;
+        y: root.height / 2 + 9px;
+        width: root.width - 2 * root.pad-x;
+        height: 1px;
+        background: root.fg;
+    }
+
+    FocusRing {
+        active: focus.has-focus && root.keyboard-focus;
+        radius: root.border-radius;
+    }
+}

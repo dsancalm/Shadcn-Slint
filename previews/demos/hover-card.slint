@@ -1,13 +1,57 @@
-//! size: 720x300
+//! size: 520x260
 //! top
-//! hover: 360,42
-import { HoverCard } from "slintcn/components/hover-card.slint";
-import { Button, ButtonVariant } from "slintcn/components/button.slint";
+//! hover: 260,42
+//! hover: 260,130
+import { Avatar } from "components/avatar.slint";
+import { HoverCard } from "components/hover-card.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
 
 export component HoverCardDemo inherits HorizontalLayout {
     HoverCard {
-        title: "@slint";
-        description: "Declarative native GUI toolkit for Rust, C++, JavaScript and Python.";
-        Button { text: "@slint"; variant: ButtonVariant.link; }
+        trigger-text: "@lucia";
+        content-width: 320px;
+
+        HorizontalLayout {
+            spacing: 16px;
+
+            VerticalLayout {
+                alignment: start;
+                Avatar { fallback: "LM"; }
+            }
+
+            VerticalLayout {
+                spacing: 4px;
+
+                Text {
+                    text: "@lucia";
+                    color: Theme.popover-foreground;
+                    font-size: Theme.text-sm;
+                    font-weight: Theme.font-semibold;
+                }
+                Text {
+                    text: "Diseña interfaces y mantiene la librería de componentes del equipo.";
+                    color: Theme.popover-foreground;
+                    font-size: Theme.text-sm;
+                    wrap: word-wrap;
+                }
+                HorizontalLayout {
+                    spacing: 8px;
+                    padding-top: 4px;
+
+                    Icon {
+                        source: IconPaths.calendar;
+                        color: Theme.muted-foreground;
+                    }
+                    Text {
+                        text: "Se unió en marzo de 2024";
+                        color: Theme.muted-foreground;
+                        font-size: Theme.text-xs;
+                        vertical-alignment: center;
+                    }
+                }
+            }
+        }
     }
 }

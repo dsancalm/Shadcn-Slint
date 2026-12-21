@@ -1,21 +1,48 @@
-//! size: 720x320
+//! size: 560x460
 //! top
-//! rclick: 230,60
-import { ContextMenu, ContextMenuItemData } from "slintcn/components/context-menu.slint";
-import { Text as Typography, TextTone } from "slintcn/components/text.slint";
+//! rclick: 330,150
+import { ContextMenu, MenuOption } from "components/context-menu.slint";
+import { Theme } from "theme/tokens.slint";
 
 export component ContextMenuDemo inherits HorizontalLayout {
+    in-out property <bool> show-bookmarks: true;
+    in-out property <bool> show-full-urls;
+
+    alignment: center;
+
     ContextMenu {
-        items: [{ label: "Back" }, { label: "Forward" }, { label: "Reload" }, { label: "Save as…" }];
-        selected(i) => { /* … */ }
-        // The right-clickable area is the menu's @children.
+        min-menu-width: 208px;
+        items: [
+            { label: "Atrás", shortcut: "⌘[", inset: true },
+            { label: "Adelante", shortcut: "⌘]", inset: true, disabled: true },
+            { label: "Recargar", shortcut: "⌘R", inset: true },
+            { separator: true },
+            { label: "Mostrar marcadores", checkable: true, checked: root.show-bookmarks },
+            { label: "Mostrar URLs completas", checkable: true, checked: root.show-full-urls },
+            { separator: true },
+            { label: "Ver código fuente", shortcut: "⌘U", inset: true },
+            { label: "Inspeccionar", shortcut: "⌥⌘I", inset: true },
+        ];
+        selected(index) => {
+            if index == 4 {
+                root.show-bookmarks = !root.show-bookmarks;
+            } else if index == 5 {
+                root.show-full-urls = !root.show-full-urls;
+            }
+        }
+
         Rectangle {
             width: 300px;
             height: 150px;
             border-width: 1px;
-            border-radius: 8px;
-            border-color: #8884;
-            Typography { text: "Right click here"; tone: TextTone.muted; }
+            border-color: Theme.border;
+            border-radius: Theme.radius-md;
+
+            Text {
+                text: "Haz clic derecho aquí";
+                color: Theme.foreground;
+                font-size: Theme.text-sm;
+            }
         }
     }
 }

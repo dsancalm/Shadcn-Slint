@@ -1,43 +1,45 @@
-// Single source of the site's data: everything is read from the installed
-// `slintcn` npm package, so bumping its version (Dependabot) refreshes the docs.
+// Single source of the site's data: the repo's own `registry/` (index in
+// registry.json, sources next to it) plus the demos in previews/demos.
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { parseSlintApi } from "./slint-api.mjs";
-import { categories, categoryOrder, descriptions } from "../data/es.mjs";
+import { categories, categoryOrder } from "../data/es.mjs";
 
 const ROOT = process.cwd();
-const PKG = path.join(ROOT, "node_modules", "slintcn");
-const REG = path.join(PKG, "registry", "default");
+const REGISTRY_DIR = path.join(ROOT, "registry");
 const DEMOS = path.join(ROOT, "previews", "demos");
 
 const read = (p) => readFileSync(p, "utf8");
-const pkg = JSON.parse(read(path.join(PKG, "package.json")));
-const registry = JSON.parse(read(path.join(REG, "registry.json")));
-const a11y = JSON.parse(read(path.join(REG, "a11y.json")));
-const { usage } = await import(path.join(PKG, "scripts", "docs-usage.mjs"));
+const registry = JSON.parse(read(path.join(REGISTRY_DIR, "registry.json")));
+/** The raw index (registry/registry.json). */
+export const registryIndex = registry;
 
-export const version = pkg.version;
 export const slintVersion = registry.slintVersion;
-export const upstream = { homepage: pkg.homepage, repository: pkg.repository.url.replace(/^git\+|\.git$/g, ""), license: pkg.license, author: pkg.author };
+export const license = registry.license;
 
 /** All registry items except the theme, with their resolved docs data. */
 export const items = Object.entries(registry.components).map(([name, spec]) => {
-  const files = spec.files.map((rel) => ({ path: rel, content: read(path.join(REG, rel)) }));
+  const files = spec.files.map((rel) => ({ path: rel, content: read(path.join(REGISTRY_DIR, rel)) }));
   // Every item has a demo; its `//!` directives only drive the screenshot.
   const demo = read(path.join(DEMOS, `${name}.slint`)).split("\n").filter((l) => !l.startsWith("//!")).join("\n").trim() + "\n";
   const api = files.map((f) => parseSlintApi(f.content));
+  // "Uso": the import line for everything the item's files export.
+  const usage = files.map((f, i) => {
+    const names = [...api[i].components, ...api[i].enums, ...api[i].structs].map((x) => x.name);
+    return names.length ? `import { ${names.join(", ")} } from "${f.path}";` : null;
+  }).filter(Boolean).join("\n");
   return {
     name,
     title: spec.title,
     type: spec.type,
     category: spec.category,
     categoryLabel: categories[spec.category] ?? spec.category,
-    description: descriptions[name] ?? spec.description,
+    description: spec.description,
     requires: spec.requires ?? [],
     files,
     demo,
-    usage: usage[name] ?? null,
-    a11y: a11y[name] ?? null,
+    usage: usage || null,
+    a11y: spec.a11y ?? null,
     api: {
       enums: api.flatMap((a) => a.enums),
       structs: api.flatMap((a) => a.structs),
@@ -61,18 +63,22 @@ export const docsPages = [
   { label: "Introducción", path: "docs/" },
   { label: "Instalación", path: "docs/installation/" },
   { label: "Tema y colores", path: "docs/theming/" },
-  { label: "CLI y registro", path: "docs/cli/" },
+  { label: "Registro", path: "docs/registry/" },
   { label: "Todos los componentes", path: "docs/components/" },
   { label: "Bloques", path: "docs/blocks/" },
 ];
 
+const themeFiles = registry.theme.files.map((rel) => ({ path: rel, content: read(path.join(REGISTRY_DIR, rel)) }));
+const paletteSource = themeFiles.find((f) => f.path === "theme/palette.slint").content;
 export const theme = {
-  files: registry.theme.files.map((rel) => ({ path: rel, content: read(path.join(REG, rel)) })),
+  title: registry.theme.title,
+  description: registry.theme.description,
+  files: themeFiles,
+  // Each base colour is a ColorScale literal in palette.slint: `<name>: { c50: #…, … }`.
   palettes: ["neutral", "zinc", "slate", "stone"].map((name) => {
-    const file = name === "neutral" ? "theme/palette.slint" : `theme/palette-${name}.slint`;
-    const content = read(path.join(REG, file));
-    const colors = [...content.matchAll(/property\s*<color>\s*(neutral-\d+):\s*(#[0-9a-fA-F]{6})/g)].map((m) => ({ name: m[1], value: m[2] }));
-    return { name, file, content, colors };
+    const body = paletteSource.match(new RegExp(`<ColorScale>\\s*${name}:\\s*\\{([^}]*)\\}`))[1];
+    const colors = [...body.matchAll(/c(\d+):\s*(#[0-9a-fA-F]{6})/g)].map((m) => ({ name: m[1], value: m[2] }));
+    return { name, colors };
   }),
 };
 
@@ -81,7 +87,7 @@ export const componentGroups = categoryOrder
   .map((cat) => ({ category: cat, label: categories[cat], items: components.filter((c) => c.category === cat).sort((a, b) => a.title.localeCompare(b.title)) }))
   .filter((g) => g.items.length);
 
-/** Every item `name` pulls in, dependencies first (mirrors `slintcn add`). */
+/** Every item `name` pulls in, dependencies first. */
 export function installOrder(name) {
   const out = [];
   const seen = new Set();
@@ -95,11 +101,11 @@ export function installOrder(name) {
   return out;
 }
 
-/** Package files shown verbatim (config template, registry schema, community directory). */
-export const packageFiles = Object.fromEntries(
-  ["templates/slintcn.json", "schema/registry.schema.json", "registry/directory.json"].map((rel) => [rel, read(path.join(PKG, rel))]),
-);
-export const communityRegistries = JSON.parse(packageFiles["registry/directory.json"]).registries;
+/** Where an item file goes in the user's project (registry/ is copied into ui/). */
+export const installedPath = (rel) => `ui/${rel}`;
 
-/** Where `slintcn add` writes a registry file with the default slintcn.json. */
-export const installedPath = (rel) => `ui/slintcn/${rel}`;
+/** Paths (relative to ui/) of every file `name` needs, theme included. */
+export const installPaths = (name) => [
+  ...theme.files.map((f) => f.path),
+  ...installOrder(name).flatMap((n) => (n === "theme" ? [] : byName[n].files.map((f) => f.path))),
+];

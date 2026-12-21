@@ -1,37 +1,30 @@
 ---
 import CodeBlock from "./CodeBlock.astro";
-import { absoluteUrl, url } from "../lib/url.mjs";
-import { byName, installOrder, installedPath } from "../lib/registry.mjs";
+import { url } from "../lib/url.mjs";
+import { curlInstall } from "../lib/install.mjs";
+import { byName, installOrder, installedPath, installPaths } from "../lib/registry.mjs";
 
 interface Props { name: string }
 const { name } = Astro.props;
 const order = installOrder(name);
 const deps = order.filter((n) => n !== name && n !== "theme");
 const files = order.flatMap((n) => (n === "theme" ? [] : byName[n].files.map((f) => ({ ...f, owner: n }))));
-const registryUrl = absoluteUrl(`r/${name}.json`);
+const curl = curlInstall(installPaths(name));
 ---
 <div data-tabs>
   <div class="tabs-list" role="tablist">
-    <button type="button" role="tab" data-tab="npm" aria-selected="true">npm</button>
-    <button type="button" role="tab" data-tab="cargo" aria-selected="false">cargo</button>
-    <button type="button" role="tab" data-tab="url" aria-selected="false">Desde esta web</button>
+    <button type="button" role="tab" data-tab="curl" aria-selected="true">Terminal</button>
     <button type="button" role="tab" data-tab="manual" aria-selected="false">Manual</button>
   </div>
-  <div data-panel="npm">
-    <CodeBlock lang="bash" code={`npx slintcn@latest add ${name}`} />
-  </div>
-  <div data-panel="cargo" hidden>
-    <CodeBlock lang="bash" code={`cargo install slintcn\nslintcn add ${name}`} />
-  </div>
-  <div data-panel="url" hidden>
-    <CodeBlock lang="bash" code={`npx slintcn@latest add ${registryUrl}`} />
-    <p>Esta web publica su propio registro en <code>/r/</code>. El CLI descarga el JSON, resuelve las dependencias (<code>registryDependencies</code>) en la misma carpeta y reescribe los imports para tu proyecto.</p>
+  <div data-panel="curl">
+    <CodeBlock lang="bash" code={curl} />
+    <p>Descarga en <code>ui/</code> el tema, {name}{deps.length > 0 && <> y sus dependencias ({deps.map((d, i) => <>{i > 0 && ", "}<code>{d}</code></>)})</>}. No sobrescribe los ficheros que ya tengas. También está el item en JSON: <a href={url(`r/${name}.json`)}><code>/r/{name}.json</code></a>.</p>
   </div>
   <div data-panel="manual" hidden>
     <div class="steps">
       <div class="step">
-        <h3>Instala el tema si aún no lo tienes</h3>
-        <p>Copia <code>palette.slint</code> y <code>tokens.slint</code> desde la página <a href={url("docs/theming/")}>Tema y colores</a> a <code>ui/slintcn/theme/</code>.</p>
+        <h3>Copia el tema si aún no lo tienes</h3>
+        <p>Copia <code>palette.slint</code> y <code>tokens.slint</code> desde <a href={url("docs/theming/")}>Tema y colores</a> a <code>ui/theme/</code>.</p>
       </div>
       {deps.length > 0 && (
         <div class="step">
@@ -44,8 +37,8 @@ const registryUrl = absoluteUrl(`r/${name}.json`);
         {files.map((f) => <CodeBlock code={f.content} title={installedPath(f.path)} collapse />)}
       </div>
       <div class="step">
-        <h3>Ajusta las rutas de import si cambias la estructura</h3>
-        <p>Los ficheros importan el tema con rutas relativas (<code>../theme/tokens.slint</code>), igual que los deja <code>slintcn add</code>.</p>
+        <h3>Mantén la estructura de carpetas</h3>
+        <p>Los ficheros se importan entre sí con rutas relativas (<code>../theme/tokens.slint</code>, <code>button.slint</code>), así que deja <code>theme/</code>, <code>components/</code> y <code>blocks/</code> juntas dentro de <code>ui/</code>.</p>
       </div>
     </div>
   </div>

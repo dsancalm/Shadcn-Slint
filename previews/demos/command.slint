@@ -1,29 +1,34 @@
-//! size: 720x440
-//! fill
-//! set: palette-open=true
-import { Command, CommandItem } from "slintcn/components/command.slint";
-import { Button, ButtonVariant } from "slintcn/components/button.slint";
+//! size: 520x400
+import { Command, CommandGroup, CommandItem } from "components/command.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
 
-export component CommandDemo inherits Rectangle {
-    in-out property <bool> palette-open: false;
-    in-out property <string> query;
-    Button {
-        text: "Open command palette";
-        variant: ButtonVariant.outline;
-        clicked => { root.palette-open = true; }
-    }
-    // Mount as the LAST child of Window so the backdrop covers everything.
-    Command {
-        width: parent.width;
-        height: parent.height;
-        open <=> root.palette-open;
-        items: [
-            { label: "New file", id: "file.new", hint: "⌘N" },
-            { label: "Open file…", id: "file.open", hint: "⌘O" },
-            { label: "Save", id: "file.save", hint: "⌘S" },
-            { label: "Settings", id: "app.settings", hint: "⌘," },
-        ];
-        query <=> root.query;
-        selected(id) => { /* dispatch by id */ }
-    }
+export component CommandDemo inherits Command {
+    width: 450px;
+    border-width: 1px;
+    border-color: Theme.border;
+    border-radius: Theme.radius-lg;
+    drop-shadow-offset-y: 2px;
+    drop-shadow-blur: 6px;
+    drop-shadow-color: Theme.overlay.transparentize(80%);
+    placeholder: "Escribe un comando o busca…";
+    empty-text: "Sin resultados.";
+    groups: [
+        {
+            heading: "Sugerencias",
+            items: [
+                { label: "Calendario", icon: IconPaths.calendar },
+                { label: "Buscar emoji", icon: IconPaths.smile },
+                { label: "Calculadora", icon: IconPaths.calculator, disabled: true },
+            ],
+        },
+        {
+            heading: "Ajustes",
+            items: [
+                { label: "Perfil", icon: IconPaths.user, shortcut: "⌘P" },
+                { label: "Facturación", icon: IconPaths.credit-card, shortcut: "⌘B" },
+                { label: "Ajustes", icon: IconPaths.settings, shortcut: "⌘S" },
+            ],
+        },
+    ];
 }

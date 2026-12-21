@@ -1,0 +1,119 @@
+// Página de ajustes con pestañas: «Cuenta» (nombre y correo con Guardar) y «Notificaciones»
+// (una fila por aviso con su interruptor). Los avisos entran por `notifications`.
+
+import { Theme } from "../theme/tokens.slint";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "../components/card.slint";
+import { Tabs, TabsContent } from "../components/tabs.slint";
+import { Input } from "../components/input.slint";
+import { Label } from "../components/label.slint";
+import { Switch } from "../components/switch.slint";
+import { Button } from "../components/button.slint";
+import { Separator } from "../components/separator.slint";
+
+export struct SettingsNotification {
+    title: string,
+    description: string,
+    enabled: bool,
+}
+
+export component Settings inherits VerticalLayout {
+    /// Pestaña visible: 0 = Cuenta, 1 = Notificaciones.
+    in-out property <int> current-index: 0;
+    in-out property <string> name: "Lucía Martín";
+    in-out property <string> email: "lucia@ejemplo.com";
+    in-out property <[SettingsNotification]> notifications: [
+        { title: "Actividad de la cuenta", description: "Inicios de sesión y cambios de seguridad.", enabled: true },
+        { title: "Comentarios", description: "Cuando alguien responde a tus publicaciones.", enabled: true },
+        { title: "Novedades del producto", description: "Funciones nuevas y mejoras, una vez al mes.", enabled: false },
+        { title: "Ofertas", description: "Descuentos y promociones de nuestros socios.", enabled: false },
+    ];
+    /// El usuario guardó los datos de la cuenta.
+    callback saved(name: string, email: string);
+    /// El usuario cambió un aviso; `notifications` ya está actualizado.
+    callback notification-toggled(index: int, enabled: bool);
+
+    spacing: 24px;
+
+    VerticalLayout {
+        spacing: 4px;
+        Text {
+            text: "Ajustes";
+            color: Theme.foreground;
+            font-size: Theme.text-2xl;
+            font-weight: Theme.font-bold;
+        }
+        Text {
+            text: "Gestiona tu cuenta y cómo te avisamos.";
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+        }
+    }
+
+    Tabs {
+        tabs: [{ text: "Cuenta" }, { text: "Notificaciones" }];
+        current-index <=> root.current-index;
+
+        if root.current-index == 0: TabsContent {
+            Card {
+                CardHeader {
+                    CardTitle { text: "Cuenta"; }
+                    CardDescription { text: "Cambia tu nombre y tu correo. Pulsa Guardar cuando termines."; }
+                }
+                CardContent {
+                    spacing: 20px;
+                    VerticalLayout {
+                        spacing: 8px;
+                        Label { text: "Nombre"; }
+                        Input { text <=> root.name; accessible-label: "Nombre"; }
+                    }
+                    VerticalLayout {
+                        spacing: 8px;
+                        Label { text: "Correo electrónico"; }
+                        Input { text <=> root.email; accessible-label: "Correo electrónico"; }
+                    }
+                }
+                CardFooter {
+                    Button { text: "Guardar cambios"; clicked => { root.saved(root.name, root.email); } }
+                }
+            }
+        }
+
+        if root.current-index == 1: TabsContent {
+            Card {
+                CardHeader {
+                    CardTitle { text: "Notificaciones"; }
+                    CardDescription { text: "Elige qué avisos quieres recibir por correo."; }
+                }
+                CardContent {
+                    spacing: 16px;
+                    for item[i] in root.notifications: VerticalLayout {
+                        spacing: 16px;
+                        if i > 0: Separator { }
+                        HorizontalLayout {
+                            spacing: 16px;
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                spacing: 2px;
+                                Label { text: item.title; }
+                                Text {
+                                    text: item.description;
+                                    color: Theme.muted-foreground;
+                                    font-size: Theme.text-sm;
+                                    wrap: word-wrap;
+                                }
+                            }
+                            Switch {
+                                checked: item.enabled;
+                                accessible-label: item.title;
+                                toggled(value) => {
+                                    root.notifications[i].enabled = value;
+                                    root.notification-toggled(i, value);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

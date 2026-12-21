@@ -1,29 +1,64 @@
-//! size: 720x280
-//! fill
-//! set: overlay-open=true
-import { Scrim } from "slintcn/components/popup-helpers.slint";
-import { Card, CardHeader, CardTitle, CardDescription } from "slintcn/components/card.slint";
-import { Text as Typography, TextTone } from "slintcn/components/text.slint";
+//! size: 720x300
+import { CloseButton, MenuList, Overlay, PopoverSurface } from "components/popup-helpers.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
 
-// Scrim is the dimmed backdrop Dialog, AlertDialog and Sheet are built on.
-export component PopupHelpersDemo inherits Rectangle {
-    in-out property <bool> overlay-open: false;
-    Typography { text: "Main UI under the scrim"; tone: TextTone.muted; }
-    Scrim {
-        width: parent.width;
-        height: parent.height;
-        shown: root.overlay-open;
-        clicked => { root.overlay-open = false; }
+export component PopupHelpersDemo inherits HorizontalLayout {
+    spacing: 24px;
+    alignment: center;
+
+    // Lista de menú (la de DropdownMenu, ContextMenu y Menubar), con la segunda opción resaltada.
+    VerticalLayout {
+        alignment: center;
+        MenuList {
+            highlighted: 1;
+            options: [
+                { label: "Editar", icon: IconPaths.edit },
+                { label: "Duplicar", icon: IconPaths.copy, shortcut: "⌘D" },
+                { separator: true },
+                { label: "Eliminar", icon: IconPaths.trash, destructive: true },
+            ];
+        }
     }
-    if root.overlay-open: Card {
-        width: 320px;
-        height: 110px;
-        VerticalLayout {
-            padding: parent.padding-l;
-            CardHeader {
-                CardTitle { text: "Your overlay"; }
-                CardDescription { text: "Click the scrim to close it."; }
+
+    // Superficie flotante con el botón X de cierre.
+    VerticalLayout {
+        alignment: center;
+        PopoverSurface {
+            width: 200px;
+            height: 96px;
+
+            Text {
+                x: 16px;
+                y: 16px;
+                text: "Superficie flotante";
+                color: Theme.popover-foreground;
+                font-size: Theme.text-sm;
             }
+            CloseButton {
+                x: parent.width - self.width - 12px;
+                y: 12px;
+            }
+        }
+    }
+
+    // Capa oscura sobre un contenido.
+    VerticalLayout {
+        alignment: center;
+        Rectangle {
+            width: 180px;
+            height: 120px;
+            border-radius: Theme.radius-md;
+            border-width: 1px;
+            border-color: Theme.border;
+            clip: true;
+
+            Text {
+                text: "Contenido detrás";
+                color: Theme.foreground;
+                font-size: Theme.text-sm;
+            }
+            Overlay { }
         }
     }
 }

@@ -2952,6 +2952,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "previews"
+version = "0.1.0"
+dependencies = [
+ "png",
+ "slint",
+ "slint-interpreter",
+ "spin_on",
+]
+
+[[package]]
 name = "proc-macro-crate"
 version = "3.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3471,16 +3481,6 @@ dependencies = [
  "i-slint-compiler",
  "proc-macro2",
  "quote",
- "spin_on",
-]
-
-[[package]]
-name = "slintcn-previews"
-version = "0.1.0"
-dependencies = [
- "png",
- "slint",
- "slint-interpreter",
  "spin_on",
 ]
 

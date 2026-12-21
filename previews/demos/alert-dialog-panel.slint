@@ -1,12 +1,33 @@
-//! size: 720x360
-import { AlertDialogPanel } from "slintcn/components/alert-dialog-panel.slint";
+//! size: 880x300
+import { AlertDialogPanel, AlertDialogSize, ButtonVariant } from "components/alert-dialog-panel.slint";
+import { IconPaths } from "components/icon-paths.slint";
 
-export component AlertDialogPanelDemo inherits VerticalLayout {
-    AlertDialogPanel {
-        width: 440px;
-        title: "Delete this account?";
-        description: "This action cannot be undone.";
-        confirmed => { /* … */ }
-        cancelled => { /* … */ }
+export component AlertDialogPanelDemo inherits HorizontalLayout {
+    spacing: 24px;
+    alignment: center;
+
+    // Cada tarjeta con su altura natural.
+    VerticalLayout {
+        alignment: center;
+        AlertDialogPanel {
+            width: 460px;
+            title: "¿Seguro que quieres continuar?";
+            description: "Esta acción no se puede deshacer. Se borrará tu cuenta y todos tus datos de nuestros servidores.";
+            cancel-text: "Cancelar";
+            action-text: "Continuar";
+        }
+    }
+
+    VerticalLayout {
+        alignment: center;
+        AlertDialogPanel {
+            size: AlertDialogSize.sm;
+            icon: IconPaths.trash;
+            title: "¿Borrar el chat?";
+            description: "Se borrará el chat para siempre.";
+            cancel-text: "Cancelar";
+            action-text: "Borrar";
+            action-variant: ButtonVariant.destructive;
+        }
     }
 }

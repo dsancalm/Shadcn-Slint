@@ -1,7 +1,7 @@
 // Extracts the public API of a .slint file: exported enums, structs and
 // components with their `in`/`out`/`in-out` properties and callbacks.
 // Comments directly above a declaration (or trailing on the same line) become
-// its description. Plain regex scan: slintcn files follow a regular layout.
+// its description. Plain regex scan: registry files follow a regular layout.
 
 export function parseSlintApi(source) {
   const lines = source.split("\n");

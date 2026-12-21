@@ -1,0 +1,142 @@
+// Sección de precios: cabecera centrada y tres planes en tarjetas; el destacado lleva borde y distintivo.
+// Los planes entran por `plans`; el botón de cada uno emite `plan-selected(index)`.
+
+import { Theme } from "../theme/tokens.slint";
+import { Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter } from "../components/card.slint";
+import { Button, ButtonVariant } from "../components/button.slint";
+import { Badge } from "../components/badge.slint";
+import { Separator } from "../components/separator.slint";
+import { Icon, IconPaths } from "../components/icon.slint";
+
+export struct PricingPlan {
+    name: string,
+    description: string,
+    /// Precio ya formateado ("29 €").
+    price: string,
+    /// Periodo tras el precio ("/mes").
+    period: string,
+    features: [string],
+    /// Texto del botón.
+    action: string,
+    /// Plan recomendado: borde resaltado, distintivo y botón principal.
+    featured: bool,
+}
+
+export component Pricing inherits VerticalLayout {
+    in property <string> title: "Planes y precios";
+    in property <string> description: "Empieza gratis y cambia de plan cuando lo necesites.";
+    /// Texto del distintivo del plan destacado.
+    in property <string> featured-label: "Más popular";
+    in property <[PricingPlan]> plans: [
+        {
+            name: "Básico", description: "Para proyectos personales.", price: "0 €", period: "/mes",
+            features: ["1 proyecto", "Hasta 1.000 visitas", "Soporte por la comunidad"],
+            action: "Empezar gratis",
+        },
+        {
+            name: "Pro", description: "Para equipos que crecen.", price: "29 €", period: "/mes",
+            features: ["Proyectos ilimitados", "Hasta 100.000 visitas", "Analítica avanzada", "Soporte por correo"],
+            action: "Elegir Pro", featured: true,
+        },
+        {
+            name: "Empresa", description: "Para organizaciones grandes.", price: "99 €", period: "/mes",
+            features: ["Todo lo de Pro", "SSO y auditoría", "Acuerdo de nivel de servicio", "Gestor de cuenta"],
+            action: "Contactar con ventas",
+        },
+    ];
+    callback plan-selected(index: int);
+
+    spacing: 32px;
+
+    VerticalLayout {
+        spacing: 8px;
+        Text {
+            text: root.title;
+            horizontal-alignment: center;
+            color: Theme.foreground;
+            font-size: Theme.text-3xl;
+            font-weight: Theme.font-bold;
+        }
+        Text {
+            text: root.description;
+            horizontal-alignment: center;
+            color: Theme.muted-foreground;
+            font-size: Theme.text-base;
+            wrap: word-wrap;
+        }
+    }
+
+    HorizontalLayout {
+        spacing: 16px;
+
+        for plan[i] in root.plans: Card {
+            // Mismo ancho para todas las tarjetas, sea cual sea su contenido.
+            width: (root.width - (root.plans.length - 1) * 16px) / root.plans.length;
+            border-width: plan.featured ? 2px : 1px;
+            border-color: plan.featured ? Theme.primary : Theme.border;
+
+            CardHeader {
+                CardTitle { text: plan.name; }
+                CardDescription { text: plan.description; }
+                if plan.featured: CardAction {
+                    Badge { text: root.featured-label; }
+                }
+            }
+
+            CardContent {
+                spacing: 20px;
+                vertical-stretch: 1;
+                alignment: start;
+
+                HorizontalLayout {
+                    alignment: start;
+                    spacing: 4px;
+                    Text {
+                        text: plan.price;
+                        color: Theme.card-foreground;
+                        font-size: Theme.text-4xl;
+                        font-weight: Theme.font-bold;
+                    }
+                    VerticalLayout {
+                        alignment: end;
+                        padding-bottom: 6px;
+                        Text {
+                            text: plan.period;
+                            color: Theme.muted-foreground;
+                            font-size: Theme.text-sm;
+                        }
+                    }
+                }
+
+                Separator { }
+
+                VerticalLayout {
+                    spacing: 10px;
+                    for feature in plan.features: HorizontalLayout {
+                        spacing: 8px;
+                        Icon {
+                            y: (parent.height - self.height) / 2;
+                            source: IconPaths.check;
+                            color: Theme.muted-foreground;
+                        }
+                        Text {
+                            text: feature;
+                            color: Theme.card-foreground;
+                            font-size: Theme.text-sm;
+                            wrap: word-wrap;
+                        }
+                    }
+                }
+            }
+
+            CardFooter {
+                alignment: stretch;
+                Button {
+                    text: plan.action;
+                    variant: plan.featured ? ButtonVariant.default : ButtonVariant.outline;
+                    clicked => { root.plan-selected(i); }
+                }
+            }
+        }
+    }
+}

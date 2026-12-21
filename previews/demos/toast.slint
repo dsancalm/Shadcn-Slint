@@ -1,20 +1,15 @@
-//! size: 720x300
+//! size: 720x420
 //! fill
-import { Toaster, ToastQueue, ToastVariant } from "slintcn/components/toast.slint";
-import { Button, ButtonVariant } from "slintcn/components/button.slint";
+//! set: duration=0s
+import { Toaster, ToastData, ToastType } from "components/toast.slint";
 
-export component ToastDemo inherits Rectangle {
-    Button {
-        text: "Show toast";
-        variant: ButtonVariant.outline;
-        clicked => { ToastQueue.show("Event created", ToastVariant.success); }
-    }
-    // Mount once at the Window root. The queue itself lives in Rust (see the
-    // ToastQueue docs); here it is pre-filled so the preview shows a toast.
-    Toaster { width: parent.width; height: parent.height; }
-    init => {
-        ToastQueue.items = [
-            { id: 1, text: "Event created", variant: ToastVariant.success, dismissed: false },
-        ];
-    }
+// En una app, `toasts` suele ser un VecModel de Rust: añade avisos con push y quítalos en `dismissed`.
+export component ToastDemo inherits Toaster {
+    close-label: "Cerrar";
+    toasts: [
+        { title: "Evento creado", description: "Domingo, 3 de diciembre a las 9:00", type: ToastType.success, action: "Deshacer" },
+        { title: "Hay una actualización disponible", type: ToastType.info },
+        { title: "Subiendo 3 archivos…", type: ToastType.loading },
+        { title: "No se ha podido guardar", description: "Comprueba tu conexión e inténtalo de nuevo.", type: ToastType.error },
+    ];
 }

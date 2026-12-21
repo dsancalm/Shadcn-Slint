@@ -1,21 +1,46 @@
-//! size: 720x260
-import { Tabs, TabsVariant } from "slintcn/components/tabs.slint";
-import { Text as Typography, TextTone } from "slintcn/components/text.slint";
+//! size: 720x300
+import { Tabs, TabsList, TabsContent, TabsVariant } from "components/tabs.slint";
+import { Button } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
 
-export component TabsDemo inherits VerticalLayout {
-    width: 360px;
-    spacing: 16px;
-    in-out property <int> tab: 0;
-    Tabs {
-        items: [{ label: "Account" }, { label: "Password" }];
-        current <=> root.tab;
+export component TabsDemo inherits HorizontalLayout {
+    spacing: 32px;
+
+    account := Tabs {
+        width: 340px;
+        tabs: [{ text: "Cuenta" }, { text: "Contraseña" }, { text: "Avisos", disabled: true }];
+
+        if account.current-index == 0: TabsContent {
+            Rectangle {
+                border-width: 1px;
+                border-color: Theme.border;
+                border-radius: Theme.radius-xl;
+                background: Theme.card;
+                VerticalLayout {
+                    padding: 24px;
+                    spacing: 6px;
+                    Text { text: "Cuenta"; color: Theme.card-foreground; font-size: Theme.text-base; font-weight: Theme.font-semibold; }
+                    Text { text: "Cambia los datos de tu cuenta y pulsa Guardar."; color: Theme.muted-foreground; font-size: Theme.text-sm; wrap: word-wrap; }
+                    HorizontalLayout { padding-top: 16px; alignment: start; Button { text: "Guardar cambios"; } }
+                }
+            }
+        }
+        if account.current-index == 1: TabsContent {
+            Text { text: "Cambia aquí tu contraseña."; color: Theme.muted-foreground; font-size: Theme.text-sm; }
+        }
     }
-    if root.tab == 0: Typography {
-        text: "Make changes to your account here.";
-        tone: TextTone.muted;
-    }
-    Tabs {
-        items: [{ label: "Overview" }, { label: "Analytics" }, { label: "Reports" }];
-        variant: TabsVariant.line;
+
+    VerticalLayout {
+        spacing: 24px;
+        alignment: start;
+        TabsList {
+            variant: TabsVariant.line;
+            current-index: 1;
+            tabs: [{ text: "Resumen" }, { text: "Analítica" }, { text: "Informes" }];
+        }
+        TabsList {
+            tabs: [{ text: "Inicio", icon: IconPaths.home }, { text: "Correo", icon: IconPaths.mail }, { text: "Ajustes", icon: IconPaths.settings }];
+        }
     }
 }

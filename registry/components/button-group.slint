@@ -1,0 +1,89 @@
+// Botones unidos en una fila o columna: solo los extremos llevan esquinas redondeadas.
+// Se define con un modelo de items; cada item es un Button y se recorre con Tab.
+
+import { Theme } from "../theme/tokens.slint";
+import { Button, ButtonVariant, ButtonSize } from "button.slint";
+
+export { ButtonVariant, ButtonSize }
+
+export enum ButtonGroupOrientation { horizontal, vertical }
+
+export struct ButtonGroupItem {
+    text: string,
+    /// Trazo de IconPaths (opcional). Sin texto, el botón toma el tamaño de icono.
+    icon: string,
+    /// Nombre accesible; necesario si el item solo lleva icono.
+    label: string,
+}
+
+export component ButtonGroup inherits Rectangle {
+    in property <[ButtonGroupItem]> items;
+    in property <ButtonVariant> variant: ButtonVariant.outline;
+    in property <ButtonSize> size: ButtonSize.default;
+    in property <ButtonGroupOrientation> orientation: ButtonGroupOrientation.horizontal;
+    in property <bool> enabled: true;
+    /// Se pulsó el item `index`.
+    callback clicked(index: int);
+
+    property <bool> horizontal: orientation == ButtonGroupOrientation.horizontal;
+    // Con borde, los botones se solapan 1px para no duplicar la línea que los separa.
+    property <length> gap: variant == ButtonVariant.outline ? -1px : 0;
+    // Sin borde propio (default, secondary…), una línea fina separa los botones.
+    property <bool> separated: variant != ButtonVariant.outline;
+    property <ButtonSize> icon-size: size == ButtonSize.sm ? ButtonSize.icon-sm : size == ButtonSize.lg ? ButtonSize.icon-lg : ButtonSize.icon;
+    property <length> radius: Theme.radius-md;
+
+    horizontal-stretch: 0;
+    vertical-stretch: 0;
+
+    // Un layout exterior para que el tamaño de la rama activa llegue al componente.
+    VerticalLayout {
+        if root.horizontal: HorizontalLayout {
+            spacing: root.gap;
+            alignment: start;
+            for item[i] in root.items: HorizontalLayout {
+                Button {
+                    text: item.text;
+                    icon: item.icon;
+                    accessible-label: item.label != "" ? item.label : item.text;
+                    variant: root.variant;
+                    size: item.text == "" ? root.icon-size : root.size;
+                    enabled: root.enabled;
+                    border-top-left-radius: i == 0 ? root.radius : 0;
+                    border-bottom-left-radius: i == 0 ? root.radius : 0;
+                    border-top-right-radius: i == root.items.length - 1 ? root.radius : 0;
+                    border-bottom-right-radius: i == root.items.length - 1 ? root.radius : 0;
+                    clicked => { root.clicked(i); }
+                }
+                if root.separated && i < root.items.length - 1: Rectangle {
+                    width: 1px;
+                    background: Theme.input;
+                }
+            }
+        }
+
+        if !root.horizontal: VerticalLayout {
+            spacing: root.gap;
+            alignment: start;
+            for item[i] in root.items: VerticalLayout {
+                Button {
+                    text: item.text;
+                    icon: item.icon;
+                    accessible-label: item.label != "" ? item.label : item.text;
+                    variant: root.variant;
+                    size: item.text == "" ? root.icon-size : root.size;
+                    enabled: root.enabled;
+                    border-top-left-radius: i == 0 ? root.radius : 0;
+                    border-top-right-radius: i == 0 ? root.radius : 0;
+                    border-bottom-left-radius: i == root.items.length - 1 ? root.radius : 0;
+                    border-bottom-right-radius: i == root.items.length - 1 ? root.radius : 0;
+                    clicked => { root.clicked(i); }
+                }
+                if root.separated && i < root.items.length - 1: Rectangle {
+                    height: 1px;
+                    background: Theme.input;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,63 @@
+// Aviso en línea con borde: icono, título y descripción, en variante default o destructive.
+// Lo que pongas dentro (enlaces, botones, listas) aparece debajo de la descripción.
+
+import { Theme } from "../theme/tokens.slint";
+import { Icon } from "icon.slint";
+
+export enum AlertVariant { default, destructive }
+
+export component Alert inherits Rectangle {
+    /// Icono a la izquierda (un trazo de IconPaths). Vacío para no mostrarlo.
+    in property <string> icon;
+    in property <string> title;
+    in property <string> description;
+    in property <AlertVariant> variant: AlertVariant.default;
+
+    property <bool> destructive: variant == AlertVariant.destructive;
+    property <color> fg: destructive ? Theme.destructive : Theme.card-foreground;
+
+    background: Theme.card;
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: Theme.border;
+    accessible-role: groupbox;
+    accessible-label: title;
+    accessible-description: description;
+    accessible-live-region: assertive;
+
+    HorizontalLayout {
+        padding-left: 16px;
+        padding-right: 16px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+        spacing: 12px;
+
+        if root.icon != "": VerticalLayout {
+            padding-top: 2px;
+            alignment: start;
+            Icon {
+                source: root.icon;
+                color: root.fg;
+            }
+        }
+        VerticalLayout {
+            spacing: 2px;
+            alignment: start;
+
+            if root.title != "": Text {
+                text: root.title;
+                color: root.fg;
+                font-size: Theme.text-sm;
+                font-weight: Theme.font-medium;
+                overflow: elide;
+            }
+            if root.description != "": Text {
+                text: root.description;
+                color: root.destructive ? Theme.destructive.transparentize(10%) : Theme.muted-foreground;
+                font-size: Theme.text-sm;
+                wrap: word-wrap;
+            }
+            @children
+        }
+    }
+}

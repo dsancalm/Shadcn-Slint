@@ -1,10 +1,39 @@
-//! size: 720x200
-import { Input } from "slintcn/components/input.slint";
+//! size: 720x300
+//! click: 200,78
+import { Theme } from "theme/tokens.slint";
+import { Input } from "components/input.slint";
+import { Label } from "components/label.slint";
+import { Button, ButtonVariant } from "components/button.slint";
 
-export component InputDemo inherits VerticalLayout {
-    width: 320px;
-    spacing: 12px;
-    in-out property <string> email;
-    Input { placeholder: "you@example.com"; text <=> root.email; }
-    Input { placeholder: "Password"; password: true; text: "secret123"; }
+export component InputDemo inherits HorizontalLayout {
+    spacing: 32px;
+
+    VerticalLayout {
+        width: 300px;
+        spacing: 8px;
+        alignment: start;
+        Label { text: "Correo electrónico"; }
+        Input { placeholder: "nombre@ejemplo.com"; }
+        Rectangle { height: 8px; }
+        Label { text: "Contraseña"; }
+        Input { text: "secreta123"; input-type: InputType.password; }
+        Rectangle { height: 8px; }
+        HorizontalLayout {
+            spacing: 8px;
+            Input { placeholder: "Correo electrónico"; }
+            Button { text: "Suscribirse"; variant: ButtonVariant.outline; }
+        }
+    }
+
+    VerticalLayout {
+        width: 300px;
+        spacing: 8px;
+        alignment: start;
+        Label { text: "Usuario"; required: true; }
+        Input { text: "ana"; invalid: true; }
+        Text { text: "El usuario debe tener al menos 4 caracteres."; color: Theme.destructive; font-size: Theme.text-xs; }
+        Rectangle { height: 8px; }
+        Label { text: "Desactivado"; disabled: true; }
+        Input { placeholder: "No editable"; enabled: false; }
+    }
 }

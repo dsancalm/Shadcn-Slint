@@ -1,11 +1,49 @@
-//! size: 720x200
-import { SlotTile, SlotTileTone, SlotTileState } from "slintcn/components/slot-tile.slint";
+//! size: 560x200
+import { SlotTile, SlotTileState, SlotTileTone } from "components/slot-tile.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
 
-export component SlotTileDemo inherits HorizontalLayout {
-    spacing: 8px;
-    SlotTile { tone: SlotTileTone.stone; }
-    SlotTile { tone: SlotTileTone.stone; state: SlotTileState.active; interactive: true; }
-    SlotTile { tone: SlotTileTone.accent; }
-    SlotTile { tone: SlotTileTone.empty; }
-    SlotTile { tone: SlotTileTone.stone; state: SlotTileState.disabled; }
+export component SlotTileDemo inherits VerticalLayout {
+    spacing: 16px;
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: center;
+        SlotTile { state: SlotTileState.empty; }
+        SlotTile {
+            badge: "×3";
+            interactive: true;
+            accessible-label: "Poción de vida, 3";
+            Icon { source: IconPaths.heart; size: 24px; color: Theme.destructive; }
+        }
+        SlotTile {
+            state: SlotTileState.selected;
+            hint: "Q";
+            accessible-label: "Correo";
+            Icon { source: IconPaths.mail; size: 24px; }
+        }
+        SlotTile {
+            tone: SlotTileTone.affirm;
+            badge: "×12";
+            accessible-label: "Estrellas, 12";
+            Icon { source: IconPaths.star; size: 24px; color: Theme.chart-2; }
+        }
+        SlotTile {
+            tone: SlotTileTone.negate;
+            accessible-label: "Llave rota";
+            Icon { source: IconPaths.alert-triangle; size: 24px; color: Theme.destructive; }
+        }
+        SlotTile {
+            enabled: false;
+            interactive: true;
+            accessible-label: "Bloqueado";
+            Icon { source: IconPaths.x; size: 24px; color: Theme.muted-foreground; }
+        }
+    }
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: center;
+        SlotTile { size: 64px; state: SlotTileState.selected; hint: "1"; badge: "×64"; Icon { source: IconPaths.folder; size: 32px; } }
+        SlotTile { size: 64px; hint: "2"; Icon { source: IconPaths.image; size: 32px; } }
+        SlotTile { size: 64px; hint: "3"; state: SlotTileState.empty; }
+    }
 }

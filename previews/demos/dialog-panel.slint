@@ -1,11 +1,33 @@
-//! size: 720x360
-import { DialogPanel } from "slintcn/components/dialog-panel.slint";
+//! size: 600x300
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { DialogPanel, DialogFooter } from "components/dialog-panel.slint";
+import { Input } from "components/input.slint";
 
-// Headless panel: mount it in your own overlay root and control visibility.
-export component DialogPanelDemo inherits VerticalLayout {
-    DialogPanel {
-        width: 420px;
-        title: "Confirm your action";
-        description: "This cannot be undone.";
+export component DialogPanelDemo inherits DialogPanel {
+    width: 448px;
+    title: "Compartir enlace";
+    description: "Cualquiera con este enlace podrá ver el documento.";
+
+    HorizontalLayout {
+        spacing: 8px;
+        Input {
+            text: "https://ejemplo.com/docs/a1b2c3";
+            read-only: true;
+        }
+        Button {
+            horizontal-stretch: 0;
+            icon: IconPaths.copy;
+            size: ButtonSize.icon;
+            variant: ButtonVariant.outline;
+        }
+    }
+
+    DialogFooter {
+        alignment: start;
+        Button {
+            text: "Cerrar";
+            variant: ButtonVariant.secondary;
+        }
     }
 }

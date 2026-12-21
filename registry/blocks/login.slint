@@ -1,0 +1,123 @@
+// Página de login mínima: una tarjeta centrada con acceso por SSO y, debajo, por correo y contraseña.
+// La raíz ocupa todo su espacio y centra la tarjeta sobre el fondo atenuado.
+
+import { Theme } from "../theme/tokens.slint";
+import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "../components/card.slint";
+import { Input } from "../components/input.slint";
+import { Label } from "../components/label.slint";
+import { Button, ButtonVariant } from "../components/button.slint";
+import { Separator } from "../components/separator.slint";
+import { Icon, IconPaths } from "../components/icon.slint";
+
+export component Login inherits Rectangle {
+    /// Nombre de la aplicación sobre la tarjeta.
+    in property <string> app-name: "Acme";
+    in-out property <string> email;
+    in-out property <string> password;
+    /// Acceso con el proveedor de identidad de la empresa.
+    callback sso();
+    callback submitted(email: string, password: string);
+
+    background: Theme.muted;
+
+    VerticalLayout {
+        alignment: center;
+        spacing: 24px;
+        padding: 24px;
+
+        HorizontalLayout {
+            alignment: center;
+            spacing: 8px;
+            Rectangle {
+                width: 24px;
+                height: 24px;
+                border-radius: Theme.radius-sm;
+                background: Theme.primary;
+                Icon { source: IconPaths.star; size: 16px; color: Theme.primary-foreground; }
+            }
+            Text {
+                text: root.app-name;
+                color: Theme.foreground;
+                font-size: Theme.text-sm;
+                font-weight: Theme.font-semibold;
+                vertical-alignment: center;
+            }
+        }
+
+        HorizontalLayout {
+            alignment: center;
+
+            Card {
+                width: 384px;
+
+                CardHeader {
+                    spacing: 6px;
+                    CardTitle { text: "Bienvenido de nuevo"; horizontal-alignment: center; }
+                    Text {
+                        text: "Entra con la cuenta de tu empresa";
+                        horizontal-alignment: center;
+                        color: Theme.muted-foreground;
+                        font-size: Theme.text-sm;
+                    }
+                }
+
+                CardContent {
+                    spacing: 20px;
+
+                    Button {
+                        text: "Continuar con SSO";
+                        icon: IconPaths.lock;
+                        variant: ButtonVariant.outline;
+                        clicked => { root.sso(); }
+                    }
+
+                    HorizontalLayout {
+                        spacing: 8px;
+                        VerticalLayout { alignment: center; Separator { } }
+                        Text {
+                            text: "o con tu correo";
+                            color: Theme.muted-foreground;
+                            font-size: Theme.text-sm;
+                            horizontal-stretch: 0;
+                        }
+                        VerticalLayout { alignment: center; Separator { } }
+                    }
+
+                    VerticalLayout {
+                        spacing: 8px;
+                        Label { text: "Correo electrónico"; }
+                        Input {
+                            text <=> root.email;
+                            placeholder: "nombre@ejemplo.com";
+                            accessible-label: "Correo electrónico";
+                            accepted => { password-input.focus(); }
+                        }
+                    }
+
+                    VerticalLayout {
+                        spacing: 8px;
+                        Label { text: "Contraseña"; }
+                        password-input := Input {
+                            text <=> root.password;
+                            input-type: InputType.password;
+                            accessible-label: "Contraseña";
+                            accepted => { root.submitted(root.email, root.password); }
+                        }
+                    }
+                }
+
+                CardFooter {
+                    alignment: stretch;
+                    Button { text: "Entrar"; clicked => { root.submitted(root.email, root.password); } }
+                }
+            }
+        }
+
+        Text {
+            text: "Al continuar aceptas las condiciones del servicio y la política de privacidad.";
+            horizontal-alignment: center;
+            color: Theme.muted-foreground;
+            font-size: Theme.text-xs;
+        }
+    }
+}

@@ -1,7 +1,7 @@
-//! size: 760x520
-import { Dashboard } from "slintcn/blocks/dashboard.slint";
+//! size: 1000x720
+import { Dashboard } from "blocks/dashboard.slint";
 
-// Edit the inline metric + activity data after install.
-export component DashboardBlockDemo inherits HorizontalLayout {
-    Dashboard { }
+export component DashboardDemo inherits Dashboard {
+    width: 920px;
+    view-all => { debug("Abrir el historial de actividad"); }
 }

@@ -1,15 +1,61 @@
-//! size: 720x300
+//! size: 520x290
 //! top
-//! click: 300,40
-import { Menubar, MenubarMenu, MenubarItem } from "slintcn/components/menubar.slint";
+//! click: 173,42
+import { Menubar, MenubarMenu, MenuOption } from "components/menubar.slint";
 
 export component MenubarDemo inherits HorizontalLayout {
+    in-out property <bool> show-bookmarks: true;
+
+    alignment: center;
+
     Menubar {
         menus: [
-            { label: "File", items: [{ label: "New tab" }, { label: "New window" }, { label: "Print…" }] },
-            { label: "Edit", items: [{ label: "Undo" }, { label: "Redo" }] },
-            { label: "View", items: [{ label: "Reload" }, { label: "Full screen" }] },
+            {
+                title: "Archivo",
+                items: [
+                    { label: "Nueva pestaña", shortcut: "⌘T" },
+                    { label: "Nueva ventana", shortcut: "⌘N" },
+                    { label: "Ventana privada", disabled: true },
+                    { separator: true },
+                    { label: "Compartir" },
+                    { separator: true },
+                    { label: "Imprimir…", shortcut: "⌘P" },
+                ],
+            },
+            {
+                title: "Editar",
+                items: [
+                    { label: "Deshacer", shortcut: "⌘Z" },
+                    { label: "Rehacer", shortcut: "⇧⌘Z" },
+                    { separator: true },
+                    { label: "Cortar" },
+                    { label: "Copiar" },
+                    { label: "Pegar" },
+                ],
+            },
+            {
+                title: "Ver",
+                items: [
+                    { label: "Mostrar marcadores", checkable: true, checked: root.show-bookmarks },
+                    { label: "Recargar", shortcut: "⌘R", inset: true },
+                    { label: "Pantalla completa", inset: true },
+                ],
+            },
+            {
+                title: "Perfiles",
+                items: [
+                    { label: "Andrés" },
+                    { label: "Benoît" },
+                    { label: "Lucía" },
+                    { separator: true },
+                    { label: "Editar…", inset: true },
+                ],
+            },
         ];
-        selected(menu, item) => { /* … */ }
+        selected(menu, index) => {
+            if menu == 2 && index == 0 {
+                root.show-bookmarks = !root.show-bookmarks;
+            }
+        }
     }
 }

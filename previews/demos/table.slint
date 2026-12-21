@@ -1,15 +1,24 @@
-//! size: 720x300
-import { Table, TableRow } from "slintcn/components/table.slint";
+//! size: 640x380
+import { Table } from "components/table.slint";
 
 export component TableDemo inherits VerticalLayout {
+    width: 560px;
+
     Table {
-        width: 520px;
-        columns: ["Invoice", "Status", "Method", "Amount"];
-        rows: [
-            { cells: ["INV001", "Paid", "Credit Card", "$250.00"] },
-            { cells: ["INV002", "Pending", "PayPal", "$150.00"] },
-            { cells: ["INV003", "Unpaid", "Bank Transfer", "$350.00"] },
-            { cells: ["INV004", "Paid", "Credit Card", "$450.00"] },
+        caption: "Tus facturas más recientes.";
+        columns: [
+            { title: "Factura", width: 100px },
+            { title: "Estado" },
+            { title: "Método" },
+            { title: "Importe", width: 100px, align: TextHorizontalAlignment.right },
         ];
+        rows: [
+            ["FAC001", "Pagada", "Tarjeta", "250,00 €"],
+            ["FAC002", "Pendiente", "PayPal", "150,00 €"],
+            ["FAC003", "Sin pagar", "Transferencia", "350,00 €"],
+            ["FAC004", "Pagada", "Tarjeta", "450,00 €"],
+            ["FAC005", "Pagada", "PayPal", "550,00 €"],
+        ];
+        footer: ["Total", "", "", "1.750,00 €"];
     }
 }

@@ -1,23 +1,10 @@
-//! size: 720x240
-import { Separator, SeparatorOrientation } from "slintcn/components/separator.slint";
-import { Text as Typography, TextVariant, TextTone } from "slintcn/components/text.slint";
-
+//! size: 400x160
+import { Separator, SeparatorOrientation } from "components/separator.slint";
+import { Label } from "components/label.slint";
 export component SeparatorDemo inherits VerticalLayout {
-    width: 320px;
-    spacing: 16px;
-    VerticalLayout {
-        spacing: 4px;
-        Typography { text: "slintcn"; variant: TextVariant.title; }
-        Typography { text: "Copy-paste components for Slint."; tone: TextTone.muted; }
-    }
+    spacing: 12px;
+    width: 280px;
+    Label { text: "Correo electrónico"; required: true; }
     Separator { }
-    HorizontalLayout {
-        height: 20px;
-        spacing: 16px;
-        Typography { text: "Blog"; }
-        Separator { orientation: SeparatorOrientation.vertical; }
-        Typography { text: "Docs"; }
-        Separator { orientation: SeparatorOrientation.vertical; }
-        Typography { text: "Source"; }
-    }
+    HorizontalLayout { spacing: 12px; height: 20px; Label { text: "Blog"; } Separator { orientation: SeparatorOrientation.vertical; } Label { text: "Docs"; disabled: true; } }
 }
