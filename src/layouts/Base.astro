@@ -72,6 +72,8 @@ const jsonLd = {
         const dark = stored ? stored === "dark" : true;
         document.documentElement.classList.toggle("dark", dark);
         document.querySelector('meta[name="theme-color"]').content = dark ? "#0a0a0a" : "#ffffff";
+        // the landing's entrance plays once per visit; coming back, the page is simply there
+        if (sessionStorage.getItem("hero-seen")) document.documentElement.classList.add("hero-seen");
       })();
     </script>
   </head>
@@ -138,6 +140,7 @@ const jsonLd = {
       <div class="empty" hidden>Sin resultados.</div>
       <div class="search-foot" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> navegar <kbd>↵</kbd> abrir <kbd>Esc</kbd> cerrar</div>
     </dialog>
+    <p class="sr-only" role="status" id="copy-status"></p>
     <script type="application/json" id="search-index" set:html={JSON.stringify(searchIndex)} />
 
     <script>
@@ -154,11 +157,17 @@ const jsonLd = {
           document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = dark ? "#0a0a0a" : "#ffffff";
         };
         if (calm || !document.startViewTransition) return apply();
+        // the circle grows just to the farthest corner, so it is seen growing the whole time
         const r = themeBtn.getBoundingClientRect();
-        root.style.setProperty("--vt-x", `${r.left + r.width / 2}px`);
-        root.style.setProperty("--vt-y", `${r.top + r.height / 2}px`);
+        const x = r.left + r.width / 2, y = r.top + r.height / 2;
+        const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
         root.classList.add("theme-vt");
-        document.startViewTransition(apply).finished.finally(() => root.classList.remove("theme-vt"));
+        const vt = document.startViewTransition(apply);
+        vt.ready.then(() => root.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+          { duration: 500, easing: "cubic-bezier(0.65, 0, 0.35, 1)", pseudoElement: "::view-transition-new(root)" },
+        ));
+        vt.finished.finally(() => root.classList.remove("theme-vt"));
       });
 
       // mobile nav
@@ -218,15 +227,27 @@ const jsonLd = {
       addEventListener("resize", syncTabs);
 
       // copy buttons: the code block's raw source, or an explicit data-copy
+      const copyStatus = document.getElementById("copy-status")!;
       for (const btn of document.querySelectorAll<HTMLButtonElement>(".copy-btn")) {
-        const label = btn.textContent;
+        // both labels share one grid cell: the button keeps its width when the label swaps
+        const idle = document.createElement("span");
+        idle.className = "copy-idle";
+        idle.textContent = btn.textContent;
+        const done = document.createElement("span");
+        done.className = "copy-done";
+        done.setAttribute("aria-hidden", "true");
+        done.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M5 12l5 5L19 7" /></svg>Copiado';
+        btn.replaceChildren(idle, done);
+        let reset = 0;
         btn.addEventListener("click", async () => {
           const code = btn.closest(".code")?.querySelector("template")?.innerHTML ?? "";
           const text = btn.dataset.copy ?? new DOMParser().parseFromString(code, "text/html").documentElement.textContent ?? "";
           await navigator.clipboard.writeText(text);
-          btn.textContent = "¡Copiado!";
           btn.classList.add("copied");
-          setTimeout(() => { btn.textContent = label; btn.classList.remove("copied"); }, 1500);
+          copyStatus.textContent = "";
+          copyStatus.textContent = "Copiado al portapapeles";
+          clearTimeout(reset);
+          reset = window.setTimeout(() => btn.classList.remove("copied"), 1500);
         });
       }
       // wide tables scroll sideways: reachable and scrollable with the keyboard
@@ -363,11 +384,37 @@ const jsonLd = {
         thumb.style.viewTransitionName = "preview";
         done.finally(() => (thumb.style.viewTransitionName = ""));
       };
+      // an item's preview takes part only when the other page is a listing (home, components, blocks):
+      // between two items it would stretch one render into another, elsewhere linger over the new page
+      const home = document.querySelector<HTMLAnchorElement>(".logo")!.href;
+      const isListing = (u?: string | null) => !!u && [home, `${home}docs/components/`, `${home}docs/blocks/`].includes(u.split(/[?#]/)[0]);
+      const itemPreview = document.querySelector<HTMLElement>("#vista-previa + [data-tabs] .preview");
+      const shared = (other?: string | null) => thumbFor(other) ?? (isListing(other) ? itemPreview : null);
+      // the sidebar's "you are here" flies to the new page's link, unless it is scrolled out of sight
+      const pill = document.querySelector<HTMLElement>(".nav-pill");
+      const keepPill = () => {
+        const bar = pill?.closest(".sidebar");
+        if (!pill || !bar) return;
+        const p = pill.getBoundingClientRect(), b = bar.getBoundingClientRect();
+        if (p.bottom < b.top || p.top > b.bottom) pill.style.viewTransitionName = "none";
+      };
+      // walking the catalogue in sidebar order: content enters from the side you are heading to
+      const direction = (from: string | undefined, vt: any) => {
+        const order = [...document.querySelectorAll<HTMLAnchorElement>(".sidebar a")].map((a) => a.href);
+        const a = from ? order.indexOf(from.split(/[?#]/)[0]) : -1, b = order.indexOf(location.href.split(/[?#]/)[0]);
+        if (a >= 0 && b >= 0 && a !== b) vt.types?.add(b > a ? "forward" : "backward");
+      };
       addEventListener("pageswap", (e: any) => {
-        if (e.viewTransition) share(thumbFor(e.activation?.entry.url), e.viewTransition.finished);
+        if (!e.viewTransition) return;
+        share(shared(e.activation?.entry.url), e.viewTransition.finished);
+        keepPill();
       });
       addEventListener("pagereveal", (e: any) => {
-        if (e.viewTransition) share(thumbFor((window as any).navigation?.activation?.from?.url), e.viewTransition.finished);
+        if (!e.viewTransition) return;
+        const from = (window as any).navigation?.activation?.from?.url;
+        share(shared(from), e.viewTransition.finished);
+        keepPill();
+        direction(from, e.viewTransition);
       });
     </script>
   </body>

@@ -16,15 +16,15 @@ const current = (p: string) => (url(p) === here ? "page" : undefined);
   <div class="shell">
     <aside class="sidebar">
       <h4>Primeros pasos</h4>
-      <ul>{docsPages.map((l) => <li><a href={url(l.path)} aria-current={current(l.path)}>{l.label}</a></li>)}</ul>
+      <ul>{docsPages.map((l) => <li><a href={url(l.path)} aria-current={current(l.path)}>{l.label}{current(l.path) && <span class="nav-pill" aria-hidden="true" />}</a></li>)}</ul>
       {componentGroups.map((g) => (
         <>
           <h4>{g.label}</h4>
-          <ul>{g.items.map((i) => <li><a href={url(itemPath(i))} aria-current={current(itemPath(i))}>{i.title}</a></li>)}</ul>
+          <ul>{g.items.map((i) => <li><a href={url(itemPath(i))} aria-current={current(itemPath(i))}>{i.title}{current(itemPath(i)) && <span class="nav-pill" aria-hidden="true" />}</a></li>)}</ul>
         </>
       ))}
       <h4>Bloques</h4>
-      <ul>{blocks.map((b) => <li><a href={url(itemPath(b))} aria-current={current(itemPath(b))}>{b.title}</a></li>)}</ul>
+      <ul>{blocks.map((b) => <li><a href={url(itemPath(b))} aria-current={current(itemPath(b))}>{b.title}{current(itemPath(b)) && <span class="nav-pill" aria-hidden="true" />}</a></li>)}</ul>
     </aside>
     <script is:inline>
       // keep the sidebar where it was across pages, with the current link in view

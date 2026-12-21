@@ -139,8 +139,12 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
 <script>
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // The entrance (headline, numbers) plays on the first visit of the session only.
+  const seen = document.documentElement.classList.contains("hero-seen");
+  sessionStorage.setItem("hero-seen", "1");
+
   // The announce numbers count up once, on arrival.
-  if (!calm) for (const el of document.querySelectorAll<HTMLElement>(".announce .count")) {
+  if (!calm && !seen) for (const el of document.querySelectorAll<HTMLElement>(".announce .count")) {
     const end = Number(el.textContent);
     const start = performance.now() + 250;
     const tick = (now: number) => {
@@ -188,8 +192,8 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
   const row = chips[0].parentElement!;
   const more = () => row.toggleAttribute("data-more", row.scrollLeft + row.clientWidth < row.scrollWidth - 1);
   row.addEventListener("scroll", more, { passive: true });
-  addEventListener("resize", more);
-  document.fonts.ready.then(more);
+  addEventListener("resize", () => { more(); show(current); });
+  document.fonts.ready.then(() => { more(); show(current); });
   more();
   const DWELL = 3200;
   stage.style.setProperty("--dwell", `${DWELL}ms`);
@@ -203,6 +207,9 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
     current = i;
     const { name, path } = chips[i].dataset;
     chips.forEach((c, j) => c.setAttribute("aria-pressed", String(j === i)));
+    row.style.setProperty("--tab-x", `${chips[i].offsetLeft}px`);
+    row.style.setProperty("--tab-w", `${chips[i].offsetWidth}px`);
+    row.classList.add("has-indicator");
     const box = chips[i].parentElement!; // keep the current chip in view on narrow screens
     box.scrollTo({ left: chips[i].offsetLeft - (box.clientWidth - chips[i].offsetWidth) / 2, behavior: calm ? "auto" : "smooth" });
     shots.forEach((s, j) => s.classList.toggle("active", j === i));
