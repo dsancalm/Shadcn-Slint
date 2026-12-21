@@ -280,6 +280,12 @@ fn main() {
         .filter(|p| p.extension().is_some_and(|x| x == "slint"))
         .collect();
     entries.sort();
+    let missing: Vec<&String> =
+        only.iter().copied().filter(|o| !entries.iter().any(|p| p.file_stem().is_some_and(|s| s == o.as_str()))).collect();
+    if !missing.is_empty() {
+        eprintln!("no demo named: {}", missing.iter().map(|s| s.as_str()).collect::<Vec<_>>().join(", "));
+        std::process::exit(1);
+    }
 
     let mut failed = vec![];
     let mut done = 0;
@@ -306,10 +312,6 @@ fn main() {
     println!("\n{done} rendered, {} failed", failed.len());
     if !failed.is_empty() {
         eprintln!("failed: {}", failed.join(", "));
-        std::process::exit(1);
-    }
-    if done == 0 && !only.is_empty() {
-        eprintln!("no demo named: {}", args[4..].join(", "));
         std::process::exit(1);
     }
 }

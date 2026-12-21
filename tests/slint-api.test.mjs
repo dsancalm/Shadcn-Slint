@@ -23,11 +23,12 @@ test("los enums traen sus valores, que son los que el usuario escribe (ButtonVar
 });
 
 test("Toast enseña la API real de su Toaster (heredada de Sonner) y los tipos con el nombre que exporta", () => {
-  // toast.slint solo re-exporta y hereda: sin resolverlo, su página queda vacía.
+  // toast.slint re-exporta y hereda: sin resolverlo, su página queda vacía.
   const toaster = component("toast", "Toaster");
   const sonner = component("sonner", "Toaster");
   assert.deepEqual(toaster.properties.map((p) => p.name), sonner.properties.map((p) => p.name));
-  assert.deepEqual(toaster.callbacks.map((c) => c.name), sonner.callbacks.map((c) => c.name));
+  // Más `action`, que toast conserva para quien ya lo usaba.
+  assert.deepEqual(toaster.callbacks.map((c) => c.name), ["action", ...sonner.callbacks.map((c) => c.name)]);
   // Quien importa de toast.slint ve ToastData, no SonnerToast.
   assert.equal(toaster.properties.find((p) => p.name === "toasts").type, "[ToastData]");
   const data = byName.toast.api.structs.find((s) => s.name === "ToastData");
@@ -35,4 +36,12 @@ test("Toast enseña la API real de su Toaster (heredada de Sonner) y los tipos c
   assert.deepEqual(byName.toast.api.enums.map((e) => e.name), ["ToastType", "ToasterPosition"]);
   // «Uso» importa todo lo que exporta el fichero; check-install compila esa línea.
   assert.equal(byName.toast.usage, `import { Toaster, ToastType, ToasterPosition, ToastData } from "components/toast.slint";`);
+});
+
+test("un componente que hereda de otro del registro documenta también la API heredada", () => {
+  // QuestionnaireInput inherits Input: quien lo usa escribe text, placeholder y edited.
+  const input = component("questionnaire", "QuestionnaireInput");
+  assert.equal(input.inherits, "Input");
+  for (const name of ["text", "placeholder", "invalid"]) assert.ok(input.properties.some((p) => p.name === name), name);
+  assert.ok(input.callbacks.some((c) => c.name === "edited"));
 });
