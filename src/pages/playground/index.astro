@@ -15,9 +15,16 @@ const examples = items.map((i) => ({
     .join("\n")
     .trim() + "\n",
 }));
-// Muestra de cada color base (tonos 300 y 700 de palette.slint) en sus radios: en la demo
-// el cambio es sutil (solo grises), así que la diferencia se ve antes de elegir.
+// Muestras de los selectores de tema: el tono 500 de cada escala de palette.slint, donde más se
+// nota el matiz. Los colores base son grises parecidos, así que llevan también su matiz por escrito.
 const tone = (palette, step) => palette.colors.find((c) => c.name === step).value;
+const title = (name) => name[0].toUpperCase() + name.slice(1);
+const hues = { neutral: "gris puro", zinc: "gris frío", slate: "gris azulado", stone: "gris cálido", mauve: "gris malva", olive: "gris oliva", mist: "gris azul verdoso", taupe: "gris pardo" };
+const baseSwatches = theme.palettes.map((p) => ({ name: p.name, label: hues[p.name] ? `${title(p.name)} (${hues[p.name]})` : title(p.name), fill: tone(p, "500") }));
+const themeSwatches = [
+  { name: "default", label: "Por defecto", fill: "var(--foreground)" },
+  ...theme.themeColors.map((p) => ({ name: p.name, label: title(p.name), fill: tone(p, "500") })),
+];
 const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: examples.filter((e) => e.group === g) }));
 ---
 <Base title="Playground" description="Edita y ejecuta los componentes Slint en el navegador, sin instalar nada." current="playground" main={false}>
@@ -32,22 +39,29 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
           ))}
         </select>
       </label>
-      <fieldset class="pg-field pg-base" id="pg-base" data-llms-skip>
-        <legend>Color base</legend>
-        <div class="pg-swatches">
-          {theme.palettes.map((p, i) => (
-            <label>
-              <input type="radio" name="pg-base" value={p.name} checked={i === 0} />
-              <span class="pg-swatch" style={`--tone-light: ${tone(p, "300")}; --tone-dark: ${tone(p, "700")}`} aria-hidden="true"></span>
-              {p.name[0].toUpperCase() + p.name.slice(1)}
-            </label>
-          ))}
-        </div>
-      </fieldset>
       <div class="pg-actions">
         <button class="btn" id="pg-reset" type="button">Restablecer</button>
         <button class="btn" id="pg-share" type="button">Copiar enlace</button>
       </div>
+    </div>
+
+    <div class="pg-theme" data-llms-skip>
+      {[
+        { id: "pg-base", legend: "Color base", swatches: baseSwatches },
+        { id: "pg-theme-color", legend: "Color de tema", swatches: themeSwatches },
+      ].map((group) => (
+        <fieldset class="pg-swatches" id={group.id}>
+          <legend>{group.legend}: <span class="pg-chosen">{group.swatches[0].label}</span></legend>
+          <div>
+            {group.swatches.map((s, i) => (
+              <label title={s.label}>
+                <input type="radio" name={group.id} value={s.name} checked={i === 0} aria-label={s.label} autocomplete="off" />
+                <span style={`background: ${s.fill}`}></span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))}
     </div>
 
     <div class="pg-split" data-llms-skip>
@@ -103,28 +117,28 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
     height: 36px; min-width: 180px; padding: 0 10px; border-radius: 8px;
     border: 1px solid var(--border); background: var(--background); color: var(--foreground); font: inherit; font-size: 14px;
   }
-  .pg-base { margin: 0; padding: 0; border: 0; min-width: 0; }
-  .pg-base legend { padding: 0; margin-bottom: 4px; }
-  .pg-swatches { display: flex; height: 36px; padding: 3px; gap: 2px; border: 1px solid var(--border); border-radius: 8px; background: var(--background); }
-  .pg-swatches label {
-    position: relative; display: flex; align-items: center; gap: 6px; padding: 0 10px; border-radius: 5px;
-    color: var(--muted-foreground); font-size: 13px; cursor: pointer; transition: background-color 0.15s, color 0.15s;
-  }
-  @media (hover: hover) { .pg-swatches label:hover { color: var(--foreground); } }
-  .pg-swatches label:has(:checked) { background: var(--accent); color: var(--foreground); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
-  .pg-swatches label:has(:focus-visible) { box-shadow: 0 0 0 2px color-mix(in srgb, var(--foreground) 60%, transparent); }
-  /* El radio sigue ahí para el teclado y los lectores de pantalla; se ve la etiqueta. */
+  .pg-theme { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: -4px 0 16px; }
+  .pg-swatches { margin: 0; padding: 0; border: 0; min-width: 0; font-size: 12px; color: var(--muted-foreground); }
+  .pg-swatches legend { padding: 0; margin-bottom: 6px; }
+  .pg-chosen { color: var(--foreground); font-weight: 500; }
+  .pg-swatches div { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pg-swatches label { position: relative; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; }
+  /* El radio sigue ahí para el teclado y los lectores de pantalla; se ve la muestra. */
   .pg-swatches input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-  .pg-swatch {
-    width: 14px; height: 14px; border-radius: 50%; flex: none;
-    background: linear-gradient(135deg, var(--tone-light) 50%, var(--tone-dark) 50%);
-    box-shadow: 0 0 0 1px var(--border);
+  .pg-swatches span[style] {
+    width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 25%, transparent); pointer-events: none;
+    transition: transform 0.15s var(--ease-out);
   }
+  @media (hover: hover) { .pg-swatches label:hover span[style] { transform: scale(1.1); } }
+  /* Elegido: anillo del color del texto. Foco: además, un contorno más amplio. */
+  .pg-swatches label:has(:checked) { box-shadow: 0 0 0 2px var(--foreground); }
+  .pg-swatches label:has(:focus-visible) { outline: 2px solid color-mix(in srgb, var(--foreground) 60%, transparent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .pg-swatches span[style] { transition: none; } }
   .pg-actions { display: flex; gap: 8px; margin-left: auto; }
   .pg-actions .btn { height: 36px; background: var(--background); color: var(--foreground); cursor: pointer; font: inherit; font-size: 14px; }
   .pg-split {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px;
-    height: max(520px, calc(100dvh - var(--header-h) - 190px));
+    height: max(520px, calc(100dvh - var(--header-h) - 250px));
   }
   .pg-editor, .pg-preview {
     display: flex; flex-direction: column; min-height: 0;

@@ -3,18 +3,19 @@ import Docs from "../../layouts/Docs.astro";
 import CodeBlock from "../../components/CodeBlock.astro";
 import { theme, installedPath } from "../../lib/registry.mjs";
 ---
-<Docs title="Tema y colores" description="Modo claro y oscuro, tokens semánticos y colores base (neutral, zinc, slate y stone) del global Theme." path="docs/theming/" section="theming" toc={[{ id: "modo", label: "Claro / oscuro" }, { id: "tokens", label: "Tokens" }, { id: "colores-base", label: "Colores base" }, { id: "codigo", label: "Código del tema" }]}>
+<Docs title="Tema y colores" description="Modo claro y oscuro, tokens semánticos, colores base y color de tema del global Theme." path="docs/theming/" section="theming" toc={[{ id: "modo", label: "Claro / oscuro" }, { id: "tokens", label: "Tokens" }, { id: "colores-base", label: "Colores base" }, { id: "color-de-tema", label: "Color de tema" }, { id: "codigo", label: "Código del tema" }]}>
   <h1>Tema y colores</h1>
   <p class="lead">Dos ficheros: <code>palette.slint</code> (escalas de color) y <code>tokens.slint</code> (el global <code>Theme</code> con los roles semánticos). Los componentes solo leen <code>Theme</code>.</p>
 
   <h2 id="modo">Claro / oscuro</h2>
   <p>El global <code>Theme</code> decide de qué escala sale cada rol. Cambiarlo en tiempo de ejecución actualiza todos los bindings de forma reactiva.</p>
-  <CodeBlock code={`import { Theme, ThemeMode, BaseColor } from "theme/tokens.slint";
+  <CodeBlock code={`import { Theme, ThemeMode, BaseColor, ThemeColor } from "theme/tokens.slint";
 
 // desde Slint
 Theme.mode = ThemeMode.light;
-Theme.base-color = BaseColor.zinc;`} />
-  <p>Para usarlo desde Rust, C++, JavaScript o Python, re-exporta el global en el fichero de tu componente principal: <code>export {"{ Theme, ThemeMode, BaseColor }"}</code> (solo los globals exportados desde ese fichero llegan a la API generada).</p>
+Theme.base-color = BaseColor.zinc;
+Theme.theme-color = ThemeColor.blue;`} />
+  <p>Para usarlo desde Rust, C++, JavaScript o Python, re-exporta el global en el fichero de tu componente principal: <code>export {"{ Theme, ThemeMode, BaseColor, ThemeColor }"}</code> (solo los globals exportados desde ese fichero llegan a la API generada).</p>
   <CodeBlock lang="rust" code={`// desde Rust (con Theme y ThemeMode re-exportados en ui/app.slint)
 ui.global::<Theme>().set_mode(ThemeMode::Light);`} />
 
@@ -22,7 +23,7 @@ ui.global::<Theme>().set_mode(ThemeMode::Light);`} />
   <p>Los nombres son los de las variables CSS de shadcn/ui: <code>background</code>, <code>foreground</code>, <code>card</code>, <code>popover</code>, <code>primary</code>, <code>secondary</code>, <code>muted</code>, <code>accent</code>, <code>destructive</code>, <code>border</code>, <code>input</code>, <code>ring</code>, <code>chart-1…5</code> y <code>sidebar-*</code>, cada uno con su <code>-foreground</code> cuando aplica. Además hay radios (<code>radius-sm…xl</code>), tipografía (<code>text-xs…4xl</code>, <code>font-normal…bold</code>) y duraciones. Para reasignar un rol, edita <code>tokens.slint</code>; para cambiar un valor de la escala, <code>palette.slint</code>.</p>
 
   <h2 id="colores-base">Colores base</h2>
-  <p>Elige la escala de grises con <code>Theme.base-color</code>. Solo cambia la escala neutral; el destructivo y los colores de gráficos son comunes.</p>
+  <p>Elige la escala de grises con <code>Theme.base-color</code>. Solo cambia la escala neutral (texto, superficies, bordes y, sin color de tema, el principal); el destructivo es común. Neutral es gris puro; zinc, slate y mist tiran a frío, stone y taupe a cálido, mauve a malva y olive a verde.</p>
   {theme.palettes.map((p) => (
     <>
       <h3>{p.name}</h3>
@@ -31,6 +32,15 @@ ui.global::<Theme>().set_mode(ThemeMode::Light);`} />
       </div>
     </>
   ))}
+
+  <h2 id="color-de-tema">Color de tema</h2>
+  <p>Con <code>Theme.theme-color</code> el color principal deja de ser gris, como la opción «theme» de shadcn/ui. Cambia <code>primary</code> y <code>primary-foreground</code> (tono 700 en claro y 800 en oscuro; lime y yellow, que son claros, 400 y 500 con texto oscuro), los cinco <code>chart-*</code> (tonos 300 a 800) y <code>sidebar-primary</code> con su <code>-foreground</code>. Con <code>ThemeColor.default</code>, el valor inicial, todo sale de la escala de grises. A diferencia de shadcn/ui, que al elegir color de tema pasa también <code>secondary</code> a la escala zinc, aquí <code>secondary</code> sigue el color base.</p>
+  <div class="swatches">
+    {theme.themeColors.map((p) => {
+      const c = p.colors.find((x) => x.name === "500");
+      return <div class="swatch"><div style={`background:${c.value}`} /><span>{p.name}</span><span>{c.value}</span></div>;
+    })}
+  </div>
 
   <h2 id="codigo">Código del tema</h2>
   {theme.files.map((f) => <CodeBlock code={f.content} title={installedPath(f.path)} collapse />)}
