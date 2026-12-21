@@ -4,7 +4,7 @@ import { url } from "../../../lib/url.mjs";
 import { componentGroups } from "../../../lib/registry.mjs";
 import { previewSize } from "../../../lib/previews.mjs";
 ---
-<Docs title="Componentes" path="docs/components/" section="components" toc={componentGroups.map((g) => ({ id: g.category, label: g.label }))}>
+<Docs title="Componentes" description="Todos los componentes por categoría, cada uno con vista previa, código, API y accesibilidad." path="docs/components/" section="components" toc={componentGroups.map((g) => ({ id: g.category, label: g.label }))}>
   <h1>Componentes</h1>
   <p class="lead">Todos los componentes, agrupados por categoría.</p>
   {componentGroups.map((g) => (

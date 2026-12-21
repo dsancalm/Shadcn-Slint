@@ -3,12 +3,16 @@ import Base from "./Base.astro";
 import { url } from "../lib/url.mjs";
 import { componentGroups, blocks, docsPages, itemPath } from "../lib/registry.mjs";
 
-interface Props { title: string; description?: string; path: string; toc?: { id: string; label: string }[]; section?: string }
-const { title, description, path, toc = [], section = "docs" } = Astro.props;
+interface Props {
+  title: string; description?: string; path: string; toc?: { id: string; label: string }[]; section?: string;
+  crumbs?: { name: string; path: string }[]; image?: string; schema?: Record<string, unknown>;
+}
+const { title, description, path, toc = [], section = "docs", image, schema } = Astro.props;
+const crumbs = Astro.props.crumbs ?? (path === "docs/" ? [{ name: "Docs", path }] : [{ name: "Docs", path: "docs/" }, { name: title, path }]);
 const here = url(path);
 const current = (p: string) => (url(p) === here ? "page" : undefined);
 ---
-<Base title={title} description={description} current={section} mobileNav={false}>
+<Base title={title} description={description} current={section} mobileNav={false} main={false} crumbs={crumbs} image={image} schema={schema}>
   <div class="shell">
     <aside class="sidebar">
       <h4>Primeros pasos</h4>
@@ -35,11 +39,14 @@ const current = (p: string) => (url(p) === here ? "page" : undefined);
       })();
     </script>
     <div class:list={["page", { "no-toc": toc.length === 0 }]}>
-      <main class="content"><slot /></main>
+      <main class="content" id="contenido"><slot /></main>
       {toc.length > 0 && (
         <nav class="toc" aria-label="En esta página">
           <p>En esta página</p>
           <div class="toc-links">{toc.map((t) => <a href={`#${t.id}`}>{t.label}</a>)}</div>
+          <p class="toc-ai">Para IA</p>
+          <a href={url(`${path}index.md`)} type="text/markdown">Esta página en Markdown</a>
+          <a href={url("llms.txt")} type="text/plain">llms.txt</a>
         </nav>
       )}
     </div>

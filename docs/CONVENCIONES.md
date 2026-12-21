@@ -54,6 +54,7 @@ previews/demos/<nombre>.slint   # una demo por item, obligatoria
 - Colores, radios, tipografía y duraciones solo desde `Theme` (`Theme.primary`, `Theme.border`, `Theme.radius-md`, `Theme.text-sm`, `Theme.font-medium`, `Theme.duration-fast`). Nada de colores sueltos salvo `transparent`; para tonos usa `.transparentize()` / `.darker()` sobre un token.
 - Medidas de shadcn traducidas a px (1 unidad de Tailwind = 4px): `h-9` = 36px, `px-4` = 16px, `rounded-md` = `Theme.radius-md`, `text-sm` = `Theme.text-sm`.
 - No fijes `font-family` en los componentes: la aplica la ventana del usuario (`default-font-family: Theme.font-sans`).
+  Única excepción: el texto que representa código o datos tabulares de ancho fijo (bloques de código, atajos, cifras alineadas) usa `font-family: Theme.font-mono`.
 
 ## Interacción y accesibilidad
 

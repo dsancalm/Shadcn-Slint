@@ -1,0 +1,89 @@
+//! size: 560x460
+import {
+    Questionnaire, QuestionnaireProgress, QuestionnaireItem, QuestionnaireChoices, QuestionnaireInput,
+    QuestionnaireError, QuestionnaireActions, QuestionnairePrevious, QuestionnaireSkip, QuestionnaireNext,
+    QuestionnaireSubmit,
+} from "components/questionnaire.slint";
+
+export component QuestionnaireDemo inherits Questionnaire {
+    in-out property <int> paso: 0;
+    in-out property <int> uso: 1;
+    in-out property <[bool]> funciones: [true, false, true, false];
+    in-out property <string> comentario;
+    in-out property <string> error;
+    callback enviado();
+
+    width: 440px;
+
+    QuestionnaireProgress {
+        current: root.paso + 1;
+        total: 3;
+        text: "Pregunta " + self.current + " de " + self.total;
+    }
+
+    if root.paso == 0: QuestionnaireItem {
+        title: "¿Para qué vas a usar la aplicación?";
+        QuestionnaireChoices {
+            selected-index <=> root.uso;
+            choices: [
+                { label: "Trabajo", shortcut: "1" },
+                { label: "Estudios", description: "Clases, apuntes y exámenes.", shortcut: "2" },
+                { label: "Uso personal", shortcut: "3" },
+            ];
+        }
+    }
+
+    if root.paso == 1: QuestionnaireItem {
+        title: "¿Qué funciones te interesan?";
+        description: "Elige todas las que quieras.";
+        QuestionnaireChoices {
+            multiple: true;
+            checked <=> root.funciones;
+            choices: [
+                { label: "Calendario", shortcut: "A" },
+                { label: "Notas", shortcut: "B" },
+                { label: "Recordatorios", shortcut: "C" },
+                { label: "Informes", description: "Disponible en el plan Pro.", shortcut: "D", disabled: true },
+            ];
+        }
+    }
+
+    if root.paso == 2: QuestionnaireItem {
+        title: "¿Quieres contarnos algo más?";
+        description: "Opcional. Puedes saltarte esta pregunta.";
+        QuestionnaireInput {
+            text <=> root.comentario;
+            placeholder: "Escribe tu respuesta";
+            invalid: root.error != "";
+            accessible-label: "Comentario";
+        }
+        if root.error != "": QuestionnaireError { text: root.error; }
+    }
+
+    QuestionnaireActions {
+        QuestionnairePrevious {
+            text: "Anterior";
+            enabled: root.paso > 0;
+            clicked => { root.paso -= 1; }
+        }
+        if root.paso == 2: QuestionnaireSkip {
+            text: "Omitir";
+            clicked => { root.enviado(); }
+        }
+        if root.paso < 2: QuestionnaireNext {
+            text: "Siguiente";
+            enabled: root.paso != 0 || root.uso >= 0;
+            clicked => { root.paso += 1; }
+        }
+        if root.paso == 2: QuestionnaireSubmit {
+            text: "Enviar";
+            clicked => {
+                if root.comentario.character-count > 500 {
+                    root.error = "Escribe como máximo 500 caracteres.";
+                } else {
+                    root.enviado();
+                }
+            }
+        }
+    }
+}

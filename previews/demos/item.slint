@@ -1,0 +1,59 @@
+//! size: 560x420
+import { Item, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, ItemGroup, ItemSeparator, ItemVariant, ItemSize, ItemMediaVariant } from "components/item.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component ItemDemo inherits VerticalLayout {
+    spacing: 24px;
+    alignment: center;
+    width: 448px;
+
+    Item {
+        variant: ItemVariant.outline;
+        ItemContent {
+            ItemTitle { text: "Item básico"; }
+            ItemDescription { text: "Un item sencillo con título y descripción."; }
+        }
+        ItemActions {
+            Button { text: "Acción"; variant: ButtonVariant.outline; size: ButtonSize.sm; }
+        }
+    }
+
+    Item {
+        variant: ItemVariant.outline;
+        size: ItemSize.sm;
+        clickable: true;
+        accessible-role: button;
+        accessible-label: "Tu perfil está verificado";
+        ItemMedia { icon: IconPaths.check-circle; }
+        ItemContent {
+            ItemTitle { text: "Tu perfil está verificado."; }
+        }
+        ItemActions {
+            Icon { y: (parent.height - self.height) / 2; source: IconPaths.chevron-right; color: Theme.foreground; }
+        }
+    }
+
+    ItemGroup {
+        Item {
+            ItemMedia { variant: ItemMediaVariant.icon; icon: IconPaths.mail; }
+            ItemContent {
+                ItemTitle { text: "Bandeja de entrada"; }
+                ItemDescription { text: "12 mensajes sin leer"; }
+            }
+            ItemActions {
+                Button { icon: IconPaths.plus; size: ButtonSize.icon-sm; variant: ButtonVariant.ghost; }
+            }
+        }
+        ItemSeparator { }
+        Item {
+            variant: ItemVariant.muted;
+            ItemMedia { variant: ItemMediaVariant.icon; icon: IconPaths.bell; }
+            ItemContent {
+                ItemTitle { text: "Notificaciones"; }
+                ItemDescription { text: "Avisos de menciones, respuestas y cambios en tus proyectos compartidos."; }
+            }
+        }
+    }
+}

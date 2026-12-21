@@ -1,10 +1,11 @@
 // Abre dist/playground/ en Chrome y comprueba que cada ejemplo compila y se pinta en el
 // navegador con los ficheros publicados en dist/r/files. Falla si alguno no lo hace.
-// Uso: node scripts/check-playground.mjs  (CHROME_PATH=/ruta/a/chrome para otro navegador)
+// Uso: node scripts/check-playground.mjs  (CHROMIUM_PATH=<ruta> para usar un Chromium ya instalado,
+// como check-a11y; si no, el de Playwright: npx playwright install chromium)
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { chromium } from "playwright-core";
+import { chromium } from "playwright";
 
 const DIST = path.join(process.cwd(), "dist");
 const BASE = "/Shadcn-Slint/";
@@ -26,7 +27,7 @@ const server = createServer(async (req, res) => {
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const origin = `http://127.0.0.1:${server.address().port}`;
 
-const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" });
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const failures = [];
 try {
   const page = await browser.newPage();

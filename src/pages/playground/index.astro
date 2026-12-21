@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { url, repoUrl } from "../../lib/url.mjs";
+import { url, repo } from "../../lib/url.mjs";
 import { items, isBlock } from "../../lib/registry.mjs";
 
 // Cada item es un ejemplo con su demo. De las directivas `//!` solo quedan `fill` y `top`,
@@ -71,7 +71,7 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
     <p class="pg-note">
       Los <code>import</code> se resuelven contra los ficheros del registro, como si tuvieras <code>theme/</code>, <code>components/</code> y <code>blocks/</code> copiados en tu carpeta <code>ui/</code>.
       <code>//! fill</code> hace que la demo ocupe todo el hueco y <code>//! top</code> la alinea arriba.
-      El motor es el intérprete de <a href="https://slint.dev">Slint</a> compilado a WebAssembly y se distribuye con licencia GPL-3.0 (<a href={url("wasm/LICENCIAS.html")}>licencias del motor y sus dependencias</a>); su código está en <a href={`${repoUrl}/tree/main/playground`}><code>playground/</code></a> y en las crates fijadas en su <code>Cargo.lock</code>.
+      El motor es el intérprete de <a href="https://slint.dev">Slint</a> compilado a WebAssembly y se distribuye con licencia GPL-3.0 (<a href={url("wasm/LICENCIAS.html")}>licencias del motor y sus dependencias</a>); su código está en <a href={`${repo}/tree/main/playground`}><code>playground/</code></a> y en las crates fijadas en su <code>Cargo.lock</code>.
     </p>
     <details class="pg-note">
       <summary>Límites del playground</summary>
@@ -119,7 +119,7 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
   .pg-lines, .pg-code textarea {
     margin: 0; padding: 12px 0; font-family: "JetBrains Mono Variable", ui-monospace, monospace; font-size: 13px; line-height: 20px;
   }
-  .pg-lines { flex: none; width: 3.2em; padding-right: 10px; text-align: right; color: var(--muted-foreground); opacity: 0.6; overflow: hidden; user-select: none; }
+  .pg-lines { flex: none; width: 3.2em; padding-right: 10px; text-align: right; color: var(--muted-foreground); overflow: hidden; user-select: none; }
   .pg-code textarea {
     flex: 1; min-width: 0; padding-right: 12px; border: 0; outline: none; resize: none; white-space: pre; overflow: auto;
     background: transparent; color: var(--foreground); tab-size: 4; font-variant-ligatures: none;

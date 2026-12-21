@@ -1,0 +1,78 @@
+//! size: 720x480
+//! fill
+//! click: 360,240
+import { Theme } from "theme/tokens.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerFooter } from "components/drawer.slint";
+
+export component DrawerDemo inherits Rectangle {
+    property <int> goal: 350;
+
+    VerticalLayout {
+        alignment: center;
+        HorizontalLayout {
+            alignment: center;
+            Button {
+                text: "Abrir panel";
+                variant: ButtonVariant.outline;
+                clicked => { drawer.open = true; }
+            }
+        }
+    }
+
+    drawer := Drawer {
+        title: "Objetivo diario";
+
+        DrawerContent {
+            DrawerHeader {
+                DrawerTitle { text: "Objetivo diario"; }
+                DrawerDescription { text: "Fija tu objetivo de actividad diaria."; }
+            }
+            HorizontalLayout {
+                padding: 16px;
+                padding-bottom: 0;
+                spacing: 8px;
+                vertical-stretch: 0;
+                Button {
+                    y: (parent.height - self.height) / 2;
+                    icon: IconPaths.minus;
+                    size: ButtonSize.icon-sm;
+                    variant: ButtonVariant.outline;
+                    border-radius: 16px;
+                    enabled: root.goal > 200;
+                    clicked => { root.goal = max(200, root.goal - 10); }
+                }
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    Text {
+                        text: root.goal;
+                        font-size: 72px;
+                        font-weight: Theme.font-bold;
+                        color: Theme.foreground;
+                        horizontal-alignment: center;
+                    }
+                    Text {
+                        text: "CALORÍAS/DÍA";
+                        font-size: 11px;
+                        color: Theme.muted-foreground;
+                        horizontal-alignment: center;
+                    }
+                }
+                Button {
+                    y: (parent.height - self.height) / 2;
+                    icon: IconPaths.plus;
+                    size: ButtonSize.icon-sm;
+                    variant: ButtonVariant.outline;
+                    border-radius: 16px;
+                    enabled: root.goal < 400;
+                    clicked => { root.goal = min(400, root.goal + 10); }
+                }
+            }
+            DrawerFooter {
+                Button { text: "Guardar"; clicked => { drawer.open = false; } }
+                Button { text: "Cancelar"; variant: ButtonVariant.outline; clicked => { drawer.open = false; } }
+            }
+        }
+    }
+}

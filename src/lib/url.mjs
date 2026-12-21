@@ -1,3 +1,6 @@
+/** The project's source repository. */
+export const repo = "https://github.com/dsancalm/Shadcn-Slint";
+
 /** Prefixes a site path with the configured base (GitHub Pages sub-path). */
 export function url(path = "") {
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -9,6 +12,3 @@ export function url(path = "") {
 export function absoluteUrl(path = "") {
   return new URL(url(path), import.meta.env.SITE).href;
 }
-
-/** Repositorio del proyecto en GitHub. */
-export const repoUrl = "https://github.com/dsancalm/Shadcn-Slint";

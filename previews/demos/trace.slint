@@ -1,0 +1,39 @@
+//! size: 560x340
+import { Theme } from "theme/tokens.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Trace, TraceLine, TraceCollapsible, TraceStatus } from "components/trace.slint";
+
+export component TraceDemo inherits Trace {
+    width: 420px;
+
+    TraceLine {
+        icon: IconPaths.search;
+        title: "Buscando «tema oscuro» en la documentación";
+        description: "1,2 s";
+    }
+    TraceCollapsible {
+        icon: IconPaths.file;
+        title: "Leídos 3 ficheros";
+        description: "0,4 s";
+        open: true;
+
+        Text { text: "ui/app.slint"; color: Theme.muted-foreground; font-size: Theme.text-sm; }
+        Text { text: "ui/theme/tokens.slint"; color: Theme.muted-foreground; font-size: Theme.text-sm; }
+        Text { text: "ui/components/button.slint"; color: Theme.muted-foreground; font-size: Theme.text-sm; }
+    }
+    TraceLine {
+        icon: IconPaths.alert-circle;
+        title: "No se pudo abrir config.toml";
+        status: TraceStatus.error;
+        interactive: true;
+    }
+    TraceLine {
+        title: "Generando la respuesta";
+        status: TraceStatus.running;
+    }
+    TraceLine {
+        icon: IconPaths.clock;
+        title: "Ejecutar las pruebas";
+        status: TraceStatus.pending;
+    }
+}
