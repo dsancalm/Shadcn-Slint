@@ -190,12 +190,18 @@ const jsonLd = {
         const list = tabs.querySelector<HTMLElement>(":scope > .tabs-list")!;
         const buttons = [...list.querySelectorAll<HTMLButtonElement>(":scope > button")];
         const panels = tabs.querySelectorAll<HTMLElement>(":scope > [data-panel]");
-        list.setAttribute("role", "tablist");
-        panels.forEach((p) => p.setAttribute("role", "tabpanel"));
+        // the markup has the roles; ids tie each tab to its panel (unique per page)
+        buttons.forEach((b, i) => {
+          const panel = [...panels].find((p) => p.dataset.panel === b.dataset.tab)!;
+          b.id ||= `tab-${tabLists.length}-${i}`;
+          panel.id ||= `${b.id}-panel`;
+          b.setAttribute("aria-controls", panel.id);
+          panel.setAttribute("aria-labelledby", b.id);
+        });
         // the selected pill is positioned from the selected tab, so it can slide
         const sync = () => {
           const on = buttons.find((b) => b.getAttribute("aria-selected") === "true")!;
-          buttons.forEach((b) => { b.setAttribute("role", "tab"); b.tabIndex = b === on ? 0 : -1; });
+          buttons.forEach((b) => { b.tabIndex = b === on ? 0 : -1; });
           if (!on.offsetWidth) return; // inside a hidden panel: measured when it shows
           list.style.setProperty("--tab-x", `${on.offsetLeft}px`);
           list.style.setProperty("--tab-w", `${on.offsetWidth}px`);
@@ -213,9 +219,10 @@ const jsonLd = {
         buttons.forEach((btn, i) => {
           btn.addEventListener("click", () => select(btn));
           btn.addEventListener("keydown", (e) => {
-            const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-            if (!step) return;
-            const next = buttons[(i + step + buttons.length) % buttons.length];
+            const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: buttons.length - 1 }[e.key];
+            if (to === undefined) return;
+            e.preventDefault();
+            const next = buttons[(to + buttons.length) % buttons.length];
             next.focus();
             select(next);
           });
@@ -240,8 +247,7 @@ const jsonLd = {
         btn.replaceChildren(idle, done);
         let reset = 0;
         btn.addEventListener("click", async () => {
-          const code = btn.closest(".code")?.querySelector("template")?.innerHTML ?? "";
-          const text = btn.dataset.copy ?? new DOMParser().parseFromString(code, "text/html").documentElement.textContent ?? "";
+          const text = btn.dataset.copy ?? btn.closest(".code")?.querySelector("template")?.content.textContent ?? "";
           await navigator.clipboard.writeText(text);
           btn.classList.add("copied");
           copyStatus.textContent = "";
