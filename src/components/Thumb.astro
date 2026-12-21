@@ -1,0 +1,16 @@
+---
+import { url } from "../lib/url.mjs";
+import { previewSize } from "../lib/previews.mjs";
+
+// Both theme renders of an item (CSS shows the one matching the site theme).
+// Decorative: the link around it carries the name.
+interface Props { name: string; title: string }
+const { name, title } = Astro.props;
+const size = previewSize(name);
+---
+{size ? (
+  <>
+    <img class="only-dark" src={url(`previews/${name}-dark.png`)} width={size.width} height={size.height} alt="" loading="lazy" decoding="async" />
+    <img class="only-light" src={url(`previews/${name}-light.png`)} width={size.width} height={size.height} alt="" loading="lazy" decoding="async" />
+  </>
+) : <span>{title}</span>}

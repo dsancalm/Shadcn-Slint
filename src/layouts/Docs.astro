@@ -8,7 +8,7 @@ const { title, description, path, toc = [], section = "docs" } = Astro.props;
 const here = url(path);
 const current = (p: string) => (url(p) === here ? "page" : undefined);
 ---
-<Base title={title} description={description} current={section}>
+<Base title={title} description={description} current={section} mobileNav={false}>
   <div class="shell">
     <aside class="sidebar">
       <h4>Primeros pasos</h4>
@@ -22,12 +22,24 @@ const current = (p: string) => (url(p) === here ? "page" : undefined);
       <h4>Bloques</h4>
       <ul>{blocks.map((b) => <li><a href={url(itemPath(b))} aria-current={current(itemPath(b))}>{b.title}</a></li>)}</ul>
     </aside>
+    <script is:inline>
+      // keep the sidebar where it was across pages, with the current link in view
+      (() => {
+        const bar = document.querySelector(".sidebar");
+        bar.scrollTop = +sessionStorage.getItem("sidebar-y");
+        const here = bar.querySelector('[aria-current="page"]');
+        if (here && (here.offsetTop < bar.scrollTop || here.offsetTop > bar.scrollTop + bar.clientHeight - 48)) {
+          bar.scrollTop = here.offsetTop - bar.clientHeight / 2;
+        }
+        addEventListener("pagehide", () => sessionStorage.setItem("sidebar-y", bar.scrollTop));
+      })();
+    </script>
     <div class:list={["page", { "no-toc": toc.length === 0 }]}>
       <main class="content"><slot /></main>
       {toc.length > 0 && (
         <nav class="toc" aria-label="En esta página">
           <p>En esta página</p>
-          {toc.map((t) => <a href={`#${t.id}`}>{t.label}</a>)}
+          <div class="toc-links">{toc.map((t) => <a href={`#${t.id}`}>{t.label}</a>)}</div>
         </nav>
       )}
     </div>
