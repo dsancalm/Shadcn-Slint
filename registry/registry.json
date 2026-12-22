@@ -73,7 +73,7 @@
     "input": {
       "type": "registry:ui",
       "title": "Input",
-      "description": "Campo de texto de una línea con placeholder, tipo contraseña, estados desactivado, solo lectura e inválido, y anillo de foco; desplaza el texto para seguir al cursor.",
+      "description": "Campo de texto de una línea con placeholder, tipo contraseña, estados desactivado, solo lectura e inválido, y anillo de foco, con color propio si quieres; también solo con línea inferior o sin borde. Desplaza el texto para seguir al cursor.",
       "category": "form",
       "files": [
         "components/input.slint"

@@ -4,6 +4,8 @@
 import { Theme } from "../theme/tokens.slint";
 import { FocusRing } from "focus-ring.slint";
 
+export enum InputVariant { default, underline, ghost }
+
 export component Input inherits Rectangle {
     in-out property <string> text <=> input.text;
     /// Texto de ayuda que se ve mientras el campo está vacío.
@@ -15,6 +17,10 @@ export component Input inherits Rectangle {
     in property <bool> read-only;
     /// Marca el valor como erróneo (aria-invalid): borde y anillo en el color destructivo.
     in property <bool> invalid;
+    /// `underline` deja solo la línea de abajo; `ghost`, sin borde ni fondo.
+    in property <InputVariant> variant: InputVariant.default;
+    /// Color del borde y del anillo mientras el campo tiene el foco.
+    in property <color> ring-color: Theme.ring;
     out property <bool> has-focus: input.has-focus;
     /// El usuario cambió el texto.
     callback edited(text: string);
@@ -25,7 +31,9 @@ export component Input inherits Rectangle {
 
     public function select-all() { input.select-all(); }
 
-    property <length> pad-x: 12px;
+    property <bool> underline: variant == InputVariant.underline;
+    property <color> line-color: invalid ? Theme.destructive : input.has-focus ? ring-color : Theme.input;
+    property <length> pad-x: underline ? 0 : 12px;
 
     min-width: 80px;
     height: 36px;
@@ -33,9 +41,9 @@ export component Input inherits Rectangle {
     // `focus()` sobre el Input enfoca el texto.
     forward-focus: input;
     border-radius: Theme.radius-md;
-    border-width: 1px;
-    border-color: invalid ? Theme.destructive : input.has-focus ? Theme.ring : Theme.input;
-    background: Theme.input-background;
+    border-width: variant == InputVariant.default || (variant == InputVariant.ghost && invalid) ? 1px : 0;
+    border-color: line-color;
+    background: variant == InputVariant.default ? Theme.input-background : transparent;
     opacity: enabled ? 1 : 0.5;
 
     accessible-role: text-input;
@@ -96,10 +104,17 @@ export component Input inherits Rectangle {
         }
     }
 
+    if root.underline: Rectangle {
+        y: parent.height - self.height;
+        height: input.has-focus ? 2px : 1px;
+        background: root.line-color;
+    }
+
     // En un campo de texto el anillo se ve con cualquier foco, también tras un clic.
+    // Con `underline` el foco lo marca la línea.
     FocusRing {
-        active: input.has-focus;
+        active: input.has-focus && !root.underline;
         radius: root.border-radius;
-        color: root.invalid ? Theme.destructive.transparentize(Theme.is-dark ? 60% : 80%) : Theme.ring.transparentize(50%);
+        color: root.invalid ? Theme.destructive.transparentize(Theme.is-dark ? 60% : 80%) : root.ring-color.transparentize(50%);
     }
 }
