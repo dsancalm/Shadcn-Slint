@@ -1,0 +1,29 @@
+//! title: Con iconos
+//! size: 420x260
+//! top
+//! click: 153,42
+import { Menubar } from "components/menubar.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Menubar {
+    menus: [
+        {
+            title: "Correo",
+            items: [
+                { label: "Redactar", icon: IconPaths.edit, shortcut: "⌘N" },
+                { label: "Recibidos", icon: IconPaths.inbox },
+                { label: "Enviados", icon: IconPaths.send },
+                { label: "Archivados", icon: IconPaths.archive },
+                { separator: true },
+                { label: "Vaciar papelera", icon: IconPaths.trash, destructive: true },
+            ],
+        },
+        {
+            title: "Contactos",
+            items: [
+                { label: "Nuevo contacto", icon: IconPaths.user-plus },
+                { label: "Grupos", icon: IconPaths.users },
+            ],
+        },
+    ];
+}
