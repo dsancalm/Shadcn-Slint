@@ -1,0 +1,19 @@
+//! title: País con su código
+//! size: 260x300
+//! top
+//! click: 130,42
+import { Combobox } from "components/combobox.slint";
+
+export component Example inherits Combobox {
+    width: 190px;
+    search-placeholder: "País o prefijo…";
+    empty-text: "Sin resultados.";
+    current-index: 0;
+    items: [
+        { label: "+34", detail: "España", avatar: "ES" },
+        { label: "+351", detail: "Portugal", avatar: "PT" },
+        { label: "+33", detail: "Francia", avatar: "FR" },
+        { label: "+39", detail: "Italia", avatar: "IT" },
+        { label: "+52", detail: "México", avatar: "MX" },
+    ];
+}
