@@ -1,0 +1,23 @@
+//! title: Serie rayada y serie lisa
+//! size: 504x308
+import { Theme } from "theme/tokens.slint";
+import { ChartContainer, ChartFill, ChartLegend, ChartSeries } from "components/chart.slint";
+
+export component Example inherits VerticalLayout {
+    property <[ChartSeries]> data: [
+        { label: "Reservado", color: Theme.chart-1, values: [40, 55, 48, 62, 70, 66] },
+        { label: "En lista de espera", color: Theme.chart-1, values: [18, 24, 30, 22, 35, 41], fill: ChartFill.stripes },
+    ];
+
+    width: 440px;
+    spacing: 8px;
+
+    ChartContainer {
+        height: 220px;
+        labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"];
+        series: root.data;
+        max-value: 80;
+        label: "Plazas reservadas y en lista de espera";
+    }
+    ChartLegend { series: root.data; }
+}

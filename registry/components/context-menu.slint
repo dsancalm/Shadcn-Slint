@@ -8,12 +8,16 @@ export { MenuOption }
 export component ContextMenu inherits TouchArea {
     /// Opciones del menú, en orden.
     in property <[MenuOption]> items;
+    /// Submenús: la fila con `submenu: n` abre `submenus[n - 1]`.
+    in property <[[MenuOption]]> submenus;
     /// Ancho mínimo del menú.
     in property <length> min-menu-width: 128px;
     /// Abierto o cerrado. Se pone a false al elegir una opción, pulsar fuera o pulsar Escape.
     out property <bool> open: popup.is-open;
     /// Se eligió la opción `index` de `items`.
     callback selected(index: int);
+    /// Se eligió la opción `index` del submenú de la fila `parent` de `items`.
+    callback sub-selected(parent: int, index: int);
 
     // Punto del clic derecho, relativo al área.
     property <length> menu-x;
@@ -39,11 +43,17 @@ export component ContextMenu inherits TouchArea {
 
         list := MenuList {
             options: root.items;
+            submenus: root.submenus;
             min-menu-width: root.min-menu-width;
             selected(index) => {
                 root.selected(index);
                 popup.close();
             }
+            sub-selected(parent, index) => {
+                root.sub-selected(parent, index);
+                popup.close();
+            }
+            dismissed => { popup.close(); }
         }
     }
 }

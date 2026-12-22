@@ -1,0 +1,47 @@
+//! title: Registro con varios errores
+//! size: 420x420
+import { Field, FieldGroup, FieldLabel, FieldError } from "components/field.slint";
+import { Input } from "components/input.slint";
+import { Button } from "components/button.slint";
+
+export component Example inherits FieldGroup {
+    width: 340px;
+    spacing: 16px;
+
+    property <bool> bad-mail: mail.text.is-empty;
+    property <bool> short-password: password.text.character-count < 8;
+    property <bool> mismatch: repeat.text != password.text;
+
+    Field {
+        spacing: 8px;
+        FieldLabel { text: "Correo"; invalid: root.bad-mail; }
+        mail := Input { accessible-label: "Correo"; invalid: root.bad-mail; placeholder: "nombre@ejemplo.es"; }
+        FieldError { text: root.bad-mail ? "Escribe tu correo." : ""; }
+    }
+    Field {
+        spacing: 8px;
+        FieldLabel { text: "Contraseña"; invalid: root.short-password; }
+        password := Input {
+            accessible-label: "Contraseña";
+            input-type: InputType.password;
+            text: "gato7";
+            invalid: root.short-password;
+        }
+        FieldError { text: root.short-password ? "Necesita al menos ocho caracteres." : ""; }
+    }
+    Field {
+        spacing: 8px;
+        FieldLabel { text: "Repite la contraseña"; invalid: root.mismatch; }
+        repeat := Input {
+            accessible-label: "Repite la contraseña";
+            input-type: InputType.password;
+            text: "gato";
+            invalid: root.mismatch;
+        }
+        FieldError { text: root.mismatch ? "Las contraseñas no coinciden." : ""; }
+    }
+    Button {
+        text: "Crear cuenta";
+        enabled: !root.bad-mail && !root.short-password && !root.mismatch;
+    }
+}

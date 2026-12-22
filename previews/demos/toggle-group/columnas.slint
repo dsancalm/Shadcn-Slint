@@ -1,0 +1,30 @@
+//! title: Número de columnas
+//! size: 304x188
+import { ToggleGroup, ToggleVariant } from "components/toggle-group.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    width: 240px;
+    spacing: 16px;
+    alignment: center;
+
+    HorizontalLayout {
+        alignment: center;
+
+        columnas := ToggleGroup {
+            variant: ToggleVariant.outline;
+            items: [{ text: "1", label: "Una columna" }, { text: "2", label: "Dos columnas" }, { text: "3", label: "Tres columnas" }];
+            current-index: 2;
+            toggled(index) => { self.current-index = index; }
+        }
+    }
+    HorizontalLayout {
+        height: 72px;
+        spacing: 8px;
+
+        for columna in columnas.current-index + 1: Rectangle {
+            border-radius: Theme.radius-md;
+            background: Theme.muted;
+        }
+    }
+}

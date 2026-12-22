@@ -1,0 +1,53 @@
+//! title: Fichas con marca en la esquina
+//! size: 420x170
+import { Theme } from "theme/tokens.slint";
+import { Checkbox } from "components/checkbox.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+component Tile inherits Rectangle {
+    in property <string> icon;
+    in property <string> text;
+    in-out property <bool> checked <=> box.checked;
+
+    width: 110px;
+    height: 96px;
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: box.checked ? Theme.primary : Theme.border;
+
+    TouchArea {
+        mouse-cursor: pointer;
+        clicked => { box.checked = !box.checked; }
+    }
+    VerticalLayout {
+        alignment: center;
+        spacing: 8px;
+        HorizontalLayout {
+            alignment: center;
+            Icon { source: root.icon; size: 24px; color: Theme.foreground; }
+        }
+        Text {
+            text: root.text;
+            color: Theme.foreground;
+            font-size: Theme.text-sm;
+            horizontal-alignment: center;
+        }
+    }
+    box := Checkbox {
+        x: parent.width - 24px;
+        y: 8px;
+        width: 16px;
+        height: 16px;
+        box-radius: 8px;
+        accessible-label: root.text;
+    }
+}
+
+export component Example inherits HorizontalLayout {
+    spacing: 12px;
+
+    Tile { icon: IconPaths.plane; text: "Vuelos"; checked: true; }
+    Tile { icon: IconPaths.building; text: "Hotel"; checked: true; }
+    Tile { icon: IconPaths.car; text: "Coche"; }
+}

@@ -1,0 +1,29 @@
+//! title: Carga al llegar al final
+//! size: 540x350
+import { DataTable } from "components/data-table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 480px;
+
+    property <int> cargados: 20;
+
+    DataTable {
+        page-size: 0;
+        body-height: 216px;
+        summary: root.cargados < 100 ? "\{root.cargados} de 100 mensajes; baja para cargar más" : "No quedan más mensajes";
+        columns: [
+            { title: "Mensaje" },
+            { title: "Canal", width: 120px },
+            { title: "Hace", width: 90px, align: TextHorizontalAlignment.right },
+        ];
+        row-count: root.cargados;
+        row-at(i) => {
+            [
+                { text: "Aviso n.º \{100 - i}" },
+                { text: mod(i, 3) == 0 ? "Correo" : mod(i, 3) == 1 ? "SMS" : "Web" },
+                { text: "\{i * 3 + 2} min" },
+            ]
+        }
+        end-reached => { root.cargados = min(100, root.cargados + 20); }
+    }
+}

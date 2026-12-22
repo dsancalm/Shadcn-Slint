@@ -50,6 +50,13 @@ export component ResizableHandle inherits Rectangle {
     in property <length> group-length;
     /// Muestra un asidero visible sobre la línea.
     in property <bool> with-handle;
+    /// Asidero en forma de píldora que cambia de tamaño al pasar el ratón, al arrastrar o con el foco.
+    in property <bool> pill;
+    /// Largo y grosor de la píldora, en reposo y activa.
+    in property <length> pill-length: 24px;
+    in property <length> pill-thickness: 4px;
+    in property <length> pill-active-length: 32px;
+    in property <length> pill-active-thickness: 6px;
     /// Cuánto se mueve con cada flecha del teclado, en %.
     in property <float> step: 10;
     in property <bool> enabled: true;
@@ -57,6 +64,7 @@ export component ResizableHandle inherits Rectangle {
     // El asa es una línea fina: si es más alta que ancha, separa paneles en horizontal.
     property <bool> splits-row: self.height > self.width;
     property <bool> keyboard-focus;
+    property <bool> active: enabled && (touch.has-hover || touch.pressed || (focus.has-focus && keyboard-focus));
 
     function move-to(value: float) {
         // El total de los dos paneles se mantiene; cada uno respeta sus límites.
@@ -76,6 +84,8 @@ export component ResizableHandle inherits Rectangle {
     vertical-stretch: 0;
     background: Theme.border;
     opacity: enabled ? 1 : 0.5;
+    // Para que la píldora quede por encima de los dos paneles.
+    z: 1;
 
     accessible-role: slider;
     accessible-enabled: enabled;
@@ -114,12 +124,14 @@ export component ResizableHandle inherits Rectangle {
         }
     }
 
-    // Zona de arrastre de 5px centrada en la línea (`after:w-1` en shadcn).
+    // Zona de arrastre de 5px centrada en la línea (`after:w-1` en shadcn); 11px con píldora.
+    property <length> grab: pill ? 11px : 5px;
+
     touch := TouchArea {
-        x: root.splits-row ? -2px : 0;
-        y: root.splits-row ? 0 : -2px;
-        width: root.splits-row ? 5px : root.width;
-        height: root.splits-row ? root.height : 5px;
+        x: root.splits-row ? (root.width - self.width) / 2 : 0;
+        y: root.splits-row ? 0 : (root.height - self.height) / 2;
+        width: root.splits-row ? root.grab : root.width;
+        height: root.splits-row ? root.height : root.grab;
         enabled: root.enabled;
         mouse-cursor: root.splits-row ? MouseCursor.col-resize : MouseCursor.row-resize;
         pointer-event(event) => {
@@ -153,6 +165,18 @@ export component ResizableHandle inherits Rectangle {
             size: 10px;
             stroke-width: 1px;
         }
+    }
+
+    if root.pill: Rectangle {
+        x: (root.width - self.width) / 2;
+        y: (root.height - self.height) / 2;
+        width: root.splits-row ? (root.active ? root.pill-active-thickness : root.pill-thickness)
+            : (root.active ? root.pill-active-length : root.pill-length);
+        height: root.splits-row ? (root.active ? root.pill-active-length : root.pill-length)
+            : (root.active ? root.pill-active-thickness : root.pill-thickness);
+        border-radius: min(self.width, self.height) / 2;
+        background: root.active ? Theme.primary : Theme.muted-foreground;
+        animate width, height, background { duration: Theme.duration-normal; easing: ease-out; }
     }
 
     FocusRing {

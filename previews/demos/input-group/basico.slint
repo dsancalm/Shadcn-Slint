@@ -1,0 +1,16 @@
+//! title: Grupo básico
+//! size: 380x100
+import { InputGroup, InputGroupInput } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    alignment: center;
+
+    InputGroup {
+        focused: name.has-focus;
+        name := InputGroupInput {
+            placeholder: "Nombre de la lista";
+            label: "Nombre de la lista";
+        }
+    }
+}

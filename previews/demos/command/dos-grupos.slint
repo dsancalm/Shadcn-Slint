@@ -1,0 +1,22 @@
+//! title: Dos grupos
+//! size: 420x300
+import { Command } from "components/command.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Command {
+    width: 360px;
+    border-width: 1px;
+    border-color: Theme.border;
+    placeholder: "Buscar en la tienda…";
+    empty-text: "Sin resultados.";
+    groups: [
+        {
+            heading: "Productos",
+            items: [{ label: "Cafetera italiana" }, { label: "Molinillo manual" }],
+        },
+        {
+            heading: "Ayuda",
+            items: [{ label: "Plazos de envío" }, { label: "Devoluciones" }],
+        },
+    ];
+}

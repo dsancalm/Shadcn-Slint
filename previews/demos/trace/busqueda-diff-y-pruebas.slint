@@ -1,0 +1,42 @@
+//! title: Búsqueda, diff y pruebas
+//! size: 528x229
+//! top
+import { Trace, TraceLine, TraceCollapsible } from "components/trace.slint";
+import { CodeBlock, CodeBlockContent, CodeBlockSize, CodeBlockLineVariant } from "components/code-block.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Trace {
+    width: 464px;
+
+    TraceCollapsible {
+        icon: IconPaths.search;
+        title: "Buscó «toFixed» en el código";
+        description: "2 resultados";
+
+        TraceLine { title: "src/util/moneda.ts"; description: "línea 1"; }
+        TraceLine { title: "src/carrito/total.ts"; description: "línea 18"; }
+    }
+    TraceCollapsible {
+        icon: IconPaths.edit;
+        title: "Editó src/util/moneda.ts";
+        description: "+2 −1";
+        open: true;
+
+        CodeBlock {
+            CodeBlockContent {
+                size: CodeBlockSize.sm;
+                wrap: true;
+                lines: [
+                    { text: "const formatear = (n: number) => n.toFixed(2) + \" €\";", variant: CodeBlockLineVariant.removed },
+                    { text: "const euros = new Intl.NumberFormat(\"es-ES\", { style: \"currency\", currency: \"EUR\" });", variant: CodeBlockLineVariant.added },
+                    { text: "const formatear = (n: number) => euros.format(n);", variant: CodeBlockLineVariant.added },
+                ];
+            }
+        }
+    }
+    TraceLine {
+        icon: IconPaths.check-circle;
+        title: "Ejecutó npm test: 42 pruebas correctas";
+        description: "3,1 s";
+    }
+}

@@ -1,0 +1,21 @@
+//! title: En un campo
+//! size: 340x100
+import { Spinner } from "components/spinner.slint";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    width: 280px;
+    alignment: center;
+
+    InputGroup {
+        focused: query.has-focus;
+
+        InputGroupAddon {
+            Spinner { y: (parent.height - self.height) / 2; label: "Buscando"; }
+        }
+        query := InputGroupInput {
+            text: "aceite de oliva";
+            label: "Buscar productos";
+        }
+    }
+}

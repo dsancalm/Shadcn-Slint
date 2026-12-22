@@ -1,0 +1,24 @@
+//! title: Línea larga con ajuste
+//! size: 528x208
+import { CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockContent } from "components/code-block.slint";
+import { Toggle, ToggleVariant, ToggleSize } from "components/toggle.slint";
+
+export component Example inherits CodeBlock {
+    property <bool> ajustar: true;
+
+    width: 464px;
+
+    CodeBlockHeader {
+        CodeBlockTitle { text: "Petición con curl"; }
+        Toggle {
+            text: "Ajustar líneas";
+            variant: ToggleVariant.outline;
+            size: ToggleSize.sm;
+            checked <=> root.ajustar;
+        }
+    }
+    CodeBlockContent {
+        wrap: root.ajustar;
+        code: "curl -X POST https://api.ejemplo.es/v1/reservas -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"sala\": \"Norte\", \"fecha\": \"2026-03-14\", \"personas\": 6}'";
+    }
+}

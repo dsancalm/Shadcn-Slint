@@ -1,0 +1,36 @@
+//! title: Dependencias vulnerables
+//! size: 422x175
+//! top
+import { Trace, TraceLine, TraceCollapsible } from "components/trace.slint";
+import { Badge, BadgeVariant, BadgeAppearance, BadgeSize } from "components/badge.slint";
+
+export component Example inherits Trace {
+    width: 368px;
+
+    for aviso[i] in [
+        { paquete: "lector-xml 2.3.1", gravedad: "Crítica", tono: BadgeVariant.destructive, fallo: "Lee ficheros del servidor desde un XML.", arreglo: "Actualiza a 2.3.4", ruta: "informes → exportador → lector-xml" },
+        { paquete: "sesiones-web 1.8.0", gravedad: "Alta", tono: BadgeVariant.warning, fallo: "La cookie de sesión no caduca al salir.", arreglo: "Actualiza a 1.9.0", ruta: "dependencia directa" },
+        { paquete: "fechas-mini 0.4.2", gravedad: "Baja", tono: BadgeVariant.info, fallo: "Se cuelga con fechas muy largas.", arreglo: "Sin versión corregida", ruta: "calendario → fechas-mini" },
+    ]: HorizontalLayout {
+        spacing: 8px;
+        VerticalLayout {
+            width: 56px;
+            alignment: start;
+            Badge {
+                text: aviso.gravedad;
+                variant: aviso.tono;
+                appearance: BadgeAppearance.soft;
+                size: BadgeSize.sm;
+            }
+        }
+        TraceCollapsible {
+            title: aviso.paquete;
+            description: aviso.arreglo;
+            open: i == 0;
+            horizontal-stretch: 1;
+
+            TraceLine { title: aviso.fallo; }
+            TraceLine { title: aviso.ruta; }
+        }
+    }
+}

@@ -1,0 +1,10 @@
+//! title: Fantasma con icono delante
+//! size: 182x76
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    text: "Añadir nota";
+    icon: IconPaths.edit;
+    variant: ButtonVariant.ghost;
+}

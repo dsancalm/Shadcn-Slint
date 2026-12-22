@@ -1,0 +1,59 @@
+//! title: Estrella, recuento y menú
+//! size: 256x168
+//! top
+//! click: 208,42
+import { Button, ContentButton, ButtonVariant, ButtonSize } from "components/button.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { BadgeVariant } from "components/toggle-group.slint";
+import { Badge, BadgeSize } from "components/badge.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    property <bool> destacado;
+    property <int> total: destacado ? 913 : 912;
+    property <int> lista: -1;
+
+    spacing: -1px;
+    alignment: center;
+
+    ContentButton {
+        text: "Destacar";
+        icon: IconPaths.star;
+        children-after: true;
+        variant: ButtonVariant.outline;
+        accessible-label: "Destacar, " + root.total + " estrellas";
+        accessible-checkable: true;
+        accessible-checked: root.destacado;
+        clicked => { root.destacado = !root.destacado; }
+
+        Badge {
+            text: root.total;
+            variant: BadgeVariant.secondary;
+            size: BadgeSize.sm;
+        }
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    Rectangle {
+        height: menu-boton.height;
+
+        menu-boton := Button {
+            icon: IconPaths.chevron-down;
+            accessible-label: "Guardar en una lista";
+            variant: ButtonVariant.outline;
+            size: ButtonSize.icon;
+            clicked => { menu.open = true; }
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+        menu := DropdownMenu {
+            align: OverlayAlign.end;
+            min-menu-width: 160px;
+            items: [
+                { label: "Para más tarde", checkable: true, checked: root.lista == 0 },
+                { label: "Referencias", checkable: true, checked: root.lista == 1 },
+            ];
+            selected(index) => { root.lista = index; }
+        }
+    }
+}

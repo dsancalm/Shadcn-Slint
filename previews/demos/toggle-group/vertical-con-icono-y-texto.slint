@@ -1,0 +1,15 @@
+//! title: Columna con icono y texto
+//! size: 192x170
+import { ToggleGroup, ToggleGroupOrientation, ToggleVariant } from "components/toggle-group.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits ToggleGroup {
+    orientation: ToggleGroupOrientation.vertical;
+    variant: ToggleVariant.outline;
+    items: [
+        { text: "Cuenta", icon: IconPaths.user },
+        { text: "Facturación", icon: IconPaths.credit-card },
+        { text: "Seguridad", icon: IconPaths.shield },
+    ];
+    current-index: 0;
+}

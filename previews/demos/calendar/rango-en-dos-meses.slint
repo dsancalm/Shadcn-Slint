@@ -1,0 +1,15 @@
+//! title: Rango en dos meses
+//! size: 552x392
+import { Calendar, CalendarMode } from "components/calendar.slint";
+
+export component Example inherits Calendar {
+    mode: CalendarMode.range;
+    number-of-months: 2;
+    week-start: 1;
+    month-names: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+    weekday-names: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
+    previous-month-label: "Mes anterior";
+    next-month-label: "Mes siguiente";
+    range-from: { year: 2027, month: 9, day: 20 };
+    range-to: { year: 2027, month: 10, day: 8 };
+}

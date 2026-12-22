@@ -1,0 +1,23 @@
+//! title: Tarta con tramas
+//! size: 384x332
+import { Theme } from "theme/tokens.slint";
+import { PieChart, ChartFill, ChartLegend, ChartSeries } from "components/chart.slint";
+
+export component Example inherits VerticalLayout {
+    property <[ChartSeries]> data: [
+        { label: "Lectura", color: Theme.chart-1, values: [36], fill: ChartFill.stripes },
+        { label: "Deporte", color: Theme.chart-2, values: [28], fill: ChartFill.dots },
+        { label: "Cine", color: Theme.chart-3, values: [22] },
+        { label: "Cocina", color: Theme.chart-4, values: [14], fill: ChartFill.stripes },
+    ];
+
+    width: 320px;
+    spacing: 12px;
+
+    PieChart {
+        height: 240px;
+        series: root.data;
+        label: "Actividades preferidas por los socios";
+    }
+    ChartLegend { series: root.data; }
+}

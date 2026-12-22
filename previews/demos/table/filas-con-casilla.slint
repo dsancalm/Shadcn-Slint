@@ -1,0 +1,30 @@
+//! title: Filas con casilla
+//! size: 520x270
+//! click: 60,112
+import { Table } from "components/table.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    width: 440px;
+    spacing: 12px;
+
+    tabla := Table {
+        multi-select: true;
+        select-label: "Seleccionar";
+        select-all-label: "Seleccionar todo";
+        columns: [
+            { title: "Herramienta" },
+            { title: "Estante", width: 100px },
+        ];
+        rows: [
+            ["Taladro de columna", "B2"],
+            ["Sierra de calar", "A4"],
+            ["Lijadora orbital", "A1"],
+        ];
+    }
+    Text {
+        text: tabla.selected-count + " de " + tabla.total-rows + " para devolver";
+        color: Theme.muted-foreground;
+        font-size: Theme.text-sm;
+    }
+}

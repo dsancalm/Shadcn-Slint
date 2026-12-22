@@ -1,0 +1,38 @@
+//! title: Sin productos
+//! size: 440x340
+import { Empty, EmptyHeader, EmptyContent, EmptyTitle, EmptyDescription } from "components/empty.slint";
+import { Button } from "components/button.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Tile inherits Rectangle {
+    width: 116px;
+    height: 88px;
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: Theme.input;
+    background: Theme.card;
+}
+
+export component Example inherits Empty {
+    callback add-product();
+
+    width: 380px;
+
+    // Tres tarjetas apiladas.
+    Rectangle {
+        width: 140px;
+        height: 104px;
+
+        Tile { x: 24px; y: 0; opacity: 0.4; }
+        Tile { x: 12px; y: 8px; opacity: 0.7; }
+        Tile { x: 0; y: 16px; Icon { source: IconPaths.package; size: 32px; color: Theme.muted-foreground; } }
+    }
+    EmptyHeader {
+        EmptyTitle { text: "El almacén está vacío"; }
+        EmptyDescription { text: "Añade tu primer producto con su precio y sus existencias."; }
+    }
+    EmptyContent {
+        Button { text: "Añadir producto"; icon: IconPaths.plus; clicked => { root.add-product(); } }
+    }
+}

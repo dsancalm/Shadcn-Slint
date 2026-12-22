@@ -1,0 +1,19 @@
+//! title: Panel con dos enlaces
+//! size: 520x250
+//! top
+//! click: 212,42
+import { NavigationMenu } from "components/navigation-menu.slint";
+
+export component Example inherits NavigationMenu {
+    items: [
+        {
+            text: "Recursos",
+            links: [
+                { title: "Blog", description: "Novedades del equipo y del producto." },
+                { title: "Centro de ayuda", description: "Respuestas a las dudas más comunes." },
+            ],
+        },
+        { text: "Precios" },
+    ];
+    navigate(item, link) => { root.current-index = item; }
+}

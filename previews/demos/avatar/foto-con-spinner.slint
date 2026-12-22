@@ -1,0 +1,26 @@
+//! title: Foto subiendo con spinner
+//! size: 220x140
+import { Avatar } from "components/avatar.slint";
+import { Spinner } from "components/spinner.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    spacing: 8px;
+    cross-axis-alignment: center;
+    Avatar {
+        fallback: "AM";
+        alt: "Foto de Alba Mora";
+        box-size: 64px;
+
+        Rectangle {
+            border-radius: self.width / 2;
+            background: Theme.background.transparentize(50%);
+            Spinner { size: 56px; label: "Subiendo foto"; }
+        }
+    }
+    Text {
+        text: "Subiendo foto…";
+        color: Theme.muted-foreground;
+        font-size: Theme.text-xs;
+    }
+}

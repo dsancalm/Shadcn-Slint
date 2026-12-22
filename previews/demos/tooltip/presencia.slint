@@ -1,0 +1,53 @@
+//! title: Presencia del equipo
+//! size: 300x170
+//! hover: 150,85
+import { Avatar, AvatarGroup, AvatarSize } from "components/avatar.slint";
+import { Tooltip, TooltipContent } from "components/tooltip.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 8px;
+
+    for person in [
+        { initials: "MR", name: "Marcos Rey", presence: "En una reunión", color: Theme.warning },
+        { initials: "AS", name: "Aitana Soler", presence: "Conectada", color: Theme.success },
+        { initials: "BO", name: "Bruno Ortiz", presence: "Ausente", color: Theme.muted-foreground },
+    ]: tip := Tooltip {
+        Avatar {
+            fallback: person.initials;
+            alt: person.name;
+            size: AvatarSize.lg;
+            status-color: person.color;
+            status-label: person.presence;
+        }
+
+        TooltipContent {
+            trigger-hover: tip.has-hover;
+
+            Text {
+                text: person.name;
+                color: Theme.background;
+                font-size: Theme.text-xs;
+                font-weight: Theme.font-semibold;
+                horizontal-alignment: center;
+            }
+            HorizontalLayout {
+                alignment: center;
+                spacing: 6px;
+
+                Rectangle {
+                    y: (parent.height - self.height) / 2;
+                    width: 8px;
+                    height: 8px;
+                    border-radius: 4px;
+                    background: person.color;
+                }
+                Text {
+                    text: person.presence;
+                    color: Theme.background;
+                    font-size: Theme.text-xs;
+                }
+            }
+        }
+    }
+}

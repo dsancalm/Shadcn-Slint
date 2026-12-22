@@ -1,0 +1,74 @@
+//! title: En un diálogo, con submenú
+//! size: 640x380
+//! fill
+//! set: open=true
+//! rclick: 230,215
+//! hover: 290,267
+import { Button, ButtonVariant } from "components/button.slint";
+import { ContextMenu } from "components/context-menu.slint";
+import { Dialog } from "components/dialog.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    in-out property <bool> open;
+    property <string> status: "Sin enviar";
+
+    Button {
+        width: 160px;
+        text: "Ver adjuntos";
+        variant: ButtonVariant.outline;
+        clicked => { root.open = true; }
+    }
+
+    Dialog {
+        open <=> root.open;
+        title: "Adjuntos";
+        description: "Clic derecho en el archivo para ver sus acciones.";
+        max-panel-width: 400px;
+
+        ContextMenu {
+            min-menu-width: 160px;
+            items: [
+                { label: "Descargar", icon: IconPaths.download },
+                { label: "Enviar a", icon: IconPaths.send, submenu: 1 },
+            ];
+            submenus: [
+                [
+                    { label: "Contabilidad" },
+                    { label: "Dirección" },
+                ],
+            ];
+            sub-selected(parent, index) => {
+                root.status = "Enviado a " + self.submenus[0][index].label;
+            }
+
+            Rectangle {
+                height: 48px;
+                border-width: 1px;
+                border-color: Theme.border;
+                border-radius: Theme.radius-md;
+
+                HorizontalLayout {
+                    padding-left: 12px;
+                    padding-right: 12px;
+                    spacing: 12px;
+
+                    Text {
+                        text: "acta-junta.pdf";
+                        color: Theme.foreground;
+                        font-size: Theme.text-sm;
+                        vertical-alignment: center;
+                        horizontal-stretch: 1;
+                    }
+                    Text {
+                        text: root.status;
+                        color: Theme.muted-foreground;
+                        font-size: Theme.text-sm;
+                        vertical-alignment: center;
+                    }
+                }
+            }
+        }
+    }
+}

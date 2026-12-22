@@ -1,0 +1,17 @@
+//! title: Junto a un Button
+//! size: 250x100
+import { Toggle, ToggleVariant } from "components/toggle.slint";
+import { Button } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 8px;
+    alignment: center;
+
+    Toggle {
+        icon: IconPaths.eye;
+        accessible-label: "Vista previa";
+        variant: ToggleVariant.outline;
+    }
+    Button { text: "Publicar entrada"; }
+}

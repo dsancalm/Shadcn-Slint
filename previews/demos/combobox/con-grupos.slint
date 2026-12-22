@@ -1,0 +1,20 @@
+//! title: Con grupos
+//! size: 300x400
+//! top
+//! click: 150,42
+import { Combobox } from "components/combobox.slint";
+
+export component Example inherits Combobox {
+    width: 240px;
+    placeholder: "Elige una zona horaria…";
+    search-placeholder: "Buscar zona…";
+    empty-text: "Sin resultados.";
+    items: [
+        { label: "Madrid", group: "Europa" },
+        { label: "Lisboa", group: "Europa" },
+        { label: "Atenas", group: "Europa" },
+        { label: "Bogotá", group: "América" },
+        { label: "Lima", group: "América" },
+        { label: "Santiago", group: "América" },
+    ];
+}

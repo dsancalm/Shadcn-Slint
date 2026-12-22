@@ -1,0 +1,48 @@
+//! title: Chat de IA con herramientas
+//! size: 500x200
+import { IconPaths } from "components/icon-paths.slint";
+import { ButtonVariant, InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupButton, InputGroupButtonSize, InputGroupTextarea } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    property <bool> web: true;
+    property <bool> reasoning;
+
+    width: 440px;
+    alignment: center;
+
+    InputGroup {
+        focused: prompt.has-focus;
+
+        prompt := InputGroupTextarea {
+            placeholder: "Pregunta lo que quieras";
+            label: "Mensaje para el asistente";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.block-end;
+            InputGroupButton {
+                text: "Web";
+                icon: IconPaths.globe;
+                variant: root.web ? ButtonVariant.secondary : ButtonVariant.ghost;
+                size: InputGroupButtonSize.sm;
+                clicked => { root.web = !root.web; }
+            }
+            InputGroupButton {
+                text: "Razonar";
+                icon: IconPaths.sparkle;
+                variant: root.reasoning ? ButtonVariant.secondary : ButtonVariant.ghost;
+                size: InputGroupButtonSize.sm;
+                clicked => { root.reasoning = !root.reasoning; }
+            }
+            Rectangle { horizontal-stretch: 1; }
+            InputGroupButton {
+                icon: IconPaths.arrow-up;
+                label: "Enviar";
+                variant: ButtonVariant.default;
+                size: InputGroupButtonSize.icon-sm;
+                radius: self.height / 2;
+                enabled: prompt.text != "";
+                clicked => { prompt.text = ""; }
+            }
+        }
+    }
+}

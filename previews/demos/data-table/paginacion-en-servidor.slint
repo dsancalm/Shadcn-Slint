@@ -1,0 +1,41 @@
+//! title: Paginación en el servidor
+//! size: 620x340
+import { DataTable } from "components/data-table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 560px;
+
+    property <int> pagina: 1;
+    property <bool> esperando;
+
+    // Sustituye este temporizador por tu petición: pide la página y vuelca las filas al recibirlas.
+    Timer {
+        interval: 800ms;
+        running: root.esperando;
+        triggered => { root.esperando = false; }
+    }
+
+    DataTable {
+        page-count: 12;
+        loading: root.esperando;
+        loading-rows: 4;
+        summary: "Página \{root.pagina} de 12";
+        previous-text: "Anterior";
+        next-text: "Siguiente";
+        columns: [
+            { title: "Pedido", width: 110px },
+            { title: "Cliente" },
+            { title: "Total", width: 110px, align: TextHorizontalAlignment.right },
+        ];
+        rows: [
+            ["P-\{root.pagina * 100 + 1}", "Ferretería Alameda", "\{root.pagina * 31 + 40} €"],
+            ["P-\{root.pagina * 100 + 2}", "Bar La Esquina", "\{root.pagina * 17 + 12} €"],
+            ["P-\{root.pagina * 100 + 3}", "Colegio San Roque", "\{root.pagina * 53 + 90} €"],
+            ["P-\{root.pagina * 100 + 4}", "Clínica Robledal", "\{root.pagina * 11 + 75} €"],
+        ];
+        page-changed(page) => {
+            root.pagina = page;
+            root.esperando = true;
+        }
+    }
+}

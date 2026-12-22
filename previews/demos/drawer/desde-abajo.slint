@@ -1,0 +1,41 @@
+//! title: Desde abajo
+//! size: 720x440
+//! fill
+//! click: 360,220
+import { Button, ButtonVariant } from "components/button.slint";
+import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerFooter } from "components/drawer.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+
+            Button {
+                text: "Pedir la cuenta";
+                variant: ButtonVariant.outline;
+                clicked => { drawer.open = true; }
+            }
+        }
+    }
+
+    drawer := Drawer {
+        title: "Pedir la cuenta";
+
+        DrawerContent {
+            DrawerHeader {
+                DrawerTitle { text: "Mesa 12 · 46,50 €"; }
+                DrawerDescription { text: "Elige cómo vais a pagar."; }
+            }
+            DrawerFooter {
+                Button { text: "Con tarjeta"; clicked => { drawer.open = false; } }
+                Button {
+                    text: "En efectivo";
+                    variant: ButtonVariant.outline;
+                    clicked => { drawer.open = false; }
+                }
+            }
+        }
+    }
+}

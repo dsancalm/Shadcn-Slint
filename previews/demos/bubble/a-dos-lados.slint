@@ -1,0 +1,14 @@
+//! title: Conversación a dos lados
+//! size: 448x278
+import { Bubble, BubbleAlign, BubbleVariant } from "components/bubble.slint";
+
+export component Example inherits VerticalLayout {
+    width: 384px;
+    spacing: 12px;
+
+    Bubble { text: "Estoy en la puerta del portal."; variant: BubbleVariant.muted; }
+    Bubble { text: "Bajo en dos minutos."; align: BubbleAlign.end; }
+    Bubble { text: "¿Traes tú las llaves del trastero?"; variant: BubbleVariant.muted; }
+    Bubble { text: "Sí, las tengo en la mochila."; align: BubbleAlign.end; }
+    Bubble { text: "Perfecto, así bajamos las bicis."; variant: BubbleVariant.muted; }
+}

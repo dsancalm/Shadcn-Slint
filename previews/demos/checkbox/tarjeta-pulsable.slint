@@ -1,0 +1,25 @@
+//! title: Tarjeta pulsable
+//! size: 400x140
+import { Checkbox } from "components/checkbox.slint";
+import { FieldLabel, HorizontalField, FieldContent, FieldTitle, FieldDescription } from "components/field.slint";
+
+export component Example inherits FieldLabel {
+    width: 340px;
+    card: true;
+    checked: box.checked;
+    clicked => { box.checked = !box.checked; }
+
+    HorizontalField {
+        VerticalLayout {
+            alignment: start;
+            box := Checkbox {
+                checked: true;
+                accessible-label: "Modo sin conexión";
+            }
+        }
+        FieldContent {
+            FieldTitle { text: "Modo sin conexión"; }
+            FieldDescription { text: "Guarda tus proyectos en este equipo para trabajar sin red."; }
+        }
+    }
+}

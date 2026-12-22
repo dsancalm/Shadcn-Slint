@@ -1,0 +1,66 @@
+//! title: Permisos en tres niveles
+//! size: 320x290
+import { Checkbox } from "components/checkbox.slint";
+
+export component Example inherits VerticalLayout {
+    spacing: 12px;
+
+    property <bool> read: true;
+    property <bool> create: true;
+    property <bool> remove;
+
+    function sync() {
+        files.checked = root.create && root.remove;
+        files.indeterminate = root.create != root.remove;
+        project.checked = root.read && files.checked;
+        project.indeterminate = !project.checked && (root.read || root.create || root.remove);
+    }
+    function set-files(on: bool) {
+        root.create = on;
+        root.remove = on;
+    }
+    init => { root.sync(); }
+
+    project := Checkbox {
+        text: "Proyecto";
+        toggled(on) => {
+            root.read = on;
+            root.set-files(on);
+            root.sync();
+        }
+    }
+    HorizontalLayout {
+        padding-left: 28px;
+        VerticalLayout {
+            spacing: 12px;
+            Checkbox {
+                text: "Ver el tablero";
+                checked <=> root.read;
+                toggled => { root.sync(); }
+            }
+            files := Checkbox {
+                text: "Archivos";
+                toggled(on) => {
+                    root.set-files(on);
+                    root.sync();
+                }
+            }
+            HorizontalLayout {
+                padding-left: 28px;
+                VerticalLayout {
+                    spacing: 12px;
+                    Checkbox {
+                        text: "Subir archivos";
+                        checked <=> root.create;
+                        toggled => { root.sync(); }
+                    }
+                    Checkbox {
+                        text: "Borrar archivos";
+                        checked <=> root.remove;
+                        toggled => { root.sync(); }
+                    }
+                }
+            }
+        }
+    }
+}

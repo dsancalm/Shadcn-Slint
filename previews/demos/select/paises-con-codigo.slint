@@ -1,0 +1,18 @@
+//! title: Países con su código
+//! size: 280x280
+//! top
+//! click: 140,42
+import { Select } from "components/select.slint";
+
+export component Example inherits Select {
+    width: 220px;
+    current-index: 0;
+    accessible-label: "País";
+    items: [
+        { label: "España", avatar: "ES" },
+        { label: "Argentina", avatar: "AR" },
+        { label: "Colombia", avatar: "CO" },
+        { label: "México", avatar: "MX" },
+        { label: "Perú", avatar: "PE" },
+    ];
+}

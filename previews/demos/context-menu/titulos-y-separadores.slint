@@ -1,0 +1,46 @@
+//! title: Con títulos y separadores
+//! size: 420x370
+//! top
+//! rclick: 180,88
+import { ContextMenu } from "components/context-menu.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits ContextMenu {
+    min-menu-width: 208px;
+    items: [
+        { label: "Mensaje", heading: true },
+        { label: "Responder" },
+        { label: "Responder a todos" },
+        { label: "Reenviar" },
+        { separator: true },
+        { label: "Organizar", heading: true },
+        { label: "Marcar como no leído" },
+        { label: "Archivar" },
+    ];
+
+    Rectangle {
+        width: 300px;
+        height: 72px;
+        background: Theme.card;
+        border-width: 1px;
+        border-color: Theme.border;
+        border-radius: Theme.radius-md;
+
+        VerticalLayout {
+            padding: 16px;
+            spacing: 4px;
+
+            Text {
+                text: "Irene Cano";
+                color: Theme.card-foreground;
+                font-size: Theme.text-sm;
+                font-weight: Theme.font-medium;
+            }
+            Text {
+                text: "Cambios en el calendario de entregas";
+                color: Theme.muted-foreground;
+                font-size: Theme.text-sm;
+            }
+        }
+    }
+}

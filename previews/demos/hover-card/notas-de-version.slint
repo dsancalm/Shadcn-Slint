@@ -1,0 +1,70 @@
+//! title: Notas de versión paginadas
+//! size: 360x250
+//! top
+//! hover: 180,42
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { HoverCardTrigger, HoverCardContent } from "components/hover-card.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HoverCardTrigger {
+    in-out property <int> page: 0;
+    property <[{ version: string, notes: string }]> releases: [
+        { version: "Versión 2.4", notes: "Exportación a CSV y filtros que se guardan." },
+        { version: "Versión 2.3", notes: "Modo oscuro y atajos de teclado nuevos." },
+        { version: "Versión 2.2", notes: "Comentarios en las tareas y menciones." },
+    ];
+
+    Button {
+        text: "Novedades";
+        variant: ButtonVariant.outline;
+    }
+
+    HoverCardContent {
+        trigger-hover: root.has-hover;
+        content-width: 280px;
+
+        Text {
+            text: root.releases[root.page].version;
+            color: Theme.popover-foreground;
+            font-size: Theme.text-sm;
+            font-weight: Theme.font-semibold;
+        }
+        Text {
+            text: root.releases[root.page].notes;
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+            height: 36px;
+            wrap: word-wrap;
+        }
+        HorizontalLayout {
+            spacing: 4px;
+
+            Text {
+                text: (root.page + 1) + " de " + root.releases.length;
+                color: Theme.muted-foreground;
+                font-size: Theme.text-xs;
+                vertical-alignment: center;
+                horizontal-stretch: 1;
+            }
+            Button {
+                icon: IconPaths.chevron-left;
+                size: ButtonSize.icon-xs;
+                horizontal-stretch: 0;
+                variant: ButtonVariant.outline;
+                enabled: root.page > 0;
+                accessible-label: "Versión más reciente";
+                clicked => { root.page -= 1; }
+            }
+            Button {
+                icon: IconPaths.chevron-right;
+                size: ButtonSize.icon-xs;
+                horizontal-stretch: 0;
+                variant: ButtonVariant.outline;
+                enabled: root.page < root.releases.length - 1;
+                accessible-label: "Versión anterior";
+                clicked => { root.page += 1; }
+            }
+        }
+    }
+}

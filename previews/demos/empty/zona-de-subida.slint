@@ -1,0 +1,32 @@
+//! title: Zona de subida
+//! size: 440x300
+import { Empty, EmptyHeader, EmptyMedia, EmptyMediaVariant, EmptyContent, EmptyTitle, EmptyDescription } from "components/empty.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+// Marco discontinuo: Slint no tiene bordes a trazos.
+component Dashes inherits Rectangle {
+    for i in floor(self.width / 10px): Rectangle { x: i * 10px + 2px; y: 0; width: 6px; height: 1px; background: Theme.input; }
+    for i in floor(self.width / 10px): Rectangle { x: i * 10px + 2px; y: root.height - 1px; width: 6px; height: 1px; background: Theme.input; }
+    for i in floor(self.height / 10px): Rectangle { x: 0; y: i * 10px + 2px; width: 1px; height: 6px; background: Theme.input; }
+    for i in floor(self.height / 10px): Rectangle { x: root.width - 1px; y: i * 10px + 2px; width: 1px; height: 6px; background: Theme.input; }
+}
+
+export component Example inherits Dashes {
+    callback choose-files();
+
+    width: 380px;
+    height: 240px;
+
+    Empty {
+        EmptyHeader {
+            EmptyMedia { icon: IconPaths.upload; variant: EmptyMediaVariant.icon; }
+            EmptyTitle { text: "Sube las fotos del siniestro"; }
+            EmptyDescription { text: "JPG o PNG, hasta 10 MB cada una."; }
+        }
+        EmptyContent {
+            Button { text: "Elegir archivos"; variant: ButtonVariant.outline; size: ButtonSize.sm; clicked => { root.choose-files(); } }
+        }
+    }
+}

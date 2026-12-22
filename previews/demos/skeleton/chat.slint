@@ -1,0 +1,27 @@
+//! title: Conversación cargando
+//! size: 420x260
+import { Skeleton } from "components/skeleton.slint";
+
+component Bubble inherits HorizontalLayout {
+    in property <bool> mine;
+    in property <length> size;
+    in property <length> lines: 36px;
+
+    alignment: mine ? end : start;
+    cross-axis-alignment: end;
+    spacing: 8px;
+
+    if !root.mine: Skeleton { width: 32px; height: 32px; border-radius: 16px; }
+    Skeleton { width: root.size; height: root.lines; border-radius: 16px; }
+}
+
+export component Example inherits VerticalLayout {
+    width: 360px;
+    alignment: center;
+    spacing: 16px;
+
+    Bubble { size: 220px; }
+    Bubble { size: 160px; mine: true; }
+    Bubble { size: 250px; lines: 56px; }
+    Bubble { size: 96px; mine: true; }
+}

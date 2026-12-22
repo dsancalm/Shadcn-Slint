@@ -1,0 +1,23 @@
+//! title: Radar con relleno
+//! size: 444x348
+import { Theme } from "theme/tokens.slint";
+import { RadarChart, ChartLegend, ChartSeries } from "components/chart.slint";
+
+export component Example inherits VerticalLayout {
+    property <[ChartSeries]> data: [
+        { label: "Ana", color: Theme.chart-1, values: [86, 62, 74, 48, 35, 57] },
+        { label: "Bruno", color: Theme.chart-2, values: [45, 88, 66, 70, 52, 40] },
+    ];
+
+    width: 380px;
+    spacing: 8px;
+
+    RadarChart {
+        height: 260px;
+        labels: ["Diseño", "Código", "Pruebas", "Soporte", "Ventas", "Gestión"];
+        series: root.data;
+        max-value: 100;
+        label: "Competencias de dos personas del equipo";
+    }
+    ChartLegend { series: root.data; }
+}

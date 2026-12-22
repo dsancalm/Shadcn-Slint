@@ -1,0 +1,28 @@
+//! title: Previsión con zona rayada
+//! size: 504x308
+import { Theme } from "theme/tokens.slint";
+import { ChartContainer, ChartType } from "components/chart.slint";
+
+export component Example inherits VerticalLayout {
+    width: 440px;
+    spacing: 8px;
+
+    Text {
+        text: "La zona rayada es la previsión desde octubre.";
+        color: Theme.muted-foreground;
+        font-size: Theme.text-xs;
+        horizontal-alignment: center;
+    }
+    ChartContainer {
+        height: 220px;
+        type: ChartType.area;
+        forecast-from: 6;
+        show-y-axis: true;
+        labels: ["Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+        series: [
+            { label: "Facturación", color: Theme.chart-2, values: [48, 55, 53, 61, 66, 70, 76, 81, 85] },
+        ];
+        max-value: 100;
+        label: "Facturación real hasta septiembre y prevista hasta diciembre";
+    }
+}

@@ -1,0 +1,40 @@
+---
+// Filtro de la página que lo contiene: esconde los [data-find] que no casan (por su texto y por el
+// código que lleven en <template>) y los [data-find-group] que se quedan vacíos. Sin JS no se ve.
+interface Props { label: string }
+const { label } = Astro.props;
+---
+<div class="filter" hidden data-llms-skip>
+  <input type="search" aria-label={label} placeholder={label} autocomplete="off" spellcheck="false" />
+  <p role="status"></p>
+</div>
+
+<script>
+  const box = document.querySelector<HTMLElement>(".filter");
+  if (box) {
+    const norm = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+    const input = box.querySelector("input")!;
+    const status = box.querySelector("[role=status]")!;
+    const scope = box.parentElement!;
+    // los import quedan fuera: si no, «button» casaría con todos los ejemplos de Button
+    const items = [...scope.querySelectorAll<HTMLElement>("[data-find]")].map((el) => ({
+      el,
+      text: norm(`${el.dataset.find} ${el.querySelector("template")?.content.textContent?.replace(/^import .*$/gm, "") ?? ""}`),
+    }));
+    const groups = scope.querySelectorAll<HTMLElement>("[data-find-group]");
+    const run = () => {
+      const words = norm(input.value).split(/\s+/).filter(Boolean);
+      let found = 0;
+      for (const { el, text } of items) {
+        el.hidden = !words.every((w) => text.includes(w));
+        if (!el.hidden) found++;
+      }
+      for (const g of groups) g.hidden = !g.querySelector("[data-find]:not([hidden])");
+      scope.classList.toggle("searching", words.length > 0);
+      status.textContent = !words.length ? "" : found ? `${found} de ${items.length}` : "Nada con ese texto.";
+    };
+    input.addEventListener("input", run);
+    box.hidden = false;
+    run(); // al volver atrás el navegador puede restaurar lo escrito
+  }
+</script>

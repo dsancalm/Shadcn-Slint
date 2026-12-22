@@ -1,0 +1,27 @@
+//! title: Líneas ya coloreadas
+//! size: 528x232
+import { CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockContent } from "components/code-block.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits CodeBlock {
+    // El bloque no analiza el código: cada tramo llega con su color desde tu resaltador.
+    property <color> clave: Theme.info;
+    property <color> cadena: Theme.success;
+    property <color> numero: Theme.warning;
+
+    width: 464px;
+
+    CodeBlockHeader {
+        CodeBlockTitle { text: "morosos.sql"; }
+    }
+    CodeBlockContent {
+        line-numbers: true;
+        lines: [
+            { spans: [{ text: "SELECT", color: root.clave }, { text: " socio, " }, { text: "SUM", color: root.clave }, { text: "(importe) " }, { text: "AS", color: root.clave }, { text: " deuda" }] },
+            { spans: [{ text: "FROM", color: root.clave }, { text: " recibos" }] },
+            { spans: [{ text: "WHERE", color: root.clave }, { text: " estado = " }, { text: "'devuelto'", color: root.cadena }] },
+            { spans: [{ text: "GROUP BY", color: root.clave }, { text: " socio" }] },
+            { spans: [{ text: "HAVING", color: root.clave }, { text: " " }, { text: "SUM", color: root.clave }, { text: "(importe) > " }, { text: "50", color: root.numero }, { text: ";" }] },
+        ];
+    }
+}

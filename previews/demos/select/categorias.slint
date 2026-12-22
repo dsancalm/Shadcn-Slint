@@ -1,0 +1,19 @@
+//! title: Categorías con icono
+//! size: 300x268
+//! top
+//! click: 150,42
+import { Select } from "components/select.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Select {
+    width: 240px;
+    placeholder: "Categoría del anuncio";
+    items: [
+        { label: "Motor", icon: IconPaths.car, icon-color: Theme.chart-1 },
+        { label: "Inmuebles", icon: IconPaths.home, icon-color: Theme.chart-2 },
+        { label: "Electrónica", icon: IconPaths.smartphone, icon-color: Theme.chart-3 },
+        { label: "Libros", icon: IconPaths.book, icon-color: Theme.chart-4 },
+        { label: "Viajes", icon: IconPaths.plane, icon-color: Theme.chart-5 },
+    ];
+}

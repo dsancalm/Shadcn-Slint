@@ -1,0 +1,14 @@
+//! title: Orden ascendente o descendente
+//! size: 314x100
+import { ToggleGroup, ToggleVariant } from "components/toggle-group.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits ToggleGroup {
+    variant: ToggleVariant.outline;
+    items: [
+        { text: "Ascendente", icon: IconPaths.arrow-up },
+        { text: "Descendente", icon: IconPaths.arrow-down },
+    ];
+    current-index: 0;
+    toggled(index) => { self.current-index = index; }
+}

@@ -1,0 +1,13 @@
+//! title: Básico
+//! size: 280x300
+//! top
+//! click: 140,42
+import { Combobox } from "components/combobox.slint";
+
+export component Example inherits Combobox {
+    width: 220px;
+    placeholder: "Elige una ciudad…";
+    search-placeholder: "Buscar ciudad…";
+    empty-text: "Ninguna ciudad coincide.";
+    options: ["Bilbao", "Granada", "Salamanca", "Santander", "Zaragoza"];
+}

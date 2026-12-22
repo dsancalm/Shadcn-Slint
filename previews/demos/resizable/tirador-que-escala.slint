@@ -1,0 +1,42 @@
+//! title: Tirador que escala
+//! size: 500x240
+//! hover: 250,120
+import { Theme } from "theme/tokens.slint";
+import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "components/resizable.slint";
+
+component Label inherits Text {
+    color: Theme.foreground;
+    font-size: Theme.text-sm;
+    horizontal-alignment: center;
+    vertical-alignment: center;
+}
+
+export component Example inherits Rectangle {
+    width: 440px;
+    height: 180px;
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: Theme.border;
+
+    group := ResizablePanelGroup {
+        first := ResizablePanel {
+            default-size: 50;
+            min-size: 20;
+            Label { text: "Original"; }
+        }
+        ResizableHandle {
+            pill: true;
+            pill-length: 16px;
+            pill-active-length: 40px;
+            pill-active-thickness: 10px;
+            group-length: group.width;
+            previous <=> first.size;
+            next <=> second.size;
+        }
+        second := ResizablePanel {
+            default-size: 50;
+            min-size: 20;
+            Label { text: "Traducción"; }
+        }
+    }
+}

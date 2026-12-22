@@ -1,0 +1,10 @@
+//! title: Intervalos de tiempo
+//! size: 316x96
+import { ButtonGroup, ButtonSize } from "components/button-group.slint";
+
+export component Example inherits ButtonGroup {
+    size: ButtonSize.sm;
+    active-index: 1;
+    items: [{ text: "1 h" }, { text: "24 h" }, { text: "7 d" }, { text: "30 d" }, { text: "1 año" }];
+    clicked(index) => { self.active-index = index; }
+}

@@ -1,0 +1,10 @@
+//! title: Secundario con icono delante
+//! size: 232x100
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    text: "Adjuntar archivo";
+    icon: IconPaths.upload;
+    variant: ButtonVariant.secondary;
+}

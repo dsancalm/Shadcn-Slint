@@ -1,0 +1,69 @@
+//! title: Activo con recuento en contorno
+//! size: 448x100
+import { ContentButton, ButtonVariant } from "components/button.slint";
+import { BadgeVariant } from "components/toggle-group.slint";
+import { Badge, BadgeSize } from "components/badge.slint";
+
+export component Example inherits HorizontalLayout {
+    property <int> activa;
+
+    spacing: -1px;
+    alignment: center;
+
+    ContentButton {
+        text: "Abiertas";
+        children-after: true;
+        variant: root.activa == 0 ? ButtonVariant.secondary : ButtonVariant.outline;
+        border-width: 1px;
+        accessible-label: "Abiertas, 12";
+        accessible-checkable: true;
+        accessible-checked: root.activa == 0;
+        clicked => { root.activa = 0; }
+
+        Badge {
+            text: "12";
+            variant: BadgeVariant.outline;
+            size: BadgeSize.sm;
+        }
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    ContentButton {
+        text: "En revisión";
+        children-after: true;
+        variant: root.activa == 1 ? ButtonVariant.secondary : ButtonVariant.outline;
+        border-width: 1px;
+        accessible-label: "En revisión, 3";
+        accessible-checkable: true;
+        accessible-checked: root.activa == 1;
+        clicked => { root.activa = 1; }
+
+        Badge {
+            text: "3";
+            variant: BadgeVariant.outline;
+            size: BadgeSize.sm;
+        }
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    ContentButton {
+        text: "Cerradas";
+        children-after: true;
+        variant: root.activa == 2 ? ButtonVariant.secondary : ButtonVariant.outline;
+        border-width: 1px;
+        accessible-label: "Cerradas, 48";
+        accessible-checkable: true;
+        accessible-checked: root.activa == 2;
+        clicked => { root.activa = 2; }
+
+        Badge {
+            text: "48";
+            variant: BadgeVariant.outline;
+            size: BadgeSize.sm;
+        }
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+}

@@ -1,0 +1,10 @@
+//! title: Desactivado
+//! size: 300x150
+import { RadioGroup } from "components/radio-group.slint";
+
+export component Example inherits RadioGroup {
+    accessible-label: "Frecuencia de copia";
+    options: ["Cada hora", "Cada día", "Cada semana"];
+    current-index: 1;
+    enabled: false;
+}

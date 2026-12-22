@@ -1,0 +1,26 @@
+//! title: Paleta vertical en dos grupos
+//! size: 100x250
+import { ButtonGroup, ButtonGroupOrientation } from "components/button-group.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    property <int> herramienta;
+
+    spacing: 8px;
+    alignment: center;
+
+    ButtonGroup {
+        orientation: ButtonGroupOrientation.vertical;
+        active-index: root.herramienta;
+        items: [
+            { icon: IconPaths.edit, label: "Lápiz" },
+            { icon: IconPaths.brush, label: "Pincel" },
+            { icon: IconPaths.palette, label: "Color" },
+        ];
+        clicked(index) => { root.herramienta = index; }
+    }
+    ButtonGroup {
+        orientation: ButtonGroupOrientation.vertical;
+        items: [{ icon: IconPaths.plus, label: "Acercar" }, { icon: IconPaths.minus, label: "Alejar" }];
+    }
+}

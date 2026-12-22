@@ -1,0 +1,37 @@
+//! title: Volumen con más y menos
+//! size: 152x170
+import { ButtonGroupText } from "components/button-group.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    property <int> volumen: 60;
+
+    spacing: -1px;
+    alignment: center;
+    width: 88px;
+
+    Button {
+        icon: IconPaths.plus;
+        accessible-label: "Subir el volumen";
+        variant: ButtonVariant.outline;
+        enabled: root.volumen < 100;
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+        clicked => { root.volumen += 10; }
+    }
+    ButtonGroupText {
+        icon: IconPaths.volume;
+        text: root.volumen + " %";
+        border-radius: 0;
+    }
+    Button {
+        icon: IconPaths.minus;
+        accessible-label: "Bajar el volumen";
+        variant: ButtonVariant.outline;
+        enabled: root.volumen > 0;
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+        clicked => { root.volumen -= 10; }
+    }
+}

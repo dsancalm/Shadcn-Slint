@@ -1,0 +1,42 @@
+//! title: Tirador que se alarga
+//! size: 420x340
+//! hover: 210,198
+import { Theme } from "theme/tokens.slint";
+import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "components/resizable.slint";
+
+component Label inherits Text {
+    color: Theme.foreground;
+    font-size: Theme.text-sm;
+    horizontal-alignment: center;
+    vertical-alignment: center;
+}
+
+export component Example inherits Rectangle {
+    width: 360px;
+    height: 280px;
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: Theme.border;
+
+    group := ResizablePanelGroup {
+        orientation: Orientation.vertical;
+        first := ResizablePanel {
+            default-size: 60;
+            min-size: 20;
+            Label { text: "Vista previa"; }
+        }
+        ResizableHandle {
+            pill: true;
+            pill-active-length: 96px;
+            pill-active-thickness: 4px;
+            group-length: group.height;
+            previous <=> first.size;
+            next <=> second.size;
+        }
+        second := ResizablePanel {
+            default-size: 40;
+            min-size: 20;
+            Label { text: "Registro"; }
+        }
+    }
+}

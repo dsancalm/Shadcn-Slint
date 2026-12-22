@@ -1,0 +1,35 @@
+//! title: Con enlace
+//! size: 420x260
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "components/card.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Card {
+    callback open-guide();
+
+    width: 340px;
+
+    CardHeader {
+        CardTitle { text: "Primeros pasos"; }
+        CardDescription { text: "Guía de cinco minutos"; }
+    }
+    CardContent {
+        Text {
+            text: "Crea tu primer presupuesto e invita a quien comparta gastos contigo.";
+            color: Theme.card-foreground;
+            font-size: Theme.text-sm;
+            wrap: word-wrap;
+        }
+    }
+    CardFooter {
+        padding-left: 8px;
+        Button {
+            text: "Leer la guía";
+            icon: IconPaths.arrow-right;
+            icon-after: true;
+            variant: ButtonVariant.link;
+            clicked => { root.open-guide(); }
+        }
+    }
+}

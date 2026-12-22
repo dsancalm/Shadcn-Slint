@@ -1,0 +1,12 @@
+//! title: Advertencia
+//! size: 500x130
+import { Alert, AlertVariant } from "components/alert.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Alert {
+    width: 440px;
+    variant: AlertVariant.warning;
+    icon: IconPaths.alert-triangle;
+    title: "Te queda poco espacio";
+    description: "Has usado 9,4 GB de los 10 GB de tu plan.";
+}

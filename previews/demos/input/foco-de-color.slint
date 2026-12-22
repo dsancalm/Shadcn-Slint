@@ -1,0 +1,18 @@
+//! title: Anillo de foco de color
+//! size: 340x130
+//! click: 170,77
+import { Input } from "components/input.slint";
+import { Theme } from "theme/tokens.slint";
+import { Field, FieldLabel } from "components/field.slint";
+
+export component Example inherits Field {
+    width: 280px;
+    alignment: center;
+
+    FieldLabel { text: "Nombre del equipo"; }
+    Input {
+        ring-color: Theme.info;
+        text: "Operaciones Norte";
+        accessible-label: "Nombre del equipo";
+    }
+}

@@ -1,0 +1,20 @@
+//! title: Grupos con separadores
+//! size: 300x410
+//! top
+//! click: 150,42
+import { Combobox } from "components/combobox.slint";
+
+export component Example inherits Combobox {
+    width: 240px;
+    placeholder: "Mover a…";
+    search-placeholder: "Buscar carpeta…";
+    empty-text: "No hay carpetas así.";
+    group-separators: true;
+    items: [
+        { label: "Borradores", group: "Personal" },
+        { label: "Recibos", group: "Personal" },
+        { label: "Contratos", group: "Empresa" },
+        { label: "Nóminas", group: "Empresa" },
+        { label: "Archivo 2025", group: "Archivo" },
+    ];
+}

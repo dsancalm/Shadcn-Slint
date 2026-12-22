@@ -1,0 +1,12 @@
+//! title: Refrescar, compartir y exportar
+//! size: 422x100
+import { ButtonGroup } from "components/button-group.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits ButtonGroup {
+    items: [
+        { text: "Refrescar", icon: IconPaths.refresh },
+        { text: "Compartir", icon: IconPaths.share },
+        { text: "Exportar", icon: IconPaths.upload },
+    ];
+}

@@ -1,0 +1,14 @@
+//! title: Básico
+//! size: 240x130
+//! hover: 120,65
+import { Button, ButtonVariant } from "components/button.slint";
+import { Tooltip } from "components/tooltip.slint";
+
+export component Example inherits Tooltip {
+    text: "Copia la dirección";
+
+    Button {
+        text: "Compartir";
+        variant: ButtonVariant.outline;
+    }
+}

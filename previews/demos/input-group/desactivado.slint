@@ -1,0 +1,26 @@
+//! title: Grupo desactivado
+//! size: 380x100
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupButton, InputGroupInput, InputGroupText } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    alignment: center;
+
+    InputGroup {
+        background: Theme.muted;
+        opacity: 0.6;
+
+        InputGroupAddon { InputGroupText { icon: IconPaths.lock; } }
+        InputGroupInput {
+            text: "facturacion@cooperativa.es";
+            read-only: true;
+            label: "Correo de facturación, no editable";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            InputGroupButton { text: "Cambiar"; enabled: false; }
+        }
+    }
+}

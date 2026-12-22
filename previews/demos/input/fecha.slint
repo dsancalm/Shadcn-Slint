@@ -1,0 +1,15 @@
+//! title: Fecha escrita a mano
+//! size: 300x130
+import { Input } from "components/input.slint";
+import { Field, FieldLabel } from "components/field.slint";
+
+export component Example inherits Field {
+    width: 200px;
+    alignment: center;
+
+    FieldLabel { text: "Fecha de nacimiento"; }
+    Input {
+        placeholder: "dd/mm/aaaa";
+        accessible-label: "Fecha de nacimiento";
+    }
+}

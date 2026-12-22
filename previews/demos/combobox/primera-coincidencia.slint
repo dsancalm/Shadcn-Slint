@@ -1,0 +1,16 @@
+//! title: Resalta la primera coincidencia
+//! size: 280x280
+//! top
+//! click: 140,42
+//! key: a
+//! key: l
+import { Combobox } from "components/combobox.slint";
+
+// Al escribir se resalta la primera coincidencia: Enter la elige.
+export component Example inherits Combobox {
+    width: 220px;
+    placeholder: "Elige un idioma…";
+    search-placeholder: "Buscar idioma…";
+    empty-text: "Sin resultados.";
+    options: ["Catalán", "Euskera", "Gallego", "Alemán", "Italiano", "Portugués", "Francés"];
+}

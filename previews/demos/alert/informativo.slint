@@ -1,0 +1,12 @@
+//! title: Informativo
+//! size: 500x130
+import { Alert, AlertVariant } from "components/alert.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Alert {
+    width: 440px;
+    variant: AlertVariant.info;
+    icon: IconPaths.info;
+    title: "Mantenimiento el sábado";
+    description: "El panel estará en solo lectura de 23:00 a 23:30.";
+}

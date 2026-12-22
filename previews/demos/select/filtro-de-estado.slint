@@ -1,0 +1,20 @@
+//! title: Filtro de estado con puntos
+//! size: 300x236
+//! top
+//! click: 150,42
+import { Select } from "components/select.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Select {
+    width: 240px;
+    icon: IconPaths.filter;
+    current-index: 0;
+    accessible-label: "Filtrar incidencias por estado";
+    items: [
+        { label: "Todas", detail: "48" },
+        { label: "Abiertas", detail: "12", dot: Theme.success },
+        { label: "Bloqueadas", detail: "3", dot: Theme.destructive },
+        { label: "Cerradas", detail: "33", dot: Theme.muted-foreground },
+    ];
+}

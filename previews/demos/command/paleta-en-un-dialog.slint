@@ -1,0 +1,40 @@
+//! title: Paleta mínima en un Dialog
+//! size: 480x420
+//! fill
+//! click: 240,210
+import { Command } from "components/command.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+import { Dialog } from "components/dialog.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    preferred-height: 372px;
+
+    HorizontalLayout {
+        alignment: center;
+        VerticalLayout {
+            alignment: center;
+            Button {
+                text: "Abrir la paleta";
+                variant: ButtonVariant.outline;
+                clicked => { dialog.open = true; }
+            }
+        }
+    }
+
+    dialog := Dialog {
+        title: "Ir a…";
+        close-label: "Cerrar";
+        max-panel-width: 380px;
+
+        Command {
+            autofocus: true;
+            border-width: 1px;
+            border-color: Theme.border;
+            placeholder: "Escribe una orden…";
+            empty-text: "Sin resultados.";
+            groups: [{ items: [{ label: "Nueva nota" }, { label: "Abrir calendario" }, { label: "Cerrar sesión" }] }];
+            selected => { dialog.open = false; }
+        }
+    }
+}

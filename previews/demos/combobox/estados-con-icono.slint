@@ -1,0 +1,21 @@
+//! title: Estados con icono de color
+//! size: 280x300
+//! top
+//! click: 140,42
+import { Combobox } from "components/combobox.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Combobox {
+    width: 220px;
+    search-placeholder: "Cambiar estado…";
+    empty-text: "Sin resultados.";
+    current-index: 1;
+    items: [
+        { label: "Por hacer", icon: IconPaths.circle, icon-color: Theme.muted-foreground },
+        { label: "En curso", icon: IconPaths.loader, icon-color: Theme.info },
+        { label: "En revisión", icon: IconPaths.eye, icon-color: Theme.warning },
+        { label: "Hecho", icon: IconPaths.check-circle, icon-color: Theme.success },
+        { label: "Cancelado", icon: IconPaths.circle-x, icon-color: Theme.destructive },
+    ];
+}

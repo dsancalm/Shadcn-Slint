@@ -1,0 +1,44 @@
+//! title: Enlace para compartir
+//! size: 440x140
+import { IconPaths } from "components/icon-paths.slint";
+import { FieldDescription } from "components/field.slint";
+import { ButtonVariant, InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupButton, InputGroupInput, InputGroupText } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    property <bool> copied;
+
+    width: 380px;
+    alignment: center;
+    spacing: 8px;
+
+    InputGroup {
+        focused: link.has-focus;
+
+        InputGroupAddon { InputGroupText { icon: IconPaths.link; } }
+        link := InputGroupInput {
+            text: "fotos.ejemplo.es/boda";
+            read-only: true;
+            label: "Enlace del álbum";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            InputGroupButton {
+                text: root.copied ? "Copiado" : "Copiar enlace";
+                variant: ButtonVariant.secondary;
+                clicked => {
+                    clipboard.select-all();
+                    clipboard.copy();
+                    root.copied = true;
+                }
+            }
+        }
+    }
+    FieldDescription { text: "Cualquiera con el enlace puede ver las fotos."; }
+
+    clipboard := TextInput {
+        visible: false;
+        height: 0;
+        text: link.text;
+        accessible-role: none;
+    }
+}

@@ -1,0 +1,25 @@
+//! title: Con badges
+//! size: 360x170
+import { Checkbox } from "components/checkbox.slint";
+import { Badge, BadgeVariant, BadgeAppearance } from "components/badge.slint";
+
+export component Example inherits VerticalLayout {
+    width: 300px;
+    spacing: 12px;
+
+    HorizontalLayout {
+        alignment: space-between;
+        Checkbox { text: "Editor de vídeo"; checked: true; }
+        Badge { text: "Nuevo"; variant: BadgeVariant.info; appearance: BadgeAppearance.soft; }
+    }
+    HorizontalLayout {
+        alignment: space-between;
+        Checkbox { text: "Subtítulos automáticos"; }
+        Badge { text: "Beta"; variant: BadgeVariant.warning; appearance: BadgeAppearance.soft; }
+    }
+    HorizontalLayout {
+        alignment: space-between;
+        Checkbox { text: "Exportar en 4K"; }
+        Badge { text: "Pro"; variant: BadgeVariant.secondary; }
+    }
+}

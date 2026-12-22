@@ -1,0 +1,30 @@
+//! title: Con recuento en un nivel
+//! size: 420x80
+import { BreadcrumbLink } from "components/breadcrumb.slint";
+import { Badge, BadgeVariant } from "components/badge.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Chevron inherits Icon {
+    source: IconPaths.chevron-right;
+    size: 14px;
+    color: Theme.muted-foreground;
+}
+
+export component Example inherits HorizontalLayout {
+    alignment: center;
+    cross-axis-alignment: center;
+    spacing: 10px;
+
+    BreadcrumbLink { text: "Correo"; }
+    Chevron { }
+    HorizontalLayout {
+        spacing: 6px;
+        cross-axis-alignment: center;
+
+        BreadcrumbLink { text: "Recibidos"; }
+        Badge { text: "12"; variant: BadgeVariant.secondary; }
+    }
+    Chevron { }
+    BreadcrumbLink { text: "Presupuesto de obra"; current: true; }
+}

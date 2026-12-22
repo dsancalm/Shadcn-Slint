@@ -1,0 +1,19 @@
+//! title: Filtrar, exportar y ver
+//! size: 342x100
+import { ButtonGroup } from "components/button-group.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits ButtonGroup {
+    active-index: 2;
+    items: [
+        { text: "Filtrar", icon: IconPaths.filter },
+        { text: "Exportar", icon: IconPaths.download },
+        { icon: IconPaths.list, label: "Ver en lista" },
+        { icon: IconPaths.grid, label: "Ver en cuadrícula" },
+    ];
+    clicked(index) => {
+        if index >= 2 {
+            self.active-index = index;
+        }
+    }
+}

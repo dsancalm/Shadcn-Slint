@@ -1,0 +1,19 @@
+//! title: Área escalonada con puntos
+//! size: 504x284
+import { Theme } from "theme/tokens.slint";
+import { ChartContainer, ChartFill, ChartType, ChartCurve } from "components/chart.slint";
+
+export component Example inherits ChartContainer {
+    width: 440px;
+    height: 220px;
+    type: ChartType.area;
+    curve: ChartCurve.step;
+    show-dots: true;
+    show-y-axis: true;
+    labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"];
+    series: [
+        { label: "Precio de la cuota", color: Theme.chart-4, values: [29, 29, 35, 35, 39, 45], fill: ChartFill.dots },
+    ];
+    max-value: 60;
+    label: "Evolución del precio de la cuota, en euros";
+}

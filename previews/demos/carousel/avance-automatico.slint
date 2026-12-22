@@ -1,0 +1,62 @@
+//! title: Avance automático
+//! size: 440x300
+import { Carousel, CarouselItem } from "components/carousel.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Slide inherits Rectangle {
+    in property <string> text;
+
+    border-radius: Theme.radius-xl;
+    border-width: 1px;
+    border-color: Theme.border;
+    background: Theme.card;
+
+    Text {
+        text: root.text;
+        color: Theme.card-foreground;
+        font-size: Theme.text-3xl;
+        font-weight: Theme.font-semibold;
+    }
+}
+
+export component Example inherits VerticalLayout {
+    in-out property <bool> playing: true;
+
+    width: 280px;
+    spacing: 16px;
+
+    hover := TouchArea {
+        height: 140px;
+
+        show := Carousel {
+            count: 4;
+            loop: true;
+            label: "Cifras del mes";
+            previous-label: "Anterior";
+            next-label: "Siguiente";
+
+            for figure[i] in ["128 altas", "94 %", "37 pedidos", "4,8 de 5"]: CarouselItem {
+                shift: show.shift(i);
+                accessible-label: figure;
+                Slide { text: figure; }
+            }
+        }
+    }
+
+    // Se detiene con el ratón encima.
+    Timer {
+        interval: 3s;
+        running: root.playing && !hover.has-hover;
+        triggered => { show.scroll-next(); }
+    }
+
+    Button {
+        text: root.playing ? "Pausar" : "Reanudar";
+        icon: root.playing ? IconPaths.pause : IconPaths.play;
+        variant: ButtonVariant.ghost;
+        size: ButtonSize.sm;
+        clicked => { root.playing = !root.playing; }
+    }
+}

@@ -1,0 +1,12 @@
+//! title: Éxito
+//! size: 500x130
+import { Alert, AlertVariant } from "components/alert.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Alert {
+    width: 440px;
+    variant: AlertVariant.success;
+    icon: IconPaths.check-circle;
+    title: "Pago recibido";
+    description: "Te enviaremos la factura en unos minutos.";
+}

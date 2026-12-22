@@ -1,0 +1,12 @@
+//! title: Botón que abre una web
+//! size: 224x100
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    text: "Visitar slint.dev";
+    icon: IconPaths.globe;
+    variant: ButtonVariant.outline;
+    accessible-description: "Se abre en el navegador";
+    clicked => { Platform.open-url("https://slint.dev"); }
+}

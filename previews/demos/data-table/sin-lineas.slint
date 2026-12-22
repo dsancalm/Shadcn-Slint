@@ -1,0 +1,24 @@
+//! title: Sin líneas
+//! size: 480x260
+import { DataTable } from "components/data-table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 420px;
+
+    DataTable {
+        page-size: 0;
+        row-lines: false;
+        framed: false;
+        columns: [
+            { title: "Ingrediente" },
+            { title: "Cantidad", width: 100px, align: TextHorizontalAlignment.right },
+        ];
+        rows: [
+            ["Harina de fuerza", "500 g"],
+            ["Agua templada", "320 ml"],
+            ["Aceite de oliva", "30 ml"],
+            ["Levadura fresca", "10 g"],
+            ["Sal", "9 g"],
+        ];
+    }
+}

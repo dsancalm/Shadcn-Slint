@@ -1,0 +1,26 @@
+//! title: Terminal con colores
+//! size: 528x272
+import { CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockContent, CodeBlockSize } from "components/code-block.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits CodeBlock {
+    width: 464px;
+
+    CodeBlockHeader {
+        CodeBlockTitle { text: "npm test"; icon: IconPaths.terminal; }
+    }
+    CodeBlockContent {
+        size: CodeBlockSize.sm;
+        lines: [
+            { spans: [{ text: " PASS ", color: Theme.success }, { text: " src/carrito.test.ts" }] },
+            { spans: [{ text: "  ✓ suma los importes", color: Theme.success }, { text: " (3 ms)", color: Theme.muted-foreground }] },
+            { spans: [{ text: "  ✓ aplica el cupón", color: Theme.success }, { text: " (1 ms)", color: Theme.muted-foreground }] },
+            { spans: [{ text: " FAIL ", color: Theme.destructive }, { text: " src/envio.test.ts" }] },
+            { spans: [{ text: "  ✕ es gratis desde 50 €", color: Theme.destructive }] },
+            { spans: [{ text: "    Expected: 0" }] },
+            { spans: [{ text: "    Received: 4.95" }] },
+            { spans: [{ text: "Tests: " }, { text: "1 failed", color: Theme.destructive }, { text: ", " }, { text: "2 passed", color: Theme.success }] },
+        ];
+    }
+}

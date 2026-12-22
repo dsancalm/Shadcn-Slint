@@ -1,0 +1,33 @@
+//! title: Barras radiales
+//! size: 384x332
+import { Theme } from "theme/tokens.slint";
+import { RadialChart, ChartLegend, ChartSeries } from "components/chart.slint";
+
+export component Example inherits VerticalLayout {
+    property <[ChartSeries]> data: [
+        { label: "Fotos", color: Theme.chart-1, values: [82] },
+        { label: "Vídeos", color: Theme.chart-2, values: [64] },
+        { label: "Documentos", color: Theme.chart-3, values: [41] },
+        { label: "Música", color: Theme.chart-4, values: [23] },
+    ];
+
+    width: 320px;
+    spacing: 12px;
+
+    chart := RadialChart {
+        height: 240px;
+        inner-radius: 0.42;
+        series: root.data;
+        max-value: 100;
+        label: "Espacio usado por tipo de archivo, en gigabytes";
+
+        Text {
+            text: "210 GB";
+            color: Theme.foreground;
+            font-size: Theme.text-lg;
+            font-weight: Theme.font-bold;
+            horizontal-alignment: center;
+        }
+    }
+    ChartLegend { series: root.data; }
+}

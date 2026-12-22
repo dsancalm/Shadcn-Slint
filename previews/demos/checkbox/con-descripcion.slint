@@ -1,0 +1,20 @@
+//! title: Con descripción
+//! size: 380x120
+import { Checkbox } from "components/checkbox.slint";
+import { FieldDescription } from "components/field.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    spacing: 6px;
+
+    Checkbox {
+        text: "Guardar el historial de búsqueda";
+        checked: true;
+    }
+    HorizontalLayout {
+        padding-left: 28px;
+        FieldDescription {
+            text: "Se borra solo a los 30 días y puedes vaciarlo cuando quieras.";
+        }
+    }
+}

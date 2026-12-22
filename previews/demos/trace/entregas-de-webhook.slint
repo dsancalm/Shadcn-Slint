@@ -1,0 +1,45 @@
+//! title: Entregas de webhook
+//! size: 528x300
+//! top
+import { Trace, TraceLine, TraceCollapsible, TraceStatus } from "components/trace.slint";
+import { CodeBlock, CodeBlockContent, CodeBlockSize } from "components/code-block.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    property <bool> reenviado;
+
+    width: 464px;
+
+    Trace {
+        TraceLine { icon: IconPaths.check-circle; title: "pedido.creado"; description: "200 · 84 ms"; }
+        TraceLine { icon: IconPaths.check-circle; title: "pedido.pagado"; description: "200 · 112 ms"; }
+        TraceCollapsible {
+            icon: root.reenviado ? IconPaths.check-circle : IconPaths.circle-x;
+            title: "pedido.enviado";
+            description: root.reenviado ? "200 · 97 ms" : "503 · 3 intentos";
+            status: root.reenviado ? TraceStatus.default : TraceStatus.error;
+            open: true;
+
+            CodeBlock {
+                CodeBlockContent {
+                    size: CodeBlockSize.sm;
+                    code: "{\n  \"evento\": \"pedido.enviado\",\n  \"pedido\": 4821,\n  \"transportista\": \"SEUR\"\n}";
+                }
+            }
+            HorizontalLayout {
+                alignment: start;
+                padding-top: 4px;
+                Button {
+                    text: "Reenviar";
+                    icon: IconPaths.refresh;
+                    variant: ButtonVariant.outline;
+                    size: ButtonSize.sm;
+                    enabled: !root.reenviado;
+                    clicked => { root.reenviado = true; }
+                }
+            }
+        }
+        TraceLine { icon: IconPaths.clock; title: "factura.emitida"; description: "en cola"; status: TraceStatus.pending; }
+    }
+}

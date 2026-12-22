@@ -1,0 +1,15 @@
+//! title: Rango de tiempo
+//! size: 280x96
+import { ToggleGroup, ToggleSize } from "components/toggle-group.slint";
+
+export component Example inherits ToggleGroup {
+    size: ToggleSize.sm;
+    items: [
+        { text: "Hoy" },
+        { text: "7 días" },
+        { text: "30 días" },
+        { text: "Trimestre" },
+    ];
+    current-index: 2;
+    toggled(index) => { self.current-index = index; }
+}

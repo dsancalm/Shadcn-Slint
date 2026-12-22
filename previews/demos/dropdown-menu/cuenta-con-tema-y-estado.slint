@@ -1,0 +1,54 @@
+//! title: Cuenta con tema y estado
+//! size: 600x264
+//! top
+//! click: 200,42
+//! hover: 200,152
+import { Button, ButtonVariant } from "components/button.slint";
+import { DropdownMenu } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme, ThemeMode } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    property <[string]> states: ["En línea", "Ocupado", "Ausente"];
+    property <int> state;
+
+    width: 432px;
+    alignment: start;
+
+    Button {
+        text: "Mi cuenta";
+        icon: IconPaths.user;
+        variant: ButtonVariant.outline;
+        clicked => { menu.open = true; }
+
+        menu := DropdownMenu {
+            min-menu-width: 232px;
+            items: [
+                { label: "Bruno Ferrer", description: "bruno@correo.es", avatar: "BF", heading: true },
+                { separator: true },
+                { label: "Estado", icon: IconPaths.smile, badge: root.states[root.state], submenu: 1 },
+                { label: "Tema", icon: IconPaths.palette, badge: Theme.is-dark ? "Oscuro" : "Claro", submenu: 2 },
+                { separator: true },
+                { label: "Cerrar sesión", icon: IconPaths.log-out },
+            ];
+            submenus: [
+                [
+                    { label: root.states[0], checkable: true, checked: root.state == 0 },
+                    { label: root.states[1], checkable: true, checked: root.state == 1 },
+                    { label: root.states[2], checkable: true, checked: root.state == 2 },
+                ],
+                [
+                    { label: "Claro", checkable: true, checked: !Theme.is-dark },
+                    { label: "Oscuro", checkable: true, checked: Theme.is-dark },
+                ],
+            ];
+            sub-selected(parent, index) => {
+                if parent == 2 {
+                    root.state = index;
+                } else {
+                    Theme.mode = index == 0 ? ThemeMode.light : ThemeMode.dark;
+                }
+            }
+        }
+    }
+}

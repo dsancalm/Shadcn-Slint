@@ -1,0 +1,33 @@
+//! title: Temperatura de color
+//! size: 380x150
+import { Theme } from "theme/tokens.slint";
+import { Slider } from "components/slider.slint";
+import { Label } from "components/label.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    spacing: 12px;
+
+    HorizontalLayout {
+        Label { text: "Temperatura de la luz"; }
+        Text {
+            text: kelvin.value + " K";
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+            horizontal-alignment: right;
+        }
+    }
+    // De cálida a fría.
+    Rectangle {
+        height: 8px;
+        border-radius: 4px;
+        background: @linear-gradient(90deg, Theme.warning, Theme.foreground.mix(Theme.background, 0.3), Theme.info);
+    }
+    kelvin := Slider {
+        accessible-label: "Temperatura de la luz en kelvin";
+        minimum: 2700;
+        maximum: 6500;
+        step: 100;
+        value: 3500;
+    }
+}

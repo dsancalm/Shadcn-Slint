@@ -1,0 +1,49 @@
+//! title: Pedidos con cliente y pago
+//! size: 680x290
+import { Avatar, AvatarSize } from "components/avatar.slint";
+import { Badge, BadgeAppearance, BadgeVariant } from "components/badge.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Table, TableCell, TableColumn, TableRow } from "components/table.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    width: 620px;
+
+    property <[TableColumn]> columnas: [
+        { title: "Pedido", width: 80px },
+        { title: "Cliente" },
+        { title: "Forma de pago", width: 150px },
+        { title: "Pago", width: 120px },
+        { title: "Total", width: 90px, align: TextHorizontalAlignment.right },
+    ];
+    property <[{ id: string, cliente: string, iniciales: string, forma: string, icono: string, pago: string, tono: BadgeVariant, total: string }]> pedidos: [
+        { id: "#3021", cliente: "Elena Pardo", iniciales: "EP", forma: "Tarjeta", icono: IconPaths.credit-card, pago: "Cobrado", tono: BadgeVariant.success, total: "86,40 €" },
+        { id: "#3022", cliente: "Víctor Lozano", iniciales: "VL", forma: "Transferencia", icono: IconPaths.building, pago: "Pendiente", tono: BadgeVariant.warning, total: "240,00 €" },
+        { id: "#3023", cliente: "Carla Ureña", iniciales: "CU", forma: "Tarjeta", icono: IconPaths.credit-card, pago: "Rechazado", tono: BadgeVariant.destructive, total: "19,95 €" },
+        { id: "#3024", cliente: "Pedro Arranz", iniciales: "PA", forma: "Móvil", icono: IconPaths.smartphone, pago: "Devuelto", tono: BadgeVariant.info, total: "54,00 €" },
+    ];
+
+    Table {
+        columns: root.columnas;
+        for p[i] in root.pedidos: TableRow {
+            label: "Pedido " + p.id;
+            divider: i < root.pedidos.length - 1;
+            TableCell { column: root.columnas[0]; text: p.id; font-weight: 500; }
+            TableCell {
+                column: root.columnas[1];
+                text: p.cliente;
+                Avatar { fallback: p.iniciales; size: AvatarSize.sm; }
+            }
+            TableCell {
+                column: root.columnas[2];
+                text: p.forma;
+                Icon { source: p.icono; color: Theme.muted-foreground; }
+            }
+            TableCell {
+                column: root.columnas[3];
+                Badge { text: p.pago; variant: p.tono; appearance: BadgeAppearance.soft; }
+            }
+            TableCell { column: root.columnas[4]; text: p.total; }
+        }
+    }
+}

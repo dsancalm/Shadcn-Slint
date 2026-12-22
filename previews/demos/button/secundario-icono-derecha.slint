@@ -1,0 +1,11 @@
+//! title: Secundario con icono detrás
+//! size: 220x100
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    text: "Siguiente paso";
+    icon: IconPaths.chevron-right;
+    icon-after: true;
+    variant: ButtonVariant.secondary;
+}

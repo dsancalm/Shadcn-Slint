@@ -1,0 +1,28 @@
+//! title: Rango con su valor
+//! size: 360x120
+import { Slider } from "components/slider.slint";
+import { FieldLabel } from "components/field.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    width: 300px;
+    alignment: center;
+    spacing: 12px;
+
+    HorizontalLayout {
+        alignment: space-between;
+        FieldLabel { text: "Presupuesto máximo"; }
+        Text {
+            text: round(budget.value) + " €";
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+        }
+    }
+    budget := Slider {
+        minimum: 100;
+        maximum: 2000;
+        step: 50;
+        value: 750;
+        accessible-label: "Presupuesto máximo en euros";
+    }
+}

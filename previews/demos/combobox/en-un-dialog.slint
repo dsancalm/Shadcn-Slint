@@ -1,0 +1,44 @@
+//! title: Dentro de un Dialog
+//! size: 480x420
+//! fill
+//! click: 240,210
+import { Combobox } from "components/combobox.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+import { Dialog, DialogFooter } from "components/dialog.slint";
+
+export component Example inherits Rectangle {
+    preferred-height: 372px;
+
+    HorizontalLayout {
+        alignment: center;
+        VerticalLayout {
+            alignment: center;
+            Button {
+                text: "Asignar aula";
+                variant: ButtonVariant.outline;
+                clicked => { dialog.open = true; }
+            }
+        }
+    }
+
+    dialog := Dialog {
+        title: "Asignar aula";
+        description: "Elige dónde se dará la clase de las 17:00.";
+        close-label: "Cerrar";
+        max-panel-width: 360px;
+
+        room := Combobox {
+            placeholder: "Elige un aula…";
+            search-placeholder: "Buscar aula…";
+            empty-text: "Sin aulas libres.";
+            options: ["Aula 1.01", "Aula 1.04", "Laboratorio B", "Sala de grados"];
+        }
+        DialogFooter {
+            Button {
+                text: "Guardar";
+                enabled: room.current-index >= 0;
+                clicked => { dialog.open = false; }
+            }
+        }
+    }
+}

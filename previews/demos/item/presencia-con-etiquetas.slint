@@ -1,0 +1,29 @@
+//! title: Presencia con etiquetas de color
+//! size: 440x320
+import { Item, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, ItemGroup, ItemSize } from "components/item.slint";
+import { Avatar } from "components/avatar.slint";
+import { Badge, BadgeVariant, BadgeAppearance } from "components/badge.slint";
+
+export component Example inherits ItemGroup {
+    width: 380px;
+
+    for person in [
+        { name: "Julia Peñalver", initials: "JP", note: "En la oficina", status: "Disponible", tone: BadgeVariant.success },
+        { name: "Hugo Santamaría", initials: "HS", note: "Vuelve a las 16:00", status: "Ausente", tone: BadgeVariant.warning },
+        { name: "Aitana Ferrer", initials: "AF", note: "En la sala Norte", status: "Reunida", tone: BadgeVariant.info },
+        { name: "Bruno Casal", initials: "BC", note: "No avisar", status: "Ocupado", tone: BadgeVariant.destructive },
+    ]: Item {
+        size: ItemSize.sm;
+        ItemMedia { Avatar { fallback: person.initials; } }
+        ItemContent {
+            ItemTitle { text: person.name; }
+            ItemDescription { text: person.note; }
+        }
+        ItemActions {
+            VerticalLayout {
+                alignment: center;
+                Badge { text: person.status; variant: person.tone; appearance: BadgeAppearance.soft; dot: true; }
+            }
+        }
+    }
+}

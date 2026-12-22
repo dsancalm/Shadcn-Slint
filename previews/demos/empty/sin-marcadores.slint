@@ -1,0 +1,20 @@
+//! title: Sin marcadores
+//! size: 440x280
+import { Empty, EmptyHeader, EmptyMedia, EmptyMediaVariant, EmptyContent, EmptyTitle, EmptyDescription } from "components/empty.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Empty {
+    callback learn-more();
+
+    width: 380px;
+
+    EmptyHeader {
+        EmptyMedia { icon: IconPaths.bookmark; }
+        EmptyTitle { text: "Todavía no guardas nada"; }
+        EmptyDescription { text: "Pulsa el marcador de cualquier receta para tenerla a mano."; }
+    }
+    EmptyContent {
+        Button { text: "Cómo funcionan los marcadores"; variant: ButtonVariant.link; icon: IconPaths.external-link; icon-after: true; clicked => { root.learn-more(); } }
+    }
+}

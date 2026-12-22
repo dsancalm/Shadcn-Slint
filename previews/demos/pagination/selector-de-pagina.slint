@@ -1,0 +1,35 @@
+//! title: Selector de página
+//! size: 340x260
+//! top
+//! click: 170,50
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Select } from "components/select.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    alignment: center;
+    spacing: 8px;
+
+    Button {
+        icon: IconPaths.chevron-left;
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon;
+        accessible-label: "Página anterior";
+        enabled: pages.current-index > 0;
+        clicked => { pages.current-index -= 1; }
+    }
+    pages := Select {
+        width: 140px;
+        options: ["Página 1", "Página 2", "Página 3", "Página 4", "Página 5"];
+        current-index: 1;
+        accessible-label: "Página";
+    }
+    Button {
+        icon: IconPaths.chevron-right;
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon;
+        accessible-label: "Página siguiente";
+        enabled: pages.current-index < pages.options.length - 1;
+        clicked => { pages.current-index += 1; }
+    }
+}

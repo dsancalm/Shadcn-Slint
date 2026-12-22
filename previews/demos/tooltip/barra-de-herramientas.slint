@@ -1,0 +1,35 @@
+//! title: Barra de herramientas
+//! size: 320x140
+//! hover: 160,70
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Tooltip } from "components/tooltip.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    border-width: 1px;
+    border-color: Theme.border;
+    border-radius: Theme.radius-lg;
+
+    HorizontalLayout {
+        padding: 4px;
+        spacing: 2px;
+
+        for tool in [
+            { label: "Negrita", icon: IconPaths.bold },
+            { label: "Cursiva", icon: IconPaths.italic },
+            { label: "Subrayado", icon: IconPaths.underline },
+            { label: "Insertar enlace", icon: IconPaths.link },
+            { label: "Insertar imagen", icon: IconPaths.image },
+        ]: Tooltip {
+            text: tool.label;
+
+            Button {
+                icon: tool.icon;
+                size: ButtonSize.icon-sm;
+                variant: ButtonVariant.ghost;
+                accessible-label: tool.label;
+            }
+        }
+    }
+}

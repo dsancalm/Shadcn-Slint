@@ -1,0 +1,43 @@
+//! title: Sin aspa
+//! size: 720x420
+//! fill
+//! click: 360,210
+import { Button, ButtonVariant } from "components/button.slint";
+import { Checkbox } from "components/checkbox.slint";
+import { Sheet, SheetFooter } from "components/sheet.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+
+            Button {
+                text: "Filtrar pedidos";
+                variant: ButtonVariant.outline;
+                clicked => { sheet.open = true; }
+            }
+        }
+    }
+
+    sheet := Sheet {
+        title: "Filtrar pedidos";
+        show-close-button: false;
+
+        Checkbox { text: "Pendientes de envío"; checked: true; }
+        Checkbox { text: "Con devolución"; }
+        Checkbox { text: "Pago contra reembolso"; }
+        SheetFooter {
+            Button {
+                text: "Aplicar filtros";
+                clicked => { sheet.open = false; }
+            }
+            Button {
+                text: "Cancelar";
+                variant: ButtonVariant.outline;
+                clicked => { sheet.open = false; }
+            }
+        }
+    }
+}

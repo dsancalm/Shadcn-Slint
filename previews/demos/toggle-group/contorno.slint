@@ -1,0 +1,13 @@
+//! title: Variante de contorno
+//! size: 306x100
+import { ToggleGroup, ToggleVariant } from "components/toggle-group.slint";
+
+export component Example inherits ToggleGroup {
+    variant: ToggleVariant.outline;
+    items: [
+        { text: "Borradores" },
+        { text: "Enviados" },
+        { text: "Papelera" },
+    ];
+    current-index: 0;
+}

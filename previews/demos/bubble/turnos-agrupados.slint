@@ -1,0 +1,23 @@
+//! title: Turnos seguidos agrupados
+//! size: 448x392
+import { Bubble, BubbleGroup, BubbleAlign, BubbleVariant } from "components/bubble.slint";
+
+export component Example inherits VerticalLayout {
+    width: 384px;
+    // Más aire entre turnos que entre las burbujas de un mismo turno.
+    spacing: 24px;
+
+    BubbleGroup {
+        Bubble { text: "Ya han llegado las muestras."; variant: BubbleVariant.muted; }
+        Bubble { text: "La azul queda mejor de lo que esperaba."; variant: BubbleVariant.muted; }
+        Bubble { text: "¿Pedimos la tirada entera?"; variant: BubbleVariant.muted; }
+    }
+    BubbleGroup {
+        Bubble { text: "Antes quiero verla con luz natural."; align: BubbleAlign.end; }
+        Bubble { text: "Me paso mañana a primera hora."; align: BubbleAlign.end; }
+    }
+    BubbleGroup {
+        Bubble { text: "Vale."; variant: BubbleVariant.muted; }
+        Bubble { text: "Las dejo encima de la mesa grande."; variant: BubbleVariant.muted; }
+    }
+}

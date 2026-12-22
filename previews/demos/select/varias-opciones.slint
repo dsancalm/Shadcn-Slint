@@ -1,0 +1,14 @@
+//! title: Varias opciones
+//! size: 300x268
+//! top
+//! click: 150,42
+import { Select } from "components/select.slint";
+
+export component Example inherits Select {
+    width: 240px;
+    multiple: true;
+    selected-indices: [0, 2];
+    count-label: "días";
+    placeholder: "Días de reparto";
+    options: ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"];
+}

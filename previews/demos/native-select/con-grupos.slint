@@ -1,0 +1,16 @@
+//! title: Con grupos
+//! size: 300x340
+//! top
+//! click: 150,42
+import { NativeSelect } from "components/native-select.slint";
+
+export component Example inherits NativeSelect {
+    label: "Vehículo";
+    options: [
+        { value: "furgo-1", label: "Furgoneta pequeña", group: "Reparto" },
+        { value: "furgo-2", label: "Furgoneta grande", group: "Reparto" },
+        { value: "camion", label: "Camión frigorífico", group: "Reparto" },
+        { value: "turismo", label: "Turismo", group: "Visitas" },
+        { value: "moto", label: "Moto", group: "Visitas" },
+    ];
+}

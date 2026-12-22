@@ -1,0 +1,11 @@
+//! title: Con icono
+//! size: 500x130
+import { Alert } from "components/alert.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Alert {
+    width: 440px;
+    icon: IconPaths.mail;
+    title: "Revisa tu correo";
+    description: "Te hemos enviado un enlace para confirmar la dirección.";
+}

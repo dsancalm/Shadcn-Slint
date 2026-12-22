@@ -1,0 +1,72 @@
+//! title: Acciones con «Mover a»
+//! size: 640x272
+//! top
+//! click: 432,52
+//! hover: 432,158
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { DropdownMenu } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    property <string> column: "Pendiente";
+
+    width: 280px;
+    height: 56px;
+    background: Theme.card;
+    border-width: 1px;
+    border-color: Theme.border;
+    border-radius: Theme.radius-lg;
+
+    HorizontalLayout {
+        padding: 10px;
+        padding-left: 16px;
+        spacing: 12px;
+
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 1;
+
+            Text {
+                text: "Revisar el contrato";
+                color: Theme.card-foreground;
+                font-size: Theme.text-sm;
+                font-weight: Theme.font-medium;
+            }
+            Text {
+                text: root.column;
+                color: Theme.muted-foreground;
+                font-size: Theme.text-xs;
+            }
+        }
+
+        Button {
+            accessible-label: "Acciones de la tarea";
+            icon: IconPaths.more-horizontal;
+            variant: ButtonVariant.ghost;
+            size: ButtonSize.icon;
+            clicked => { menu.open = true; }
+
+            menu := DropdownMenu {
+                min-menu-width: 160px;
+                items: [
+                    { label: "Editar" },
+                    { label: "Duplicar" },
+                    { label: "Mover a", submenu: 1 },
+                    { separator: true },
+                    { label: "Eliminar", destructive: true },
+                ];
+                submenus: [
+                    [
+                        { label: "Pendiente" },
+                        { label: "En curso" },
+                        { label: "Hecho" },
+                    ],
+                ];
+                sub-selected(parent, index) => {
+                    root.column = self.submenus[0][index].label;
+                }
+            }
+        }
+    }
+}

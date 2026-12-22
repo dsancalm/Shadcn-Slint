@@ -1,0 +1,41 @@
+//! title: Copiar al portapapeles
+//! size: 380x100
+import { IconPaths } from "components/icon-paths.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupButton, InputGroupButtonSize, InputGroupInput } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    property <bool> copied;
+
+    width: 320px;
+    alignment: center;
+
+    InputGroup {
+        focused: command.has-focus;
+
+        command := InputGroupInput {
+            text: "npm install @slint-ui/slint-ui";
+            read-only: true;
+            label: "Orden de instalación";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            InputGroupButton {
+                icon: root.copied ? IconPaths.check : IconPaths.copy;
+                label: root.copied ? "Copiado" : "Copiar";
+                size: InputGroupButtonSize.icon-xs;
+                clicked => {
+                    clipboard.select-all();
+                    clipboard.copy();
+                    root.copied = true;
+                }
+            }
+        }
+    }
+    // Slint copia al portapapeles desde un TextInput: este está oculto y lleva el mismo texto.
+    clipboard := TextInput {
+        visible: false;
+        height: 0;
+        text: command.text;
+        accessible-role: none;
+    }
+}

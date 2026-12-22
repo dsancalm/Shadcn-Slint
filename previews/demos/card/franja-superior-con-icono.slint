@@ -1,0 +1,22 @@
+//! title: Franja superior con icono
+//! size: 400x320
+import { Card, CardHeader, CardTitle, CardDescription } from "components/card.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Card {
+    width: 320px;
+    top-space: 0;
+
+    Rectangle {
+        height: 96px;
+        border-top-left-radius: Theme.radius-xl;
+        border-top-right-radius: Theme.radius-xl;
+        background: Theme.primary;
+        Icon { source: IconPaths.shield; size: 40px; color: Theme.primary-foreground; }
+    }
+    CardHeader {
+        CardTitle { text: "Cuenta protegida"; }
+        CardDescription { text: "La verificación en dos pasos está activada desde el 3 de noviembre."; }
+    }
+}

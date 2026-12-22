@@ -1,0 +1,46 @@
+//! title: Incidencias con prioridad
+//! size: 660x270
+import { Avatar, AvatarSize } from "components/avatar.slint";
+import { Badge, BadgeAppearance, BadgeVariant } from "components/badge.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Table, TableCell, TableColumn, TableRow } from "components/table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 600px;
+
+    property <[TableColumn]> columnas: [
+        { title: "N.º", width: 70px },
+        { title: "Incidencia" },
+        { title: "Prioridad", width: 110px },
+        { title: "A cargo", width: 70px, align: TextHorizontalAlignment.center },
+    ];
+    property <[{ num: string, titulo: string, prioridad: int, quien: string }]> incidencias: [
+        { num: "INC-41", titulo: "El pago falla con tarjetas de empresa", prioridad: 2, quien: "OM" },
+        { num: "INC-38", titulo: "La factura sale sin el NIF", prioridad: 1, quien: "SB" },
+        { num: "INC-35", titulo: "Errata en el correo de bienvenida", prioridad: 0, quien: "TA" },
+        { num: "INC-33", titulo: "El buscador ignora las tildes", prioridad: 1, quien: "OM" },
+    ];
+
+    Table {
+        columns: root.columnas;
+        for inc[i] in root.incidencias: TableRow {
+            label: inc.titulo;
+            divider: i < root.incidencias.length - 1;
+            TableCell { column: root.columnas[0]; text: inc.num; }
+            TableCell { column: root.columnas[1]; text: inc.titulo; font-weight: 500; }
+            TableCell {
+                column: root.columnas[2];
+                Badge {
+                    text: inc.prioridad == 2 ? "Alta" : inc.prioridad == 1 ? "Media" : "Baja";
+                    icon: inc.prioridad == 2 ? IconPaths.arrow-up : inc.prioridad == 1 ? IconPaths.arrow-right : IconPaths.arrow-down;
+                    variant: inc.prioridad == 2 ? BadgeVariant.destructive : inc.prioridad == 1 ? BadgeVariant.warning : BadgeVariant.info;
+                    appearance: BadgeAppearance.soft;
+                }
+            }
+            TableCell {
+                column: root.columnas[3];
+                Avatar { fallback: inc.quien; size: AvatarSize.sm; alt: "Asignada a " + inc.quien; }
+            }
+        }
+    }
+}

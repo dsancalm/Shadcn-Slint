@@ -1,0 +1,33 @@
+//! title: Alineación del texto
+//! size: 288x136
+import { ButtonGroup } from "components/button-group.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    property <int> alineacion;
+
+    width: 224px;
+    spacing: 16px;
+    alignment: center;
+
+    HorizontalLayout {
+        alignment: center;
+
+        ButtonGroup {
+            active-index: root.alineacion;
+            items: [
+                { icon: IconPaths.align-left, label: "Alinear a la izquierda" },
+                { icon: IconPaths.align-center, label: "Centrar" },
+                { icon: IconPaths.align-right, label: "Alinear a la derecha" },
+            ];
+            clicked(index) => { root.alineacion = index; }
+        }
+    }
+    Text {
+        text: "Acta de la reunión del jueves";
+        color: Theme.foreground;
+        font-size: Theme.text-base;
+        horizontal-alignment: root.alineacion == 0 ? left : root.alineacion == 1 ? center : right;
+    }
+}

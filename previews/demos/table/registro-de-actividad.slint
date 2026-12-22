@@ -1,0 +1,36 @@
+//! title: Registro de actividad
+//! size: 640x300
+import { Badge, BadgeAppearance, BadgeVariant } from "components/badge.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Table, TableCell, TableColumn, TableRow } from "components/table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 580px;
+
+    property <[TableColumn]> columnas: [
+        { title: "Hora", width: 70px },
+        { title: "Suceso" },
+        { title: "Tipo", width: 130px },
+    ];
+    property <[{ hora: string, texto: string, quien: string, tipo: string, icono: string, tono: BadgeVariant }]> sucesos: [
+        { hora: "09:41", texto: "Inició sesión desde un equipo nuevo", quien: "jimena@ejemplo.es", tipo: "Acceso", icono: IconPaths.key, tono: BadgeVariant.info },
+        { hora: "09:12", texto: "Borró la carpeta «Borradores»", quien: "marcos@ejemplo.es", tipo: "Borrado", icono: IconPaths.trash, tono: BadgeVariant.destructive },
+        { hora: "08:57", texto: "Cambió los permisos de Facturación", quien: "admin@ejemplo.es", tipo: "Permisos", icono: IconPaths.shield, tono: BadgeVariant.warning },
+        { hora: "08:30", texto: "Terminó la copia de seguridad", quien: "Sistema", tipo: "Copia", icono: IconPaths.check-circle, tono: BadgeVariant.success },
+    ];
+
+    Table {
+        columns: root.columnas;
+        for s[i] in root.sucesos: TableRow {
+            label: s.texto;
+            divider: i < root.sucesos.length - 1;
+            row-height: 48px;
+            TableCell { column: root.columnas[0]; text: s.hora; }
+            TableCell { column: root.columnas[1]; text: s.texto; description: s.quien; }
+            TableCell {
+                column: root.columnas[2];
+                Badge { text: s.tipo; icon: s.icono; variant: s.tono; appearance: BadgeAppearance.outline; }
+            }
+        }
+    }
+}

@@ -1,0 +1,11 @@
+//! title: Básico
+//! size: 280x260
+//! top
+//! click: 140,42
+import { Select } from "components/select.slint";
+
+export component Example inherits Select {
+    width: 220px;
+    placeholder: "¿Cuándo te llamamos?";
+    options: ["Por la mañana", "A mediodía", "Por la tarde", "Por la noche"];
+}

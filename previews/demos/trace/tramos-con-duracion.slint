@@ -1,0 +1,36 @@
+//! title: Tramos anidados con duración
+//! size: 326x240
+//! top
+import { Trace, TraceLine, TraceCollapsible } from "components/trace.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Trace {
+    width: 272px;
+
+    TraceCollapsible {
+        icon: IconPaths.globe;
+        title: "GET /api/pedidos";
+        description: "312 ms";
+        open: true;
+
+        TraceLine { icon: IconPaths.key; title: "validar la sesión"; description: "9 ms"; }
+        TraceCollapsible {
+            icon: IconPaths.server;
+            title: "PedidosService.listar";
+            description: "288 ms";
+            open: true;
+
+            TraceLine { icon: IconPaths.database; title: "SELECT pedidos"; description: "41 ms"; }
+            TraceCollapsible {
+                icon: IconPaths.cloud;
+                title: "precios de envío";
+                description: "236 ms";
+                open: true;
+
+                TraceLine { title: "conexión TLS"; description: "118 ms"; }
+                TraceLine { title: "respuesta de la API"; description: "104 ms"; }
+            }
+        }
+        TraceLine { icon: IconPaths.code; title: "serializar JSON"; description: "7 ms"; }
+    }
+}

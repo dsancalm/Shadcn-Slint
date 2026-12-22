@@ -1,0 +1,38 @@
+//! title: Sin aspa
+//! size: 600x360
+//! fill
+//! click: 300,180
+import { Button, ButtonVariant } from "components/button.slint";
+import { Dialog, DialogFooter } from "components/dialog.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+
+            Button {
+                text: "Elegir idioma";
+                variant: ButtonVariant.outline;
+                clicked => { dialog.open = true; }
+            }
+        }
+    }
+
+    dialog := Dialog {
+        title: "¿En qué idioma quieres la aplicación?";
+        description: "Podrás cambiarlo más adelante en Ajustes.";
+        max-panel-width: 420px;
+        show-close-button: false;
+
+        DialogFooter {
+            for language in ["Català", "English", "Castellano"]: Button {
+                text: language;
+                variant: language == "Castellano" ? ButtonVariant.default : ButtonVariant.outline;
+                clicked => { dialog.open = false; }
+            }
+        }
+    }
+}

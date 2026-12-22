@@ -1,0 +1,16 @@
+//! title: En columna
+//! size: 104x170
+import { ToggleGroup, ToggleGroupType, ToggleGroupOrientation, ToggleVariant } from "components/toggle-group.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits ToggleGroup {
+    orientation: ToggleGroupOrientation.vertical;
+    type: ToggleGroupType.multiple;
+    variant: ToggleVariant.outline;
+    items: [
+        { icon: IconPaths.bold, label: "Negrita" },
+        { icon: IconPaths.italic, label: "Cursiva" },
+        { icon: IconPaths.underline, label: "Subrayado" },
+    ];
+    checked: [false, true, false];
+}

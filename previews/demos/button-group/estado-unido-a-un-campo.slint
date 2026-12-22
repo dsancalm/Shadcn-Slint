@@ -1,0 +1,44 @@
+//! title: Estado unido a un campo
+//! size: 444x200
+//! top
+//! click: 98,42
+import { Input } from "components/input.slint";
+import { Select } from "components/select.slint";
+import { Theme } from "theme/tokens.slint";
+
+// Caja con borde para un Select sin borde: así puede unirse a lo que tenga al lado.
+component Marco inherits Rectangle {
+    height: 36px;
+    border-width: 1px;
+    border-color: Theme.input;
+    background: Theme.is-dark ? Theme.input.transparentize(70%) : Theme.background;
+}
+
+export component Example inherits HorizontalLayout {
+    spacing: -1px;
+    alignment: center;
+
+    Marco {
+        width: 160px;
+        border-top-left-radius: Theme.radius-md;
+        border-bottom-left-radius: Theme.radius-md;
+
+        Select {
+            borderless: true;
+            accessible-label: "Estado";
+            current-index: 1;
+            items: [
+                { label: "Pendiente", dot: Theme.warning },
+                { label: "En curso", dot: Theme.info },
+                { label: "Terminada", dot: Theme.success },
+            ];
+        }
+    }
+    Input {
+        width: 220px;
+        placeholder: "Comentario del cambio";
+        accessible-label: "Comentario del cambio";
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+}

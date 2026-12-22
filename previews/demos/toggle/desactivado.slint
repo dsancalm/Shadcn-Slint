@@ -1,0 +1,11 @@
+//! title: Toggle desactivado
+//! size: 206x100
+import { Toggle, ToggleVariant } from "components/toggle.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Toggle {
+    text: "Avisos sonoros";
+    icon: IconPaths.bell;
+    variant: ToggleVariant.outline;
+    enabled: false;
+}

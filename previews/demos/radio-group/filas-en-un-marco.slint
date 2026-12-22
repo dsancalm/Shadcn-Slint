@@ -1,0 +1,25 @@
+//! title: Filas en un marco
+//! size: 400x220
+import { Theme } from "theme/tokens.slint";
+import { RadioGroup, RadioGroupItem, RadioGroupState } from "components/radio-group.slint";
+import { Separator } from "components/separator.slint";
+
+export component Example inherits Rectangle {
+    property <RadioGroupState> keep: { current: 0, count: 3 };
+
+    width: 320px;
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: Theme.border;
+
+    RadioGroup {
+        spacing: 0;
+        accessible-label: "Conservar los mensajes";
+
+        RadioGroupItem { group <=> root.keep; value: 0; content-padding: 14px; text: "Conservar siempre"; }
+        Separator { }
+        RadioGroupItem { group <=> root.keep; value: 1; content-padding: 14px; text: "Borrar al cabo de un año"; }
+        Separator { }
+        RadioGroupItem { group <=> root.keep; value: 2; content-padding: 14px; text: "Borrar al cabo de 30 días"; }
+    }
+}

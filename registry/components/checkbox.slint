@@ -14,11 +14,18 @@ export component Checkbox inherits Rectangle {
     in property <bool> enabled: true;
     /// Marca la casilla como errónea (aria-invalid): borde en el color destructivo.
     in property <bool> invalid;
+    /// Color de la casilla marcada.
+    in property <color> accent-color: Theme.primary;
+    /// Color de la marca; tiene que contrastar con `accent-color`.
+    in property <color> check-color: Theme.primary-foreground;
+    /// Redondeo de la casilla; 8px la deja redonda.
+    in property <length> box-radius: Theme.radius-sm - 2px;
+    /// Tacha y atenúa la etiqueta; enlázalo a `checked` en una lista de tareas.
+    in property <bool> strikethrough;
     /// El usuario cambió el estado; recibe el nuevo valor de `checked`.
     callback toggled(checked: bool);
 
     property <bool> on: checked || indeterminate;
-    property <length> box-radius: Theme.radius-sm - 2px;
     property <bool> keyboard-focus;
 
     function toggle() {
@@ -74,13 +81,13 @@ export component Checkbox inherits Rectangle {
             y: (parent.height - self.height) / 2;
             border-radius: root.box-radius;
             border-width: 1px;
-            border-color: root.on ? Theme.primary : root.invalid ? Theme.destructive : Theme.input;
-            background: root.on ? Theme.primary : Theme.input-background;
+            border-color: root.on ? root.accent-color : root.invalid ? Theme.destructive : Theme.input;
+            background: root.on ? root.accent-color : Theme.input-background;
 
             if root.on: Icon {
                 size: 14px;
                 source: root.indeterminate ? IconPaths.minus : IconPaths.check;
-                color: Theme.primary-foreground;
+                color: root.check-color;
             }
 
             FocusRing {
@@ -91,11 +98,19 @@ export component Checkbox inherits Rectangle {
 
         if root.text != "": Text {
             text: root.text;
-            color: Theme.foreground;
+            color: root.strikethrough ? Theme.muted-foreground : Theme.foreground;
             font-size: Theme.text-sm;
             font-weight: Theme.font-medium;
             vertical-alignment: center;
             accessible-role: none;
+
+            if root.strikethrough: Rectangle {
+                x: 0;
+                y: parent.height / 2;
+                width: min(parent.width, parent.preferred-width);
+                height: 1px;
+                background: Theme.muted-foreground;
+            }
         }
     }
 }

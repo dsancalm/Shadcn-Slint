@@ -1,0 +1,14 @@
+//! title: Formato de texto
+//! size: 172x100
+import { ToggleGroup, ToggleGroupType } from "components/toggle-group.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits ToggleGroup {
+    type: ToggleGroupType.multiple;
+    items: [
+        { icon: IconPaths.bold, label: "Negrita" },
+        { icon: IconPaths.italic, label: "Cursiva" },
+        { icon: IconPaths.underline, label: "Subrayado" },
+    ];
+    checked: [true, false, false];
+}

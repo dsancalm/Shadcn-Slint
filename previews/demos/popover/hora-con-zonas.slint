@@ -1,0 +1,49 @@
+//! title: Hora relativa con zonas
+//! size: 400x270
+//! top
+//! click: 200,42
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Popover } from "components/popover.slint";
+import { Separator } from "components/separator.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Button {
+    text: "Actualizado hace 8 min";
+    icon: IconPaths.clock;
+    variant: ButtonVariant.ghost;
+    clicked => { panel.open = true; }
+
+    panel := Popover {
+        Text {
+            text: "Martes, 22 de diciembre de 2026";
+            color: Theme.popover-foreground;
+            font-size: Theme.text-sm;
+            font-weight: Theme.font-medium;
+        }
+        Separator { }
+        VerticalLayout {
+            spacing: 8px;
+
+            for row in [
+                { zone: "Hora local (CET)", time: "09:14:52" },
+                { zone: "UTC", time: "08:14:52" },
+                { zone: "Nueva York (EST)", time: "03:14:52" },
+                { zone: "Tokio (JST)", time: "17:14:52" },
+            ]: HorizontalLayout {
+                Text {
+                    text: row.zone;
+                    color: Theme.muted-foreground;
+                    font-size: Theme.text-sm;
+                    horizontal-stretch: 1;
+                }
+                Text {
+                    text: row.time;
+                    color: Theme.popover-foreground;
+                    font-size: Theme.text-sm;
+                    font-family: Theme.font-mono;
+                }
+            }
+        }
+    }
+}

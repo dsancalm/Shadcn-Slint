@@ -29,7 +29,8 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 
 const problems = [];
 try {
-  for (const theme of THEMES) {
+  // Un tema por pestaña, a la vez: tarda la mitad.
+  await Promise.all(THEMES.map(async (theme) => {
     // Reduced motion: entrance animations would otherwise be measured mid-fade.
     const context = await browser.newContext({ reducedMotion: "reduce" });
     await context.addInitScript((t) => localStorage.setItem("theme", t), theme);
@@ -45,7 +46,7 @@ try {
       }
     }
     await context.close();
-  }
+  }));
 } finally {
   await browser.close();
   close();

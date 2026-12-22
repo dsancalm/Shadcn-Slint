@@ -1,0 +1,46 @@
+//! title: Número de resultados
+//! size: 380x172
+//! top
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupInput, InputGroupText } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    property <[string]> recipes: ["Arroz al horno", "Arroz con leche", "Crema de calabaza", "Tarta de queso", "Tortilla de patata"];
+    property <int> found: (matches(recipes[0], query.text) ? 1 : 0) + (matches(recipes[1], query.text) ? 1 : 0)
+        + (matches(recipes[2], query.text) ? 1 : 0) + (matches(recipes[3], query.text) ? 1 : 0) + (matches(recipes[4], query.text) ? 1 : 0);
+
+    pure function matches(name: string, query: string) -> bool {
+        query == "" || name.to-lowercase().replace-all(query.to-lowercase(), "") != name.to-lowercase()
+    }
+
+    width: 320px;
+    alignment: start;
+    spacing: 8px;
+
+    InputGroup {
+        focused: query.has-focus;
+
+        InputGroupAddon { InputGroupText { icon: IconPaths.search; } }
+        query := InputGroupInput {
+            text: "ar";
+            placeholder: "Buscar recetas";
+            label: "Buscar recetas";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            InputGroupText { text: root.found == 1 ? "1 resultado" : root.found + " resultados"; }
+        }
+    }
+    VerticalLayout {
+        for recipe in root.recipes: VerticalLayout {
+            if root.matches(recipe, query.text): Text {
+                height: 24px;
+                text: recipe;
+                color: Theme.foreground;
+                font-size: Theme.text-sm;
+                vertical-alignment: center;
+            }
+        }
+    }
+}

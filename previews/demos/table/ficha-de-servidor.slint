@@ -1,0 +1,23 @@
+//! title: Ficha vertical de servidor
+//! size: 480x270
+import { Table } from "components/table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 420px;
+
+    Table {
+        bordered: true;
+        striped: true;
+        columns: [
+            { title: "Servidor", width: 150px },
+            { title: "srv-copias-02" },
+        ];
+        rows: [
+            ["Sistema", "Debian 13"],
+            ["Procesador", "8 núcleos"],
+            ["Memoria", "32 GB"],
+            ["Disco", "1,4 TB de 2 TB"],
+            ["Dirección IP", "10.0.4.18"],
+        ];
+    }
+}

@@ -1,0 +1,32 @@
+//! title: Fichas de personas sin marco
+//! size: 420x110
+import { Combobox } from "components/combobox.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    width: 360px;
+    spacing: 8px;
+
+    Text {
+        text: "Revisan:";
+        color: Theme.muted-foreground;
+        font-size: Theme.text-sm;
+        vertical-alignment: center;
+    }
+    Combobox {
+        horizontal-stretch: 1;
+        borderless: true;
+        multiple: true;
+        chips: true;
+        selected-indices: [0, 1];
+        placeholder: "Añadir revisores…";
+        search-placeholder: "Buscar persona…";
+        empty-text: "Sin resultados.";
+        accessible-label: "Revisores";
+        items: [
+            { label: "Olga Marín", avatar: "OM" },
+            { label: "Iker Sanz", avatar: "IS" },
+            { label: "Noa Rey", avatar: "NR" },
+        ];
+    }
+}

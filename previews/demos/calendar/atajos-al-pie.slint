@@ -1,0 +1,46 @@
+//! title: Atajos al pie
+//! size: 312x448
+import { Calendar, CalendarDate, CalendarMath } from "components/calendar.slint";
+import { Theme } from "theme/tokens.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+
+component Calendario inherits Calendar {
+    week-start: 1;
+    month-names: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+    weekday-names: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
+    previous-month-label: "Mes anterior";
+    next-month-label: "Mes siguiente";
+}
+
+export component Example inherits Rectangle {
+    property <CalendarDate> today: { year: 2026, month: 1, day: 28 };
+
+    width: cal.width;
+    height: layout.preferred-height;
+    border-width: 1px;
+    border-color: Theme.border;
+    border-radius: Theme.radius-md;
+
+    layout := VerticalLayout {
+        cal := Calendario {
+            today: root.today;
+            date: root.today;
+            background: transparent;
+        }
+        Rectangle { height: 1px; background: Theme.border; }
+        HorizontalLayout {
+            padding: 12px;
+            spacing: 8px;
+            for p in [{ label: "Hoy", days: 0 }, { label: "Mañana", days: 1 }, { label: "En 7 días", days: 7 }]: Button {
+                horizontal-stretch: 1;
+                text: p.label;
+                variant: ButtonVariant.outline;
+                size: ButtonSize.sm;
+                clicked => {
+                    cal.date = CalendarMath.add-days(root.today, p.days);
+                    cal.show-date(cal.date);
+                }
+            }
+        }
+    }
+}

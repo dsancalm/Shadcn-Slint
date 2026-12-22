@@ -22,6 +22,7 @@ Cada componente y bloque tiene:
 | Reglas para escribir componentes | `docs/CONVENCIONES.md` |
 | Decisiones de diseño | `docs/adr/`, glosario en `CONTEXT.md` |
 | Demos de cada item (lo que se ve en «Vista previa» y «Código») | `previews/demos/<nombre>.slint` |
+| Ejemplos de cada componente (página «Ejemplos») | `previews/demos/<nombre>/<slug>.slint` |
 | Renderizador de previews (Rust + `slint-interpreter` + software renderer) | `previews/src/main.rs` |
 | Datos de la web (lee `registry/`) | `src/lib/registry.mjs` |
 | Web (Astro, resaltado con Shiki y gramática Slint propia) | `src/` |
@@ -39,6 +40,7 @@ Cada componente y bloque tiene:
 Las primeras líneas `//!` de cada demo controlan la captura y no aparecen en la web:
 
 ```slint
+//! title: Con icono  título del ejemplo en la web (solo en los ejemplos, obligatorio)
 //! size: 720x320     tamaño del lienzo en px lógicos
 //! top               coloca la demo arriba (deja sitio a un popup)
 //! fill              la demo ocupa todo el lienzo (diálogos, sheets)
@@ -61,7 +63,7 @@ npx playwright install chromium   # una vez (o CHROMIUM_PATH=<ruta> para usar un
 npm run check-a11y # axe-core sobre todas las páginas de dist/
 ```
 
-Para renderizar solo algunas demos: `npm run previews -- button card`.
+Para renderizar solo algunas demos: `npm run previews -- button card` (o `button/` para todos los ejemplos de Button).
 
 El playground (`/playground/`) compila en el navegador el código del editor con el intérprete de Slint. Envuelve la demo en una ventana con el tema (como el renderizador de previews), resuelve los `import` contra los ficheros crudos del registro publicados en `/r/files/` y respeta las directivas `fill` y `top`. El binario WebAssembly incluye Slint, que se distribuye aquí bajo GPL-3.0: su código es `playground/` más las crates de Slint fijadas en `playground/Cargo.lock`, y `npm run playground` genera con `cargo about` (`playground/about.toml`, `playground/about.hbs`) el aviso `public/wasm/LICENCIAS.html` con el texto de la GPL-3.0 y las licencias de todas las dependencias. `npm run check-playground` abre cada ejemplo en Chromium después del build (en CI también) y falla si alguno no compila. Los límites (un solo fichero, sin código nativo detrás, WebGL, fuente Inter, canvas sin lector de pantalla) están explicados en la propia página.
 

@@ -2,18 +2,14 @@
 import Base from "../../layouts/Base.astro";
 import { url, repo } from "../../lib/url.mjs";
 import { items, isBlock, theme } from "../../lib/registry.mjs";
+import { playgroundCode } from "../../scripts/playground-core.js";
 
-// Cada item es un ejemplo con su demo. De las directivas `//!` solo quedan `fill` y `top`,
-// que deciden cómo se coloca la demo; las demás solo sirven para la captura.
+// Cada item es un ejemplo con su demo.
 const examples = items.map((i) => ({
   name: i.name,
   title: i.title,
   group: isBlock(i) ? "Bloques" : "Componentes",
-  code: i.demoSource
-    .split("\n")
-    .filter((l) => !l.startsWith("//!") || /^\/\/! *(fill|top) *$/.test(l))
-    .join("\n")
-    .trim() + "\n",
+  code: playgroundCode(i.demoSource),
 }));
 // Muestras de los selectores de tema: el tono 500 de cada escala de palette.slint, donde más se
 // nota el matiz. Los colores base son grises parecidos, así que llevan también su matiz por escrito.

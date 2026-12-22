@@ -1,0 +1,29 @@
+//! title: Campana con recuento
+//! size: 112x106
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Badge, BadgeVariant, BadgeSize } from "components/badge.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Rectangle {
+    property <int> avisos: 3;
+
+    width: 36px;
+    height: 36px;
+
+    Button {
+        icon: IconPaths.bell;
+        accessible-label: "Notificaciones, " + root.avisos + " nuevas";
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon;
+        clicked => { root.avisos = 0; }
+    }
+    if root.avisos > 0: Badge {
+        x: parent.width - self.width + 6px;
+        y: -6px;
+        width: self.preferred-width;
+        height: self.preferred-height;
+        text: root.avisos;
+        variant: BadgeVariant.destructive;
+        size: BadgeSize.sm;
+    }
+}

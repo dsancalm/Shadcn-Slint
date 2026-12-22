@@ -1,0 +1,76 @@
+//! title: Invertido, invitación
+//! size: 720x300
+//! fill
+//! click: 90,42
+import { Avatar } from "components/avatar.slint";
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Theme } from "theme/tokens.slint";
+import { Toaster, SonnerCard } from "components/sonner.slint";
+
+export component Example inherits Rectangle {
+    property <string> answer: "Te invita a «Huerto del barrio».";
+
+    VerticalLayout {
+        padding: 24px;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+            spacing: 8px;
+
+            Button {
+                text: "Recibir invitación";
+                variant: ButtonVariant.outline;
+                clicked => { card.open = true; }
+            }
+        }
+    }
+
+    Toaster {
+        card := SonnerCard {
+            invert: true;
+            accessible-label: "Invitación de Iker Santos";
+
+            HorizontalLayout {
+                spacing: 12px;
+
+                Avatar { fallback: "IS"; alt: "Iker Santos"; }
+
+                VerticalLayout {
+                    alignment: center;
+
+                    Text {
+                        text: "Iker Santos";
+                        color: card.content-color;
+                        font-size: Theme.text-sm;
+                        font-weight: Theme.font-medium;
+                    }
+                    Text {
+                        text: root.answer;
+                        color: card.muted-color;
+                        font-size: Theme.text-sm;
+                        wrap: word-wrap;
+                    }
+                }
+            }
+            HorizontalLayout {
+                spacing: 8px;
+
+                Button {
+                    text: "Rechazar";
+                    size: ButtonSize.sm;
+                    variant: ButtonVariant.secondary;
+                    horizontal-stretch: 1;
+                    clicked => { card.close(); }
+                }
+                Button {
+                    text: "Aceptar";
+                    size: ButtonSize.sm;
+                    variant: ButtonVariant.secondary;
+                    horizontal-stretch: 1;
+                    clicked => { root.answer = "Ya estás en el grupo."; }
+                }
+            }
+        }
+    }
+}

@@ -66,7 +66,7 @@ export function parseSlintApi(source, load) {
     } else if (depth === 1 && current) {
       const prop = line.match(/^(in|out|in-out)\s+property\s*<([^>]+(?:>[^>]*>)?)>\s*([\w-]+)\s*(?::\s*(.*?))?\s*(?:<=>\s*(.*?))?\s*;?\s*(?:\/\/\s*(.*))?$/);
       const cb = line.match(/^(?:pure\s+)?callback\s+([\w-]+)\s*(\([^)]*\))?\s*(?:->\s*([\w<>\[\]-]+))?\s*;?\s*(?:\/\/\s*(.*))?$/);
-      const fn = line.match(/^public\s+(?:pure\s+)?function\s+([\w-]+)\s*(\([^)]*\))/);
+      const fn = line.match(/^(?:pure\s+)?public\s+(?:pure\s+)?function\s+([\w-]+)\s*(\([^)]*\))/);
       // `name: value;` (a binding that spans lines shows as …); `name := Element {` is a child, not a binding
       const bound = line.match(/^([\w-]+)\s*:(?!=)\s*(.*?)\s*(;)?\s*(?:\/\/.*)?$/);
       if (bound) bindings.get(current)[bound[1]] = !bound[3] || bound[2].length > 48 ? "…" : bound[2];
@@ -112,11 +112,12 @@ export function parseSlintApi(source, load) {
     }
     for (const c of components) {
       const parent = imports[c.inherits];
-      const base = parent && apiOf(parent.from).components.find((x) => x.name === parent.name);
+      // El padre puede venir de un import o estar en el mismo fichero (ContentButton inherits Button).
+      const base = parent ? apiOf(parent.from).components.find((x) => x.name === parent.name) : components.find((x) => x.name === c.inherits);
       if (!base) continue;
       const inherited = renamed(base);
       // `import { Toaster as SonnerToaster }`: the page names the original, and its file when it shares the name.
-      c.inherits = parent.name === c.name ? `${parent.name} (${parent.from})` : parent.name;
+      if (parent) c.inherits = parent.name === c.name ? `${parent.name} (${parent.from})` : parent.name;
       // What the subclass sets is the inherited property's default here.
       const set = bindings.get(c);
       inherited.properties = inherited.properties.map((x) => (x.name in set ? { ...x, default: set[x.name] } : x));

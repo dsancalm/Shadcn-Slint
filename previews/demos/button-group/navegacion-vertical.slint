@@ -1,0 +1,17 @@
+//! title: Navegación vertical con activo
+//! size: 174x206
+import { ButtonGroup, ButtonGroupOrientation, ButtonVariant } from "components/button-group.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits ButtonGroup {
+    orientation: ButtonGroupOrientation.vertical;
+    active-index: 1;
+    active-variant: ButtonVariant.default;
+    items: [
+        { text: "Inicio", icon: IconPaths.home },
+        { text: "Bandeja", icon: IconPaths.inbox },
+        { text: "Equipo", icon: IconPaths.users },
+        { text: "Ajustes", icon: IconPaths.settings },
+    ];
+    clicked(index) => { self.active-index = index; }
+}

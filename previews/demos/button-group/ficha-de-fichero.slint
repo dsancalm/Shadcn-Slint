@@ -1,0 +1,46 @@
+//! title: Ficha de fichero con descarga
+//! size: 292x116
+import { ButtonGroupText } from "components/button-group.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: -1px;
+    alignment: center;
+
+    ButtonGroupText {
+        height: 52px;
+        icon: IconPaths.file;
+        accessible-label: "memoria-anual.pdf, 2,4 MB";
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+
+        VerticalLayout {
+            alignment: center;
+            spacing: 2px;
+
+            Text {
+                text: "memoria-anual.pdf";
+                color: Theme.foreground;
+                font-size: Theme.text-sm;
+                font-weight: Theme.font-medium;
+            }
+            Text {
+                text: "PDF · 2,4 MB";
+                color: Theme.muted-foreground;
+                font-size: Theme.text-xs;
+            }
+        }
+    }
+    Button {
+        icon: IconPaths.download;
+        accessible-label: "Descargar memoria-anual.pdf";
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon;
+        width: 52px;
+        height: 52px;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+}

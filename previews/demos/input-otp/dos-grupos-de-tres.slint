@@ -1,0 +1,16 @@
+//! title: Dos grupos de tres
+//! size: 340x100
+import { InputOTP } from "components/input-otp.slint";
+
+export component Example inherits VerticalLayout {
+    alignment: center;
+
+    HorizontalLayout {
+        alignment: center;
+        InputOTP {
+            label: "Código de recuperación";
+            maxlength: 6;
+            group-size: 3;
+        }
+    }
+}

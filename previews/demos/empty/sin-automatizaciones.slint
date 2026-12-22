@@ -1,0 +1,48 @@
+//! title: Sin automatizaciones
+//! size: 460x340
+import { Empty, EmptyHeader, EmptyContent, EmptyTitle, EmptyDescription } from "components/empty.slint";
+import { Button } from "components/button.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Node inherits Rectangle {
+    in property <string> icon;
+    in property <bool> strong;
+
+    width: 48px;
+    height: 48px;
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: Theme.border;
+    background: strong ? Theme.primary : Theme.card;
+
+    Icon { source: root.icon; size: 20px; color: root.strong ? Theme.primary-foreground : Theme.muted-foreground; }
+}
+
+component Link inherits Rectangle {
+    width: 32px;
+    height: 48px;
+    Rectangle { height: 1px; background: Theme.input; }
+}
+
+export component Example inherits Empty {
+    callback create();
+
+    width: 400px;
+
+    // Ilustración: algo ocurre, se dispara una regla y se hace una acción.
+    HorizontalLayout {
+        Node { icon: IconPaths.mail; }
+        Link { }
+        Node { icon: IconPaths.zap; strong: true; }
+        Link { }
+        Node { icon: IconPaths.bell; }
+    }
+    EmptyHeader {
+        EmptyTitle { text: "Sin automatizaciones"; }
+        EmptyDescription { text: "Crea una regla para que los avisos repetidos salgan solos."; }
+    }
+    EmptyContent {
+        Button { text: "Crear regla"; icon: IconPaths.plus; clicked => { root.create(); } }
+    }
+}

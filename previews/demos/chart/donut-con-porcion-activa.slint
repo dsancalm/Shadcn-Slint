@@ -1,0 +1,41 @@
+//! title: Dónut con porción activa
+//! size: 384x332
+import { Theme } from "theme/tokens.slint";
+import { PieChart, ChartLegend, ChartSeries } from "components/chart.slint";
+
+export component Example inherits VerticalLayout {
+    property <[ChartSeries]> data: [
+        { label: "Abiertas", color: Theme.chart-1, values: [24] },
+        { label: "En curso", color: Theme.chart-2, values: [41] },
+        { label: "Resueltas", color: Theme.chart-3, values: [67] },
+        { label: "Cerradas", color: Theme.chart-4, values: [18] },
+    ];
+
+    width: 320px;
+    spacing: 12px;
+
+    chart := PieChart {
+        property <int> shown: max(0, self.active-index);
+
+        height: 240px;
+        inner-radius: 0.6;
+        selected-index: 2;
+        series: root.data;
+        label: "Incidencias por estado";
+
+        Text {
+            text: root.data[chart.shown].values[0];
+            color: Theme.foreground;
+            font-size: Theme.text-2xl;
+            font-weight: Theme.font-bold;
+            horizontal-alignment: center;
+        }
+        Text {
+            text: root.data[chart.shown].label;
+            color: Theme.muted-foreground;
+            font-size: Theme.text-xs;
+            horizontal-alignment: center;
+        }
+    }
+    ChartLegend { series: root.data; }
+}

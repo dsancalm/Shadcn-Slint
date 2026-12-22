@@ -1,0 +1,28 @@
+//! title: Menú contextual básico
+//! size: 380x240
+//! top
+//! rclick: 215,104
+import { ContextMenu } from "components/context-menu.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits ContextMenu {
+    items: [
+        { label: "Abrir" },
+        { label: "Duplicar" },
+        { label: "Cambiar nombre" },
+    ];
+
+    Rectangle {
+        width: 280px;
+        height: 130px;
+        border-width: 1px;
+        border-color: Theme.border;
+        border-radius: Theme.radius-md;
+
+        Text {
+            text: "Clic derecho en esta zona";
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+        }
+    }
+}

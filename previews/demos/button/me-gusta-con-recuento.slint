@@ -1,0 +1,31 @@
+//! title: Me gusta con recuento
+//! size: 224x100
+import { ContentButton, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits ContentButton {
+    property <bool> marcado;
+    property <int> total: marcado ? 129 : 128;
+
+    text: "Me gusta";
+    icon: IconPaths.heart;
+    variant: ButtonVariant.outline;
+    children-after: true;
+    accessible-checkable: true;
+    accessible-checked: marcado;
+    accessible-label: "Me gusta, " + total;
+    clicked => { self.marcado = !self.marcado; }
+
+    Rectangle {
+        width: 1px;
+        height: 16px;
+        background: Theme.border;
+    }
+    Text {
+        text: root.total;
+        color: root.marcado ? root.content-color : Theme.muted-foreground;
+        font-size: Theme.text-sm;
+        vertical-alignment: center;
+    }
+}

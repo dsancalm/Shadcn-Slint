@@ -1,0 +1,19 @@
+//! title: Tres tamaños
+//! size: 360x90
+import { Badge, BadgeVariant, BadgeSize } from "components/badge.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 8px;
+    cross-axis-alignment: center;
+    for badge in [
+        { text: "Pequeño", size: BadgeSize.sm },
+        { text: "Mediano", size: BadgeSize.default },
+        { text: "Grande", size: BadgeSize.lg },
+    ]: Badge {
+        text: badge.text;
+        size: badge.size;
+        variant: BadgeVariant.outline;
+        border-radius: Theme.radius-sm;
+    }
+}

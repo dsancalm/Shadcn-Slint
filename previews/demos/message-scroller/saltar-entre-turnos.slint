@@ -1,0 +1,83 @@
+//! title: Saltar entre turnos
+//! size: 448x400
+//! click: 348,60
+import { MessageScroller, MessageScrollerItem } from "components/message-scroller.slint";
+import { Bubble, BubbleAlign, BubbleVariant } from "components/bubble.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Separator } from "components/separator.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    property <[{ pregunta: string, respuesta: string }]> turnos: [
+        { pregunta: "¿Cuánto arroz pongo para cuatro?", respuesta: "Unos 320 gramos si es plato único. Con primero, basta con 280." },
+        { pregunta: "¿Y de caldo?", respuesta: "Para arroz seco, entre dos y dos veces y media su volumen. En paellera ancha se evapora más, así que ten un cazo de reserva caliente." },
+        { pregunta: "¿Cuándo echo el azafrán?", respuesta: "Tuéstalo unos segundos, disuélvelo en caldo caliente y añádelo antes que el arroz." },
+        { pregunta: "¿Cuánto tiempo al fuego?", respuesta: "Unos 18 minutos: fuego fuerte los primeros ocho y suave el resto. Déjalo reposar cinco antes de servir." },
+    ];
+    // Se abre en el último turno.
+    property <int> actual: 3;
+    property <int> saltos;
+
+    function ir(turno: int) {
+        root.actual = turno;
+        root.saltos += 1;
+    }
+
+    width: 384px;
+    height: 336px;
+    border-radius: Theme.radius-xl;
+    border-width: 1px;
+    border-color: Theme.border;
+    background: Theme.card;
+
+    VerticalLayout {
+        padding-top: 12px;
+        spacing: 12px;
+
+        HorizontalLayout {
+            padding-left: 16px;
+            padding-right: 16px;
+            spacing: 4px;
+            Text {
+                text: "Turno " + (root.actual + 1) + " de " + root.turnos.length;
+                color: Theme.muted-foreground;
+                font-size: Theme.text-sm;
+                vertical-alignment: center;
+                horizontal-stretch: 1;
+            }
+            Button {
+                icon: IconPaths.chevron-up;
+                variant: ButtonVariant.outline;
+                size: ButtonSize.icon-sm;
+                width: 32px;
+                accessible-label: "Turno anterior";
+                enabled: root.actual > 0;
+                clicked => { root.ir(root.actual - 1); }
+            }
+            Button {
+                icon: IconPaths.chevron-down;
+                variant: ButtonVariant.outline;
+                size: ButtonSize.icon-sm;
+                width: 32px;
+                accessible-label: "Turno siguiente";
+                enabled: root.actual < root.turnos.length - 1;
+                clicked => { root.ir(root.actual + 1); }
+            }
+        }
+        Separator { }
+        scroller := MessageScroller {
+            content-padding: 16px;
+            scroll-button-label: "Ir al final";
+
+            for turno[i] in root.turnos: MessageScrollerItem {
+                spacing: 12px;
+                scroll-request: i == root.actual ? root.saltos : 0;
+                scroll-requested(y) => { scroller.anchor-item(y); }
+
+                Bubble { text: turno.pregunta; align: BubbleAlign.end; }
+                Bubble { text: turno.respuesta; variant: BubbleVariant.ghost; }
+            }
+        }
+    }
+}

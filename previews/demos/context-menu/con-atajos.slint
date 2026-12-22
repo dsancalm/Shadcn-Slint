@@ -1,0 +1,39 @@
+//! title: Con atajos de teclado
+//! size: 440x348
+//! top
+//! rclick: 180,90
+import { ContextMenu } from "components/context-menu.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits ContextMenu {
+    min-menu-width: 208px;
+    items: [
+        { label: "Deshacer", shortcut: "⌘Z" },
+        { label: "Rehacer", shortcut: "⇧⌘Z" },
+        { separator: true },
+        { label: "Cortar", shortcut: "⌘X" },
+        { label: "Copiar", shortcut: "⌘C" },
+        { label: "Pegar", shortcut: "⌘V" },
+        { separator: true },
+        { label: "Seleccionar todo", shortcut: "⌘A" },
+    ];
+
+    Rectangle {
+        width: 320px;
+        height: 110px;
+        background: Theme.card;
+        border-width: 1px;
+        border-color: Theme.border;
+        border-radius: Theme.radius-md;
+
+        Text {
+            x: 16px;
+            y: 16px;
+            width: parent.width - 32px;
+            text: "La reunión del jueves pasa a las 10:00. Traed las cifras del trimestre.";
+            color: Theme.card-foreground;
+            font-size: Theme.text-sm;
+            wrap: word-wrap;
+        }
+    }
+}

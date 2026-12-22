@@ -1,0 +1,39 @@
+//! title: Separación propia
+//! size: 600x220
+import { Carousel, CarouselItem } from "components/carousel.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Slide inherits Rectangle {
+    in property <string> text;
+
+    border-radius: Theme.radius-xl;
+    border-width: 1px;
+    border-color: Theme.border;
+    background: Theme.card;
+
+    Text {
+        text: root.text;
+        color: Theme.card-foreground;
+        font-size: Theme.text-3xl;
+        font-weight: Theme.font-semibold;
+    }
+}
+
+export component Example inherits Rectangle {
+    width: 440px;
+    height: 140px;
+
+    Carousel {
+        count: 6;
+        slides-per-view: 2;
+        gap: 48px;
+        label: "Tallas";
+        previous-label: "Anterior";
+        next-label: "Siguiente";
+
+        for size in ["XS", "S", "M", "L", "XL", "XXL"]: CarouselItem {
+            accessible-label: "Talla " + size;
+            Slide { text: size; }
+        }
+    }
+}

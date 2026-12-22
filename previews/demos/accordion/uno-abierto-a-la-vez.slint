@@ -1,0 +1,14 @@
+//! title: Uno abierto a la vez
+//! size: 500x260
+//! top
+import { Accordion } from "components/accordion.slint";
+
+export component Example inherits Accordion {
+    width: 440px;
+    current-index: 0;
+    items: [
+        { title: "¿Cómo cambio de plan?", content: "Desde Ajustes, en Facturación. El cambio se aplica al momento y se prorratea en la siguiente factura." },
+        { title: "¿Puedo invitar a mi equipo?", content: "Sí. El plan de equipo admite hasta 20 personas con sus propios permisos." },
+        { title: "¿Dónde descargo las facturas?", content: "En Facturación, pestaña Historial. Tienes cada factura en PDF." },
+    ];
+}

@@ -1,0 +1,36 @@
+//! title: Con badge y descripción
+//! size: 320x180
+//! top
+//! hover: 160,42
+import { Badge, BadgeSize, BadgeVariant } from "components/badge.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+import { Tooltip, TooltipContent, OverlaySide } from "components/tooltip.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Tooltip {
+    Button {
+        text: "Informes automáticos";
+        variant: ButtonVariant.outline;
+    }
+
+    TooltipContent {
+        trigger-hover: root.has-hover;
+        side: OverlaySide.bottom;
+        content-width: 232px;
+
+        HorizontalLayout {
+            alignment: start;
+            Badge {
+                text: "Beta";
+                variant: BadgeVariant.info;
+                size: BadgeSize.sm;
+            }
+        }
+        Text {
+            text: "Cada lunes recibes en el correo un resumen de la semana anterior.";
+            color: Theme.background;
+            font-size: Theme.text-xs;
+            wrap: word-wrap;
+        }
+    }
+}

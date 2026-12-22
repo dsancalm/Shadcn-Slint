@@ -1,0 +1,42 @@
+//! title: Números e ir a página
+//! size: 620x100
+import { Pagination } from "components/pagination.slint";
+import { Input } from "components/input.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    alignment: center;
+    cross-axis-alignment: center;
+    spacing: 24px;
+
+    pager := Pagination {
+        total-pages: 20;
+        current-page: 4;
+        previous-text: "";
+        next-text: "";
+        previous-label: "Página anterior";
+        next-label: "Página siguiente";
+        label: "Paginación";
+    }
+    HorizontalLayout {
+        spacing: 8px;
+
+        Text {
+            text: "Ir a";
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+            vertical-alignment: center;
+        }
+        Input {
+            width: 64px;
+            input-type: InputType.number;
+            accessible-label: "Ir a la página";
+            accepted(text) => {
+                if text.is-float() {
+                    pager.current-page = clamp(round(text.to-float()), 1, pager.total-pages);
+                }
+                self.text = "";
+            }
+        }
+    }
+}

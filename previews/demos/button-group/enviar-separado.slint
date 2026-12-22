@@ -1,0 +1,45 @@
+//! title: Enviar separado del campo
+//! size: 404x100
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Input } from "components/input.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    in-out property <string> enviado;
+
+    spacing: 8px;
+    alignment: center;
+
+    HorizontalLayout {
+        spacing: -1px;
+
+        Button {
+            icon: IconPaths.plus;
+            accessible-label: "Adjuntar";
+            variant: ButtonVariant.outline;
+            size: ButtonSize.icon;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+        mensaje := Input {
+            width: 260px;
+            placeholder: "Escribe un mensaje";
+            accessible-label: "Mensaje";
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+            accepted => { root.enviar(); }
+        }
+    }
+
+    Button {
+        icon: IconPaths.send;
+        accessible-label: "Enviar";
+        size: ButtonSize.icon;
+        clicked => { root.enviar(); }
+    }
+
+    function enviar() {
+        root.enviado = mensaje.text;
+        mensaje.text = "";
+    }
+}

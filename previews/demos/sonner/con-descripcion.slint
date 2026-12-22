@@ -1,0 +1,37 @@
+//! title: Con descripción
+//! size: 720x280
+//! fill
+//! click: 360,140
+import { Button, ButtonVariant } from "components/button.slint";
+import { Toaster, SonnerToast } from "components/sonner.slint";
+
+export component Example inherits Rectangle {
+    property <[SonnerToast]> toasts: [];
+
+    function notify() {
+        root.toasts.push({
+            title: "Reunión confirmada",
+            description: "Jueves 7 de enero a las 10:00, sala Turia.",
+        });
+    }
+
+    VerticalLayout {
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+            spacing: 8px;
+
+            Button {
+                text: "Confirmar reunión";
+                variant: ButtonVariant.outline;
+                clicked => { root.notify(); }
+            }
+        }
+    }
+
+    Toaster {
+        toasts: root.toasts;
+        dismissed(index) => { root.toasts.remove(index); }
+    }
+}

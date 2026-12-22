@@ -1,0 +1,38 @@
+//! title: Lista densa de ajustes
+//! size: 320x270
+import { Theme } from "theme/tokens.slint";
+import { Switch, SwitchSize } from "components/switch.slint";
+
+component Row inherits HorizontalLayout {
+    in property <string> text;
+    in-out property <bool> checked <=> toggle.checked;
+
+    height: 24px;
+
+    Text {
+        text: root.text;
+        color: Theme.foreground;
+        font-size: Theme.text-xs;
+        vertical-alignment: center;
+        horizontal-stretch: 1;
+    }
+    toggle := Switch {
+        y: (parent.height - self.height) / 2;
+        size: SwitchSize.sm;
+        accessible-label: root.text;
+    }
+}
+
+export component Example inherits VerticalLayout {
+    width: 240px;
+    spacing: 2px;
+
+    Row { text: "Números de línea"; checked: true; }
+    Row { text: "Ajuste de línea"; }
+    Row { text: "Minimapa"; checked: true; }
+    Row { text: "Guardar al perder el foco"; checked: true; }
+    Row { text: "Formatear al guardar"; }
+    Row { text: "Mostrar espacios"; }
+    Row { text: "Autocompletado"; checked: true; }
+    Row { text: "Corrector ortográfico"; }
+}

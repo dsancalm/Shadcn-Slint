@@ -1,0 +1,11 @@
+//! title: Grande con icono detrás
+//! size: 248x104
+import { Button, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    text: "Finalizar compra";
+    icon: IconPaths.arrow-right;
+    icon-after: true;
+    size: ButtonSize.lg;
+}

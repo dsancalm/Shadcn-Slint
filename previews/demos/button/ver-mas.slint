@@ -1,0 +1,35 @@
+//! title: Ver más y ver menos
+//! size: 304x118
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    property <bool> abierto;
+
+    width: 240px;
+    spacing: 8px;
+    alignment: center;
+
+    Text {
+        text: root.abierto
+            ? "El pedido sale del almacén el lunes. La entrega tarda de dos a cuatro días laborables y recibirás un aviso con la hora aproximada."
+            : "El pedido sale del almacén el lunes.";
+        color: Theme.muted-foreground;
+        font-size: Theme.text-sm;
+        wrap: word-wrap;
+    }
+
+    HorizontalLayout {
+        alignment: start;
+
+        Button {
+            text: root.abierto ? "Ver menos" : "Ver más";
+            icon: root.abierto ? IconPaths.chevron-up : IconPaths.chevron-down;
+            icon-after: true;
+            variant: ButtonVariant.outline;
+            size: ButtonSize.sm;
+            clicked => { root.abierto = !root.abierto; }
+        }
+    }
+}

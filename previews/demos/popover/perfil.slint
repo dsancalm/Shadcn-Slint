@@ -1,0 +1,67 @@
+//! title: Perfil
+//! size: 360x340
+//! top
+//! click: 180,44
+import { Avatar, AvatarSize } from "components/avatar.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Popover } from "components/popover.slint";
+import { Separator } from "components/separator.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    width: avatar.width;
+    height: avatar.height;
+
+    avatar := Avatar {
+        fallback: "LV";
+        alt: "Laura Vega";
+        size: AvatarSize.lg;
+    }
+
+    TouchArea {
+        mouse-cursor: pointer;
+        clicked => { panel.open = true; }
+    }
+
+    panel := Popover {
+        content-width: 240px;
+
+        HorizontalLayout {
+            spacing: 12px;
+
+            Avatar { fallback: "LV"; alt: "Laura Vega"; }
+
+            VerticalLayout {
+                alignment: center;
+
+                Text {
+                    text: "Laura Vega";
+                    color: Theme.popover-foreground;
+                    font-size: Theme.text-sm;
+                    font-weight: Theme.font-medium;
+                }
+                Text {
+                    text: "laura@estudio.es";
+                    color: Theme.muted-foreground;
+                    font-size: Theme.text-xs;
+                }
+            }
+        }
+        Separator { }
+        VerticalLayout {
+            spacing: 2px;
+
+            for entry in [
+                { label: "Mi cuenta", icon: IconPaths.user },
+                { label: "Ajustes", icon: IconPaths.settings },
+                { label: "Cerrar sesión", icon: IconPaths.log-out },
+            ]: Button {
+                text: entry.label;
+                icon: entry.icon;
+                variant: ButtonVariant.ghost;
+                clicked => { panel.open = false; }
+            }
+        }
+    }
+}

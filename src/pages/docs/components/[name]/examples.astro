@@ -1,0 +1,36 @@
+---
+import Docs from "../../../../layouts/Docs.astro";
+import Example from "../../../../components/Example.astro";
+import Filter from "../../../../components/Filter.astro";
+import { url } from "../../../../lib/url.mjs";
+import { previewSize } from "../../../../lib/previews.mjs";
+import { byName, examplesPath, itemPath, withExamples } from "../../../../lib/registry.mjs";
+
+export function getStaticPaths() {
+  return withExamples.map((item) => ({ params: { name: item.name } }));
+}
+const item = byName[Astro.params.name!];
+const count = item.examples.length === 1 ? "1 ejemplo" : `${item.examples.length} ejemplos`;
+// Por tamaño de captura, para que las filas salgan parejas: primero las bajas y, dentro de cada
+// altura, las estrechas. A igualdad manda el orden de partida (código más corto).
+const rank = (example: any) => {
+  const size = previewSize(example.name);
+  return size ? Math.round(size.height / 80) * 10000 + size.width : 0;
+};
+const examples = [...item.examples].sort((a, b) => rank(a) - rank(b));
+const crumbs = [{ name: "Docs", path: "docs/" }, { name: "Componentes", path: "docs/components/" }, { name: item.title, path: itemPath(item) }, { name: "Ejemplos", path: examplesPath(item) }];
+---
+<Docs title={`Ejemplos de ${item.title}`} description={`${count} de ${item.title} en Slint, con su captura y el código para copiarlo.`} path={examplesPath(item)} section="components" crumbs={crumbs} image={`previews/${item.name}-dark.png`} wide>
+  <div class="crumbs">
+    {crumbs.slice(0, -1).map((c) => <><a href={url(c.path)}>{c.name}</a><svg class="crumb-sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></>)}
+    <span>Ejemplos</span>
+  </div>
+  <h1>Ejemplos de {item.title}</h1>
+  <p class="lead">{count}. Antes de copiar uno, <a href={url(`${itemPath(item)}#instalacion`)}>instala {item.title}</a> y los componentes que importe.</p>
+  <div>
+    {item.examples.length > 6 && <Filter label="Filtrar por título o código" />}
+    <div class="examples">
+      {examples.map((example: any) => <Example example={example} />)}
+    </div>
+  </div>
+</Docs>

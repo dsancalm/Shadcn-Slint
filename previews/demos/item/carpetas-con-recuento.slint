@@ -1,0 +1,35 @@
+//! title: Carpetas con recuento
+//! size: 420x300
+import { Item, ItemMedia, ItemContent, ItemTitle, ItemActions, ItemGroup, ItemVariant, ItemSize, ItemMediaVariant } from "components/item.slint";
+import { Badge, BadgeVariant } from "components/badge.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits ItemGroup {
+    in-out property <int> current: 0;
+
+    width: 320px;
+    spacing: 4px;
+
+    for folder[i] in [
+        { name: "Facturas", count: 128 },
+        { name: "Contratos", count: 36 },
+        { name: "Fotos de obra", count: 412 },
+        { name: "Sin clasificar", count: 7 },
+    ]: Item {
+        size: ItemSize.sm;
+        variant: root.current == i ? ItemVariant.muted : ItemVariant.default;
+        clickable: true;
+        accessible-role: button;
+        accessible-label: folder.name + ", " + folder.count + " elementos";
+        clicked => { root.current = i; }
+
+        ItemMedia { icon: IconPaths.folder; }
+        ItemContent { ItemTitle { text: folder.name; } }
+        ItemActions {
+            VerticalLayout {
+                alignment: center;
+                Badge { text: folder.count; variant: BadgeVariant.outline; }
+            }
+        }
+    }
+}

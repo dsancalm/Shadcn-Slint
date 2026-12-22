@@ -1,0 +1,13 @@
+//! title: Los tres tamaños
+//! size: 340x260
+import { Attachment, AttachmentSize } from "components/attachment.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    width: 280px;
+    spacing: 12px;
+
+    Attachment { title: "Normal"; description: "memoria-anual.pdf · 3,2 MB"; icon: IconPaths.file; }
+    Attachment { title: "Pequeño"; description: "logo-imprenta.svg · 14 KB"; icon: IconPaths.image; size: AttachmentSize.sm; }
+    Attachment { title: "Muy pequeño"; description: "acta.txt · 2 KB"; icon: IconPaths.file; size: AttachmentSize.xs; }
+}

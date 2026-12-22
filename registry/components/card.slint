@@ -4,6 +4,10 @@
 import { Theme } from "../theme/tokens.slint";
 
 export component Card inherits Rectangle {
+    /// Aire por arriba y por abajo; ponlo a 0 para que una imagen o una franja llegue al borde.
+    in property <length> top-space: 24px;
+    in property <length> bottom-space: 24px;
+
     background: Theme.card;
     border-radius: Theme.radius-xl;
     border-width: 1px;
@@ -13,8 +17,8 @@ export component Card inherits Rectangle {
     drop-shadow-color: Theme.is-dark ? transparent : Theme.foreground.transparentize(95%);
 
     VerticalLayout {
-        padding-top: 24px;
-        padding-bottom: 24px;
+        padding-top: root.top-space;
+        padding-bottom: root.bottom-space;
         spacing: 24px;
         @children
     }

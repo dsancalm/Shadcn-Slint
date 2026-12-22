@@ -1,0 +1,45 @@
+//! title: Ayuda emergente con atajo
+//! size: 192x138
+//! hover: 96,89
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Kbd, KbdGroup } from "components/kbd.slint";
+import { Tooltip, TooltipContent } from "components/tooltip.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    padding-top: 40px;
+    alignment: center;
+
+    HorizontalLayout {
+        alignment: center;
+
+        tip := Tooltip {
+            Button {
+                icon: IconPaths.bold;
+                accessible-label: "Negrita";
+                accessible-description: "Atajo: Ctrl B";
+                variant: ButtonVariant.outline;
+                size: ButtonSize.icon;
+            }
+            TooltipContent {
+                trigger-hover: tip.has-hover;
+
+                HorizontalLayout {
+                    spacing: 8px;
+
+                    Text {
+                        text: "Negrita";
+                        color: Theme.background;
+                        font-size: Theme.text-xs;
+                        vertical-alignment: center;
+                    }
+                    KbdGroup {
+                        Kbd { text: "Ctrl"; }
+                        Kbd { text: "B"; }
+                    }
+                }
+            }
+        }
+    }
+}

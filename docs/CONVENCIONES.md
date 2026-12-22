@@ -6,6 +6,7 @@ Reglas para escribir o cambiar un componente de `registry/`. El código de refer
 
 - Todo el código es propio y se publica con licencia MIT-0 (ver `docs/adr/0002-licencia-mit-0.md`).
 - **No abras el código de otras librerías de componentes Slint** (incluido el paquete npm que documentaba antes esta web) ni el historial de git de este repo anterior a la reescritura. No copies código de los widgets de Slint (`std-widgets`), que tienen otra licencia.
+- Los casos de los ejemplos salen de una lista escrita con nuestras palabras a partir de demos públicas de otras colecciones para React. Quien escribe el ejemplo trabaja desde esa lista y no abre su código.
 - Sí puedes consultar: la documentación y el aspecto de [ui.shadcn.com](https://ui.shadcn.com) y su repo (medidas, variantes, comportamiento), las pautas WAI-ARIA y la documentación de Slint.
 - Ningún fichero lleva cabecera de licencia ni nombre de autor.
 
@@ -19,6 +20,7 @@ registry/
   components/<nombre>.slint
   blocks/<nombre>.slint
 previews/demos/<nombre>.slint   # una demo por item, obligatoria
+previews/demos/<nombre>/<slug>.slint   # ejemplos del item, los que quieras
 ```
 
 - Un item = un fichero, con el mismo nombre (kebab-case) que su clave en `registry.json`.
@@ -91,6 +93,14 @@ FocusRing { active: focus.has-focus && root.keyboard-focus; radius: root.border-
 - `previews/demos/<nombre>.slint` exporta un componente y empieza con directivas `//!` (`size`, `top`, `fill`, `set`, `click`, `rclick`, `hover`, `key`; ver README). Con `key` puedes comprobar el teclado en una demo de prueba (por ejemplo `//! key: Tab` muestra el anillo de foco).
 - Se renderiza con `./previews/target/release/previews registry previews/demos public/previews <nombre>…` (o `npm run previews -- <nombre>`). Revisa **las dos** capturas (`-dark` y `-light`): sin texto cortado, sin solapes, alineación como en shadcn.
 - La demo es lo que la web enseña como ejemplo de uso: código limpio, textos en castellano, sin trucos solo para la captura (para eso están las directivas).
+
+## Ejemplos
+
+- Cada ejemplo enseña un caso concreto: `previews/demos/<item>/<slug>.slint`, con el slug en castellano, en kebab-case y sin tildes. Salen en `/docs/components/<item>/examples/`.
+- La primera línea es `//! title: Icono a la derecha` (de dos a seis palabras, sin punto final) y la segunda, `//! size:` ajustado al contenido. Sin `title` el build falla.
+- Es código para copiar: corto, con textos creíbles y sin nada que solo sirva para la captura. Lo que parece interactivo tiene que funcionar.
+- Sin fotos ni logotipos de marcas: iniciales, o un icono de `IconPaths`.
+- `npm run previews -- button/` pinta todos los ejemplos de Button y `npm run previews -- button/icono-a-la-derecha`, uno.
 
 ## Textos
 

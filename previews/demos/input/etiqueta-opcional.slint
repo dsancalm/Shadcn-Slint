@@ -1,0 +1,25 @@
+//! title: Etiqueta con «opcional»
+//! size: 340x130
+import { Input } from "components/input.slint";
+import { Theme } from "theme/tokens.slint";
+import { Field, FieldLabel } from "components/field.slint";
+
+export component Example inherits Field {
+    width: 280px;
+    alignment: center;
+
+    HorizontalLayout {
+        FieldLabel { text: "Piso y puerta"; }
+        Rectangle { horizontal-stretch: 1; }
+        Text {
+            text: "Opcional";
+            color: Theme.muted-foreground;
+            font-size: Theme.text-xs;
+            vertical-alignment: center;
+        }
+    }
+    Input {
+        placeholder: "3.º B";
+        accessible-label: "Piso y puerta, opcional";
+    }
+}

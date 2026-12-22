@@ -1,0 +1,48 @@
+//! title: Baja de cuenta
+//! size: 600x400
+//! fill
+//! click: 300,200
+import { AlertDialog, ButtonVariant } from "components/alert-dialog.slint";
+import { Button } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+        HorizontalLayout {
+            alignment: center;
+            Button {
+                text: "Dar de baja";
+                variant: ButtonVariant.outline;
+                clicked => { confirm.open = true; }
+            }
+        }
+    }
+
+    confirm := AlertDialog {
+        icon: IconPaths.user;
+        icon-color: Theme.destructive;
+        title: "¿Dar de baja tu cuenta?";
+        description: "Perderás el acceso hoy mismo y en 30 días borraremos tus datos.";
+        cancel-text: "Seguir con la cuenta";
+        action-text: "Darme de baja";
+        action-variant: ButtonVariant.destructive;
+
+        Rectangle {
+            border-radius: Theme.radius-md;
+            background: Theme.muted;
+
+            VerticalLayout {
+                padding: 12px;
+
+                Text {
+                    text: "Antes de irte, descarga tus facturas desde Ajustes.";
+                    color: Theme.muted-foreground;
+                    font-size: Theme.text-sm;
+                    wrap: word-wrap;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,41 @@
+//! title: Abre por el final
+//! size: 448x384
+//! key: Tab
+//! key: PageUp
+import { MessageScroller, MessageScrollerItem } from "components/message-scroller.slint";
+import { Bubble, BubbleAlign, BubbleVariant } from "components/bubble.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    width: 384px;
+    height: 320px;
+    border-radius: Theme.radius-xl;
+    border-width: 1px;
+    border-color: Theme.border;
+    background: Theme.card;
+
+    MessageScroller {
+        border-radius: Theme.radius-xl;
+        content-padding: 16px;
+        scroll-button-label: "Ir al último mensaje";
+
+        for message in [
+            { text: "¿Sigue en pie la cena del viernes?", mine: false },
+            { text: "Sí, a las nueve. He reservado para seis.", mine: true },
+            { text: "¿En el sitio de la plaza?", mine: false },
+            { text: "En ese. Tienen mesa en la terraza si no llueve.", mine: true },
+            { text: "Diego no come gluten, avisa cuando llames.", mine: false },
+            { text: "Ya está avisado. Me han dicho que hay carta aparte.", mine: true },
+            { text: "Perfecto. ¿Llevamos algo para Nuria? Es su cumpleaños.", mine: false },
+            { text: "He pensado en el libro de recetas que miraba el otro día.", mine: true },
+            { text: "Buena idea. Ponme a medias.", mine: false },
+            { text: "Hecho. Lo recojo mañana y os paso la cuenta.", mine: true },
+        ]: MessageScrollerItem {
+            Bubble {
+                text: message.text;
+                align: message.mine ? BubbleAlign.end : BubbleAlign.start;
+                variant: message.mine ? BubbleVariant.default : BubbleVariant.muted;
+            }
+        }
+    }
+}

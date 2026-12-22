@@ -1,0 +1,28 @@
+//! title: Tamaño de letra
+//! size: 310x136
+import { ToggleGroup, ToggleVariant } from "components/toggle-group.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    spacing: 16px;
+    alignment: center;
+
+    HorizontalLayout {
+        alignment: center;
+
+        letra := ToggleGroup {
+            variant: ToggleVariant.outline;
+            items: [{ text: "Pequeña" }, { text: "Normal" }, { text: "Grande" }];
+            current-index: 1;
+            toggled(index) => { self.current-index = index; }
+        }
+    }
+    Text {
+        height: 28px;
+        text: "Así se verá el texto de tus notas.";
+        color: Theme.foreground;
+        font-size: [Theme.text-xs, Theme.text-base, Theme.text-xl][letra.current-index];
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+}

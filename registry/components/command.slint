@@ -4,6 +4,10 @@
 import { Theme } from "../theme/tokens.slint";
 import { Input } from "input.slint";
 import { Icon, IconPaths } from "icon.slint";
+import { Avatar } from "avatar.slint";
+import { Badge, BadgeAppearance, BadgeVariant } from "badge.slint";
+
+export { BadgeVariant } from "badge.slint";
 
 export struct CommandItem {
     label: string,
@@ -12,6 +16,13 @@ export struct CommandItem {
     /// Atajo de teclado que se muestra a la derecha (solo texto; no registra el atajo).
     shortcut: string,
     disabled: bool,
+    /// Segunda línea atenuada (la ruta de un fichero, un correo). También se busca en ella.
+    description: string,
+    /// Iniciales de un Avatar delante del texto.
+    avatar: string,
+    /// Etiqueta a la derecha, en un Badge suave del tono `badge-variant`.
+    badge: string,
+    badge-variant: BadgeVariant,
 }
 
 // Un grupo de la lista: su título y sus elementos.
@@ -28,8 +39,10 @@ export component Command inherits Rectangle {
     in property <string> empty-text: "No results found.";
     /// Alto máximo de la lista; a partir de ahí se desplaza.
     in property <length> max-list-height: 300px;
-    /// Texto de búsqueda. Filtra los elementos cuyo texto lo contiene, sin distinguir mayúsculas.
+    /// Texto de búsqueda. Filtra los elementos cuyo texto o `description` lo contienen, sin distinguir mayúsculas.
     in-out property <string> query;
+    /// El buscador toma el foco al crearse (paleta dentro de un Dialog).
+    in property <bool> autofocus;
     /// Se eligió el elemento `index` del grupo `group`.
     callback selected(group: int, index: int);
 
@@ -47,7 +60,8 @@ export component Command inherits Rectangle {
     property <int> prev-rank: prev-score == 0 ? -1 : prev-score > limit ? prev-score - limit - 1 : prev-score - 1;
 
     pure function matches(item: CommandItem) -> bool {
-        needle == "" || item.label.to-lowercase().replace-all(needle, "") != item.label.to-lowercase()
+        let text = (item.label + " " + item.description).to-lowercase();
+        return needle == "" || text.replace-all(needle, "") != text;
     }
 
     pure function navigable(item: CommandItem) -> bool {
@@ -77,6 +91,15 @@ export component Command inherits Rectangle {
     }
 
     changed query => { highlighted = -1; }
+
+    // El Modal enfoca su propio ámbito al mostrarse, después de `init`: un `changed` llega más tarde y gana.
+    property <bool> created;
+    init => { created = true; }
+    changed created => {
+        if autofocus {
+            search.focus();
+        }
+    }
 
     background: Theme.popover;
     border-radius: Theme.radius-md;
@@ -216,12 +239,13 @@ export component Command inherits Rectangle {
                                         }
                                     }
 
-                                    height: 32px;
+                                    height: item.description != "" ? 44px : 32px;
                                     border-radius: Theme.radius-sm;
                                     background: active ? Theme.accent : transparent;
                                     opacity: item.disabled ? 0.5 : 1;
                                     accessible-role: list-item;
                                     accessible-label: item.label;
+                                    accessible-description: item.badge == "" ? item.description : item.description + " " + item.badge;
                                     accessible-enabled: !item.disabled;
                                     accessible-item-selected: active;
                                     accessible-action-default => {
@@ -255,12 +279,41 @@ export component Command inherits Rectangle {
                                             color: Theme.muted-foreground;
                                         }
 
-                                        Text {
-                                            text: item.label;
-                                            color: row.active ? Theme.accent-foreground : Theme.popover-foreground;
-                                            font-size: Theme.text-sm;
-                                            vertical-alignment: center;
+                                        if item.avatar != "": Avatar {
+                                            y: (parent.height - self.height) / 2;
+                                            box-size: item.description != "" ? 28px : 24px;
+                                            fallback: item.avatar;
+                                            accessible-role: none;
+                                        }
+
+                                        VerticalLayout {
                                             horizontal-stretch: 1;
+                                            alignment: center;
+                                            spacing: 2px;
+
+                                            Text {
+                                                text: item.label;
+                                                color: row.active ? Theme.accent-foreground : Theme.popover-foreground;
+                                                font-size: Theme.text-sm;
+                                                overflow: elide;
+                                                accessible-role: none;
+                                            }
+                                            if item.description != "": Text {
+                                                text: item.description;
+                                                color: Theme.muted-foreground;
+                                                font-size: Theme.text-xs;
+                                                overflow: elide;
+                                                accessible-role: none;
+                                            }
+                                        }
+
+                                        if item.badge != "": VerticalLayout {
+                                            alignment: center;
+                                            Badge {
+                                                text: item.badge;
+                                                variant: item.badge-variant;
+                                                appearance: BadgeAppearance.soft;
+                                            }
                                         }
 
                                         if item.shortcut != "": Text {

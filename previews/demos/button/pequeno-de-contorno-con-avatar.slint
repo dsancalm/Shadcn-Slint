@@ -1,0 +1,19 @@
+//! title: Pequeño de contorno con avatar
+//! size: 256x96
+import { ContentButton, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Avatar } from "components/avatar.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits ContentButton {
+    text: "Equipo de diseño";
+    variant: ButtonVariant.outline;
+    size: ButtonSize.sm;
+    icon: IconPaths.chevron-down;
+    icon-after: true;
+
+    Avatar {
+        box-size: 20px;
+        fallback: "ED";
+        alt: "";
+    }
+}

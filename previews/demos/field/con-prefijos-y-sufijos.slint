@@ -1,0 +1,39 @@
+//! title: Con prefijos y sufijos
+//! size: 420x276
+import { Field, FieldGroup, FieldLabel } from "components/field.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupText, InputGroupInput } from "components/input-group.slint";
+
+export component Example inherits FieldGroup {
+    width: 340px;
+    spacing: 20px;
+
+    Field {
+        spacing: 8px;
+        FieldLabel { text: "Página web"; }
+        InputGroup {
+            focused: web.has-focus;
+            InputGroupAddon { InputGroupText { text: "https://"; } }
+            web := InputGroupInput { label: "Página web"; text: "tallerlinea"; }
+            InputGroupAddon { align: InputGroupAddonAlign.inline-end; InputGroupText { text: ".es"; } }
+        }
+    }
+    Field {
+        spacing: 8px;
+        FieldLabel { text: "Tarifa por hora"; }
+        InputGroup {
+            focused: rate.has-focus;
+            InputGroupAddon { InputGroupText { text: "€"; } }
+            rate := InputGroupInput { label: "Tarifa por hora en euros"; input-type: InputType.decimal; text: "35"; }
+            InputGroupAddon { align: InputGroupAddonAlign.inline-end; InputGroupText { text: "+ IVA"; } }
+        }
+    }
+    Field {
+        spacing: 8px;
+        FieldLabel { text: "Peso del paquete"; }
+        InputGroup {
+            focused: weight.has-focus;
+            weight := InputGroupInput { label: "Peso del paquete en kilos"; input-type: InputType.decimal; placeholder: "0,0"; }
+            InputGroupAddon { align: InputGroupAddonAlign.inline-end; InputGroupText { text: "kg"; } }
+        }
+    }
+}

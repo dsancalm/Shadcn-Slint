@@ -1,0 +1,23 @@
+//! title: Con bordes de celda
+//! size: 560x240
+import { DataTable } from "components/data-table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 500px;
+
+    DataTable {
+        page-size: 0;
+        bordered: true;
+        columns: [
+            { title: "Turno" },
+            { title: "Lunes", width: 100px, align: TextHorizontalAlignment.center },
+            { title: "Martes", width: 100px, align: TextHorizontalAlignment.center },
+            { title: "Miércoles", width: 100px, align: TextHorizontalAlignment.center },
+        ];
+        rows: [
+            ["Mañana", "Irene", "Pablo", "Irene"],
+            ["Tarde", "Darío", "Darío", "Lola"],
+            ["Noche", "Lola", "Irene", "Pablo"],
+        ];
+    }
+}

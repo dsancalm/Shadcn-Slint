@@ -1,0 +1,12 @@
+//! title: Contorno no válido
+//! size: 200x100
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    text: "Elegir fecha";
+    icon: IconPaths.calendar;
+    variant: ButtonVariant.outline;
+    invalid: true;
+    accessible-description: "La fecha de entrega es obligatoria";
+}

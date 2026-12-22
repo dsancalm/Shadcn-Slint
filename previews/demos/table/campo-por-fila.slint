@@ -1,0 +1,35 @@
+//! title: Con un campo por fila
+//! size: 540x270
+import { Input } from "components/input.slint";
+import { Table, TableCell, TableColumn, TableRow } from "components/table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 480px;
+
+    property <[TableColumn]> columnas: [
+        { title: "Tarea" },
+        { title: "Horas", width: 110px },
+    ];
+    property <[string]> tareas: ["Maquetar el portal de socios", "Revisar el formulario de alta", "Preparar la demo"];
+    property <[float]> horas: [6, 3, 1];
+
+    Table {
+        columns: root.columnas;
+        footer: ["Total", "\{root.horas[0] + root.horas[1] + root.horas[2]} h"];
+        for tarea[i] in root.tareas: TableRow {
+            label: tarea;
+            row-height: 48px;
+            TableCell { column: root.columnas[0]; text: tarea; }
+            TableCell {
+                column: root.columnas[1];
+                alignment: LayoutAlignment.stretch;
+                Input {
+                    text: root.horas[i];
+                    input-type: InputType.number;
+                    accessible-label: "Horas de " + tarea;
+                    edited(text) => { root.horas[i] = text.is-float() ? text.to-float() : 0; }
+                }
+            }
+        }
+    }
+}

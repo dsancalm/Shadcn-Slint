@@ -1,0 +1,44 @@
+//! title: Con adjuntos
+//! size: 528x278
+import { Message, MessageAlign, MessageContent } from "components/message.slint";
+import { Bubble, BubbleAlign, BubbleVariant } from "components/bubble.slint";
+import { Attachment, AttachmentGroup, AttachmentOrientation, AttachmentAction } from "components/attachment.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    property <string> descargado;
+
+    width: 464px;
+    spacing: 16px;
+
+    Message {
+        avatar: "PG";
+        MessageContent {
+            Bubble { text: "Te paso el presupuesto y el plano de la cocina."; variant: BubbleVariant.muted; }
+            for fichero in [
+                { nombre: "presupuesto-cocina.pdf", detalle: "PDF · 340 KB", icono: IconPaths.file },
+                { nombre: "plano-planta.png", detalle: "Imagen · 1,2 MB", icono: IconPaths.image },
+            ]: HorizontalLayout {
+                alignment: start;
+                Attachment {
+                    width: 300px;
+                    title: fichero.nombre;
+                    description: root.descargado == fichero.nombre ? "Guardado en Descargas" : fichero.detalle;
+                    icon: fichero.icono;
+                    AttachmentAction {
+                        icon: IconPaths.download;
+                        label: "Descargar " + fichero.nombre;
+                        clicked => { root.descargado = fichero.nombre; }
+                    }
+                }
+            }
+        }
+    }
+    Message {
+        align: MessageAlign.end;
+        avatar: "TÚ";
+        MessageContent {
+            Bubble { text: "Recibido. Lo miro esta tarde."; align: BubbleAlign.end; }
+        }
+    }
+}

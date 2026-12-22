@@ -1,0 +1,29 @@
+//! title: Copiar con confirmación
+//! size: 244x100
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    property <bool> copiado;
+
+    text: copiado ? "Copiado" : "Copiar referencia";
+    icon: copiado ? IconPaths.check : IconPaths.copy;
+    variant: ButtonVariant.outline;
+    width: 180px;
+    clicked => {
+        // Slint no expone el portapapeles en .slint: un TextInput oculto hace la copia.
+        portapapeles.select-all();
+        portapapeles.copy();
+        self.copiado = true;
+    }
+
+    portapapeles := TextInput {
+        visible: false;
+        text: "PED-2026-0481";
+    }
+    Timer {
+        interval: 2s;
+        running: root.copiado;
+        triggered => { root.copiado = false; }
+    }
+}

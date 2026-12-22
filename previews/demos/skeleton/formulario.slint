@@ -1,0 +1,28 @@
+//! title: Formulario cargando
+//! size: 380x360
+import { Skeleton } from "components/skeleton.slint";
+
+component Control inherits VerticalLayout {
+    in property <length> label-width;
+    spacing: 8px;
+
+    HorizontalLayout {
+        alignment: start;
+        Skeleton { width: root.label-width; height: 14px; }
+    }
+    Skeleton { height: 36px; }
+}
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    alignment: center;
+    spacing: 24px;
+
+    Control { label-width: 64px; }
+    Control { label-width: 112px; }
+    Control { label-width: 88px; }
+    HorizontalLayout {
+        alignment: end;
+        Skeleton { width: 120px; height: 36px; }
+    }
+}

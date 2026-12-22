@@ -1,0 +1,28 @@
+//! title: Entre filas
+//! size: 380x200
+import { Separator } from "components/separator.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    property <[{ name: string, value: string }]> rows: [
+        { name: "Idioma", value: "Español" },
+        { name: "Zona horaria", value: "Madrid" },
+        { name: "Formato de hora", value: "24 horas" },
+    ];
+
+    width: 300px;
+    alignment: center;
+    spacing: 12px;
+
+    for row[i] in root.rows: VerticalLayout {
+        spacing: 12px;
+
+        if i > 0: Separator { }
+        HorizontalLayout {
+            alignment: space-between;
+
+            Text { text: row.name; color: Theme.foreground; font-size: Theme.text-sm; }
+            Text { text: row.value; color: Theme.muted-foreground; font-size: Theme.text-sm; }
+        }
+    }
+}

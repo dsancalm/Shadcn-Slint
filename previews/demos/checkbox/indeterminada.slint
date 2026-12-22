@@ -1,0 +1,40 @@
+//! title: Indeterminada
+//! size: 300x160
+import { Checkbox } from "components/checkbox.slint";
+
+export component Example inherits VerticalLayout {
+    spacing: 12px;
+
+    property <bool> email: true;
+    property <bool> sms;
+
+    function sync() {
+        all.checked = root.email && root.sms;
+        all.indeterminate = root.email != root.sms;
+    }
+    init => { root.sync(); }
+
+    all := Checkbox {
+        text: "Todos los avisos";
+        toggled(on) => {
+            root.email = on;
+            root.sms = on;
+        }
+    }
+    HorizontalLayout {
+        padding-left: 28px;
+        VerticalLayout {
+            spacing: 12px;
+            Checkbox {
+                text: "Por correo";
+                checked <=> root.email;
+                toggled => { root.sync(); }
+            }
+            Checkbox {
+                text: "Por SMS";
+                checked <=> root.sms;
+                toggled => { root.sync(); }
+            }
+        }
+    }
+}

@@ -1,0 +1,31 @@
+//! title: Horizontal
+//! size: 440x220
+import { ScrollArea, ScrollAreaOrientation } from "components/scroll-area.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits ScrollArea {
+    width: 380px;
+    height: 148px;
+    orientation: ScrollAreaOrientation.horizontal;
+    border-radius: Theme.radius-md;
+    border-width: 1px;
+    border-color: Theme.border;
+
+    HorizontalLayout {
+        padding: 12px;
+        padding-bottom: 16px;
+        spacing: 12px;
+        for album in ["Verano", "Pirineos", "Boda de Alba", "Obra", "Mascotas", "Recetas"]: VerticalLayout {
+            spacing: 6px;
+            Rectangle {
+                width: 112px;
+                height: 92px;
+                border-radius: Theme.radius-md;
+                background: Theme.muted;
+                Icon { source: IconPaths.image; size: 24px; color: Theme.muted-foreground; }
+            }
+            Text { text: album; color: Theme.muted-foreground; font-size: Theme.text-xs; }
+        }
+    }
+}

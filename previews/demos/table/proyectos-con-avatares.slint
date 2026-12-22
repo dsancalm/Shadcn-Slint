@@ -1,0 +1,45 @@
+//! title: Proyectos con avatares
+//! size: 660x270
+import { Avatar, AvatarGroup, AvatarGroupCount, AvatarSize } from "components/avatar.slint";
+import { Progress } from "components/progress.slint";
+import { Table, TableCell, TableColumn, TableRow } from "components/table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 600px;
+
+    property <[TableColumn]> columnas: [
+        { title: "Proyecto" },
+        { title: "Equipo", width: 140px },
+        { title: "Avance", width: 160px },
+        { title: "Entrega", width: 90px, align: TextHorizontalAlignment.right },
+    ];
+    property <[{ nombre: string, gente: [string], mas: int, avance: float, entrega: string }]> proyectos: [
+        { nombre: "Web del ayuntamiento", gente: ["LM", "AR", "JS"], mas: 2, avance: 72, entrega: "30 abr" },
+        { nombre: "App de reservas", gente: ["CP", "DV"], mas: 0, avance: 45, entrega: "18 may" },
+        { nombre: "Catálogo de invierno", gente: ["ST", "NO", "IB"], mas: 4, avance: 90, entrega: "2 abr" },
+    ];
+
+    Table {
+        columns: root.columnas;
+        for p[i] in root.proyectos: TableRow {
+            label: p.nombre;
+            divider: i < root.proyectos.length - 1;
+            row-height: 48px;
+            TableCell { column: root.columnas[0]; text: p.nombre; font-weight: 500; }
+            TableCell {
+                column: root.columnas[1];
+                AvatarGroup {
+                    spacing: -4px;
+                    for iniciales in p.gente: Avatar { fallback: iniciales; size: AvatarSize.sm; ring: true; }
+                    if p.mas > 0: AvatarGroupCount { text: "+\{p.mas}"; size: AvatarSize.sm; }
+                }
+            }
+            TableCell {
+                column: root.columnas[2];
+                alignment: LayoutAlignment.stretch;
+                Progress { value: p.avance; accessible-label: "Avance de " + p.nombre; }
+            }
+            TableCell { column: root.columnas[3]; text: p.entrega; }
+        }
+    }
+}

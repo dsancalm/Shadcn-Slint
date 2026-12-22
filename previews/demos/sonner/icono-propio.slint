@@ -1,0 +1,39 @@
+//! title: Icono propio
+//! size: 720x280
+//! fill
+//! click: 360,140
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Toaster, SonnerToast } from "components/sonner.slint";
+
+export component Example inherits Rectangle {
+    property <[SonnerToast]> toasts: [];
+
+    function notify() {
+        root.toasts.push({
+            icon: IconPaths.gift,
+            title: "Tienes un mes gratis",
+            description: "Por invitar a tres compañeros.",
+        });
+    }
+
+    VerticalLayout {
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+            spacing: 8px;
+
+            Button {
+                text: "Canjear invitaciones";
+                variant: ButtonVariant.outline;
+                clicked => { root.notify(); }
+            }
+        }
+    }
+
+    Toaster {
+        toasts: root.toasts;
+        dismissed(index) => { root.toasts.remove(index); }
+    }
+}

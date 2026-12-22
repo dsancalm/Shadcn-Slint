@@ -1,0 +1,52 @@
+//! title: Buscador con botón y menú
+//! size: 364x168
+//! top
+//! click: 316,42
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { Input } from "components/input.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: -1px;
+    alignment: center;
+
+    Input {
+        width: 230px;
+        placeholder: "Buscar recetas";
+        accessible-label: "Buscar recetas";
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    Button {
+        icon: IconPaths.search;
+        accessible-label: "Buscar";
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    Rectangle {
+        height: menu-boton.height;
+
+        menu-boton := Button {
+            icon: IconPaths.more-vertical;
+            accessible-label: "Opciones de búsqueda";
+            variant: ButtonVariant.outline;
+            size: ButtonSize.icon;
+            clicked => { menu.open = true; }
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+        menu := DropdownMenu {
+            align: OverlayAlign.end;
+            min-menu-width: 200px;
+            items: [
+                { label: "Búsqueda avanzada", icon: IconPaths.settings },
+                { label: "Búsquedas recientes", icon: IconPaths.history },
+            ];
+        }
+    }
+}

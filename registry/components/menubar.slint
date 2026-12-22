@@ -11,6 +11,8 @@ export { MenuOption }
 export struct MenubarMenu {
     title: string,
     items: [MenuOption],
+    /// La fila de `items` con `submenu: n` abre `submenus[n - 1]`.
+    submenus: [[MenuOption]],
 }
 
 export component Menubar inherits Rectangle {
@@ -22,6 +24,8 @@ export component Menubar inherits Rectangle {
     in property <bool> enabled: true;
     /// Se eligió la opción `index` del menú `menu`.
     callback selected(menu: int, index: int);
+    /// Se eligió la opción `index` del submenú de la fila `parent` del menú `menu`.
+    callback sub-selected(menu: int, parent: int, index: int);
 
     // Título que recibe Enter y las flechas (foco itinerante).
     property <int> focused-index: 0;
@@ -140,12 +144,18 @@ export component Menubar inherits Rectangle {
 
                 list := MenuList {
                     options: menu.items;
+                    submenus: menu.submenus;
                     min-menu-width: root.min-menu-width;
                     horizontal-navigation: true;
                     selected(index) => {
                         root.open-index = -1;
                         root.selected(i, index);
                     }
+                    sub-selected(parent, index) => {
+                        root.open-index = -1;
+                        root.sub-selected(i, parent, index);
+                    }
+                    dismissed => { root.open-index = -1; }
                     navigate(direction) => { root.step(direction); }
                 }
             }

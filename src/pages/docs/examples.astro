@@ -1,0 +1,35 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import Filter from "../../components/Filter.astro";
+import { url } from "../../lib/url.mjs";
+import { componentGroups, examplesPath, withExamples } from "../../lib/registry.mjs";
+
+const total = withExamples.reduce((n, i) => n + i.examples.length, 0);
+const groups = componentGroups
+  .map((g) => ({ ...g, items: g.items.filter((i) => i.examples.length) }))
+  .filter((g) => g.items.length);
+---
+<Docs title="Ejemplos" description={`${total} ejemplos de uso de los componentes, con su captura y el código para copiarlos.`} path="docs/examples/" toc={groups.map((g) => ({ id: g.category, label: g.label }))}>
+  <h1>Ejemplos</h1>
+  <p class="lead">{total} ejemplos de uso, con su captura y su código. Entra en un componente o busca el caso que necesitas.</p>
+  <div class="example-index">
+    <Filter label="Buscar un ejemplo" />
+    {groups.map((g) => (
+      <section data-find-group>
+        <h2 id={g.category}>{g.label}</h2>
+        <ul class="name-list">
+          {g.items.map((i) => (
+            <li data-find-group>
+              <a href={url(examplesPath(i))}>{i.title} <span>{i.examples.length}<span class="sr-only">{i.examples.length === 1 ? " ejemplo" : " ejemplos"}</span></span></a>
+              <ul data-llms-skip>
+                {i.examples.map((e: any) => (
+                  <li data-find={`${i.title} ${e.title}`}><a href={`${url(examplesPath(i))}#${e.name.split("/")[1]}`}>{e.title}</a></li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Docs>

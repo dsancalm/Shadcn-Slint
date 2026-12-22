@@ -1,0 +1,22 @@
+//! title: Con marcas
+//! size: 380x110
+import { Theme } from "theme/tokens.slint";
+import { Slider } from "components/slider.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    spacing: 8px;
+
+    cups := Slider {
+        accessible-label: "Cafés al día";
+        maximum: 8;
+        tick-step: 1;
+        value: 3;
+    }
+    Text {
+        text: "Cafés al día: " + cups.value;
+        color: Theme.foreground;
+        font-size: Theme.text-sm;
+        horizontal-alignment: center;
+    }
+}

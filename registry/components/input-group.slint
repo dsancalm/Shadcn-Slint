@@ -102,8 +102,8 @@ export component InputGroupButton inherits Rectangle {
     property <bool> icon-only: size == InputGroupButtonSize.icon-xs || size == InputGroupButtonSize.icon-sm;
     property <length> box: size == InputGroupButtonSize.xs || size == InputGroupButtonSize.icon-xs ? 24px : 32px;
 
-    // El Button de tamaño sm tiene 12px de relleno lateral; xs usa 8px y sm 10px.
-    width: icon-only ? box : button.preferred-width - (size == InputGroupButtonSize.xs ? 8px : 4px);
+    // El Button de tamaño icon-sm no lleva relleno lateral: aquí se le dan 8px (xs) o 10px (sm) por lado.
+    width: icon-only ? box : button.preferred-width + (size == InputGroupButtonSize.xs ? 16px : 20px);
     height: box;
     forward-focus: button;
 
@@ -113,7 +113,7 @@ export component InputGroupButton inherits Rectangle {
         text: root.text;
         icon: root.icon;
         variant: root.variant;
-        size: root.icon-only ? ButtonSize.icon-sm : ButtonSize.sm;
+        size: ButtonSize.icon-sm;
         enabled: root.enabled;
         border-radius: root.radius;
         accessible-label: root.text != "" ? root.text : root.label;

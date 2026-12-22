@@ -1,0 +1,24 @@
+//! title: Lista de cien opciones
+//! size: 300x400
+//! top
+//! click: 150,42
+import { Combobox } from "components/combobox.slint";
+
+export component Example inherits Combobox {
+    width: 240px;
+    placeholder: "Elige tu localidad…";
+    search-placeholder: "Buscar entre 100 localidades…";
+    empty-text: "No está en la lista.";
+    options: [
+        "Albacete", "Alcalá", "Alcorcón", "Alcoy", "Algeciras", "Alicante", "Almería", "Antequera", "Aranjuez", "Arrecife",
+        "Astorga", "Ávila", "Avilés", "Badajoz", "Badalona", "Baracaldo", "Barbastro", "Barcelona", "Baza", "Benavente",
+        "Benidorm", "Bilbao", "Burgos", "Cáceres", "Cádiz", "Calahorra", "Calatayud", "Cartagena", "Castellón", "Ceuta",
+        "Chiclana", "Cieza", "Córdoba", "Coslada", "Cuenca", "Cuéllar", "Denia", "Don Benito", "Écija", "Eibar",
+        "Elche", "Elda", "Estella", "Ferrol", "Figueras", "Fuengirola", "Fuenlabrada", "Gandía", "Getafe", "Gijón",
+        "Girona", "Granada", "Granollers", "Guadalajara", "Guadix", "Haro", "Hellín", "Huelva", "Huesca", "Ibiza",
+        "Igualada", "Irún", "Jaca", "Jaén", "Jerez", "Jumilla", "Langreo", "Laredo", "Leganés", "León",
+        "Linares", "Llanes", "Lleida", "Logroño", "Lorca", "Lucena", "Lugo", "Madrid", "Mahón", "Málaga",
+        "Manresa", "Marbella", "Mataró", "Medina", "Mérida", "Mieres", "Miranda", "Mondoñedo", "Monforte", "Montilla",
+        "Morón", "Motril", "Móstoles", "Murcia", "Nájera", "Olot", "Orihuela", "Ourense", "Oviedo", "Palencia",
+    ];
+}

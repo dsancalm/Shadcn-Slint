@@ -1,0 +1,60 @@
+//! title: Claves de API con permisos
+//! size: 680x270
+import { Badge, BadgeSize, BadgeVariant } from "components/badge.slint";
+import { CodeBlockCopyButton } from "components/code-block.slint";
+import { Table, TableCell, TableColumn, TableRow } from "components/table.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    width: 620px;
+
+    property <[TableColumn]> columnas: [
+        { title: "Nombre" },
+        { title: "Clave", width: 160px },
+        { title: "Permisos", width: 220px },
+        { title: "", width: 48px },
+    ];
+    property <[{ nombre: string, clave: string, fin: string, permisos: [string] }]> claves: [
+        { nombre: "Tienda web", clave: "ejemplo-tienda-8f2a", fin: "8f2a", permisos: ["Leer", "Escribir"] },
+        { nombre: "Informes", clave: "ejemplo-informes-19c4", fin: "19c4", permisos: ["Leer"] },
+        { nombre: "Migración", clave: "ejemplo-migracion-b730", fin: "b730", permisos: ["Leer", "Escribir", "Borrar"] },
+    ];
+
+    Table {
+        columns: root.columnas;
+        for c[i] in root.claves: TableRow {
+            label: c.nombre;
+            divider: i < root.claves.length - 1;
+            row-height: 48px;
+            TableCell { column: root.columnas[0]; text: c.nombre; font-weight: 500; }
+            TableCell {
+                column: root.columnas[1];
+                Text {
+                    text: "••••" + c.fin;
+                    font-family: Theme.font-mono;
+                    font-size: Theme.text-sm;
+                    color: Theme.muted-foreground;
+                }
+            }
+            TableCell {
+                column: root.columnas[2];
+                HorizontalLayout {
+                    spacing: 4px;
+                    for permiso in c.permisos: Badge {
+                        text: permiso;
+                        size: BadgeSize.sm;
+                        variant: permiso == "Borrar" ? BadgeVariant.destructive : BadgeVariant.outline;
+                    }
+                }
+            }
+            TableCell {
+                column: root.columnas[3];
+                CodeBlockCopyButton {
+                    value: c.clave;
+                    label: "Copiar la clave de " + c.nombre;
+                    copied-label: "Clave copiada";
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,69 @@
+//! title: Barra de IA con submenú
+//! size: 540x307
+//! top
+//! click: 69,111
+//! key: Down
+//! key: Down
+//! key: Right
+import { ButtonVariant, InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupButton, InputGroupButtonSize, InputGroupTextarea } from "components/input-group.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    property <[string]> models: ["Rápido", "Equilibrado", "Detallado"];
+    property <int> model: 1;
+
+    width: 460px;
+    alignment: start;
+
+    InputGroup {
+        focused: prompt.has-focus;
+
+        prompt := InputGroupTextarea {
+            placeholder: "Pide un resumen, una traducción…";
+            label: "Mensaje para el asistente";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.block-end;
+
+            Rectangle {
+                width: 32px;
+                height: 32px;
+
+                InputGroupButton {
+                    icon: IconPaths.plus;
+                    label: "Añadir y configurar";
+                    size: InputGroupButtonSize.icon-sm;
+                    variant: ButtonVariant.outline;
+                    radius: self.height / 2;
+                    clicked => { menu.open = true; }
+                }
+                menu := DropdownMenu {
+                    align: OverlayAlign.start;
+                    min-menu-width: 180px;
+                    items: [
+                        { label: "Subir archivo", icon: IconPaths.upload },
+                        { label: "Modelo", icon: IconPaths.sparkle, submenu: 1 },
+                    ];
+                    submenus: [[{ label: "Rápido" }, { label: "Equilibrado" }, { label: "Detallado" }]];
+                    sub-selected(parent, index) => { root.model = index; }
+                }
+            }
+            InputGroupButton {
+                text: root.models[root.model];
+                size: InputGroupButtonSize.sm;
+                clicked => { menu.open = true; }
+            }
+            Rectangle { horizontal-stretch: 1; }
+            InputGroupButton {
+                icon: IconPaths.arrow-up;
+                label: "Enviar";
+                variant: ButtonVariant.default;
+                size: InputGroupButtonSize.icon-sm;
+                radius: self.height / 2;
+                enabled: prompt.text != "";
+                clicked => { prompt.text = ""; }
+            }
+        }
+    }
+}

@@ -1,0 +1,26 @@
+//! title: Modelo con badges y ayuda
+//! size: 270x202
+//! hover: 135,83
+import { ToggleGroup, BadgeVariant, OverlaySide, ToggleGroupOrientation, ToggleVariant } from "components/toggle-group.slint";
+
+export component Example inherits VerticalLayout {
+    padding-top: 36px;
+    alignment: center;
+
+    HorizontalLayout {
+        alignment: center;
+
+        ToggleGroup {
+            orientation: ToggleGroupOrientation.vertical;
+            variant: ToggleVariant.outline;
+            current-index: 0;
+            // Arriba, para que no se salga si la columna está junto al borde.
+            tooltip-side: OverlaySide.top;
+            items: [
+                { text: "Rápido", badge: "Gratis", badge-variant: BadgeVariant.success, tooltip: "Respuestas cortas en segundos" },
+                { text: "Equilibrado", badge: "Nuevo", badge-variant: BadgeVariant.info, tooltip: "Para el trabajo del día a día" },
+                { text: "Razonamiento", badge: "Más lento", badge-variant: BadgeVariant.warning, tooltip: "Piensa antes de contestar" },
+            ];
+        }
+    }
+}

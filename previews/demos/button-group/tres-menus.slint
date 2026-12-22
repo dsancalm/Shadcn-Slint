@@ -1,0 +1,81 @@
+//! title: Tres menús unidos
+//! size: 344x200
+//! top
+//! click: 52,42
+import { Button, ButtonVariant } from "components/button.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: -1px;
+    alignment: center;
+
+    Rectangle {
+        height: archivo-boton.height;
+
+        archivo-boton := Button {
+            text: "Archivo";
+            icon: IconPaths.chevron-down;
+            icon-after: true;
+            variant: ButtonVariant.outline;
+            clicked => { archivo.open = true; }
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+        archivo := DropdownMenu {
+            align: OverlayAlign.start;
+            min-menu-width: 160px;
+            items: [
+                { label: "Nuevo" },
+                { label: "Abrir…" },
+                { label: "Imprimir" },
+            ];
+        }
+    }
+    Rectangle {
+        height: editar-boton.height;
+
+        editar-boton := Button {
+            text: "Editar";
+            icon: IconPaths.chevron-down;
+            icon-after: true;
+            variant: ButtonVariant.outline;
+            clicked => { editar.open = true; }
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+        editar := DropdownMenu {
+            align: OverlayAlign.start;
+            min-menu-width: 160px;
+            items: [
+                { label: "Deshacer" },
+                { label: "Rehacer" },
+                { label: "Buscar" },
+            ];
+        }
+    }
+    Rectangle {
+        height: ver-boton.height;
+
+        ver-boton := Button {
+            text: "Ver";
+            icon: IconPaths.chevron-down;
+            icon-after: true;
+            variant: ButtonVariant.outline;
+            clicked => { ver.open = true; }
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+        ver := DropdownMenu {
+            align: OverlayAlign.start;
+            min-menu-width: 160px;
+            items: [
+                { label: "Ampliar" },
+                { label: "Reducir" },
+                { label: "Pantalla completa" },
+            ];
+        }
+    }
+}

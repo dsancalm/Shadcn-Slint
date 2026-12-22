@@ -1,0 +1,21 @@
+//! title: Recuento del grupo en texto
+//! size: 340x100
+import { Avatar, AvatarGroup } from "components/avatar.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 8px;
+    cross-axis-alignment: center;
+    AvatarGroup {
+        Avatar { fallback: "NB"; alt: "Noa Bravo"; ring: true; }
+        Avatar { fallback: "GR"; alt: "Gael Rey"; ring: true; }
+        Avatar { fallback: "OS"; alt: "Olga Serra"; ring: true; }
+    }
+    Text {
+        text: "y 7 personas más";
+        color: Theme.foreground;
+        font-size: Theme.text-sm;
+        font-weight: Theme.font-medium;
+        vertical-alignment: center;
+    }
+}

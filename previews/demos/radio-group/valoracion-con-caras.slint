@@ -1,0 +1,55 @@
+//! title: Valoración con cinco caras
+//! size: 420x190
+import { Theme } from "theme/tokens.slint";
+import { RadioGroup, RadioGroupItem, RadioGroupState } from "components/radio-group.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    property <RadioGroupState> mood: { current: 3, count: 5 };
+    property <[{ label: string, icon: string }]> faces: [
+        { label: "Muy mal", icon: IconPaths.face-angry },
+        { label: "Mal", icon: IconPaths.face-sad },
+        { label: "Regular", icon: IconPaths.face-neutral },
+        { label: "Bien", icon: IconPaths.smile },
+        { label: "Genial", icon: IconPaths.face-great },
+    ];
+
+    spacing: 12px;
+
+    Text {
+        text: "¿Qué tal ha ido la entrega?";
+        color: Theme.foreground;
+        font-size: Theme.text-sm;
+        font-weight: Theme.font-medium;
+        horizontal-alignment: center;
+    }
+    RadioGroup {
+        accessible-label: "Valoración de la entrega";
+
+        HorizontalLayout {
+            alignment: center;
+            spacing: 8px;
+
+            for face[i] in root.faces: RadioGroupItem {
+                group <=> root.mood;
+                value: i;
+                card: true;
+                indicator: false;
+                content-padding: 10px;
+                accessible-label: face.label;
+                Icon {
+                    source: face.icon;
+                    size: 28px;
+                    color: root.mood.current == i ? Theme.foreground : Theme.muted-foreground;
+                }
+            }
+        }
+    }
+    Text {
+        text: root.faces[root.mood.current].label;
+        color: Theme.muted-foreground;
+        font-size: Theme.text-sm;
+        horizontal-alignment: center;
+    }
+}

@@ -1,0 +1,17 @@
+//! title: Área con degradado
+//! size: 504x284
+import { Theme } from "theme/tokens.slint";
+import { ChartContainer, ChartFill, ChartType } from "components/chart.slint";
+
+export component Example inherits ChartContainer {
+    width: 440px;
+    height: 220px;
+    type: ChartType.area;
+    show-y-axis: true;
+    labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"];
+    series: [
+        { label: "Usuarios activos", color: Theme.chart-1, values: [1200, 1850, 1600, 2300, 2750, 3100], fill: ChartFill.gradient },
+    ];
+    max-value: 4000;
+    label: "Usuarios activos por mes";
+}

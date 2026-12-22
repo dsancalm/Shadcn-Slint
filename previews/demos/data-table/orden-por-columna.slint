@@ -1,0 +1,27 @@
+//! title: Orden por columna
+//! size: 500x260
+import { DataTable, TableCellData } from "components/data-table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 440px;
+
+    property <[TableCellData]> teclado: [{ text: "Teclado mecánico" }, { text: "89 €" }];
+    property <[TableCellData]> monitor: [{ text: "Monitor de 27\"" }, { text: "229 €" }];
+    property <[TableCellData]> raton: [{ text: "Ratón vertical" }, { text: "45 €" }];
+    property <[TableCellData]> silla: [{ text: "Silla de oficina" }, { text: "160 €" }];
+
+    DataTable {
+        page-size: 0;
+        sort-column: 0;
+        columns: [
+            { title: "Producto", sortable: true },
+            { title: "Precio", width: 120px, sortable: true, align: TextHorizontalAlignment.right },
+        ];
+        // Slint no ordena modelos: aquí cada orden está escrito; en una app, ordena tu modelo en `sort-changed`.
+        cells: self.sort-column == 0
+            ? (self.sort-ascending ? [root.monitor, root.raton, root.silla, root.teclado]
+                : [root.teclado, root.silla, root.raton, root.monitor])
+            : (self.sort-ascending ? [root.raton, root.teclado, root.silla, root.monitor]
+                : [root.monitor, root.silla, root.teclado, root.raton]);
+    }
+}

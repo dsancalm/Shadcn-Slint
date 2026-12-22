@@ -1,0 +1,20 @@
+//! title: Varias, con puntos superpuestos
+//! size: 300x236
+//! top
+//! click: 150,42
+import { Select } from "components/select.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Select {
+    width: 240px;
+    multiple: true;
+    selected-indices: [0, 1, 3];
+    count-label: "calendarios";
+    placeholder: "Ningún calendario";
+    items: [
+        { label: "Trabajo", dot: Theme.info },
+        { label: "Familia", dot: Theme.success },
+        { label: "Cumpleaños", dot: Theme.warning },
+        { label: "Guardias", dot: Theme.destructive },
+    ];
+}

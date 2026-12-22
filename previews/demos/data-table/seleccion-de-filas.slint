@@ -1,0 +1,28 @@
+//! title: Selección de filas
+//! size: 540x300
+import { DataTable } from "components/data-table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 480px;
+
+    table := DataTable {
+        page-size: 0;
+        multi-select: true;
+        select-label: "Seleccionar";
+        select-all-label: "Seleccionar todo";
+        toggled-rows: [0, 2];
+        summary: "\{self.selected-count} de \{self.total-rows} invitados marcados";
+        columns: [
+            { title: "Nombre" },
+            { title: "Mesa", width: 80px },
+            { title: "Menú", width: 120px },
+        ];
+        rows: [
+            ["Carmen Abad", "1", "Vegetariano"],
+            ["Julián Prieto", "1", "General"],
+            ["Rocío Salas", "2", "Sin gluten"],
+            ["Tomás Gil", "3", "General"],
+            ["Elsa Marín", "3", "Infantil"],
+        ];
+    }
+}

@@ -1,0 +1,40 @@
+//! title: Resumen de despliegue
+//! size: 460x340
+import { Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter } from "components/card.slint";
+import { Badge, BadgeVariant, BadgeAppearance } from "components/badge.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Fact inherits HorizontalLayout {
+    in property <string> icon;
+    in property <string> text;
+    spacing: 8px;
+    Icon { source: root.icon; color: Theme.muted-foreground; }
+    Text { text: root.text; color: Theme.card-foreground; font-size: Theme.text-sm; font-family: Theme.font-mono; overflow: elide; }
+}
+
+export component Example inherits Card {
+    callback show-log();
+    callback roll-back();
+
+    width: 380px;
+
+    CardHeader {
+        CardTitle { text: "tienda-web"; }
+        CardDescription { text: "Producción, hace 6 minutos"; }
+        CardAction {
+            Badge { text: "Desplegado"; variant: BadgeVariant.success; appearance: BadgeAppearance.soft; dot: true; }
+        }
+    }
+    CardContent {
+        spacing: 8px;
+        Fact { icon: IconPaths.git-branch; text: "main · 8f3c2a1"; }
+        Fact { icon: IconPaths.user; text: "Saúl Benítez"; }
+        Fact { icon: IconPaths.clock; text: "Construido en 1 min 48 s"; }
+    }
+    CardFooter {
+        Button { text: "Ver registro"; variant: ButtonVariant.outline; size: ButtonSize.sm; clicked => { root.show-log(); } }
+        Button { text: "Volver a la anterior"; variant: ButtonVariant.ghost; size: ButtonSize.sm; clicked => { root.roll-back(); } }
+    }
+}

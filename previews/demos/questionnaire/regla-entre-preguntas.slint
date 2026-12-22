@@ -1,0 +1,44 @@
+//! title: Regla entre preguntas
+//! size: 448x547
+import {
+    Questionnaire, QuestionnaireItem, QuestionnaireChoices, QuestionnaireError,
+    QuestionnaireActions, QuestionnaireSubmit,
+} from "components/questionnaire.slint";
+import { Separator } from "components/separator.slint";
+
+export component Example inherits Questionnaire {
+    property <int> primera: 1;
+    property <int> segunda: 1;
+    // La regla: la segunda opción no puede repetir la primera.
+    property <bool> repetida: primera >= 0 && primera == segunda;
+
+    width: 384px;
+
+    QuestionnaireItem {
+        title: "Primera opción de vacaciones";
+        QuestionnaireChoices {
+            selected-index <=> root.primera;
+            choices: [{ label: "Julio" }, { label: "Agosto" }, { label: "Septiembre" }];
+        }
+    }
+
+    Separator { }
+
+    QuestionnaireItem {
+        title: "Segunda opción, por si no puede ser";
+        QuestionnaireChoices {
+            selected-index <=> root.segunda;
+            invalid: root.repetida;
+            choices: [{ label: "Julio" }, { label: "Agosto" }, { label: "Septiembre" }];
+        }
+        if root.repetida: QuestionnaireError { text: "Elige un mes distinto del primero."; }
+    }
+
+    QuestionnaireActions {
+        alignment: end;
+        QuestionnaireSubmit {
+            text: "Pedir vacaciones";
+            enabled: root.primera >= 0 && root.segunda >= 0 && !root.repetida;
+        }
+    }
+}

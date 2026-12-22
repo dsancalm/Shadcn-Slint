@@ -1,0 +1,34 @@
+//! title: Filtrar, ordenar y más
+//! size: 284x164
+//! top
+//! click: 236,40
+import { ButtonGroup, ButtonSize } from "components/button-group.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Rectangle {
+    width: grupo.preferred-width;
+    height: grupo.preferred-height;
+
+    grupo := ButtonGroup {
+        size: ButtonSize.sm;
+        items: [
+            { text: "Filtrar", icon: IconPaths.filter },
+            { text: "Ordenar", icon: IconPaths.sort },
+            { icon: IconPaths.more-horizontal, label: "Más opciones" },
+        ];
+        clicked(index) => {
+            if index == 2 {
+                menu.open = true;
+            }
+        }
+    }
+    menu := DropdownMenu {
+        align: OverlayAlign.end;
+        min-menu-width: 180px;
+        items: [
+                { label: "Elegir columnas", icon: IconPaths.columns },
+                { label: "Guardar la vista", icon: IconPaths.bookmark },
+            ];
+    }
+}

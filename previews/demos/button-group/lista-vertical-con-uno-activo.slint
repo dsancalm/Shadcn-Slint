@@ -1,0 +1,10 @@
+//! title: Lista vertical con uno activo
+//! size: 168x206
+import { ButtonGroup, ButtonGroupOrientation } from "components/button-group.slint";
+
+export component Example inherits ButtonGroup {
+    orientation: ButtonGroupOrientation.vertical;
+    active-index: 0;
+    items: [{ text: "Castellano" }, { text: "Català" }, { text: "Euskara" }, { text: "Galego" }];
+    clicked(index) => { self.active-index = index; }
+}

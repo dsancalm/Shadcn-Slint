@@ -1,0 +1,46 @@
+//! title: Seis posiciones
+//! size: 720x300
+//! fill
+//! click: 293,150
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Toaster, SonnerToast, SonnerPosition } from "components/sonner.slint";
+
+export component Example inherits Rectangle {
+    property <SonnerPosition> position;
+    property <[SonnerToast]> toasts: [];
+
+    function notify(position: SonnerPosition, name: string) {
+        root.position = position;
+        root.toasts = [{ title: "Aviso " + name }];
+    }
+
+    VerticalLayout {
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+            spacing: 8px;
+
+            for option in [
+                { name: "arriba a la izquierda", label: "↖", position: SonnerPosition.top-left },
+                { name: "arriba en el centro", label: "↑", position: SonnerPosition.top-center },
+                { name: "arriba a la derecha", label: "↗", position: SonnerPosition.top-right },
+                { name: "abajo a la izquierda", label: "↙", position: SonnerPosition.bottom-left },
+                { name: "abajo en el centro", label: "↓", position: SonnerPosition.bottom-center },
+                { name: "abajo a la derecha", label: "↘", position: SonnerPosition.bottom-right },
+            ]: Button {
+                text: option.label;
+                size: ButtonSize.icon;
+                variant: ButtonVariant.outline;
+                accessible-label: "Mostrar " + option.name;
+                clicked => { root.notify(option.position, option.name); }
+            }
+        }
+    }
+
+    Toaster {
+        toasts: root.toasts;
+        position: root.position;
+        dismissed(index) => { root.toasts.remove(index); }
+    }
+}

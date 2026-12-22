@@ -1,0 +1,48 @@
+//! title: Con imagen
+//! size: 400x340
+//! top
+//! click: 200,42
+import { Button, ButtonVariant } from "components/button.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Popover } from "components/popover.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Button {
+    text: "Ver el producto";
+    variant: ButtonVariant.outline;
+    clicked => { panel.open = true; }
+
+    panel := Popover {
+        // Sustituye este bloque por tu Image.
+        Rectangle {
+            height: 140px;
+            border-radius: Theme.radius-sm;
+            background: Theme.muted;
+
+            Icon {
+                source: IconPaths.image;
+                size: 32px;
+                color: Theme.muted-foreground;
+                accessible-role: image;
+                accessible-label: "Foto de la mochila";
+            }
+        }
+        VerticalLayout {
+            spacing: 4px;
+
+            Text {
+                text: "Mochila de lona, 22 litros";
+                color: Theme.popover-foreground;
+                font-size: Theme.text-sm;
+                font-weight: Theme.font-medium;
+            }
+            Text {
+                text: "59,00 € · quedan 4 unidades";
+                color: Theme.muted-foreground;
+                font-size: Theme.text-sm;
+                wrap: word-wrap;
+            }
+        }
+    }
+}

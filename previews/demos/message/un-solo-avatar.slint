@@ -1,0 +1,30 @@
+//! title: Tres mensajes, un avatar
+//! size: 528x275
+import { Message, MessageAlign, MessageContent, MessageHeader, MessageFooter } from "components/message.slint";
+import { Bubble, BubbleGroup, BubbleAlign, BubbleVariant } from "components/bubble.slint";
+
+export component Example inherits VerticalLayout {
+    width: 464px;
+    spacing: 16px;
+
+    Message {
+        avatar: "NA";
+        has-footer: true;
+
+        MessageContent {
+            MessageHeader { text: "Nacho Alonso"; }
+            BubbleGroup {
+                Bubble { text: "He salido ya del trabajo."; variant: BubbleVariant.muted; }
+                Bubble { text: "Hay atasco en la ronda."; variant: BubbleVariant.muted; }
+                Bubble { text: "Llego sobre las ocho y media; empezad sin mí."; variant: BubbleVariant.muted; }
+            }
+            MessageFooter { text: "19:47"; }
+        }
+    }
+    Message {
+        align: MessageAlign.end;
+        MessageContent {
+            Bubble { text: "Vale, te guardamos sitio."; align: BubbleAlign.end; }
+        }
+    }
+}

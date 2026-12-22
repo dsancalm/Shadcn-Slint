@@ -1,0 +1,57 @@
+//! title: Desde la izquierda
+//! size: 720x420
+//! fill
+//! click: 360,210
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Drawer, DrawerContent, DrawerDirection, DrawerHeader, DrawerTitle, DrawerDescription, DrawerFooter } from "components/drawer.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+
+            Button {
+                text: "Abrir el menú";
+                variant: ButtonVariant.outline;
+                clicked => { drawer.open = true; }
+            }
+        }
+    }
+
+    drawer := Drawer {
+        title: "Menú";
+        direction: DrawerDirection.left;
+
+        DrawerHeader {
+            DrawerTitle { text: "Panadería La Espiga"; }
+        }
+        VerticalLayout {
+            padding-left: 8px;
+            padding-right: 8px;
+            spacing: 2px;
+            vertical-stretch: 0;
+
+            for entry in [
+                { label: "Inicio", icon: IconPaths.home },
+                { label: "Encargos", icon: IconPaths.package },
+                { label: "Horario", icon: IconPaths.clock },
+                { label: "Dónde estamos", icon: IconPaths.map-pin },
+            ]: Button {
+                text: entry.label;
+                icon: entry.icon;
+                variant: ButtonVariant.ghost;
+                clicked => { drawer.open = false; }
+            }
+        }
+        DrawerFooter {
+            Button {
+                text: "Cerrar";
+                variant: ButtonVariant.outline;
+                clicked => { drawer.open = false; }
+            }
+        }
+    }
+}

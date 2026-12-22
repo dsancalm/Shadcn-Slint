@@ -1,0 +1,45 @@
+//! title: Sobre una Card, con texto
+//! size: 380x270
+import { Spinner } from "components/spinner.slint";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "components/card.slint";
+import { Input } from "components/input.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    alignment: center;
+
+    Rectangle {
+        card := Card {
+            CardHeader {
+                CardTitle { text: "Datos de envío"; }
+                CardDescription { text: "Revísalos antes de pagar."; }
+            }
+            CardContent {
+                spacing: 12px;
+                Input { text: "Calle del Olmo 14"; enabled: false; accessible-label: "Calle"; }
+                Input { text: "26001 Logroño"; enabled: false; accessible-label: "Localidad"; }
+            }
+        }
+        Rectangle {
+            border-radius: card.border-radius;
+            background: Theme.card.transparentize(15%);
+
+            // Tapa la tarjeta: los clics no llegan a lo de abajo.
+            TouchArea { }
+            VerticalLayout {
+                alignment: center;
+                cross-axis-alignment: center;
+                spacing: 8px;
+
+                Spinner { size: 24px; label: "Guardando"; }
+                Text {
+                    text: "Guardando la dirección…";
+                    color: Theme.card-foreground;
+                    font-size: Theme.text-sm;
+                    font-weight: Theme.font-medium;
+                }
+            }
+        }
+    }
+}

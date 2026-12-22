@@ -16,16 +16,9 @@
   --code-bg: #fafafa;
   /* canvas colour the Slint renderer paints behind every preview (Theme.background) */
   --preview-bg: #ffffff;
-  --glow: 0;
   --radius: 10px;
   --header-h: 56px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  /* Timelines go through variables: written inline, the CSS minifier folds
-     animation-timeline into the animation shorthand, which browsers then drop. */
-  --on-scroll: scroll(root);
-  --on-view: view();
-  /* same, measured against the whole viewport (view() alone discounts the header's scroll-padding) */
-  --on-view-full: view(0px);
   color-scheme: light;
 }
 
@@ -42,7 +35,6 @@
   --ring: #525252;
   --code-bg: #0f0f0f;
   --preview-bg: #0a0a0a;
-  --glow: 0.09;
   color-scheme: dark;
 }
 
@@ -99,20 +91,6 @@ p, li { text-wrap: pretty; }
   background: color-mix(in srgb, var(--background) 85%, transparent);
   backdrop-filter: blur(10px);
 }
-/* reading progress: a hairline that fills as the page scrolls */
-.site-header::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
-  background: var(--foreground); transform: scaleX(0); transform-origin: 0 50%;
-}
-@keyframes progress { to { transform: scaleX(1); } }
-@keyframes header-solid { from { border-bottom-color: transparent; background-color: transparent; backdrop-filter: blur(0); } }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    .site-header::after { animation: progress linear both; animation-timeline: var(--on-scroll); }
-    /* on the landing the header starts transparent and settles once you scroll */
-    body:has(.hero) .site-header { animation: header-solid linear both; animation-timeline: var(--on-scroll); animation-range: 0 120px; }
-  }
-}
 .site-header .inner {
   max-width: 1400px; margin: 0 auto; height: 100%;
   display: flex; align-items: center; gap: 24px; padding: 0 24px;
@@ -122,9 +100,7 @@ p, li { text-wrap: pretty; }
   width: 24px; height: 24px; border-radius: 6px;
   background: var(--foreground); color: var(--background);
   display: grid; place-items: center; font-size: 13px; font-weight: 800;
-  transition: transform 0.4s var(--ease-out);
 }
-@media (hover: hover) { .logo:hover .logo-mark { transform: rotate(-8deg) scale(1.08); } }
 .main-nav { display: flex; gap: 20px; font-size: 14px; }
 .main-nav a { text-decoration: none; color: var(--muted-foreground); transition: color 0.15s; }
 .main-nav a[aria-current="page"] { color: var(--foreground); }
@@ -203,7 +179,7 @@ p, li { text-wrap: pretty; }
 .toc .toc-ai { margin-top: 20px; }
 .toc > a { padding-left: 0; }
 
-.crumbs { font-size: 14px; color: var(--muted-foreground); display: flex; gap: 6px; align-items: center; margin-bottom: 12px; }
+.crumbs { font-size: 14px; color: var(--muted-foreground); display: flex; flex-wrap: wrap; gap: 0 6px; align-items: center; margin-bottom: 12px; }
 .crumbs a { text-decoration: none; }
 .crumb-sep { width: 14px; height: 14px; opacity: 0.6; flex: none; }
 @media (hover: hover) { .crumbs a:hover { color: var(--foreground); } }
@@ -255,6 +231,7 @@ a.pill::after {
 }
 .tabs-list.has-indicator button[aria-selected="true"] { background: transparent; box-shadow: none; }
 :root.dark .tabs-list.has-indicator::before, :root.dark .tabs-list:not(.has-indicator) button[aria-selected="true"] { box-shadow: 0 0 0 1px oklch(1 0 0 / 0.08); }
+[data-panel] { clear: both; }
 [data-panel][hidden] { display: none; }
 [data-panel].switched { animation: panel-in 0.25s var(--ease-out); }
 @keyframes panel-in { from { opacity: 0; transform: translateY(4px); } }
@@ -315,21 +292,12 @@ a.pill::after {
 
 /* ---------- steps (manual install) ---------- */
 .steps { counter-reset: step; margin-left: 12px; padding-left: 28px; }
-@property --lit { syntax: "<number>"; inherits: true; initial-value: 0; }
-@property --fill { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
 .step { position: relative; counter-increment: step; padding-bottom: 8px; }
-/* the track: each step draws its stretch of line, from its number down to the next one */
-.step:not(:last-child)::after {
-  content: ""; position: absolute; left: -25px; top: 0; bottom: 0; width: 1px;
-  background: linear-gradient(var(--foreground) var(--fill), var(--border) 0);
-}
+.step:not(:last-child)::after { content: ""; position: absolute; left: -25px; top: 0; bottom: 0; width: 1px; background: var(--border); }
 .step::before {
   content: counter(step); position: absolute; left: -43px; top: 0; z-index: 1;
   width: 30px; height: 30px; border-radius: 999px; display: grid; place-items: center;
-  /* the number keeps its colour (always readable); the disc tints and a ring lights up */
-  background: color-mix(in srgb, var(--foreground) calc(var(--lit) * 12%), var(--muted));
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--foreground) calc(var(--lit) * 100%), transparent);
-  border: 4px solid var(--background); font-size: 13px; font-weight: 600;
+  background: var(--muted); border: 4px solid var(--background); font-size: 13px; font-weight: 600;
 }
 .step > h3 { margin-top: 0; padding-top: 2px; }
 
@@ -352,39 +320,73 @@ td.desc { color: var(--muted-foreground); min-width: 220px; }
 /* ---------- cards / grids ---------- */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
 .card-link {
-  position: relative;
   display: flex; flex-direction: column; text-decoration: none;
   border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--card);
   transition: border-color 0.2s;
 }
-/* light that follows the pointer (--mx/--my set from JS) */
-.card-link::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s;
-  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--foreground) 8%, transparent), transparent 70%);
-}
 .card-link:focus-visible { border-color: var(--ring); }
 @media (hover: hover) { .card-link:hover { border-color: var(--ring); } }
-/* and the edge nearest the pointer catches it: a 1px ring masked to the border */
-.card-link::before {
-  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit;
-  padding: 1px; opacity: 0; transition: opacity 0.3s;
-  background: radial-gradient(160px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--foreground) 55%, transparent), transparent 70%);
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-}
 .card-link .thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; display: grid; place-items: center; border-bottom: 1px solid var(--border); background: var(--preview-bg); }
 /* contain, never cover: a cropped component is a wrong picture of it */
 .card-link .thumb img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
-  transition: transform 0.5s var(--ease-out), opacity 0.5s var(--ease-out), filter 0.5s var(--ease-out);
+  transition: opacity 0.3s var(--ease-out);
 }
 .card-link .thumb span { color: var(--muted-foreground); font-size: 13px; }
-@media (hover: hover) {
-  .card-link:hover::after, .card-link:hover::before { opacity: 1; }
-  .card-link:hover .thumb img { transform: scale(1.05); }
-}
 .card-link .body { padding: 12px 14px; }
 .card-link .body strong { display: block; font-size: 15px; }
 .card-link .body span { font-size: 13px; color: var(--muted-foreground); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---------- examples ---------- */
+.content.wide { max-width: none; }
+.filter { position: sticky; top: var(--header-h); z-index: 3; display: flex; align-items: center; gap: 12px; padding: 12px 0; background: var(--background); }
+.filter[hidden] { display: none; }
+.filter input {
+  flex: 0 1 360px; min-width: 0; height: 36px; padding: 0 12px;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--muted); color: inherit; font: inherit; font-size: 14px;
+}
+.filter input::placeholder { color: var(--muted-foreground); }
+.content .filter p { margin: 0; font-size: 13px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+/* anchors and keyboard focus stop below the sticky filter, not behind it */
+html:has(.filter) { scroll-padding-top: calc(var(--header-h) + 72px); }
+/* each card asks for the width of its capture and the row shares out what is left: no empty cells */
+.examples { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+.example { flex: 1 1 min(var(--w), 100%); display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.example[hidden] { display: none; }
+.example:target { border-color: var(--foreground); }
+/* open code needs the whole row */
+.example:has(details[open]) { flex-basis: 100%; }
+.example .preview { flex: 1; border: 0; border-radius: 0; min-height: 120px; }
+.content .example h2 { margin: 0; padding: 8px 14px 0; border: 0; border-top: 1px solid var(--border); font-size: 14px; line-height: 24px; font-weight: 500; letter-spacing: 0; }
+.example h2 a { text-decoration: none; }
+.example summary { width: max-content; margin: 4px 8px; padding: 0 6px; line-height: 28px; border-radius: 6px; font-size: 13px; color: var(--muted-foreground); cursor: pointer; }
+/* the actions sit on the «Código» row and stay there when the code opens under it */
+.example-foot { position: relative; }
+.example-actions { position: absolute; top: 4px; right: 8px; display: flex; gap: 4px; }
+.example-actions .copy-btn, .example-open {
+  position: static; display: inline-grid; align-items: center; height: 28px; padding: 0 8px;
+  border: 0; border-radius: 6px; background: transparent; color: var(--muted-foreground); font-size: 13px; text-decoration: none; opacity: 1;
+}
+@media (hover: hover) {
+  .example h2 a:hover { text-decoration: underline; }
+  .example-actions .copy-btn:hover, .example-open:hover { background: var(--accent); color: var(--foreground); }
+  .example summary:hover { color: var(--foreground); }
+}
+.example .code { margin: 0; border-width: 1px 0 0; border-radius: 0; }
+/* «Copiar» ya está en la tarjeta */
+.example .code .copy-btn { display: none; }
+
+/* index of names: components by category, and the examples that match a search */
+.name-list { list-style: none; margin: 0; padding: 0; columns: 3 200px; column-gap: 24px; }
+.content .name-list li { break-inside: avoid; }
+.content .example-index h2 { margin-top: 32px; }
+.name-list a { display: flex; justify-content: space-between; gap: 12px; padding: 4px 8px; margin: 0 -8px; border-radius: 6px; text-decoration: none; }
+.name-list a > span { color: var(--muted-foreground); font-size: 13px; font-variant-numeric: tabular-nums; }
+@media (hover: hover) { .name-list a:hover { background: var(--accent); } }
+.name-list ul { list-style: none; margin: 0 0 8px; padding: 0 0 0 12px; font-size: 14px; }
+.name-list ul a { color: var(--muted-foreground); }
+.name-list li[hidden], .example-index section[hidden] { display: none; }
+.example-index:not(.searching) .name-list ul { display: none; }
 
 .swatches { display: grid; grid-template-columns: repeat(11, 1fr); gap: 6px; margin-bottom: 20px; }
 .swatch { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--muted-foreground); }
@@ -404,41 +406,12 @@ td.desc { color: var(--muted-foreground); min-width: 220px; }
 @media (hover: hover) { .btn:not(.primary):hover { background: var(--accent); border-color: var(--ring); } }
 .btn:active { transform: scale(0.97); }
 .btn svg { width: 16px; height: 16px; stroke-width: 2; transition: transform 0.3s var(--ease-out); }
-.btn svg path, .hero .announce svg path, .pager svg path { vector-effect: non-scaling-stroke; }
+.btn svg path, .pager svg path { vector-effect: non-scaling-stroke; }
 @media (hover: hover) { .btn:hover svg { transform: translateX(3px); } }
 
 /* ---------- landing ---------- */
-.landing-top { position: relative; isolation: isolate; overflow: clip; }
-/* one soft light behind the hero, drifting slowly */
-.landing-top::before {
-  content: ""; position: absolute; z-index: -1; top: -80px; left: 50%; width: min(1100px, 130vw); aspect-ratio: 1.5;
-  margin-left: calc(min(1100px, 130vw) / -2);
-  opacity: var(--glow);
-  translate: var(--lx, 0px) var(--ly, 0px);
-  /* eased stops: a linear falloff leaves a visible rim */
-  background: radial-gradient(closest-side, var(--foreground), color-mix(in srgb, var(--foreground) 55%, transparent) 30%,
-    color-mix(in srgb, var(--foreground) 22%, transparent) 58%, color-mix(in srgb, var(--foreground) 6%, transparent) 82%, transparent);
-}
-/* 404: the light holds still (nothing there to pause it) and fades out past the hero, not at its edge */
-.landing-top.still { overflow: clip visible; }
-.landing-top.still::before { animation: none !important; }
-.hero { text-align: center; padding: 72px 24px 44px; max-width: 900px; margin: 0 auto; }
-.hero .announce {
-  position: relative; overflow: hidden;
-  display: inline-flex; gap: 6px; align-items: center; font-size: 13px; padding: 4px 8px 4px 12px; border-radius: 999px;
-  background: var(--muted); border: 1px solid var(--border); text-decoration: none; margin-bottom: 20px;
-  transition: border-color 0.15s;
-}
-@media (hover: hover) { .hero .announce:hover { border-color: var(--ring); } }
-.hero .announce::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; translate: -100% 0;
-  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--foreground) 14%, transparent), transparent 70%);
-}
-.hero .announce .count { display: inline-block; text-align: right; font-variant-numeric: tabular-nums; }
-.hero .announce svg { width: 14px; height: 14px; stroke-width: 1.5; color: var(--muted-foreground); transition: transform 0.3s var(--ease-out); }
-@media (hover: hover) { .hero .announce:hover svg { transform: translateX(2px); } }
+.hero { text-align: center; padding: 88px 24px 44px; max-width: 900px; margin: 0 auto; }
 .hero h1 { font-size: clamp(36px, 6.4vw, 68px); line-height: 1.03; letter-spacing: -0.035em; margin: 0 0 18px; }
-.hero h1 .word { display: inline-block; }
 .hero p { font-size: 18px; color: var(--muted-foreground); margin: 0 auto 28px; max-width: 620px; }
 
 /* live demo: the command types a name and that component's render lands */
@@ -446,10 +419,7 @@ td.desc { color: var(--muted-foreground); min-width: 220px; }
 .stage-frame { position: relative; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--preview-bg); }
 .stage-bar, .stage-foot { display: flex; align-items: center; gap: 10px; background: var(--code-bg); }
 .stage-bar { min-height: 45px; padding: 8px 8px 8px 16px; border-bottom: 1px solid var(--border); font-size: 13px; }
-.stage-bar .prompt { color: var(--muted-foreground); user-select: none; }
-.stage-cmd { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; background: none !important; padding: 0 !important; font-size: 13px !important; }
 .stage-bar .copy-btn { position: static; flex: none; }
-.caret { display: inline-block; width: 7px; height: 1.15em; margin-left: 1px; vertical-align: text-bottom; background: var(--foreground); }
 .stage-view { position: relative; aspect-ratio: 16 / 9; }
 .stage-shot { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0s 0.2s; }
 .stage-shot.active { opacity: 1; visibility: visible; transition: opacity 0.2s; }
@@ -472,11 +442,6 @@ td.desc { color: var(--muted-foreground); min-width: 220px; }
 .motion-toggle[aria-pressed="true"] { color: var(--foreground); }
 @media (hover: hover) { .stage-foot .motion-toggle:hover { color: var(--foreground); } }
 .motion-toggle[hidden] { display: none; } /* .btn would otherwise keep it shown */
-/* the catalogue's pause control: an icon, so it does not compete with «Ver todos» */
-.section-head .motion-toggle { width: 40px; height: 40px; color: var(--muted-foreground); }
-.section-head .motion-toggle[aria-pressed="true"] { color: var(--foreground); background: var(--accent); }
-.section-head .motion-toggle .play, .section-head .motion-toggle[aria-pressed="true"] .pause { display: none; }
-.section-head .motion-toggle[aria-pressed="true"] .play { display: inline; }
 .stage-chips button[aria-pressed="true"] { color: var(--foreground); background: var(--accent); }
 /* with JS the selected chip's pill is one element that slides, like the tabs */
 .stage-chips.has-indicator::before {
@@ -486,14 +451,15 @@ td.desc { color: var(--muted-foreground); min-width: 220px; }
 }
 .stage-chips.has-indicator button[aria-pressed="true"] { background: transparent; }
 /* time left before the demo moves on */
+@keyframes progress { to { transform: scaleX(1); } }
 .stage-chips button::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
   background: var(--foreground); transform: scaleX(0); transform-origin: 0 50%;
 }
 .stage.playing .stage-chips button[aria-pressed="true"]::after { animation: progress var(--dwell, 3s) linear forwards; }
 .stage-foot .motion-toggle { margin-left: auto; }
-/* the file the command writes, next to the command (not over the render, where it would cover it) */
-.stage-path { flex: none; padding: 0 !important; background: none !important; font-size: 12px !important; color: var(--muted-foreground); white-space: nowrap; }
+/* the file the command writes, next to the button that copies it */
+.stage-path { flex: 1; min-width: 0; overflow-wrap: anywhere; padding: 0 !important; background: none !important; font-size: 13px !important; }
 
 .landing-section { max-width: 1200px; margin: 0 auto; padding: 0 24px 104px; }
 .landing-section.narrow { max-width: 760px; }
@@ -501,16 +467,13 @@ td.desc { color: var(--muted-foreground); min-width: 220px; }
 .section-head h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 8px; }
 .section-head p { margin: 0; max-width: 560px; font-size: 16px; color: var(--muted-foreground); }
 
-/* every component, drifting by; the rows stop under the pointer */
-.marquee {
-  display: grid; gap: 14px; overflow: hidden; margin-bottom: 104px;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-.marquee-track { display: flex; gap: 14px; width: max-content; }
-.tile { flex: none; width: 280px; }
-.tile .body { padding: 8px 12px; }
-.tile .body strong { font-size: 13px; font-weight: 500; }
-@keyframes marquee { to { transform: translate3d(calc(-50% - 7px), 0, 0); } }
+/* every component by name, one column per category as far as they fit */
+.catalog { columns: 6 150px; column-gap: 24px; font-size: 14px; }
+.catalog > div { break-inside: avoid; margin-bottom: 24px; }
+.catalog h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; }
+.catalog ul { list-style: none; margin: 0; padding: 0; }
+.catalog a { display: block; padding: 2px 0; color: var(--muted-foreground); text-decoration: none; }
+@media (hover: hover) { .catalog a:hover { color: var(--foreground); text-decoration: underline; } }
 
 .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
 .bento > :nth-child(4n + 1), .bento > :nth-child(4n) { grid-column: span 7; }
@@ -584,16 +547,8 @@ dialog.search .empty { padding: 24px; text-align: center; color: var(--muted-for
 }
 
 /* ---------- motion ---------- */
-@keyframes rise { from { opacity: 0; transform: translateY(20px); } }
-@keyframes word-in { from { opacity: 0; transform: translateY(0.4em); filter: blur(8px); } }
-@keyframes shot-in { from { opacity: 0; transform: scale(0.95); filter: blur(10px); } }
-@keyframes blink { 50% { opacity: 0; } }
-@keyframes unmask { from { clip-path: inset(0 0 100% 0); translate: 0 0.35em; } to { clip-path: inset(0 0 -0.2em 0); } }
-@keyframes settle { from { scale: 1.08; } }
-@keyframes light-up { to { --lit: 1; } }
-@keyframes fill { to { --fill: 100%; } }
-@keyframes shine { to { translate: 100% 0; } }
-@keyframes drift { from { transform: translate3d(-7%, -3%, 0); } to { transform: translate3d(7%, 5%, 0) scale(1.12); } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes shot-in { from { opacity: 0; } }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
 @keyframes vt-in-r { from { opacity: 0; transform: translateX(24px); } }
@@ -604,42 +559,14 @@ dialog.search .empty { padding: 24px; text-align: center; color: var(--muted-for
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 
-  /* hero entrance: the headline arrives word by word, the rest follows */
-  .hero h1 .word { animation: word-in 0.7s var(--ease-out) backwards; animation-delay: calc(var(--i) * 50ms + 60ms); }
-  .hero .announce, .hero p, .hero .btn-row, .stage-frame { animation: rise 0.7s var(--ease-out) backwards; }
-  .hero p { animation-delay: 0.3s; }
-  .hero .btn-row { animation-delay: 0.38s; }
-  .stage-frame { animation-delay: 0.46s; }
-  .hero .announce::after { animation: shine 1.1s var(--ease-out) 0.9s both; }
-  .hero-seen .hero h1 .word, .hero-seen .hero .announce, .hero-seen .hero p, .hero-seen .hero .btn-row,
-  .hero-seen .stage-frame, .hero-seen .hero .announce::after { animation: none; }
+  /* hero entrance: one short rise, once per visit */
+  .hero h1, .hero p, .hero .btn-row, .stage-frame { animation: rise 0.5s var(--ease-out) backwards; }
+  .hero p, .hero .btn-row { animation-delay: 0.08s; }
+  .stage-frame { animation-delay: 0.16s; }
+  .hero-seen .hero h1, .hero-seen .hero p, .hero-seen .hero .btn-row, .hero-seen .stage-frame { animation: none; }
   /* previews fade in as they finish loading instead of popping in (data-loading is set from JS) */
-  img[data-loading] { opacity: 0; filter: blur(8px); }
-  :root.dark .landing-top::before { animation: drift 16s ease-in-out infinite alternate; }
-  .stage[data-idle] .caret, .landing-top:has(.stage[data-idle])::before { animation-play-state: paused; }
-
-  .caret { animation: blink 1s steps(1) infinite; }
-  .stage-shot.active img { animation: shot-in 0.6s var(--ease-out) backwards; }
-
-  .marquee-track { animation: marquee 90s linear infinite; }
-  .marquee-track.rev { animation-direction: reverse; animation-duration: 110s; }
-  .marquee:hover .marquee-track, .marquee:focus-within .marquee-track, .marquee[data-idle] .marquee-track { animation-play-state: paused; }
-  [data-paused] .marquee-track, [data-paused] .caret, [data-paused] .landing-top::before { animation-play-state: paused; }
-
-  /* cards and steps settle into place as they scroll into view */
-  @supports (animation-timeline: view()) {
-    .bento > .card-link, .landing-section .step > *, .section-head p, .section-head .btn-row {
-      animation: rise linear both; animation-timeline: var(--on-view); animation-range: entry 0% entry 70%;
-    }
-    /* section titles rise out of their own baseline */
-    .section-head h2 { animation: unmask linear both; animation-timeline: var(--on-view); animation-range: entry 10% entry 90%; }
-    /* block renders settle from a slight zoom as their card arrives (scale, so the hover transform still adds) */
-    .bento .thumb img { animation: settle linear both; animation-timeline: var(--on-view); animation-range: entry 0% cover 50%; }
-    /* the track fills with the reading: its tip sits on a line at 70% of the viewport,
-       and each number lights up as the tip reaches it */
-    .step::after { animation: fill linear both; animation-timeline: var(--on-view-full); animation-range: cover 30vh cover calc(100% - 70vh); }
-    .step { animation: light-up linear both; animation-timeline: var(--on-view-full); animation-range: cover 30vh cover calc(30vh + 24px); }
-  }
+  img[data-loading] { opacity: 0; }
+  .stage-shot.active img { animation: shot-in 0.4s var(--ease-out) backwards; }
 
   /* page-to-page: chrome stays put, content slides in, a card grows into its preview */
   @view-transition { navigation: auto; }
@@ -690,9 +617,6 @@ dialog.search .empty { padding: 24px; text-align: center; color: var(--muted-for
 @media (prefers-reduced-motion: reduce) {
   /* state changes (tabs, dialog, menu, toggles) land at once instead of sliding or fading */
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  /* no drift: the rows become a strip you scroll yourself */
-  .marquee { overflow-x: auto; mask-image: none; }
-  .marquee-track [aria-hidden="true"] { display: none; }
 }
 
 /* ---------- responsive ---------- */
@@ -720,9 +644,7 @@ dialog.search .empty { padding: 24px; text-align: center; color: var(--muted-for
   .swatches { grid-template-columns: repeat(6, 1fr); }
   .hero { padding-top: 56px; }
   .stage { padding: 0 16px 72px; }
-  .stage-path { display: none; }
   .landing-section { padding-bottom: 72px; }
-  .marquee { margin-bottom: 72px; }
   .bento > .card-link { grid-column: 1 / -1; }
   .bento .thumb { height: auto; aspect-ratio: 16 / 10; }
 }
@@ -731,14 +653,12 @@ dialog.search .empty { padding: 24px; text-align: center; color: var(--muted-for
   .swatches { grid-template-columns: repeat(4, 1fr); }
   /* untitled blocks: the copy button gets its own row instead of covering the first line */
   .code:not(:has(.code-title)) pre.shiki { padding-top: 42px; }
-  /* the whole command stays readable: the copy button moves onto the preview's empty corner */
-  .stage-bar .copy-btn { position: absolute; top: 53px; right: 8px; }
+  .example .code pre.shiki { padding-top: 14px; }
   .site-header .logo span:last-child { display: none; }
   .site-header .inner { gap: 12px; padding: 0 12px; }
 }
 @media (max-width: 360px) {
-  .stage-bar .prompt { display: none; }
-  .stage-cmd { font-size: 12px !important; }
+  .stage-path { font-size: 12px !important; }
 }
 @media (hover: none) {
   .search-trigger kbd, .search-foot { display: none; }

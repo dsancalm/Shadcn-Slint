@@ -1,0 +1,42 @@
+//! title: Tarjeta de persona
+//! size: 380x200
+import { Theme } from "theme/tokens.slint";
+import { Checkbox } from "components/checkbox.slint";
+import { Avatar } from "components/avatar.slint";
+
+component Person inherits Rectangle {
+    in property <string> name;
+    in property <string> email;
+    in property <string> initials;
+    in-out property <bool> checked <=> box.checked;
+
+    border-radius: Theme.radius-md;
+    border-width: 1px;
+    border-color: box.checked ? Theme.primary : Theme.border;
+
+    TouchArea {
+        mouse-cursor: pointer;
+        clicked => { box.checked = !box.checked; }
+    }
+    HorizontalLayout {
+        padding: 12px;
+        spacing: 12px;
+        Avatar { y: (parent.height - self.height) / 2; box-size: 36px; fallback: root.initials; alt: root.name; }
+        VerticalLayout {
+            horizontal-stretch: 1;
+            alignment: center;
+            spacing: 2px;
+            Text { text: root.name; color: Theme.foreground; font-size: Theme.text-sm; font-weight: Theme.font-medium; }
+            Text { text: root.email; color: Theme.muted-foreground; font-size: Theme.text-sm; }
+        }
+        box := Checkbox { accessible-label: root.name; }
+    }
+}
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    spacing: 8px;
+
+    Person { name: "Nuria Ferrer"; email: "nuria@taller.es"; initials: "NF"; checked: true; }
+    Person { name: "Iker Salas"; email: "iker@taller.es"; initials: "IS"; }
+}

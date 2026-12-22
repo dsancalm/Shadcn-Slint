@@ -1,0 +1,60 @@
+//! title: Formato, con submenú
+//! size: 640x300
+//! top
+//! click: 320,42
+//! hover: 330,149
+import { Menubar } from "components/menubar.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    property <bool> bold;
+    property <bool> italic;
+    property <[string]> size-names: ["Pequeño", "Normal", "Grande"];
+    property <[length]> sizes: [Theme.text-sm, Theme.text-base, Theme.text-xl];
+    property <int> size: 1;
+
+    width: 196px;
+    spacing: 160px;
+
+    HorizontalLayout {
+        alignment: center;
+
+        Menubar {
+            menus: [
+                {
+                    title: "Formato",
+                    items: [
+                        { label: "Negrita", checkable: true, checked: root.bold, shortcut: "⌘B" },
+                        { label: "Cursiva", checkable: true, checked: root.italic, shortcut: "⌘I" },
+                        { separator: true },
+                        { label: "Tamaño del texto", inset: true, submenu: 1 },
+                    ],
+                    submenus: [
+                        [
+                            { label: root.size-names[0], checkable: true, checked: root.size == 0 },
+                            { label: root.size-names[1], checkable: true, checked: root.size == 1 },
+                            { label: root.size-names[2], checkable: true, checked: root.size == 2 },
+                        ],
+                    ],
+                },
+            ];
+            selected(menu, index) => {
+                if index == 0 {
+                    root.bold = !root.bold;
+                } else {
+                    root.italic = !root.italic;
+                }
+            }
+            sub-selected(menu, parent, index) => { root.size = index; }
+        }
+    }
+
+    Text {
+        text: "Nota para el equipo";
+        color: Theme.foreground;
+        font-size: root.sizes[root.size];
+        font-weight: root.bold ? Theme.font-bold : Theme.font-normal;
+        font-italic: root.italic;
+        horizontal-alignment: center;
+    }
+}

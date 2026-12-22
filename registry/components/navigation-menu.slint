@@ -1,20 +1,28 @@
-// Barra de navegación horizontal: enlaces directos y disparadores que despliegan un panel de enlaces con descripción.
+// Barra de navegación horizontal: enlaces directos y disparadores que despliegan un panel de enlaces con descripción,
+// en una o varias columnas, con iconos y un botón al pie.
 // El enrutado es tuyo: el menú marca `current-index` y te avisa con `navigate`.
 
 import { Theme } from "../theme/tokens.slint";
 import { FocusRing } from "focus-ring.slint";
 import { Icon, IconPaths } from "icon.slint";
+import { Button, ButtonSize, ButtonVariant } from "button.slint";
 
 /// Enlace dentro del panel desplegable de un elemento.
 export struct NavigationMenuLink {
     title: string,
     description: string,
+    /// Icono delante del enlace (un trazo de IconPaths).
+    icon: string,
 }
 
 /// Elemento de la barra. Sin `links` es un enlace directo; con `links`, un disparador con panel.
 export struct NavigationMenuItem {
     text: string,
     links: [NavigationMenuLink],
+    /// Columnas en que se reparten los enlaces del panel; 0 o 1, una.
+    columns: int,
+    /// Texto del botón al pie del panel; vacío, sin botón.
+    action: string,
 }
 
 export component NavigationMenu inherits HorizontalLayout {
@@ -30,6 +38,8 @@ export component NavigationMenu inherits HorizontalLayout {
     in property <bool> enabled: true;
     /// Se pulsa un elemento directo (`link-index` = -1) o un enlace de un panel.
     callback navigate(item-index: int, link-index: int);
+    /// Se pulsa el botón al pie del panel de un elemento.
+    callback action-clicked(item-index: int);
 
     spacing: 4px;
     alignment: start;
@@ -41,6 +51,7 @@ export component NavigationMenu inherits HorizontalLayout {
         property <bool> open: popup.is-open;
         property <bool> hovered: touch.has-hover;
         property <bool> keyboard-focus;
+        property <int> columns: max(1, item.columns);
 
         function activate() {
             if has-links { popup.show(); } else { root.navigate(i, -1); }
@@ -119,16 +130,24 @@ export component NavigationMenu inherits HorizontalLayout {
                     property <int> active-link: 0;
                     // El resaltado de teclado aparece con la primera flecha, no al abrir con el ratón.
                     property <bool> arrows-used;
+                    function go(index: int) {
+                        self.active-link = self.arrows-used ? Math.clamp(index, 0, item.links.length - 1) : 0;
+                        self.arrows-used = true;
+                    }
                     init => { self.focus(); }
                     key-pressed(event) => {
-                        if event.text == Key.DownArrow {
-                            self.active-link = self.arrows-used ? Math.min(self.active-link + 1, item.links.length - 1) : 0;
-                            self.arrows-used = true;
+                        // Arriba/abajo saltan una fila de la rejilla; izquierda/derecha, un enlace.
+                        if event.text == Key.DownArrow || event.text == Key.UpArrow {
+                            self.go(self.active-link + (event.text == Key.DownArrow ? trigger.columns : -trigger.columns));
                             return accept;
                         }
-                        if event.text == Key.UpArrow {
-                            self.active-link = Math.max(self.active-link - 1, 0);
+                        if trigger.columns > 1 && (event.text == Key.LeftArrow || event.text == Key.RightArrow) {
+                            self.go(self.active-link + (event.text == Key.RightArrow ? 1 : -1));
+                            return accept;
+                        }
+                        if event.text == Key.Home || event.text == Key.End {
                             self.arrows-used = true;
+                            self.active-link = event.text == Key.Home ? 0 : item.links.length - 1;
                             return accept;
                         }
                         if (event.text == Key.Return || event.text == Key.Space) && self.arrows-used {
@@ -150,37 +169,69 @@ export component NavigationMenu inherits HorizontalLayout {
                     padding: 8px;
                     spacing: 4px;
 
-                    for link[j] in item.links: Rectangle {
-                        border-radius: Theme.radius-sm;
-                        background: link-touch.has-hover || (panel-focus.has-focus && panel-focus.active-link == j && panel-focus.arrows-used) ? Theme.accent : transparent;
-                        accessible-role: button;
-                        accessible-label: link.title;
-                        accessible-description: link.description;
-                        accessible-action-default => { root.navigate(i, j); popup.close(); }
+                    GridLayout {
+                        spacing: 4px;
 
-                        link-touch := TouchArea {
-                            mouse-cursor: pointer;
-                            clicked => {
-                                root.navigate(i, j);
-                                popup.close();
+                        for link[j] in item.links: Rectangle {
+                            row: floor(j / trigger.columns);
+                            col: Math.mod(j, trigger.columns);
+                            width: (root.content-width - 16px - (trigger.columns - 1) * 4px) / trigger.columns;
+                            border-radius: Theme.radius-sm;
+                            background: link-touch.has-hover || (panel-focus.has-focus && panel-focus.active-link == j && panel-focus.arrows-used) ? Theme.accent : transparent;
+                            accessible-role: button;
+                            accessible-label: link.title;
+                            accessible-description: link.description;
+                            accessible-action-default => { root.navigate(i, j); popup.close(); }
+
+                            link-touch := TouchArea {
+                                mouse-cursor: pointer;
+                                clicked => {
+                                    root.navigate(i, j);
+                                    popup.close();
+                                }
+                            }
+
+                            HorizontalLayout {
+                                padding: 8px;
+                                spacing: 12px;
+
+                                if link.icon != "": VerticalLayout {
+                                    alignment: start;
+
+                                    Icon {
+                                        source: link.icon;
+                                        color: Theme.muted-foreground;
+                                        accessible-role: none;
+                                    }
+                                }
+                                VerticalLayout {
+                                    spacing: 4px;
+                                    alignment: start;
+
+                                    Text {
+                                        text: link.title;
+                                        color: Theme.popover-foreground;
+                                        font-size: Theme.text-sm;
+                                        font-weight: Theme.font-medium;
+                                    }
+                                    if link.description != "": Text {
+                                        text: link.description;
+                                        color: Theme.muted-foreground;
+                                        font-size: Theme.text-sm;
+                                        wrap: word-wrap;
+                                    }
+                                }
                             }
                         }
+                    }
 
-                        VerticalLayout {
-                            padding: 8px;
-                            spacing: 4px;
-                            Text {
-                                text: link.title;
-                                color: Theme.popover-foreground;
-                                font-size: Theme.text-sm;
-                                font-weight: Theme.font-medium;
-                            }
-                            if link.description != "": Text {
-                                text: link.description;
-                                color: Theme.muted-foreground;
-                                font-size: Theme.text-sm;
-                                wrap: word-wrap;
-                            }
+                    if item.action != "": Button {
+                        text: item.action;
+                        variant: ButtonVariant.outline;
+                        size: ButtonSize.sm;
+                        clicked => {
+                            root.action-clicked(i);
+                            popup.close();
                         }
                     }
                 }

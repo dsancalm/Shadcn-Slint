@@ -1,0 +1,63 @@
+//! title: Rango con atajos en popover
+//! size: 460x434
+//! top
+//! click: 230,42
+import { Calendar, CalendarDate, CalendarMath, CalendarMode } from "components/calendar.slint";
+import { Popover } from "components/popover.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+
+component Calendario inherits Calendar {
+    week-start: 1;
+    month-names: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+    weekday-names: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
+    previous-month-label: "Mes anterior";
+    next-month-label: "Mes siguiente";
+    inset: 0;
+    background: transparent;
+    mode: CalendarMode.range;
+}
+
+export component Example inherits Rectangle {
+    property <CalendarDate> today: { year: 2026, month: 9, day: 1 };
+    property <CalendarDate> from: { year: 2026, month: 9, day: 7 };
+    property <CalendarDate> to: { year: 2026, month: 9, day: 11 };
+
+    width: 260px;
+    height: 36px;
+
+    Button {
+        width: parent.width;
+        variant: ButtonVariant.outline;
+        icon: IconPaths.calendar;
+        text: "Vacaciones: " + from.day + "/" + from.month + (to.day == 0 ? "" : " – " + to.day + "/" + to.month);
+        clicked => { popover.open = !popover.open; }
+    }
+    popover := Popover {
+        content-width: 392px;
+        HorizontalLayout {
+            spacing: 16px;
+            VerticalLayout {
+                alignment: start;
+                spacing: 4px;
+                for p in [{ label: "Una semana", days: 7 }, { label: "Dos semanas", days: 14 }]: Button {
+                    text: p.label;
+                    variant: ButtonVariant.ghost;
+                    size: ButtonSize.sm;
+                    clicked => {
+                        root.from = CalendarMath.add-days(root.today, 13);
+                        root.to = CalendarMath.add-days(root.from, p.days - 1);
+                        cal.show-date(root.from);
+                    }
+                }
+            }
+            cal := Calendario {
+                today: root.today;
+                min-date: root.today;
+                disabled-dates: [{ year: 2026, month: 9, day: 29 }, { year: 2026, month: 9, day: 30 }];
+                range-from <=> root.from;
+                range-to <=> root.to;
+            }
+        }
+    }
+}

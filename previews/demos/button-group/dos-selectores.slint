@@ -1,0 +1,42 @@
+//! title: Dos selectores unidos
+//! size: 374x100
+import { Select } from "components/select.slint";
+import { Theme } from "theme/tokens.slint";
+
+// Caja con borde para un Select sin borde: así puede unirse a lo que tenga al lado.
+component Marco inherits Rectangle {
+    height: 36px;
+    border-width: 1px;
+    border-color: Theme.input;
+    background: Theme.is-dark ? Theme.input.transparentize(70%) : Theme.background;
+}
+
+export component Example inherits HorizontalLayout {
+    spacing: -1px;
+    alignment: center;
+
+    Marco {
+        width: 130px;
+        border-top-left-radius: Theme.radius-md;
+        border-bottom-left-radius: Theme.radius-md;
+
+        Select {
+            borderless: true;
+            accessible-label: "Moneda";
+            options: ["Euros", "Dólares", "Libras"];
+            current-index: 0;
+        }
+    }
+    Marco {
+        width: 180px;
+        border-top-right-radius: Theme.radius-md;
+        border-bottom-right-radius: Theme.radius-md;
+
+        Select {
+            borderless: true;
+            accessible-label: "Periodo";
+            options: ["Cada mes", "Cada trimestre", "Cada año"];
+            current-index: 0;
+        }
+    }
+}

@@ -1,0 +1,23 @@
+//! title: Suscripción que caduca
+//! size: 600x140
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Alert, AlertVariant } from "components/alert.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Alert {
+    in-out property <bool> renewed;
+
+    width: 540px;
+    variant: renewed ? AlertVariant.success : AlertVariant.warning;
+    icon: renewed ? IconPaths.check-circle : IconPaths.calendar;
+    title: renewed ? "Suscripción renovada" : "Tu suscripción caduca en 3 días";
+    description: renewed ? "Sigue activa hasta diciembre de 2027." : "Sin renovar, tus informes pasan a solo lectura.";
+    actions-beside: true;
+
+    Button {
+        text: "Renovar";
+        size: ButtonSize.sm;
+        enabled: !root.renewed;
+        clicked => { root.renewed = true; }
+    }
+}

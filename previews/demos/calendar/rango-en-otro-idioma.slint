@@ -1,0 +1,30 @@
+//! title: Rango que cambia de idioma
+//! size: 312x432
+import { Calendar, CalendarMode } from "components/calendar.slint";
+import { ToggleGroup } from "components/toggle-group.slint";
+import { ToggleVariant, ToggleSize } from "components/toggle.slint";
+
+export component Example inherits VerticalLayout {
+    property <bool> english: language.current-index == 1;
+
+    spacing: 8px;
+
+    language := ToggleGroup {
+        items: [{ text: "Castellano" }, { text: "English" }];
+        current-index: 0;
+        variant: ToggleVariant.outline;
+        size: ToggleSize.sm;
+    }
+    Calendar {
+        mode: CalendarMode.range;
+        range-from: { year: 2026, month: 8, day: 10 };
+        range-to: { year: 2026, month: 8, day: 21 };
+        week-start: root.english ? 0 : 1;
+        month-names: root.english
+            ? ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+            : ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+        weekday-names: root.english ? ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"] : ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
+        previous-month-label: root.english ? "Previous month" : "Mes anterior";
+        next-month-label: root.english ? "Next month" : "Mes siguiente";
+    }
+}

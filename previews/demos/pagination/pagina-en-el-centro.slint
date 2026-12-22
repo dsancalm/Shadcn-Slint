@@ -1,0 +1,39 @@
+//! title: Página en el centro
+//! size: 360x100
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    property <int> page: 3;
+
+    alignment: center;
+    cross-axis-alignment: center;
+    spacing: 16px;
+
+    Button {
+        icon: IconPaths.chevron-left;
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon-sm;
+        accessible-label: "Página anterior";
+        enabled: root.page > 1;
+        clicked => { root.page -= 1; }
+    }
+    Text {
+        min-width: 104px;
+        text: "Página " + root.page + " de 10";
+        color: Theme.foreground;
+        font-size: Theme.text-sm;
+        font-weight: Theme.font-medium;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    Button {
+        icon: IconPaths.chevron-right;
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon-sm;
+        accessible-label: "Página siguiente";
+        enabled: root.page < 10;
+        clicked => { root.page += 1; }
+    }
+}

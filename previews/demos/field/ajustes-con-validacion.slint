@@ -1,0 +1,46 @@
+//! title: Ajustes con validación
+//! size: 420x300
+import { Field, FieldGroup, FieldLabel, FieldDescription, FieldError, HorizontalField } from "components/field.slint";
+import { Input } from "components/input.slint";
+import { Button } from "components/button.slint";
+
+export component Example inherits FieldGroup {
+    width: 340px;
+    spacing: 16px;
+
+    property <bool> short-name: name.text.character-count < 3;
+    property <bool> saved;
+
+    Field {
+        spacing: 8px;
+        FieldLabel { text: "Nombre del espacio"; invalid: root.short-name; }
+        name := Input {
+            accessible-label: "Nombre del espacio";
+            text: "Ab";
+            invalid: root.short-name;
+            edited => { root.saved = false; }
+        }
+        FieldError { height: 20px; text: root.short-name ? "Usa al menos tres letras." : ""; }
+    }
+    Field {
+        spacing: 8px;
+        FieldLabel { text: "Correo de facturación"; }
+        Input {
+            accessible-label: "Correo de facturación";
+            text: "cuentas@marea.es";
+            edited => { root.saved = false; }
+        }
+        FieldDescription { text: "Aquí llegan las facturas cada mes."; }
+    }
+    HorizontalField {
+        Button {
+            text: "Guardar cambios";
+            enabled: !root.short-name;
+            clicked => { root.saved = true; }
+        }
+        FieldDescription {
+            text: root.saved ? "Guardado." : "";
+            vertical-alignment: center;
+        }
+    }
+}

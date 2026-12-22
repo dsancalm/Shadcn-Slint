@@ -1,0 +1,16 @@
+//! title: Fondo tenue
+//! size: 340x100
+import { Input } from "components/input.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    width: 280px;
+    alignment: center;
+
+    Input {
+        background: Theme.muted;
+        border-color: self.has-focus ? Theme.ring : transparent;
+        placeholder: "Añade una nota rápida";
+        accessible-label: "Nota rápida";
+    }
+}

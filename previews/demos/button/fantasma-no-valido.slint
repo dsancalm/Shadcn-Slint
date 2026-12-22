@@ -1,0 +1,12 @@
+//! title: Fantasma no válido
+//! size: 260x100
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    text: "Seleccionar contrato";
+    icon: IconPaths.file;
+    variant: ButtonVariant.ghost;
+    invalid: true;
+    accessible-description: "Falta adjuntar el contrato";
+}

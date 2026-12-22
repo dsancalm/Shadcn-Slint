@@ -1,0 +1,36 @@
+//! title: Construcción de dbt
+//! size: 528x237
+import { Trace, TraceLine, TraceStatus } from "components/trace.slint";
+import { Badge, BadgeVariant, BadgeAppearance, BadgeSize } from "components/badge.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Trace {
+    width: 464px;
+
+    for nodo in [
+        { icono: IconPaths.table, nombre: "view  staging.stg_pedidos", tiempo: "0,4 s", resultado: "OK", tono: BadgeVariant.success },
+        { icono: IconPaths.table, nombre: "view  staging.stg_clientes", tiempo: "0,3 s", resultado: "OK", tono: BadgeVariant.success },
+        { icono: IconPaths.database, nombre: "table  marts.fct_ventas", tiempo: "12,7 s", resultado: "OK", tono: BadgeVariant.success },
+        { icono: IconPaths.check, nombre: "test  unique_fct_ventas_pedido_id", tiempo: "0,8 s", resultado: "PASS", tono: BadgeVariant.success },
+        { icono: IconPaths.check, nombre: "test  not_null_fct_ventas_cliente_id", tiempo: "0,6 s", resultado: "WARN 3", tono: BadgeVariant.warning },
+        { icono: IconPaths.database, nombre: "table  marts.dim_clientes", tiempo: "", resultado: "SKIP", tono: BadgeVariant.info },
+    ]: HorizontalLayout {
+        spacing: 8px;
+        TraceLine {
+            icon: nodo.icono;
+            title: nodo.nombre;
+            description: nodo.tiempo;
+            horizontal-stretch: 1;
+        }
+        Badge {
+            text: nodo.resultado;
+            variant: nodo.tono;
+            appearance: BadgeAppearance.soft;
+            size: BadgeSize.sm;
+        }
+    }
+    TraceLine {
+        title: "5 correctos, 1 con aviso, 1 omitido";
+        description: "15,1 s";
+    }
+}

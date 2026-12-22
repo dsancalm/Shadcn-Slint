@@ -79,6 +79,13 @@ export global Theme {
     out property <color> accent-foreground: is-dark ? scale.c50 : scale.c900;
     out property <color> destructive: is-dark ? #f87171 : #dc2626;
     out property <color> destructive-foreground: #ffffff;
+    // Estados: sirven como texto sobre `background` y como fondo con su `-foreground` (4,5:1 en claro y oscuro).
+    out property <color> success: is-dark ? #4ade80 : #166534;
+    out property <color> success-foreground: is-dark ? #052e16 : #ffffff;
+    out property <color> warning: is-dark ? #fbbf24 : #92400e;
+    out property <color> warning-foreground: is-dark ? #451a03 : #ffffff;
+    out property <color> info: is-dark ? #60a5fa : #1d4ed8;
+    out property <color> info-foreground: is-dark ? #172554 : #ffffff;
 
     // Bordes y foco
     out property <color> border: is-dark ? #ffffff1a : scale.c200;

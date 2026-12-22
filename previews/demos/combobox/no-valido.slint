@@ -1,0 +1,18 @@
+//! title: No válido
+//! size: 300x130
+import { Combobox } from "components/combobox.slint";
+import { FieldError } from "components/field.slint";
+
+export component Example inherits VerticalLayout {
+    width: 240px;
+    spacing: 8px;
+
+    repo := Combobox {
+        placeholder: "Elige un repositorio…";
+        search-placeholder: "Buscar repositorio…";
+        empty-text: "Sin repositorios.";
+        options: ["web-publica", "panel-interno", "app-movil"];
+        invalid: self.current-index < 0;
+    }
+    FieldError { text: repo.invalid ? "Elige un repositorio para continuar." : ""; }
+}

@@ -1,0 +1,15 @@
+//! title: Números de semana
+//! size: 344x392
+import { Calendar } from "components/calendar.slint";
+
+// Semana ISO 8601: diciembre de 2026 acaba en la semana 53.
+export component Example inherits Calendar {
+    show-week-numbers: true;
+    week-number-label: "Sem.";
+    week-start: 1;
+    month-names: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+    weekday-names: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
+    previous-month-label: "Mes anterior";
+    next-month-label: "Mes siguiente";
+    date: { year: 2026, month: 12, day: 30 };
+}

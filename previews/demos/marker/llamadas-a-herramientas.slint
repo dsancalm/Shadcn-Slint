@@ -1,0 +1,28 @@
+//! title: Llamadas a herramientas
+//! size: 448x230
+import { Marker, MarkerIcon, MarkerContent } from "components/marker.slint";
+import { Bubble, BubbleAlign, BubbleVariant } from "components/bubble.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    width: 384px;
+    spacing: 12px;
+
+    Bubble { text: "¿Puedo comer con Teo el jueves?"; align: BubbleAlign.end; }
+    Marker {
+        MarkerIcon { source: IconPaths.calendar; }
+        MarkerContent { text: "Consultó tu calendario del jueves"; }
+    }
+    Marker {
+        MarkerIcon { source: IconPaths.users; }
+        MarkerContent { text: "Miró la disponibilidad de Teo"; }
+    }
+    Marker {
+        MarkerIcon { source: IconPaths.map-pin; }
+        MarkerContent { text: "Buscó sitios cerca de la oficina"; }
+    }
+    Bubble {
+        text: "Sí: los dos estáis libres de 14:00 a 15:30. Hay mesa en La Huerta a las dos y cuarto.";
+        variant: BubbleVariant.ghost;
+    }
+}

@@ -1,0 +1,33 @@
+//! title: Personas con avatar y aspa
+//! size: 420x90
+import { Badge, BadgeVariant } from "components/badge.slint";
+import { Avatar } from "components/avatar.slint";
+
+export component Example inherits HorizontalLayout {
+    in-out property <[{ name: string, initials: string }]> people: [
+        { name: "Nuria Vidal", initials: "NV" },
+        { name: "Iker Sanz", initials: "IS" },
+        { name: "Aitana Gil", initials: "AG" },
+    ];
+
+    function remove(index: int) {
+        root.people.remove(index);
+    }
+
+    min-height: 26px;
+    spacing: 8px;
+    alignment: center;
+    for person[index] in root.people: Badge {
+        text: person.name;
+        variant: BadgeVariant.outline;
+        removable: true;
+        remove-label: "Quitar " + self.text;
+        removed => { root.remove(index); }
+
+        Avatar {
+            fallback: person.initials;
+            alt: person.name;
+            box-size: 16px;
+        }
+    }
+}

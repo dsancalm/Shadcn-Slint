@@ -1,0 +1,32 @@
+//! title: Básico
+//! size: 360x190
+//! top
+//! click: 180,42
+import { Button, ButtonVariant } from "components/button.slint";
+import { Popover } from "components/popover.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Button {
+    text: "¿Qué es esto?";
+    variant: ButtonVariant.outline;
+    clicked => { panel.open = true; }
+
+    panel := Popover {
+        VerticalLayout {
+            spacing: 4px;
+
+            Text {
+                text: "Espacio compartido";
+                color: Theme.popover-foreground;
+                font-size: Theme.text-sm;
+                font-weight: Theme.font-medium;
+            }
+            Text {
+                text: "Los archivos que subas aquí los ve todo tu equipo.";
+                color: Theme.muted-foreground;
+                font-size: Theme.text-sm;
+                wrap: word-wrap;
+            }
+        }
+    }
+}

@@ -1,0 +1,22 @@
+//! title: Con atajo de teclado
+//! size: 380x100
+import { Kbd } from "components/kbd.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupInput } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    alignment: center;
+
+    InputGroup {
+        focused: query.has-focus;
+
+        query := InputGroupInput {
+            placeholder: "Ir a un archivo…";
+            label: "Ir a un archivo";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            Kbd { y: (parent.height - self.height) / 2; text: "Ctrl P"; }
+        }
+    }
+}

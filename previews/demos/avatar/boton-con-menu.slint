@@ -1,0 +1,38 @@
+//! title: Botón con foto y menú
+//! size: 360x258
+//! top
+//! click: 180,42
+import { ContentButton, ButtonVariant } from "components/button.slint";
+import { Avatar, AvatarSize } from "components/avatar.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+// El menú va fuera del botón: los dos comparten un Rectangle con el alto del botón.
+export component Example inherits Rectangle {
+    height: trigger.height;
+
+    trigger := ContentButton {
+        text: "Lucía Marín";
+        icon: IconPaths.chevron-down;
+        icon-after: true;
+        variant: ButtonVariant.outline;
+        clicked => { menu.open = true; }
+
+        Avatar {
+            fallback: "LM";
+            size: AvatarSize.sm;
+        }
+    }
+    menu := DropdownMenu {
+        align: OverlayAlign.start;
+        min-menu-width: 192px;
+        items: [
+            { label: "lucia@ejemplo.es", heading: true },
+            { separator: true },
+            { label: "Perfil", icon: IconPaths.user },
+            { label: "Ajustes", icon: IconPaths.settings },
+            { separator: true },
+            { label: "Cerrar sesión", icon: IconPaths.log-out, destructive: true },
+        ];
+    }
+}

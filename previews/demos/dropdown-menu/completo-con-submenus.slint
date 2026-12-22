@@ -1,0 +1,52 @@
+//! title: Todo junto, con submenús
+//! size: 600x376
+//! top
+//! click: 180,42
+//! hover: 180,240
+import { Button, ButtonVariant } from "components/button.slint";
+import { DropdownMenu } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    property <bool> show-sidebar: true;
+
+    width: 472px;
+    alignment: start;
+
+    Button {
+        text: "Espacio de trabajo";
+        variant: ButtonVariant.outline;
+        clicked => { menu.open = true; }
+
+        menu := DropdownMenu {
+            min-menu-width: 224px;
+            items: [
+                { label: "Mi cuenta", heading: true },
+                { label: "Perfil", icon: IconPaths.user, shortcut: "⇧⌘P" },
+                { label: "Ajustes", icon: IconPaths.settings, shortcut: "⌘," },
+                { separator: true },
+                { label: "Barra lateral", checkable: true, checked: root.show-sidebar },
+                { label: "Invitar personas", icon: IconPaths.user-plus, submenu: 1 },
+                { label: "Nuevo", icon: IconPaths.plus, submenu: 2 },
+                { separator: true },
+                { label: "API", icon: IconPaths.code, disabled: true },
+                { label: "Cerrar sesión", icon: IconPaths.log-out, destructive: true },
+            ];
+            submenus: [
+                [
+                    { label: "Por correo", icon: IconPaths.mail },
+                    { label: "Con un enlace", icon: IconPaths.link },
+                ],
+                [
+                    { label: "Proyecto", shortcut: "⌘P" },
+                    { label: "Equipo", shortcut: "⌘E" },
+                ],
+            ];
+            selected(index) => {
+                if index == 4 {
+                    root.show-sidebar = !root.show-sidebar;
+                }
+            }
+        }
+    }
+}

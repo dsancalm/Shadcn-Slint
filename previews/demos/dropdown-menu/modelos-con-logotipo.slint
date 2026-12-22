@@ -1,0 +1,30 @@
+//! title: Modelos con logotipo en color
+//! size: 340x290
+//! top
+//! click: 170,42
+import { Button, ButtonVariant } from "components/button.slint";
+import { DropdownMenu, MenuOption } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Button {
+    property <[MenuOption]> models: [
+        { label: "Brisa", description: "Respuestas rápidas", logo: "B", logo-color: Theme.info },
+        { label: "Cumbre", description: "Para problemas largos", logo: "C", logo-color: Theme.warning, badge: "Nuevo" },
+        { label: "Delta", description: "Revisa código", logo: "D", logo-color: Theme.success },
+        { label: "Eco", description: "Funciona sin conexión", logo: "E", logo-color: Theme.destructive },
+    ];
+    property <int> current;
+
+    text: models[current].label;
+    icon: IconPaths.chevrons-up-down;
+    icon-after: true;
+    variant: ButtonVariant.outline;
+    clicked => { menu.open = true; }
+
+    menu := DropdownMenu {
+        min-menu-width: 256px;
+        items: root.models;
+        selected(index) => { root.current = index; }
+    }
+}

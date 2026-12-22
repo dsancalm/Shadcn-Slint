@@ -1,0 +1,15 @@
+//! title: Con nombre y porcentaje
+//! size: 380x110
+import { Theme } from "theme/tokens.slint";
+import { Progress } from "components/progress.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    spacing: 8px;
+
+    HorizontalLayout {
+        Text { text: "Espacio usado"; color: Theme.foreground; font-size: Theme.text-sm; font-weight: Theme.font-medium; }
+        Text { text: "42 %"; color: Theme.muted-foreground; font-size: Theme.text-sm; horizontal-alignment: right; }
+    }
+    Progress { value: 42; }
+}

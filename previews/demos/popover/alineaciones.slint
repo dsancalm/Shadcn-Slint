@@ -1,0 +1,35 @@
+//! title: Alineaciones
+//! size: 560x210
+//! top
+//! click: 280,42
+import { Button, ButtonVariant } from "components/button.slint";
+import { Popover, OverlayAlign } from "components/popover.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 8px;
+
+    for option in [
+        { label: "Al inicio", align: OverlayAlign.start },
+        { label: "Al centro", align: OverlayAlign.center },
+        { label: "Al final", align: OverlayAlign.end },
+    ]: Button {
+        text: option.label;
+        variant: ButtonVariant.outline;
+        width: 128px;
+        clicked => { panel.open = true; }
+
+        panel := Popover {
+            align: option.align;
+            content-width: 224px;
+
+            Text {
+                text: "Alineado " + (option.align == OverlayAlign.start ? "con el borde izquierdo"
+                    : option.align == OverlayAlign.end ? "con el borde derecho" : "con el centro") + " del botón.";
+                color: Theme.popover-foreground;
+                font-size: Theme.text-sm;
+                wrap: word-wrap;
+            }
+        }
+    }
+}

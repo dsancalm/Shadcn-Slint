@@ -1,0 +1,11 @@
+//! title: Fantasma con icono detrás
+//! size: 192x78
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    text: "Más opciones";
+    icon: IconPaths.chevron-down;
+    icon-after: true;
+    variant: ButtonVariant.ghost;
+}

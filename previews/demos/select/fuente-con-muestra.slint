@@ -1,0 +1,29 @@
+//! title: Fuente con muestra
+//! size: 320x204
+//! top
+//! click: 160,42
+import { Select } from "components/select.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    width: 260px;
+    spacing: 12px;
+    property <[string]> families: ["Inter", "JetBrains Mono", "DejaVu Serif"];
+
+    font := Select {
+        current-index: 0;
+        accessible-label: "Tipo de letra";
+        items: [
+            { label: "Inter", font-family: root.families[0] },
+            { label: "JetBrains Mono", font-family: root.families[1] },
+            { label: "DejaVu Serif", font-family: root.families[2] },
+        ];
+    }
+    Text {
+        text: "Quince jamones y un kiwi: 1234567890";
+        font-family: root.families[font.current-index];
+        color: Theme.foreground;
+        font-size: Theme.text-base;
+        wrap: word-wrap;
+    }
+}

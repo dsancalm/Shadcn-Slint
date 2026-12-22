@@ -1,0 +1,18 @@
+//! title: Con ayuda emergente
+//! size: 540x140
+//! hover: 388,70
+import { Theme } from "theme/tokens.slint";
+import { Checkbox } from "components/checkbox.slint";
+import { Tooltip } from "components/tooltip.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 8px;
+
+    Checkbox { text: "Cifrado de extremo a extremo"; checked: true; }
+    Tooltip {
+        text: "Ni nosotros podemos leer tus archivos";
+        Icon { source: IconPaths.help-circle; size: 16px; color: Theme.muted-foreground; }
+    }
+}

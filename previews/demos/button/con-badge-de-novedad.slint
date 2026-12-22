@@ -1,0 +1,20 @@
+//! title: Con badge de novedad
+//! size: 280x82
+import { ContentButton, ButtonVariant } from "components/button.slint";
+import { Badge, BadgeVariant, BadgeAppearance, BadgeSize } from "components/badge.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits ContentButton {
+    text: "Automatizaciones";
+    icon: IconPaths.zap;
+    variant: ButtonVariant.ghost;
+    children-after: true;
+    accessible-label: "Automatizaciones, nuevo";
+
+    Badge {
+        text: "Nuevo";
+        variant: BadgeVariant.info;
+        appearance: BadgeAppearance.soft;
+        size: BadgeSize.sm;
+    }
+}

@@ -1,0 +1,95 @@
+//! title: Integración conectada
+//! size: 720x340
+//! fill
+//! click: 90,42
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+import { Toaster, SonnerCard } from "components/sonner.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        padding: 24px;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+            spacing: 8px;
+
+            Button {
+                text: "Conectar calendario";
+                variant: ButtonVariant.outline;
+                clicked => { card.open = true; }
+            }
+        }
+    }
+
+    Toaster {
+        card := SonnerCard {
+            accessible-label: "Calendario conectado";
+
+            HorizontalLayout {
+                alignment: center;
+                spacing: 12px;
+
+                Rectangle {
+                    width: 40px;
+                    height: 40px;
+                    border-radius: Theme.radius-md;
+                    background: Theme.muted;
+
+                    Icon { source: IconPaths.calendar; size: 20px; }
+                }
+                Icon {
+                    source: IconPaths.link;
+                    color: card.muted-color;
+                    y: (parent.height - self.height) / 2;
+                }
+                Rectangle {
+                    width: 40px;
+                    height: 40px;
+                    border-radius: Theme.radius-md;
+                    background: Theme.muted;
+
+                    Icon { source: IconPaths.check-check; size: 20px; }
+                }
+            }
+            VerticalLayout {
+                spacing: 2px;
+
+                Text {
+                    text: "Calendario conectado";
+                    color: card.content-color;
+                    font-size: Theme.text-sm;
+                    font-weight: Theme.font-medium;
+                    horizontal-alignment: center;
+                }
+                Text {
+                    text: "Tus tareas con fecha aparecerán como eventos.";
+                    color: card.muted-color;
+                    font-size: Theme.text-sm;
+                    horizontal-alignment: center;
+                    wrap: word-wrap;
+                }
+            }
+            HorizontalLayout {
+                spacing: 8px;
+
+                Button {
+                    text: "Desconectar";
+                    size: ButtonSize.sm;
+                    variant: ButtonVariant.outline;
+                    horizontal-stretch: 1;
+                    clicked => { card.close(); }
+                }
+                Button {
+                    text: "Listo";
+                    size: ButtonSize.sm;
+                    horizontal-stretch: 1;
+                    clicked => { card.close(); }
+                }
+            }
+        }
+    }
+}

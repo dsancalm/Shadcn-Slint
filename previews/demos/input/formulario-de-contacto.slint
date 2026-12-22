@@ -1,0 +1,37 @@
+//! title: Formulario de contacto
+//! size: 380x370
+import { Input } from "components/input.slint";
+import { Button } from "components/button.slint";
+import { Field, FieldDescription, FieldGroup, FieldLabel } from "components/field.slint";
+
+export component Example inherits FieldGroup {
+    property <bool> sent;
+
+    width: 320px;
+    alignment: center;
+    spacing: 16px;
+
+    Field {
+        spacing: 8px;
+        FieldLabel { text: "Nombre"; }
+        name := Input { placeholder: "Nuria Campos"; accessible-label: "Nombre"; }
+    }
+    Field {
+        spacing: 8px;
+        FieldLabel { text: "Correo electrónico"; }
+        email := Input { placeholder: "nuria@correo.es"; accessible-label: "Correo electrónico"; }
+    }
+    Field {
+        spacing: 8px;
+        FieldLabel { text: "Asunto"; }
+        subject := Input { placeholder: "Duda sobre mi pedido"; accessible-label: "Asunto"; }
+    }
+    Button {
+        text: "Enviar consulta";
+        enabled: name.text != "" && email.text != "" && subject.text != "";
+        clicked => { root.sent = true; }
+    }
+    FieldDescription {
+        text: root.sent ? "Consulta enviada. Te responderemos por correo." : "Rellena los tres campos para enviar.";
+    }
+}

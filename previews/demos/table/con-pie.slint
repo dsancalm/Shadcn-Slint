@@ -1,0 +1,22 @@
+//! title: Con pie
+//! size: 500x260
+import { Table } from "components/table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 440px;
+
+    Table {
+        caption: "Cuenta de la mesa 7.";
+        columns: [
+            { title: "Plato" },
+            { title: "Uds.", width: 70px, align: TextHorizontalAlignment.right },
+            { title: "Importe", width: 100px, align: TextHorizontalAlignment.right },
+        ];
+        rows: [
+            ["Ensaladilla", "1", "7,50 €"],
+            ["Croquetas", "2", "17,00 €"],
+            ["Tarta de queso", "1", "5,80 €"],
+        ];
+        footer: ["Total", "4", "30,30 €"];
+    }
+}

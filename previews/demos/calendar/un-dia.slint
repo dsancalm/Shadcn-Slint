@@ -1,0 +1,14 @@
+//! title: Un día
+//! size: 312x392
+import { Calendar } from "components/calendar.slint";
+
+export component Example inherits Calendar {
+    week-start: 1;
+    month-names: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+    weekday-names: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
+    previous-month-label: "Mes anterior";
+    next-month-label: "Mes siguiente";
+    today: { year: 2026, month: 3, day: 11 };
+    date: { year: 2026, month: 3, day: 18 };
+    selected(d) => { debug("Entrega el", d.day, d.month, d.year); }
+}

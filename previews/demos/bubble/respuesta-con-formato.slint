@@ -1,0 +1,33 @@
+//! title: Título, lista y código
+//! size: 488x270
+import { BubbleContent, BubbleVariant } from "components/bubble.slint";
+import { Typography, TypographyVariant } from "components/text.slint";
+import { CodeBlock, CodeBlockContent, CodeBlockSize } from "components/code-block.slint";
+
+export component Example inherits VerticalLayout {
+    width: 440px;
+
+    BubbleContent {
+        variant: BubbleVariant.outline;
+
+        Typography { variant: TypographyVariant.large; text: "Deshacer el último commit"; }
+        Typography { variant: TypographyVariant.small; text: "Depende de si ya lo has subido:"; }
+        VerticalLayout {
+            spacing: 4px;
+            for punto in [
+                "Sin subir: quita el commit y conserva los cambios preparados.",
+                "Ya subido: crea otro commit que lo anule, sin reescribir la historia.",
+            ]: HorizontalLayout {
+                spacing: 8px;
+                Typography { variant: TypographyVariant.small; text: "•"; horizontal-stretch: 0; }
+                Typography { variant: TypographyVariant.muted; text: punto; }
+            }
+        }
+        CodeBlock {
+            CodeBlockContent {
+                size: CodeBlockSize.sm;
+                code: "git reset --soft HEAD~1   # sin subir\ngit revert HEAD           # ya subido";
+            }
+        }
+    }
+}

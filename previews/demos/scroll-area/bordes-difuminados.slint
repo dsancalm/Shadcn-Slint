@@ -1,0 +1,34 @@
+//! title: Bordes difuminados
+//! size: 380x340
+import { ScrollArea } from "components/scroll-area.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits ScrollArea {
+    width: 300px;
+    height: 260px;
+    fade: 48px;
+    content-y: -60px;
+
+    VerticalLayout {
+        padding-right: 16px;
+        spacing: 16px;
+        for note in [
+            "09:00 Abre la recepción y se reparten las acreditaciones.",
+            "09:45 Bienvenida en el salón de actos.",
+            "10:00 Charla sobre accesibilidad en aplicaciones de escritorio.",
+            "11:15 Descanso con café en el patio.",
+            "11:45 Taller práctico de interfaces con Slint.",
+            "13:30 Comida en la carpa exterior.",
+            "15:00 Mesa redonda sobre código abierto.",
+            "16:30 Preguntas y despedida.",
+            "17:00 Entrega de diplomas en la biblioteca.",
+            "17:30 Visita guiada al archivo municipal.",
+            "18:30 Cierre de puertas.",
+        ]: Text {
+            text: note;
+            color: Theme.foreground;
+            font-size: Theme.text-sm;
+            wrap: word-wrap;
+        }
+    }
+}

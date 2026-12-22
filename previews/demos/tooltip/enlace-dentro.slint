@@ -1,0 +1,41 @@
+//! title: Con un enlace dentro
+//! size: 320x149
+//! top
+//! hover: 160,42
+import { Button, ButtonVariant } from "components/button.slint";
+import { Tooltip, TooltipContent, TooltipLink, OverlaySide } from "components/tooltip.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Tooltip {
+    callback open-guide();
+
+    Button {
+        text: "Permisos de la carpeta";
+        variant: ButtonVariant.secondary;
+    }
+
+    TooltipContent {
+        trigger-hover: root.has-hover;
+        side: OverlaySide.bottom;
+
+        Text {
+            text: "Quien tenga el enlace puede verla.";
+            color: Theme.background;
+            font-size: Theme.text-xs;
+        }
+        HorizontalLayout {
+            alignment: start;
+            spacing: 4px;
+
+            Text {
+                text: "Lee la";
+                color: Theme.background;
+                font-size: Theme.text-xs;
+            }
+            TooltipLink {
+                text: "guía de permisos";
+                clicked => { root.open-guide(); }
+            }
+        }
+    }
+}

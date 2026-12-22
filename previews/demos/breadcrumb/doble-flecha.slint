@@ -1,0 +1,17 @@
+//! title: Separador de doble flecha
+//! size: 380x80
+import { Breadcrumb } from "components/breadcrumb.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    alignment: center;
+
+    HorizontalLayout {
+        alignment: center;
+        Breadcrumb {
+            separator: IconPaths.chevrons-right;
+            items: [{ text: "Cursos" }, { text: "Cerámica" }, { text: "Esmaltado" }];
+            label: "Ruta";
+        }
+    }
+}

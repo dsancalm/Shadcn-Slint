@@ -1,0 +1,14 @@
+//! title: Desactivado sin pulsar y pulsado
+//! size: 232x100
+import { Toggle, ToggleVariant } from "components/toggle.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 8px;
+    alignment: center;
+
+    Toggle { icon: IconPaths.italic; accessible-label: "Cursiva"; enabled: false; }
+    Toggle { icon: IconPaths.bold; accessible-label: "Negrita"; checked: true; enabled: false; }
+    Toggle { icon: IconPaths.underline; accessible-label: "Subrayado"; variant: ToggleVariant.outline; enabled: false; }
+    Toggle { icon: IconPaths.link; accessible-label: "Enlace"; variant: ToggleVariant.outline; checked: true; enabled: false; }
+}

@@ -1,0 +1,57 @@
+//! title: Píldora con categoría
+//! size: 440x100
+import { IconPaths } from "components/icon-paths.slint";
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupButton, InputGroupButtonSize, InputGroupInput } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    property <[string]> categories: ["Todo", "Libros", "Discos", "Juegos"];
+    property <int> category;
+
+    width: 380px;
+    alignment: center;
+
+    InputGroup {
+        border-radius: self.height / 2;
+        focused: query.has-focus;
+
+        InputGroupAddon {
+            Rectangle {
+                width: trigger.preferred-width;
+                height: 24px;
+
+                trigger := Button {
+                    height: parent.height;
+                    text: root.categories[root.category];
+                    icon: IconPaths.chevron-down;
+                    icon-after: true;
+                    variant: ButtonVariant.secondary;
+                    size: ButtonSize.xs;
+                    border-radius: self.height / 2;
+                    accessible-label: "Categoría: " + root.categories[root.category];
+                    clicked => { menu.open = true; }
+                }
+                menu := DropdownMenu {
+                    align: OverlayAlign.start;
+                    items: [{ label: "Todo" }, { label: "Libros" }, { label: "Discos" }, { label: "Juegos" }];
+                    selected(index) => { root.category = index; }
+                }
+            }
+        }
+        query := InputGroupInput {
+            placeholder: "¿Qué buscas?";
+            label: "Buscar en la tienda";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            InputGroupButton {
+                icon: IconPaths.search;
+                label: "Buscar";
+                variant: ButtonVariant.default;
+                size: InputGroupButtonSize.icon-xs;
+                radius: self.height / 2;
+            }
+        }
+    }
+}

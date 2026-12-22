@@ -1,0 +1,47 @@
+//! title: Vertical entre menús
+//! size: 400x220
+//! top
+//! click: 135,40
+import { Separator, SeparatorOrientation } from "components/separator.slint";
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { DropdownMenu, MenuOption, OverlayAlign } from "components/dropdown-menu.slint";
+
+component Menu inherits Rectangle {
+    in property <string> title;
+    in property <[MenuOption]> items;
+
+    width: trigger.preferred-width;
+    height: 32px;
+
+    trigger := Button {
+        text: root.title;
+        variant: ButtonVariant.ghost;
+        size: ButtonSize.sm;
+        clicked => { menu.open = true; }
+    }
+    menu := DropdownMenu {
+        align: OverlayAlign.start;
+        items: root.items;
+    }
+}
+
+export component Example inherits HorizontalLayout {
+    height: 32px;
+    alignment: center;
+    spacing: 4px;
+
+    Menu {
+        title: "Archivo";
+        items: [{ label: "Nuevo" }, { label: "Abrir…" }, { label: "Guardar" }];
+    }
+    Separator { orientation: SeparatorOrientation.vertical; height: 16px; y: (parent.height - self.height) / 2; }
+    Menu {
+        title: "Editar";
+        items: [{ label: "Deshacer" }, { label: "Copiar" }, { label: "Pegar" }];
+    }
+    Separator { orientation: SeparatorOrientation.vertical; height: 16px; y: (parent.height - self.height) / 2; }
+    Menu {
+        title: "Ver";
+        items: [{ label: "Acercar" }, { label: "Alejar" }];
+    }
+}

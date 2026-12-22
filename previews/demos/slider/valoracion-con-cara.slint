@@ -1,0 +1,32 @@
+//! title: Valoración con cara
+//! size: 340x180
+import { Theme } from "theme/tokens.slint";
+import { Slider } from "components/slider.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    width: 260px;
+    spacing: 14px;
+
+    property <[string]> faces: [IconPaths.face-angry, IconPaths.face-sad, IconPaths.face-neutral, IconPaths.smile, IconPaths.face-great];
+    property <[string]> words: ["Muy mal", "Mal", "Regular", "Bien", "Genial"];
+
+    HorizontalLayout {
+        alignment: center;
+        Icon { source: root.faces[score.value - 1]; size: 48px; color: Theme.foreground; }
+    }
+    Text {
+        text: root.words[score.value - 1];
+        color: Theme.foreground;
+        font-size: Theme.text-sm;
+        font-weight: Theme.font-medium;
+        horizontal-alignment: center;
+    }
+    score := Slider {
+        accessible-label: "Valoración del curso";
+        minimum: 1;
+        maximum: 5;
+        value: 4;
+    }
+}

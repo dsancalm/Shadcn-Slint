@@ -1,0 +1,58 @@
+//! title: Copiar, regenerar y valorar
+//! size: 528x139
+//! click: 125,131
+import { Message, MessageContent, MessageFooter } from "components/message.slint";
+import { Bubble, BubbleVariant } from "components/bubble.slint";
+import { CodeBlockCopyButton } from "components/code-block.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Toggle, ToggleSize } from "components/toggle.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Message {
+    property <[string]> versiones: [
+        "Para quitar la cal de la cafetera, llena el depósito con agua y vinagre a partes iguales y haz un ciclo entero. Después, dos ciclos solo con agua.",
+        "Mezcla agua y ácido cítrico (una cucharada por litro), haz medio ciclo, espera 20 minutos y termínalo. Aclara con dos ciclos de agua.",
+    ];
+    property <int> version;
+    // 1: te ha servido; -1: no te ha servido; 0: sin valorar.
+    property <int> voto;
+
+    width: 464px;
+
+    MessageContent {
+        spacing: 4px;
+        Bubble { text: root.versiones[root.version]; variant: BubbleVariant.ghost; }
+        MessageFooter {
+            ghost: true;
+            cross-axis-alignment: center;
+            CodeBlockCopyButton {
+                value: root.versiones[root.version];
+                label: "Copiar";
+                copied-label: "Copiado";
+            }
+            Button {
+                icon: IconPaths.refresh;
+                variant: ButtonVariant.ghost;
+                size: ButtonSize.icon-xs;
+                width: 24px;
+                accessible-label: "Regenerar respuesta";
+                clicked => {
+                    root.version = mod(root.version + 1, root.versiones.length);
+                    root.voto = 0;
+                }
+            }
+            Toggle {
+                size: ToggleSize.sm;
+                text: "Útil";
+                checked: root.voto == 1;
+                toggled(on) => { root.voto = on ? 1 : 0; }
+            }
+            Toggle {
+                size: ToggleSize.sm;
+                text: "No me sirve";
+                checked: root.voto == -1;
+                toggled(on) => { root.voto = on ? -1 : 0; }
+            }
+        }
+    }
+}

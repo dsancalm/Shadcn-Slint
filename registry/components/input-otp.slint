@@ -104,6 +104,10 @@ export component InputOTP inherits Rectangle {
     in property <int> group-size: 0;
     /// Acepta solo dígitos (el `REGEXP_ONLY_DIGITS` de shadcn).
     in property <bool> digits-only;
+    /// Acepta solo letras sin tildes y dígitos (el `REGEXP_ONLY_DIGITS_AND_CHARS` de shadcn).
+    in property <bool> alphanumeric;
+    /// Valor inicial, un carácter por casilla: `["4", "8"]`.
+    in property <[string]> default-value;
     in property <bool> enabled: true;
     /// Nombre accesible del campo (lo que en HTML daría su <label>).
     in property <string> label;
@@ -122,6 +126,12 @@ export component InputOTP inherits Rectangle {
     property <[string]> chars: ["", "", "", "", "", "", "", ""];
     property <int> size: group-size <= 0 ? maxlength : group-size;
     property <int> active: input.has-focus ? min(value.character-count, maxlength - 1) : -1;
+
+    // Slint 1.19 no puede trocear un texto, por eso el valor inicial entra ya separado. Lo que sobra queda vacío.
+    init => {
+        chars = [default-value[0], default-value[1], default-value[2], default-value[3], default-value[4], default-value[5], default-value[6], default-value[7]];
+        input.text = value;
+    }
 
     /// Vacía todas las casillas.
     public function clear() {
@@ -156,6 +166,11 @@ export component InputOTP inherits Rectangle {
         return ("\u{1}" + text).replace-all("\u{1}" + prefix, "");
     }
 
+    // `char` es un solo carácter: está en la lista si quitarlo de ella la cambia.
+    pure function is-alphanumeric(char: string) -> bool {
+        return "abcdefghijklmnopqrstuvwxyz0123456789".replace-all(char.to-lowercase(), "") != "abcdefghijklmnopqrstuvwxyz0123456789";
+    }
+
     // Reparte un código de dígitos (escrito o pegado) en las casillas.
     function fill-digits(text: string) {
         let r1 = after(text, head(text));
@@ -172,7 +187,8 @@ export component InputOTP inherits Rectangle {
         let count = value.character-count;
         if text.character-count <= maxlength && is-digits(text) {
             fill-digits(text);
-        } else if !digits-only && count < maxlength && text.character-count == count + 1 && text.starts-with(value) {
+        } else if !digits-only && count < maxlength && text.character-count == count + 1 && text.starts-with(value)
+            && (!alphanumeric || is-alphanumeric(after(text, value))) {
             chars[count] = after(text, value);
         } else if !digits-only && count > 0 && text.character-count == count - 1 && value.starts-with(text) {
             chars[count - 1] = "";

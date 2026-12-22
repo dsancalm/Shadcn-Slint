@@ -1,0 +1,21 @@
+//! title: Indicadores cargando
+//! size: 580x170
+import { Skeleton } from "components/skeleton.slint";
+import { Card, CardContent } from "components/card.slint";
+
+export component Example inherits HorizontalLayout {
+    alignment: center;
+    spacing: 12px;
+
+    for metric in 3: Card {
+        CardContent {
+            padding-left: 16px;
+            padding-right: 16px;
+            spacing: 12px;
+
+            Skeleton { width: 80px; height: 12px; }
+            Skeleton { width: 112px; height: 28px; }
+            Skeleton { width: 64px; height: 12px; }
+        }
+    }
+}

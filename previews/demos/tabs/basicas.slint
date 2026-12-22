@@ -1,0 +1,20 @@
+//! title: Básicas
+//! size: 440x135
+//! top
+import { Tabs, TabsContent } from "components/tabs.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Tabs {
+    width: 360px;
+    tabs: [{ text: "Descripción" }, { text: "Medidas" }, { text: "Cuidados" }];
+
+    if root.current-index == 0: TabsContent {
+        Text { text: "Jersey de lana merina con cuello redondo y punto fino."; color: Theme.muted-foreground; font-size: Theme.text-sm; wrap: word-wrap; }
+    }
+    if root.current-index == 1: TabsContent {
+        Text { text: "Talla M: 54 cm de pecho y 68 cm de largo."; color: Theme.muted-foreground; font-size: Theme.text-sm; wrap: word-wrap; }
+    }
+    if root.current-index == 2: TabsContent {
+        Text { text: "Lava a mano en agua fría y seca en plano."; color: Theme.muted-foreground; font-size: Theme.text-sm; wrap: word-wrap; }
+    }
+}

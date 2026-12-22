@@ -1,0 +1,32 @@
+//! title: Tarjetas con descripción
+//! size: 400x310
+import { RadioGroup, RadioGroupItem, RadioGroupState } from "components/radio-group.slint";
+
+export component Example inherits RadioGroup {
+    property <RadioGroupState> delivery: { current: 0, count: 3 };
+
+    width: 340px;
+    accessible-label: "Entrega";
+
+    RadioGroupItem {
+        group <=> root.delivery;
+        value: 0;
+        card: true;
+        text: "A domicilio";
+        description: "Llega en dos o tres días laborables.";
+    }
+    RadioGroupItem {
+        group <=> root.delivery;
+        value: 1;
+        card: true;
+        text: "Punto de recogida";
+        description: "Te guardamos el paquete durante una semana.";
+    }
+    RadioGroupItem {
+        group <=> root.delivery;
+        value: 2;
+        card: true;
+        text: "En tienda";
+        description: "Disponible mañana a partir de las 10:00.";
+    }
+}

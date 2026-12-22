@@ -1,0 +1,24 @@
+//! title: Totales al pie
+//! size: 600x280
+import { DataTable } from "components/data-table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 540px;
+
+    DataTable {
+        page-size: 0;
+        columns: [
+            { title: "Concepto" },
+            { title: "Horas", width: 80px, align: TextHorizontalAlignment.right },
+            { title: "Precio/h", width: 100px, align: TextHorizontalAlignment.right },
+            { title: "Importe", width: 110px, align: TextHorizontalAlignment.right },
+        ];
+        rows: [
+            ["Diseño de pantallas", "12", "45,00 €", "540,00 €"],
+            ["Programación", "30", "50,00 €", "1.500,00 €"],
+            ["Pruebas", "8", "40,00 €", "320,00 €"],
+            ["Formación", "4", "35,00 €", "140,00 €"],
+        ];
+        footer: ["Total", "54", "", "2.500,00 €"];
+    }
+}

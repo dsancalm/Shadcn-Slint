@@ -1,0 +1,64 @@
+//! title: Terraform con aprobación
+//! size: 528x341
+//! top
+import { Trace, TraceLine, TraceCollapsible, TraceStatus } from "components/trace.slint";
+import { CodeBlock, CodeBlockContent, CodeBlockSize, CodeBlockLineVariant } from "components/code-block.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    // 0: esperando; 1: aplicando; -1: descartado.
+    property <int> decision;
+
+    width: 464px;
+    spacing: 12px;
+
+    Trace {
+        TraceLine { icon: IconPaths.check; title: "terraform init"; description: "4 s"; }
+        TraceCollapsible {
+            icon: IconPaths.server;
+            title: "terraform plan";
+            description: "1 nuevo, 1 cambio";
+            open: true;
+
+            CodeBlock {
+                CodeBlockContent {
+                    size: CodeBlockSize.sm;
+                    lines: [
+                        { text: "  resource \"aws_db_instance\" \"principal\" {" },
+                        { text: "    instance_class = \"db.t3.medium\"", variant: CodeBlockLineVariant.removed },
+                        { text: "    instance_class = \"db.t3.large\"", variant: CodeBlockLineVariant.added },
+                        { text: "  }" },
+                        { text: "  resource \"aws_s3_bucket\" \"copias\" {", variant: CodeBlockLineVariant.added },
+                        { text: "    bucket = \"copias-produccion\"", variant: CodeBlockLineVariant.added },
+                        { text: "  }", variant: CodeBlockLineVariant.added },
+                    ];
+                }
+            }
+        }
+        TraceLine {
+            icon: root.decision < 0 ? IconPaths.x : IconPaths.shield;
+            title: root.decision == 0 ? "terraform apply espera tu aprobación"
+                : root.decision > 0 ? "Aplicando los cambios"
+                : "Plan descartado";
+            status: root.decision > 0 ? TraceStatus.running : TraceStatus.default;
+        }
+    }
+    HorizontalLayout {
+        alignment: start;
+        spacing: 8px;
+        Button {
+            text: "Aplicar";
+            size: ButtonSize.sm;
+            enabled: root.decision == 0;
+            clicked => { root.decision = 1; }
+        }
+        Button {
+            text: "Descartar";
+            variant: ButtonVariant.outline;
+            size: ButtonSize.sm;
+            enabled: root.decision == 0;
+            clicked => { root.decision = -1; }
+        }
+    }
+}

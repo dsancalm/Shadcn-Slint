@@ -1,0 +1,46 @@
+//! title: Icono con badge, texto e icono
+//! size: 318x100
+import { ButtonGroupText } from "components/button-group.slint";
+import { Button, ContentButton, ButtonVariant, ButtonSize } from "components/button.slint";
+import { BadgeVariant } from "components/toggle-group.slint";
+import { Badge, BadgeVariant, BadgeSize } from "components/badge.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: -1px;
+    alignment: center;
+
+    ContentButton {
+        accessible-label: "Avisos, 3 sin leer";
+        variant: ButtonVariant.outline;
+
+        Icon {
+            source: IconPaths.bell;
+            color: Theme.foreground;
+        }
+        Badge {
+            text: "3";
+            variant: BadgeVariant.destructive;
+            size: BadgeSize.sm;
+        }
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    ButtonGroupText {
+        text: "Guardia de noche";
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    Button {
+        icon: IconPaths.settings;
+        accessible-label: "Configurar los avisos";
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+}

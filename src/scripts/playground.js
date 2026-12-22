@@ -1,5 +1,5 @@
 // Página /playground/: editor, compilación con el intérprete de Slint en WASM y vista.
-import { APP, entryFor, registryUrl, visibleDiagnostics, encodeShare, decodeShare } from "./playground-core.js";
+import { APP, entryFor, exampleUrl, registryUrl, visibleDiagnostics, encodeShare, decodeShare } from "./playground-core.js";
 
 const DEBOUNCE_MS = 400;
 
@@ -37,10 +37,22 @@ export async function createPlayground(root) {
   };
   source.addEventListener("scroll", () => (lines.scrollTop = source.scrollTop));
 
+  // Ejemplo de una ficha (?demo=<item>/<slug>): su código está publicado junto al registro.
+  async function fetchExample(name) {
+    const href = exampleUrl(name, base);
+    const res = href && (await fetch(href).catch(() => null));
+    return res?.ok ? { name, code: await res.text() } : null;
+  }
+
   // Código inicial: enlace compartido, ?demo=<nombre> o el primer ejemplo.
   const byName = Object.fromEntries(examples.map((e) => [e.name, e]));
   const params = new URLSearchParams(location.search);
-  let selected = byName[params.get("demo")] ?? byName.button ?? examples[0];
+  let selected = byName[params.get("demo")] ?? (await fetchExample(params.get("demo"))) ?? byName.button ?? examples[0];
+  // Los ejemplos de las fichas no están en la lista: el que se abre se añade arriba.
+  if (!byName[selected.name]) {
+    byName[selected.name] = selected;
+    select.prepend(new Option(selected.name, selected.name));
+  }
   select.value = selected.name;
   source.value = selected.code;
   // Aviso que acompaña al estado del primer resultado.

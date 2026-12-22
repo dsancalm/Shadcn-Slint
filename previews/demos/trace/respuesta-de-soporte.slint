@@ -1,0 +1,35 @@
+//! title: Soporte y sus consultas
+//! size: 496x278
+//! top
+import { Trace, TraceLine, TraceCollapsible } from "components/trace.slint";
+import { Card, CardContent } from "components/card.slint";
+import { Separator } from "components/separator.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Card {
+    width: 432px;
+
+    CardContent {
+        spacing: 16px;
+
+        Text {
+            text: "Tu pedido 4821 salió ayer del almacén de Zaragoza. Llega mañana entre las 9 y las 14 h; si no vas a estar, puedes cambiar la dirección hasta esta noche.";
+            color: Theme.foreground;
+            font-size: Theme.text-sm;
+            wrap: word-wrap;
+        }
+        Separator { }
+        Trace {
+            TraceCollapsible {
+                icon: IconPaths.search;
+                title: "Cómo lo he comprobado";
+                open: true;
+
+                TraceLine { icon: IconPaths.shopping-bag; title: "Pedido 4821: pagado, 2 artículos"; }
+                TraceLine { icon: IconPaths.package; title: "Transportista: en reparto mañana"; }
+                TraceLine { icon: IconPaths.book; title: "Ayuda: cambios de dirección"; }
+            }
+        }
+    }
+}

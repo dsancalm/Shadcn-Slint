@@ -1,0 +1,50 @@
+//! title: Botón «Hoy»
+//! size: 312x436
+import { Calendar } from "components/calendar.slint";
+import { Theme } from "theme/tokens.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+
+component Calendario inherits Calendar {
+    week-start: 1;
+    month-names: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+    weekday-names: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
+    previous-month-label: "Mes anterior";
+    next-month-label: "Mes siguiente";
+}
+
+export component Example inherits Rectangle {
+    width: cal.width;
+    height: layout.preferred-height;
+    border-width: 1px;
+    border-color: Theme.border;
+    border-radius: Theme.radius-md;
+
+    layout := VerticalLayout {
+        HorizontalLayout {
+            padding: 12px;
+            padding-bottom: 0;
+            Text {
+                horizontal-stretch: 1;
+                text: "Fecha de la visita";
+                color: Theme.foreground;
+                font-size: Theme.text-sm;
+                font-weight: Theme.font-medium;
+                vertical-alignment: center;
+            }
+            Button {
+                text: "Hoy";
+                variant: ButtonVariant.outline;
+                size: ButtonSize.sm;
+                clicked => {
+                    cal.date = cal.today;
+                    cal.show-date(cal.today);
+                }
+            }
+        }
+        cal := Calendario {
+            today: { year: 2026, month: 10, day: 7 };
+            date: { year: 2026, month: 10, day: 29 };
+            background: transparent;
+        }
+    }
+}

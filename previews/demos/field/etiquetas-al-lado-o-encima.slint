@@ -1,0 +1,39 @@
+//! title: Etiquetas al lado o encima
+//! size: 540x400
+import { Theme } from "theme/tokens.slint";
+import { FieldLabel, FieldSeparator } from "components/field.slint";
+import { Input } from "components/input.slint";
+
+// Con 400px o más, la etiqueta va al lado del campo; con menos, encima.
+component ResponsiveForm inherits GridLayout {
+    property <bool> wide: self.width >= 400px;
+
+    spacing: 8px;
+
+    FieldLabel { row: 0; col: 0; text: "Nombre"; }
+    Input {
+        row: root.wide ? 0 : 1;
+        col: root.wide ? 1 : 0;
+        accessible-label: "Nombre";
+        text: "Héctor Lamas";
+    }
+    FieldLabel { row: root.wide ? 1 : 2; col: 0; text: "Teléfono"; }
+    Input {
+        row: root.wide ? 1 : 3;
+        col: root.wide ? 1 : 0;
+        accessible-label: "Teléfono";
+        placeholder: "600 000 000";
+    }
+}
+
+export component Example inherits VerticalLayout {
+    width: 460px;
+    spacing: 24px;
+
+    ResponsiveForm { }
+    FieldSeparator { text: "Con menos ancho"; }
+    HorizontalLayout {
+        alignment: center;
+        ResponsiveForm { width: 260px; }
+    }
+}

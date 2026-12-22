@@ -1,0 +1,21 @@
+//! title: Prioridades con barras
+//! size: 280x270
+//! top
+//! click: 140,42
+import { Combobox } from "components/combobox.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Combobox {
+    width: 220px;
+    placeholder: "Prioridad…";
+    search-placeholder: "Buscar prioridad…";
+    empty-text: "Sin resultados.";
+    current-index: 2;
+    items: [
+        { label: "Baja", icon: IconPaths.signal-low, icon-color: Theme.foreground },
+        { label: "Media", icon: IconPaths.signal-medium, icon-color: Theme.foreground },
+        { label: "Alta", icon: IconPaths.signal-high, icon-color: Theme.foreground },
+        { label: "Urgente", icon: IconPaths.alert-triangle, icon-color: Theme.destructive },
+    ];
+}

@@ -1,0 +1,28 @@
+//! title: En un formulario
+//! size: 340x240
+import { Combobox } from "components/combobox.slint";
+import { Button } from "components/button.slint";
+import { Field, FieldDescription, FieldGroup, FieldLabel } from "components/field.slint";
+
+export component Example inherits FieldGroup {
+    width: 280px;
+    property <string> result;
+
+    Field {
+        FieldLabel { text: "Categoría del gasto"; required: true; }
+        category := Combobox {
+            placeholder: "Elige una categoría…";
+            search-placeholder: "Buscar categoría…";
+            empty-text: "Sin resultados.";
+            options: ["Transporte", "Dietas", "Alojamiento", "Material"];
+            selected => { root.result = ""; }
+        }
+        FieldDescription { text: "Con ella se reparte el gasto entre departamentos."; }
+    }
+    Button {
+        text: "Enviar gasto";
+        enabled: category.current-index >= 0;
+        clicked => { root.result = "Gasto enviado en " + category.current-value + "."; }
+    }
+    if root.result != "": FieldDescription { text: root.result; }
+}

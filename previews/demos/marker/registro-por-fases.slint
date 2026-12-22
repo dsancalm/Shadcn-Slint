@@ -1,0 +1,35 @@
+//! title: Registro por fases
+//! size: 448x318
+import { Marker, MarkerIcon, MarkerContent, MarkerVariant } from "components/marker.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    width: 384px;
+    spacing: 16px;
+
+    for fase in [
+        {
+            nombre: "Preparación",
+            hechos: [{ icono: IconPaths.git-branch, texto: "Rama «ofertas» descargada" }, { icono: IconPaths.package, texto: "Dependencias instaladas en 41 s" }],
+        },
+        {
+            nombre: "Compilación",
+            hechos: [{ icono: IconPaths.code, texto: "212 módulos compilados" }, { icono: IconPaths.check-circle, texto: "87 pruebas correctas" }],
+        },
+        {
+            nombre: "Publicación",
+            hechos: [{ icono: IconPaths.upload, texto: "Imagen subida al registro" }, { icono: IconPaths.globe, texto: "Disponible en el entorno de pruebas" }],
+        },
+    ]: VerticalLayout {
+        spacing: 12px;
+
+        Marker {
+            variant: MarkerVariant.separator;
+            MarkerContent { text: fase.nombre; }
+        }
+        for hecho in fase.hechos: Marker {
+            MarkerIcon { source: hecho.icono; }
+            MarkerContent { text: hecho.texto; }
+        }
+    }
+}

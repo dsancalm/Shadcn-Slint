@@ -1,0 +1,59 @@
+//! title: Buscador, secciones y subniveles
+//! size: 340x540
+import { Sidebar, SidebarItem } from "components/sidebar.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    property <[SidebarItem]> guides: [
+        {
+            text: "Primeros pasos",
+            icon: IconPaths.book,
+            open: true,
+            items: [{ text: "Instalación" }, { text: "Estructura" }, { text: "Temas" }],
+        },
+        {
+            text: "Componentes",
+            icon: IconPaths.grid,
+            items: [{ text: "Formularios" }, { text: "Datos" }],
+        },
+        { text: "Publicación", icon: IconPaths.upload },
+    ];
+    property <[SidebarItem]> results: guides;
+
+    function match(item: SidebarItem, query: string) {
+        if item.text.to-lowercase().starts-with(query.to-lowercase()) {
+            root.results.push(item);
+        }
+    }
+
+    function filter(query: string) {
+        root.results = [];
+        root.match(root.guides[0], query);
+        root.match(root.guides[1], query);
+        root.match(root.guides[2], query);
+    }
+
+    width: 258px;
+    height: 480px;
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: Theme.border;
+    clip: true;
+
+    Sidebar {
+        x: 1px;
+        y: 1px;
+        height: parent.height - 2px;
+        searchable: true;
+        search-placeholder: "Buscar en la guía…";
+        empty-text: "Nada con ese nombre.";
+        current-sub-item: 0;
+        groups: [
+            { label: "Documentación", items: root.results, collapsible: true },
+            { label: "Comunidad", items: [{ text: "Foro", icon: IconPaths.users }, { text: "Novedades", icon: IconPaths.bell }], collapsible: true },
+            { label: "Archivo", items: [{ text: "Versión 1", icon: IconPaths.archive }], collapsible: true, closed: true },
+        ];
+        search-edited(query) => { root.filter(query); }
+    }
+}

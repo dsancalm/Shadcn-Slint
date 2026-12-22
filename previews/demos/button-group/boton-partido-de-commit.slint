@@ -1,0 +1,31 @@
+//! title: Botón partido de commit
+//! size: 286x200
+//! top
+//! click: 238,42
+import { ButtonGroup, ButtonVariant } from "components/button-group.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Rectangle {
+    width: grupo.preferred-width;
+    height: grupo.preferred-height;
+
+    grupo := ButtonGroup {
+        variant: ButtonVariant.default;
+        items: [{ text: "Confirmar cambios", icon: IconPaths.check }, { icon: IconPaths.chevron-down, label: "Más opciones de commit" }];
+        clicked(index) => {
+            if index == 1 {
+                menu.open = true;
+            }
+        }
+    }
+    menu := DropdownMenu {
+        align: OverlayAlign.end;
+        min-menu-width: 200px;
+        items: [
+                { label: "Confirmar y subir", icon: IconPaths.upload },
+                { label: "Confirmar y abrir PR", icon: IconPaths.git-branch },
+                { label: "Enmendar el último", icon: IconPaths.history },
+            ];
+    }
+}

@@ -1,0 +1,40 @@
+//! title: Respuesta con bloques de código
+//! size: 528x313
+import { CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockActions, CodeBlockCopyButton, CodeBlockContent, CodeBlockSize } from "components/code-block.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Parrafo inherits Text {
+    color: Theme.foreground;
+    font-size: Theme.text-sm;
+    wrap: word-wrap;
+}
+
+component Orden inherits CodeBlock {
+    in property <string> lenguaje;
+    in property <string> codigo;
+
+    CodeBlockHeader {
+        size: CodeBlockSize.sm;
+        CodeBlockTitle { text: root.lenguaje; size: CodeBlockSize.sm; }
+        CodeBlockActions {
+            CodeBlockCopyButton { value: root.codigo; label: "Copiar " + root.lenguaje; copied-label: "Copiado"; }
+        }
+    }
+    CodeBlockContent { size: CodeBlockSize.sm; code: root.codigo; }
+}
+
+export component Example inherits VerticalLayout {
+    width: 464px;
+    spacing: 12px;
+
+    Parrafo { text: "Para aislar las dependencias del proyecto, crea un entorno virtual y actívalo:"; }
+    Orden {
+        lenguaje: "bash";
+        codigo: "python -m venv .venv\nsource .venv/bin/activate\npip install -r requirements.txt";
+    }
+    Parrafo { text: "En Windows cambia solo la segunda línea:"; }
+    Orden {
+        lenguaje: "PowerShell";
+        codigo: ".venv\\Scripts\\Activate.ps1";
+    }
+}

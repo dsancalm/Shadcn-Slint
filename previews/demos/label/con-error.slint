@@ -1,0 +1,25 @@
+//! title: Con error
+//! size: 360x160
+import { Theme } from "theme/tokens.slint";
+import { Label } from "components/label.slint";
+import { Input } from "components/input.slint";
+import { FieldError } from "components/field.slint";
+
+export component Example inherits VerticalLayout {
+    width: 300px;
+    spacing: 8px;
+
+    property <bool> wrong: postcode.text.character-count != 5;
+
+    Label { text: "Código postal"; color: root.wrong ? Theme.destructive : Theme.foreground; }
+    postcode := Input {
+        accessible-label: "Código postal";
+        input-type: InputType.number;
+        text: "4600";
+        invalid: root.wrong;
+    }
+    FieldError {
+        height: 20px;
+        text: root.wrong ? "El código postal tiene cinco cifras." : "";
+    }
+}

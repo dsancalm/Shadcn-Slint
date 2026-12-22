@@ -1,0 +1,17 @@
+//! title: Área desactivada
+//! size: 380x160
+import { Textarea } from "components/textarea.slint";
+import { Field, FieldLabel } from "components/field.slint";
+
+export component Example inherits Field {
+    width: 320px;
+    alignment: center;
+    spacing: 8px;
+
+    FieldLabel { text: "Respuesta de soporte"; disabled: true; }
+    Textarea {
+        text: "Podrás responder cuando se reabra la incidencia.";
+        enabled: false;
+        accessible-label: "Respuesta de soporte";
+    }
+}

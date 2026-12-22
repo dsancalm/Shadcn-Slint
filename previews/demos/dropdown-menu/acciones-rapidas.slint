@@ -1,0 +1,23 @@
+//! title: Tres acciones rápidas
+//! size: 280x210
+//! top
+//! click: 140,42
+import { Button, ButtonVariant } from "components/button.slint";
+import { DropdownMenu } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    text: "Acciones rápidas";
+    icon: IconPaths.zap;
+    variant: ButtonVariant.secondary;
+    clicked => { menu.open = true; }
+
+    menu := DropdownMenu {
+        min-menu-width: 192px;
+        items: [
+            { label: "Nueva factura", icon: IconPaths.file },
+            { label: "Añadir cliente", icon: IconPaths.user-plus },
+            { label: "Registrar un gasto", icon: IconPaths.credit-card },
+        ];
+    }
+}

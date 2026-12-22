@@ -1,0 +1,33 @@
+//! title: De colores
+//! size: 300x200
+import { Theme } from "theme/tokens.slint";
+import { Checkbox } from "components/checkbox.slint";
+
+export component Example inherits VerticalLayout {
+    spacing: 14px;
+
+    Checkbox {
+        text: "Pedidos entregados";
+        checked: true;
+        accent-color: Theme.success;
+        check-color: Theme.success-foreground;
+    }
+    Checkbox {
+        text: "En reparto";
+        checked: true;
+        accent-color: Theme.info;
+        check-color: Theme.info-foreground;
+    }
+    Checkbox {
+        text: "Con retraso";
+        checked: true;
+        accent-color: Theme.warning;
+        check-color: Theme.warning-foreground;
+    }
+    Checkbox {
+        text: "Devueltos";
+        checked: true;
+        accent-color: Theme.destructive;
+        check-color: Theme.destructive-foreground;
+    }
+}

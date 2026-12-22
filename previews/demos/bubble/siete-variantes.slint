@@ -1,0 +1,35 @@
+//! title: Las siete variantes
+//! size: 504x352
+import { Bubble, BubbleVariant } from "components/bubble.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    width: 440px;
+    spacing: 12px;
+
+    for muestra in [
+        { nombre: "default", texto: "Tu cita es el martes a las 10:30.", variante: BubbleVariant.default },
+        { nombre: "secondary", texto: "Puedes cambiarla hasta el lunes.", variante: BubbleVariant.secondary },
+        { nombre: "muted", texto: "Trae el volante del médico.", variante: BubbleVariant.muted },
+        { nombre: "tinted", texto: "Te avisaremos una hora antes.", variante: BubbleVariant.tinted },
+        { nombre: "outline", texto: "Consulta 4, segunda planta.", variante: BubbleVariant.outline },
+        { nombre: "ghost", texto: "Hay aparcamiento detrás del centro.", variante: BubbleVariant.ghost },
+        { nombre: "destructive", texto: "No se pudo confirmar la cita.", variante: BubbleVariant.destructive },
+    ]: HorizontalLayout {
+        spacing: 12px;
+        Bubble {
+            text: muestra.texto;
+            variant: muestra.variante;
+            horizontal-stretch: 1;
+        }
+        Text {
+            width: 84px;
+            text: muestra.nombre;
+            color: Theme.muted-foreground;
+            font-size: Theme.text-xs;
+            font-family: Theme.font-mono;
+            vertical-alignment: center;
+            horizontal-alignment: right;
+        }
+    }
+}

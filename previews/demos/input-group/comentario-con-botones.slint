@@ -1,0 +1,33 @@
+//! title: Comentario con sus botones
+//! size: 440x200
+import { ButtonVariant, InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupButton, InputGroupButtonSize, InputGroupTextarea } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    width: 380px;
+    alignment: center;
+
+    InputGroup {
+        focused: comment.has-focus;
+
+        comment := InputGroupTextarea {
+            placeholder: "Deja un comentario sobre el plano";
+            label: "Comentario";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.block-end;
+            Rectangle { horizontal-stretch: 1; }
+            InputGroupButton {
+                text: "Cancelar";
+                size: InputGroupButtonSize.sm;
+                clicked => { comment.text = ""; }
+            }
+            InputGroupButton {
+                text: "Comentar";
+                variant: ButtonVariant.default;
+                size: InputGroupButtonSize.sm;
+                enabled: comment.text != "";
+                clicked => { comment.text = ""; }
+            }
+        }
+    }
+}

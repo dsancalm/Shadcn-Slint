@@ -1,0 +1,87 @@
+//! title: Despliegue con detalles
+//! size: 720x320
+//! fill
+//! click: 70,42
+//! click: 408,263
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+import { Toaster, SonnerCard } from "components/sonner.slint";
+
+export component Example inherits Rectangle {
+    property <bool> details;
+
+    VerticalLayout {
+        padding: 24px;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+            spacing: 8px;
+
+            Button {
+                text: "Desplegar";
+                variant: ButtonVariant.outline;
+                clicked => { card.open = true; }
+            }
+        }
+    }
+
+    Toaster {
+        card := SonnerCard {
+            close-button: true;
+            close-label: "Cerrar";
+            accessible-label: "Despliegue terminado";
+
+            HorizontalLayout {
+                spacing: 12px;
+
+                Icon {
+                    source: IconPaths.server;
+                    color: card.content-color;
+                }
+                VerticalLayout {
+                    spacing: 2px;
+
+                    Text {
+                        text: "Despliegue terminado";
+                        color: card.content-color;
+                        font-size: Theme.text-sm;
+                        font-weight: Theme.font-medium;
+                    }
+                    Text {
+                        text: "tienda-web en producción";
+                        color: card.muted-color;
+                        font-size: Theme.text-sm;
+                    }
+                }
+            }
+            if root.details: VerticalLayout {
+                spacing: 4px;
+
+                for row in [
+                    "Rama: main (a1f3c9e)",
+                    "Duración: 2 min 14 s",
+                    "Pruebas: 318 correctas",
+                ]: Text {
+                    text: row;
+                    color: card.muted-color;
+                    font-size: Theme.text-xs;
+                    font-family: Theme.font-mono;
+                }
+            }
+            HorizontalLayout {
+                alignment: start;
+
+                Button {
+                    text: root.details ? "Ocultar detalles" : "Ver detalles";
+                    icon: root.details ? IconPaths.chevron-up : IconPaths.chevron-down;
+                    size: ButtonSize.xs;
+                    variant: ButtonVariant.secondary;
+                    clicked => { root.details = !root.details; }
+                }
+            }
+        }
+    }
+}

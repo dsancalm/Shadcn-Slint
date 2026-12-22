@@ -1,0 +1,39 @@
+//! title: Invertido, éxito
+//! size: 720x280
+//! fill
+//! click: 360,140
+import { Button, ButtonVariant } from "components/button.slint";
+import { Toaster, SonnerToast, SonnerType } from "components/sonner.slint";
+
+export component Example inherits Rectangle {
+    property <[SonnerToast]> toasts: [];
+
+    function notify() {
+        root.toasts.push({
+            invert: true,
+            type: SonnerType.success,
+            title: "Pago recibido",
+            description: "240,00 € de Estudio Nimbo.",
+        });
+    }
+
+    VerticalLayout {
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+            spacing: 8px;
+
+            Button {
+                text: "Registrar cobro";
+                variant: ButtonVariant.outline;
+                clicked => { root.notify(); }
+            }
+        }
+    }
+
+    Toaster {
+        toasts: root.toasts;
+        dismissed(index) => { root.toasts.remove(index); }
+    }
+}

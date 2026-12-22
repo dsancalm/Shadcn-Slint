@@ -1,0 +1,51 @@
+//! title: Petición de API con método
+//! size: 500x220
+//! top
+//! click: 62,50
+import { IconPaths } from "components/icon-paths.slint";
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupButton, InputGroupInput } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    property <[string]> methods: ["GET", "POST", "DELETE"];
+    property <int> method;
+
+    width: 440px;
+    alignment: start;
+
+    InputGroup {
+        focused: url.has-focus;
+
+        InputGroupAddon {
+            Rectangle {
+                width: trigger.preferred-width;
+                height: 24px;
+
+                trigger := Button {
+                    height: parent.height;
+                    text: root.methods[root.method];
+                    icon: IconPaths.chevron-down;
+                    icon-after: true;
+                    variant: ButtonVariant.secondary;
+                    size: ButtonSize.xs;
+                    accessible-label: "Método " + root.methods[root.method];
+                    clicked => { menu.open = true; }
+                }
+                menu := DropdownMenu {
+                    align: OverlayAlign.start;
+                    items: [{ label: "GET" }, { label: "POST" }, { label: "DELETE" }];
+                    selected(index) => { root.method = index; }
+                }
+            }
+        }
+        url := InputGroupInput {
+            text: "api.mitienda.es/v1/pedidos";
+            label: "Dirección de la petición";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            InputGroupButton { text: "Enviar"; icon: IconPaths.send; variant: ButtonVariant.default; }
+        }
+    }
+}

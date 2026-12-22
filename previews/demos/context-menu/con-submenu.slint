@@ -1,0 +1,55 @@
+//! title: Con submenú
+//! size: 520x300
+//! top
+//! rclick: 130,134
+//! hover: 200,186
+import { ContextMenu } from "components/context-menu.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits ContextMenu {
+    property <string> album: "Sin álbum";
+
+    min-menu-width: 160px;
+    items: [
+        { label: "Abrir" },
+        { label: "Añadir al álbum", submenu: 1 },
+        { separator: true },
+        { label: "Quitar foto" },
+    ];
+    submenus: [
+        [
+            { label: "Vacaciones" },
+            { label: "Familia" },
+            { label: "Trabajo" },
+        ],
+    ];
+    sub-selected(parent, index) => {
+        root.album = self.submenus[0][index].label;
+    }
+
+    Rectangle {
+        width: 320px;
+        height: 160px;
+        background: Theme.muted;
+        border-radius: Theme.radius-lg;
+
+        VerticalLayout {
+            alignment: center;
+            spacing: 8px;
+
+            Icon {
+                x: (parent.width - self.width) / 2;
+                source: IconPaths.image;
+                size: 32px;
+                color: Theme.muted-foreground;
+            }
+            Text {
+                text: "IMG_2041 · " + root.album;
+                color: Theme.muted-foreground;
+                font-size: Theme.text-sm;
+                horizontal-alignment: center;
+            }
+        }
+    }
+}

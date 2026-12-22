@@ -1,0 +1,59 @@
+//! title: Cita con hora en popover
+//! size: 420x434
+//! top
+//! click: 210,42
+import { Calendar, CalendarDate } from "components/calendar.slint";
+import { Theme } from "theme/tokens.slint";
+import { Popover } from "components/popover.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+
+component Calendario inherits Calendar {
+    week-start: 1;
+    month-names: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+    weekday-names: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
+    previous-month-label: "Mes anterior";
+    next-month-label: "Mes siguiente";
+    inset: 0;
+    background: transparent;
+}
+
+export component Example inherits Rectangle {
+    property <CalendarDate> date: { year: 2026, month: 6, day: 9 };
+    property <[string]> hours: ["08:30", "09:00", "10:30", "12:00", "15:30", "17:00", "18:30"];
+    property <int> hour: 3;
+
+    width: 240px;
+    height: 36px;
+
+    Button {
+        width: parent.width;
+        variant: ButtonVariant.outline;
+        icon: IconPaths.calendar;
+        text: date.day + "/" + date.month + "/" + date.year + " a las " + hours[hour];
+        clicked => { popover.open = !popover.open; }
+    }
+    popover := Popover {
+        content-width: 352px;
+        HorizontalLayout {
+            spacing: 16px;
+            Calendario {
+                date <=> root.date;
+                min-date: { year: 2026, month: 6, day: 3 };
+            }
+            VerticalLayout {
+                alignment: start;
+                spacing: 4px;
+                for h[i] in root.hours: Button {
+                    text: h;
+                    variant: i == root.hour ? ButtonVariant.default : ButtonVariant.outline;
+                    size: ButtonSize.sm;
+                    clicked => {
+                        root.hour = i;
+                        popover.open = false;
+                    }
+                }
+            }
+        }
+    }
+}

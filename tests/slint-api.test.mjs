@@ -53,3 +53,8 @@ test("en la API heredada, el valor por defecto es el que fija la subclase", () =
   // Toast despliega la lista por defecto, a diferencia de Sonner.
   assert.equal(component("toast", "Toaster").properties.find((p) => p.name === "expand").default, "true");
 });
+
+test("un global documenta sus funciones públicas, que es lo único que tiene (CalendarMath)", () => {
+  const names = component("calendar", "CalendarMath").functions.map((f) => f.name);
+  assert.ok(names.includes("add-days") && names.includes("iso-week"), names.join());
+});

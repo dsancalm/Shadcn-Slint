@@ -1,0 +1,29 @@
+//! title: Imagen a sangre
+//! size: 400x420
+import { Card, CardHeader, CardTitle, CardDescription, CardFooter } from "components/card.slint";
+import { Button } from "components/button.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Card {
+    callback reserve();
+
+    width: 320px;
+    top-space: 0;
+
+    Rectangle {
+        height: 200px;
+        border-top-left-radius: Theme.radius-xl;
+        border-top-right-radius: Theme.radius-xl;
+        background: @linear-gradient(180deg, Theme.chart-3, Theme.chart-5);
+        Icon { source: IconPaths.sun; size: 48px; color: white; }
+    }
+    CardHeader {
+        CardTitle { text: "Apartamento en Nerja"; }
+        CardDescription { text: "A 200 m de la playa, para cuatro personas."; }
+    }
+    CardFooter {
+        alignment: stretch;
+        Button { text: "Reservar por 92 € la noche"; clicked => { root.reserve(); } }
+    }
+}

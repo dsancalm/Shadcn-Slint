@@ -1,0 +1,33 @@
+//! title: Filas que navegan
+//! size: 440x290
+//! hover: 220,115
+import { Item, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemVariant, ItemSize } from "components/item.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    callback open(section: string);
+
+    width: 380px;
+    spacing: 8px;
+
+    for row in [
+        { title: "Datos personales", text: "Nombre, correo y teléfono", icon: IconPaths.user },
+        { title: "Direcciones", text: "Dos guardadas", icon: IconPaths.map-pin },
+        { title: "Métodos de pago", text: "Visa acabada en 4821", icon: IconPaths.credit-card },
+    ]: Item {
+        variant: ItemVariant.outline;
+        size: ItemSize.sm;
+        clickable: true;
+        accessible-role: button;
+        accessible-label: row.title;
+        clicked => { root.open(row.title); }
+
+        ItemMedia { icon: row.icon; }
+        ItemContent {
+            ItemTitle { text: row.title; }
+            ItemDescription { text: row.text; }
+        }
+        Icon { y: (parent.height - self.height) / 2; source: IconPaths.chevron-right; color: Theme.muted-foreground; }
+    }
+}

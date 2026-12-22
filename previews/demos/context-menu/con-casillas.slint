@@ -1,0 +1,45 @@
+//! title: Con casillas
+//! size: 420x280
+//! top
+//! rclick: 90,60
+import { ContextMenu } from "components/context-menu.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits ContextMenu {
+    property <bool> date: true;
+    property <bool> size: true;
+    property <bool> owner;
+
+    min-menu-width: 200px;
+    items: [
+        { label: "Columnas visibles", heading: true, inset: true },
+        { separator: true },
+        { label: "Nombre", checkable: true, checked: true, disabled: true },
+        { label: "Fecha", checkable: true, checked: root.date },
+        { label: "Tamaño", checkable: true, checked: root.size },
+        { label: "Propietario", checkable: true, checked: root.owner },
+    ];
+    selected(index) => {
+        if index == 3 {
+            root.date = !root.date;
+        } else if index == 4 {
+            root.size = !root.size;
+        } else if index == 5 {
+            root.owner = !root.owner;
+        }
+    }
+
+    Rectangle {
+        width: 340px;
+        height: 40px;
+        background: Theme.muted;
+        border-radius: Theme.radius-md;
+
+        Text {
+            text: "Nombre" + (root.date ? "   Fecha" : "") + (root.size ? "   Tamaño" : "") + (root.owner ? "   Propietario" : "");
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+            font-weight: Theme.font-medium;
+        }
+    }
+}

@@ -1,0 +1,16 @@
+//! title: Filas con icono
+//! size: 360x200
+import { RadioGroup, RadioGroupItem, RadioGroupState } from "components/radio-group.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits RadioGroup {
+    property <RadioGroupState> theme: { current: 2, count: 3 };
+
+    width: 280px;
+    spacing: 4px;
+    accessible-label: "Apariencia";
+
+    RadioGroupItem { group <=> root.theme; value: 0; content-padding: 10px; indicator-after: true; icon: IconPaths.sun; text: "Claro"; }
+    RadioGroupItem { group <=> root.theme; value: 1; content-padding: 10px; indicator-after: true; icon: IconPaths.moon; text: "Oscuro"; }
+    RadioGroupItem { group <=> root.theme; value: 2; content-padding: 10px; indicator-after: true; icon: IconPaths.monitor; text: "Como el sistema"; }
+}

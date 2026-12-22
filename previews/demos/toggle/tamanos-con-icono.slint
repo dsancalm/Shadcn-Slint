@@ -1,0 +1,14 @@
+//! title: Tamaños con icono
+//! size: 188x104
+import { Toggle, ToggleVariant, ToggleSize } from "components/toggle.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 8px;
+    alignment: center;
+    cross-axis-alignment: center;
+
+    Toggle { icon: IconPaths.lock; accessible-label: "Bloquear (pequeño)"; size: ToggleSize.sm; variant: ToggleVariant.outline; }
+    Toggle { icon: IconPaths.lock; accessible-label: "Bloquear (mediano)"; variant: ToggleVariant.outline; }
+    Toggle { icon: IconPaths.lock; accessible-label: "Bloquear (grande)"; size: ToggleSize.lg; variant: ToggleVariant.outline; }
+}

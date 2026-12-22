@@ -1,0 +1,21 @@
+//! title: Etiqueta a la izquierda
+//! size: 420x140
+import { Input } from "components/input.slint";
+import { FieldLabel, HorizontalField } from "components/field.slint";
+
+export component Example inherits VerticalLayout {
+    width: 360px;
+    alignment: center;
+    spacing: 12px;
+
+    HorizontalField {
+        alignment: stretch;
+        FieldLabel { text: "Ciudad"; width: 100px; }
+        Input { text: "Zaragoza"; accessible-label: "Ciudad"; }
+    }
+    HorizontalField {
+        alignment: stretch;
+        FieldLabel { text: "Código postal"; width: 100px; }
+        Input { placeholder: "50001"; accessible-label: "Código postal"; }
+    }
+}
