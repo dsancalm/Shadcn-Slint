@@ -1,0 +1,23 @@
+//! title: Las tres variantes
+//! size: 432x232
+import { Marker, MarkerIcon, MarkerContent, MarkerVariant } from "components/marker.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    width: 368px;
+    spacing: 32px;
+
+    Marker {
+        MarkerIcon { source: IconPaths.users; }
+        MarkerContent { text: "Irene se ha unido al grupo"; }
+    }
+    Marker {
+        variant: MarkerVariant.separator;
+        MarkerContent { text: "14 de marzo"; }
+    }
+    Marker {
+        variant: MarkerVariant.border;
+        MarkerIcon { source: IconPaths.pin; }
+        MarkerContent { text: "Dos mensajes fijados"; }
+    }
+}

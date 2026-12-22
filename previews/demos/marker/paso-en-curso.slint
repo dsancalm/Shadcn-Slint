@@ -1,0 +1,39 @@
+//! title: Paso en curso
+//! size: 384x208
+import { Marker, MarkerIcon, MarkerContent } from "components/marker.slint";
+import { Spinner } from "components/spinner.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    property <[string]> pasos: [
+        "Descargar las facturas",
+        "Leer los importes",
+        "Cruzar con el extracto",
+        "Preparar el resumen",
+        "Enviar a la gestoría",
+    ];
+    property <int> actual: 1;
+
+    width: 320px;
+    spacing: 12px;
+
+    Timer {
+        interval: 2s;
+        running: root.actual < root.pasos.length;
+        triggered => { root.actual += 1; }
+    }
+
+    for paso[i] in root.pasos: Marker {
+        opacity: i > root.actual ? 0.5 : 1;
+
+        if i < root.actual: MarkerIcon { source: IconPaths.check; }
+        if i == root.actual: Spinner {
+            size: 16px;
+            color: Theme.muted-foreground;
+            label: "En curso";
+        }
+        if i > root.actual: MarkerIcon { source: IconPaths.circle; }
+        MarkerContent { text: paso; }
+    }
+}
