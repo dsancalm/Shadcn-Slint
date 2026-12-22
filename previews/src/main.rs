@@ -3,6 +3,10 @@
 //!
 //! Usage: previews <registry-dir> <demos-dir> <out-dir> [only-name...]
 //!
+//! `<demos-dir>/<item>.slint` is an item's demo and `<demos-dir>/<item>/<slug>.slint`
+//! one of its examples, named `<item>/<slug>`. `only-name` also takes `<item>/`
+//! (every example of the item).
+//!
 //! `<registry-dir>` is the repo's `registry/`. Its contents are copied to
 //! `<work>/ui/` (the layout a user gets by copying the files into their `ui/`),
 //! and each demo is copied next to them as `<work>/ui/<name>.slint`, so demo
@@ -19,6 +23,7 @@
 //!   //! key: Tab               press and release a key (Tab, Enter, Space, Escape,
 //!                            Up, Down, Left, Right, Home, End, PageUp, PageDown
 //!                            or a single character) to show keyboard states
+//!   //! title: Con icono       example title for the docs site (ignored here)
 //!   //! fill                   the demo fills the whole canvas (full-window overlays)
 //!   //! top                    pin the demo to the top (room for a popup below it)
 
@@ -102,6 +107,8 @@ fn parse_demo(name: &str, src: &str) -> Result<Demo, String> {
                 demo.fill = true;
             } else if d == "top" {
                 demo.top = true;
+            } else if d.starts_with("title:") {
+                // Read by the docs site.
             } else if let Some(size) = d.strip_prefix("size:") {
                 let (w, h) = size.trim().split_once('x').ok_or(format!("{name}: bad size"))?;
                 demo.width = w.parse().map_err(|_| format!("{name}: bad width"))?;
@@ -134,6 +141,11 @@ fn parse_demo(name: &str, src: &str) -> Result<Demo, String> {
     Ok(demo)
 }
 
+/// File stem of a demo inside `ui/`, flat so its imports read the same for demos and examples.
+fn flat(name: &str) -> String {
+    name.replace('/', "__")
+}
+
 fn wrapper_source(d: &Demo) -> String {
     let body = if d.fill {
         format!("{} {{ width: parent.width; height: parent.height; {} }}", d.component, d.bindings.join(" "))
@@ -158,7 +170,7 @@ export component Snapshot inherits Window {{
 }}
 "#,
         comp = d.component,
-        name = d.name,
+        name = flat(&d.name),
         w = d.width,
         h = d.height,
     )
@@ -176,6 +188,21 @@ fn copy_dir(src: &Path, dst: &Path) -> std::io::Result<()> {
         }
     }
     Ok(())
+}
+
+/// Every demo (`<item>`) and example (`<item>/<slug>`) with its path, sorted by name.
+fn list_demos(dir: &Path) -> Vec<(String, PathBuf)> {
+    let mut found = vec![];
+    for path in std::fs::read_dir(dir).expect("read demos dir").filter_map(|e| e.ok().map(|e| e.path())) {
+        let stem = path.file_stem().unwrap().to_string_lossy().to_string();
+        if path.is_dir() {
+            found.extend(list_demos(&path).into_iter().map(|(name, path)| (format!("{stem}/{name}"), path)));
+        } else if path.extension().is_some_and(|x| x == "slint") {
+            found.push((stem, path));
+        }
+    }
+    found.sort();
+    found
 }
 
 fn write_png(path: &Path, w: u32, h: u32, pixels: &[Rgb8Pixel]) -> Result<(), String> {
@@ -197,7 +224,7 @@ fn settle(platform: &SnapshotPlatform) {
 }
 
 fn render(platform: &SnapshotPlatform, ui: &Path, demo: &Demo, out: &Path) -> Result<(), String> {
-    let wrapper = ui.join(format!("__snapshot_{}.slint", demo.name));
+    let wrapper = ui.join(format!("__snapshot_{}.slint", flat(&demo.name)));
     std::fs::write(&wrapper, wrapper_source(demo)).map_err(|e| e.to_string())?;
 
     let compiler = Compiler::default();
@@ -266,15 +293,9 @@ fn main() {
     let (registry, demos, out) = (PathBuf::from(&args[1]), PathBuf::from(&args[2]), PathBuf::from(&args[3]));
     let only: Vec<&String> = args[4..].iter().collect();
 
-    let mut entries: Vec<PathBuf> = std::fs::read_dir(&demos)
-        .expect("read demos dir")
-        .filter_map(|e| e.ok().map(|e| e.path()))
-        .filter(|p| p.extension().is_some_and(|x| x == "slint"))
-        .collect();
-    entries.sort();
-
-    let missing: Vec<&String> =
-        only.iter().copied().filter(|o| !entries.iter().any(|p| p.file_stem().is_some_and(|s| s == o.as_str()))).collect();
+    let entries = list_demos(&demos);
+    let wanted = |only: &str, name: &str| name == only || (only.ends_with('/') && name.starts_with(only));
+    let missing: Vec<&String> = only.iter().copied().filter(|o| !entries.iter().any(|(name, _)| wanted(o, name))).collect();
     if !missing.is_empty() {
         eprintln!("no demo named: {}", missing.iter().map(|s| s.as_str()).collect::<Vec<_>>().join(", "));
         std::process::exit(1);
@@ -290,13 +311,13 @@ fn main() {
 
     let mut failed = vec![];
     let mut done = 0;
-    for path in entries {
-        let name = path.file_stem().unwrap().to_string_lossy().to_string();
-        if !only.is_empty() && !only.iter().any(|o| **o == name) {
+    for (name, path) in entries {
+        if !only.is_empty() && !only.iter().any(|o| wanted(o, &name)) {
             continue;
         }
+        std::fs::create_dir_all(out.join(&name).parent().unwrap()).expect("create out dir");
         let src = std::fs::read_to_string(&path).expect("read demo");
-        std::fs::write(ui.join(format!("{name}.slint")), &src).expect("copy demo");
+        std::fs::write(ui.join(format!("{}.slint", flat(&name))), &src).expect("copy demo");
         let res = parse_demo(&name, &src).and_then(|d| render(&platform, &ui, &d, &out));
         match res {
             Ok(()) => {
