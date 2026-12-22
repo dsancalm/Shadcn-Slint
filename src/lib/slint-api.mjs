@@ -66,7 +66,7 @@ export function parseSlintApi(source, load) {
     } else if (depth === 1 && current) {
       const prop = line.match(/^(in|out|in-out)\s+property\s*<([^>]+(?:>[^>]*>)?)>\s*([\w-]+)\s*(?::\s*(.*?))?\s*(?:<=>\s*(.*?))?\s*;?\s*(?:\/\/\s*(.*))?$/);
       const cb = line.match(/^(?:pure\s+)?callback\s+([\w-]+)\s*(\([^)]*\))?\s*(?:->\s*([\w<>\[\]-]+))?\s*;?\s*(?:\/\/\s*(.*))?$/);
-      const fn = line.match(/^public\s+(?:pure\s+)?function\s+([\w-]+)\s*(\([^)]*\))/);
+      const fn = line.match(/^(?:pure\s+)?public\s+(?:pure\s+)?function\s+([\w-]+)\s*(\([^)]*\))/);
       // `name: value;` (a binding that spans lines shows as …); `name := Element {` is a child, not a binding
       const bound = line.match(/^([\w-]+)\s*:(?!=)\s*(.*?)\s*(;)?\s*(?:\/\/.*)?$/);
       if (bound) bindings.get(current)[bound[1]] = !bound[3] || bound[2].length > 48 ? "…" : bound[2];
