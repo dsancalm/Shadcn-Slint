@@ -1,0 +1,19 @@
+//! title: Respaldo de color pleno
+//! size: 300x110
+import { Avatar } from "components/avatar.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 12px;
+    for tone in [
+        { initials: "EB", fill: Theme.success, text: Theme.success-foreground },
+        { initials: "HC", fill: Theme.info, text: Theme.info-foreground },
+        { initials: "JD", fill: Theme.warning, text: Theme.warning-foreground },
+        { initials: "PF", fill: Theme.primary, text: Theme.primary-foreground },
+    ]: Avatar {
+        fallback: tone.initials;
+        box-size: 40px;
+        fallback-background: tone.fill;
+        fallback-color: tone.text;
+    }
+}

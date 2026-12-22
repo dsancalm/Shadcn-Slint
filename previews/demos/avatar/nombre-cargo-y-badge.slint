@@ -1,0 +1,31 @@
+//! title: Nombre, cargo y badge
+//! size: 380x110
+import { Avatar, AvatarSize } from "components/avatar.slint";
+import { Badge, BadgeVariant, BadgeAppearance } from "components/badge.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 12px;
+    cross-axis-alignment: center;
+    Avatar { fallback: "MO"; alt: "Marina Ortega"; size: AvatarSize.lg; }
+    VerticalLayout {
+        alignment: center;
+        spacing: 2px;
+        Text {
+            text: "Marina Ortega";
+            color: Theme.foreground;
+            font-size: Theme.text-sm;
+            font-weight: Theme.font-medium;
+        }
+        Text {
+            text: "Jefa de producto";
+            color: Theme.muted-foreground;
+            font-size: Theme.text-xs;
+        }
+    }
+    Badge {
+        text: "Administradora";
+        variant: BadgeVariant.info;
+        appearance: BadgeAppearance.soft;
+    }
+}

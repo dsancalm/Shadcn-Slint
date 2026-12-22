@@ -1,0 +1,27 @@
+//! title: Avatar en estado vacío
+//! size: 440x300
+import { Avatar } from "components/avatar.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyContent } from "components/empty.slint";
+import { Button } from "components/button.slint";
+
+export component Example inherits Empty {
+    callback invite();
+
+    width: 384px;
+    EmptyHeader {
+        HorizontalLayout {
+            alignment: center;
+            Avatar { fallback-icon: IconPaths.users; alt: "Sin miembros"; box-size: 56px; }
+        }
+        EmptyTitle { text: "Este equipo está vacío"; }
+        EmptyDescription { text: "Invita a tus compañeros para repartir las tareas."; }
+    }
+    EmptyContent {
+        Button {
+            text: "Invitar personas";
+            icon: IconPaths.user-plus;
+            clicked => { root.invite(); }
+        }
+    }
+}

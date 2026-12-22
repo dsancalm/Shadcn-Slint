@@ -1,0 +1,14 @@
+//! title: Respaldo de color suave
+//! size: 300x110
+import { Avatar } from "components/avatar.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 12px;
+    for tone[index] in [Theme.success, Theme.info, Theme.warning, Theme.destructive]: Avatar {
+        fallback: ["FM", "QL", "SR", "UX"][index];
+        box-size: 40px;
+        fallback-background: tone.transparentize(85%);
+        fallback-color: tone;
+    }
+}

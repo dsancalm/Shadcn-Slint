@@ -1,0 +1,11 @@
+//! title: Grupo acabado en icono
+//! size: 220x100
+import { Avatar, AvatarGroup, AvatarGroupCount } from "components/avatar.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits AvatarGroup {
+    Avatar { fallback: "GP"; ring: true; }
+    Avatar { fallback: "MC"; ring: true; }
+    Avatar { fallback: "YB"; ring: true; }
+    AvatarGroupCount { icon: IconPaths.more-horizontal; alt: "Más participantes"; }
+}

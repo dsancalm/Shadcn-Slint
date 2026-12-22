@@ -1,0 +1,20 @@
+//! title: Punto en cada esquina
+//! size: 340x120
+import { Avatar, AvatarStatusPosition } from "components/avatar.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 24px;
+    for position in [
+        AvatarStatusPosition.top-left,
+        AvatarStatusPosition.top-right,
+        AvatarStatusPosition.bottom-left,
+        AvatarStatusPosition.bottom-right,
+    ]: Avatar {
+        fallback: "OG";
+        box-size: 48px;
+        status-color: Theme.success;
+        status-position: position;
+        status-label: "En línea";
+    }
+}

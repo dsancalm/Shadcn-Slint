@@ -1,0 +1,17 @@
+//! title: Grupo con presencia
+//! size: 220x100
+import { Avatar, AvatarGroup } from "components/avatar.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits AvatarGroup {
+    Avatar { fallback: "CB"; ring: true; }
+    Avatar { fallback: "LS"; ring: true; }
+    Avatar { fallback: "RA"; ring: true; }
+    Avatar {
+        fallback: "TV";
+        alt: "Toni Vega";
+        ring: true;
+        status-color: Theme.success;
+        status-label: "En línea";
+    }
+}
