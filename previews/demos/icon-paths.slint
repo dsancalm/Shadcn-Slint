@@ -1,4 +1,4 @@
-//! size: 912x1336
+//! size: 912x1404
 import { Icon, IconPaths } from "components/icon.slint";
 import { Theme } from "theme/tokens.slint";
 
@@ -136,7 +136,10 @@ export component IconPathsDemo inherits GridLayout {
         { name: "maximize", path: IconPaths.maximize },
         { name: "minimize", path: IconPaths.minimize },
         { name: "circle-x", path: IconPaths.circle-x },
-        { name: "check-check", path: IconPaths.check-check }
+        { name: "check-check", path: IconPaths.check-check },
+        { name: "signal-low", path: IconPaths.signal-low },
+        { name: "signal-medium", path: IconPaths.signal-medium },
+        { name: "signal-high", path: IconPaths.signal-high }
     ];
     for icon[i] in root.icons: Rectangle {
         row: i / 7;
