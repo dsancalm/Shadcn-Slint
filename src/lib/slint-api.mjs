@@ -112,11 +112,12 @@ export function parseSlintApi(source, load) {
     }
     for (const c of components) {
       const parent = imports[c.inherits];
-      const base = parent && apiOf(parent.from).components.find((x) => x.name === parent.name);
+      // El padre puede venir de un import o estar en el mismo fichero (ContentButton inherits Button).
+      const base = parent ? apiOf(parent.from).components.find((x) => x.name === parent.name) : components.find((x) => x.name === c.inherits);
       if (!base) continue;
       const inherited = renamed(base);
       // `import { Toaster as SonnerToaster }`: the page names the original, and its file when it shares the name.
-      c.inherits = parent.name === c.name ? `${parent.name} (${parent.from})` : parent.name;
+      if (parent) c.inherits = parent.name === c.name ? `${parent.name} (${parent.from})` : parent.name;
       // What the subclass sets is the inherited property's default here.
       const set = bindings.get(c);
       inherited.properties = inherited.properties.map((x) => (x.name in set ? { ...x, default: set[x.name] } : x));

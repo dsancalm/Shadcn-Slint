@@ -36,7 +36,7 @@
     "button": {
       "type": "registry:ui",
       "title": "Button",
-      "description": "Botón con las variantes de shadcn (default, secondary, destructive, outline, ghost, link), tamaños xs/sm/lg e icono, icono delante o detrás del texto, anillo de foco y Enter/Espacio.",
+      "description": "Botón con las variantes de shadcn (default, secondary, destructive, outline, ghost, link), tamaños xs/sm/lg e icono, icono delante o detrás del texto, estado de carga, anillo de foco y Enter/Espacio. ContentButton añade contenido propio: avatar, punto, recuento, atajo o dos líneas.",
       "category": "actions",
       "files": [
         "components/button.slint"
@@ -44,7 +44,8 @@
       "requires": [
         "theme",
         "focus-ring",
-        "icon"
+        "icon",
+        "spinner"
       ],
       "a11y": {
         "focusable": true,
@@ -86,16 +87,17 @@
     "badge": {
       "type": "registry:ui",
       "title": "Badge",
-      "description": "Etiqueta en forma de píldora para estados y recuentos: variantes default, secondary, destructive, outline, ghost y link, con icono opcional; se ajusta al ancho de su contenido.",
+      "description": "Etiqueta para estados y recuentos: variantes de shadcn más success, warning e info, en relleno pleno, suave o contorno, tres tamaños, punto de estado, icono, contenido propio y aspa para quitarla.",
       "category": "display",
       "files": [
         "components/badge.slint"
       ],
       "requires": [
         "theme",
+        "focus-ring",
         "icon"
       ],
-      "a11y": { "focusable": false, "keyboard": [], "focusTrap": false, "escapeDismiss": false }
+      "a11y": { "focusable": true, "keyboard": ["Enter", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
     "separator": {
       "type": "registry:ui",
@@ -474,13 +476,14 @@
     "avatar": {
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "Imagen circular recortada con iniciales de respaldo cuando no hay imagen, en tamaños sm, default y lg; incluye AvatarGroup (avatares superpuestos) y AvatarGroupCount.",
+      "description": "Imagen recortada con iniciales o icono de respaldo, en tamaños sm, default, lg o libre, redonda o cuadrada, con anillo de color y punto de estado en cualquier esquina. Incluye AvatarGroup (avatares superpuestos) y AvatarGroupCount.",
       "category": "media",
       "files": [
         "components/avatar.slint"
       ],
       "requires": [
-        "theme"
+        "theme",
+        "icon"
       ],
       "a11y": { "focusable": false, "keyboard": [], "focusTrap": false, "escapeDismiss": false }
     },
