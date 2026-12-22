@@ -1,0 +1,19 @@
+//! title: Tallas, pequeño
+//! size: 260x280
+//! top
+//! click: 130,40
+import { Select, SelectSize } from "components/select.slint";
+
+export component Example inherits Select {
+    width: 160px;
+    size: SelectSize.sm;
+    placeholder: "Talla";
+    items: [
+        { label: "XS" },
+        { label: "S" },
+        { label: "M" },
+        { label: "L", detail: "Agotada", disabled: true },
+        { label: "XL" },
+        { label: "XXL" },
+    ];
+}

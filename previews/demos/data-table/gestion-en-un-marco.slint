@@ -1,0 +1,66 @@
+//! title: Gestión dentro de un marco
+//! size: 700x430
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "components/card.slint";
+import { DataTable, TableCellData, BadgeVariant } from "components/data-table.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Card {
+    width: 640px;
+
+    property <[[TableCellData]]> equipos: [
+        [{ text: "Portátil 14\"", icon: IconPaths.monitor }, { text: "Sonia Vidal", avatar: "SV" }, { text: "En uso", badge: true, tone: BadgeVariant.success }],
+        [{ text: "Móvil de guardia", icon: IconPaths.smartphone }, { text: "Marcos Peña", avatar: "MP" }, { text: "Revisar", badge: true, tone: BadgeVariant.warning }],
+        [{ text: "Servidor de copias", icon: IconPaths.server }, { text: "Sistemas", avatar: "SI" }, { text: "En uso", badge: true, tone: BadgeVariant.success }],
+        [{ text: "Portátil de préstamo", icon: IconPaths.monitor }, { text: "Sin asignar", avatar: "–" }, { text: "Libre", badge: true, tone: BadgeVariant.secondary }],
+    ];
+
+    function accion(fila: int, opcion: int) {
+        if opcion == 0 {
+            equipos[fila] = [equipos[fila][0], { text: "Sin asignar", avatar: "–" }, { text: "Libre", badge: true, tone: BadgeVariant.secondary }];
+        } else {
+            equipos.remove(fila);
+            table.toggled-rows = [];
+        }
+    }
+
+    CardHeader {
+        CardTitle { text: "Dispositivos de la oficina"; }
+        CardDescription { text: "Marca los que quieras revisar o usa el menú de cada fila."; }
+    }
+    CardContent {
+        table := DataTable {
+            page-size: 0;
+            multi-select: true;
+            toggled-rows: [1];
+            columns: [
+                { title: "Equipo" },
+                { title: "Asignado a", width: 170px },
+                { title: "Estado", width: 110px },
+            ];
+            cells: root.equipos;
+            row-actions: [
+                { label: "Dejar libre", icon: IconPaths.user-check },
+                { label: "Dar de baja", icon: IconPaths.trash, destructive: true },
+            ];
+            row-action(fila, opcion) => { root.accion(fila, opcion); }
+        }
+    }
+    CardFooter {
+        alignment: space-between;
+        Text {
+            text: "\{table.selected-count} de \{table.total-rows} marcados";
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+            vertical-alignment: center;
+        }
+        Button {
+            text: "Pedir revisión";
+            size: ButtonSize.sm;
+            variant: ButtonVariant.outline;
+            enabled: table.selected-count > 0;
+            clicked => { self.text = "Revisión pedida"; }
+        }
+    }
+}

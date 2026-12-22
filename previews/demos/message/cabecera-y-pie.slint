@@ -1,0 +1,40 @@
+//! title: Cabecera y pie
+//! size: 528x272
+import { Message, MessageAlign, MessageContent, MessageHeader, MessageFooter } from "components/message.slint";
+import { Bubble, BubbleAlign, BubbleVariant } from "components/bubble.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    width: 464px;
+    spacing: 24px;
+
+    Message {
+        avatar: "SO";
+        has-footer: true;
+        MessageContent {
+            MessageHeader { text: "Sofía Ortega · Administración"; }
+            Bubble { text: "La factura de septiembre tiene el IVA mal calculado."; variant: BubbleVariant.muted; }
+            MessageFooter { text: "Ayer, 18:12"; }
+        }
+    }
+    Message {
+        align: MessageAlign.end;
+        avatar: "TÚ";
+        has-footer: true;
+        MessageContent {
+            MessageHeader { text: "Tú"; align: MessageAlign.end; }
+            Bubble { text: "Corregida y reenviada."; align: BubbleAlign.end; }
+            MessageFooter {
+                text: "Leído a las 09:03";
+                align: MessageAlign.end;
+                Icon {
+                    y: (parent.height - self.height) / 2;
+                    source: IconPaths.check-check;
+                    size: 14px;
+                    color: Theme.info;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,24 @@
+//! title: Con atajos de teclado
+//! size: 300x290
+//! top
+//! click: 150,42
+import { Button, ButtonVariant } from "components/button.slint";
+import { DropdownMenu } from "components/dropdown-menu.slint";
+
+export component Example inherits Button {
+    text: "Archivo";
+    variant: ButtonVariant.secondary;
+    clicked => { menu.open = true; }
+
+    menu := DropdownMenu {
+        min-menu-width: 224px;
+        items: [
+            { label: "Nuevo", shortcut: "⌘N" },
+            { label: "Abrir…", shortcut: "⌘O" },
+            { label: "Guardar", shortcut: "⌘S" },
+            { label: "Guardar como…", shortcut: "⇧⌘S" },
+            { separator: true },
+            { label: "Imprimir…", shortcut: "⌘P" },
+        ];
+    }
+}

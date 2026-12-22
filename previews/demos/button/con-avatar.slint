@@ -1,0 +1,14 @@
+//! title: Con avatar
+//! size: 240x100
+import { ContentButton } from "components/button.slint";
+import { Avatar } from "components/avatar.slint";
+
+export component Example inherits ContentButton {
+    text: "Lucía Márquez";
+
+    Avatar {
+        box-size: 22px;
+        fallback: "LM";
+        alt: "";
+    }
+}

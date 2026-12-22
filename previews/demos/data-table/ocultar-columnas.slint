@@ -1,0 +1,55 @@
+//! title: Mostrar y ocultar columnas
+//! size: 620x300
+//! click: 535,48
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { DataTable, TableColumn } from "components/data-table.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    width: 560px;
+
+    property <[TableColumn]> columnas: [
+        { title: "Empleado" },
+        { title: "Puesto" },
+        { title: "Extensión", width: 100px, hidden: true },
+        { title: "Sede", width: 100px },
+    ];
+
+    function alternar(i: int) {
+        columnas[i].hidden = !columnas[i].hidden;
+    }
+
+    DataTable {
+        page-size: 0;
+        columns <=> root.columnas;
+        rows: [
+            ["Alicia Mora", "Compras", "214", "Madrid"],
+            ["Rubén Sanz", "Almacén", "108", "Getafe"],
+            ["Valeria Ponce", "Contabilidad", "231", "Madrid"],
+            ["Héctor Lara", "Reparto", "117", "Toledo"],
+        ];
+
+        HorizontalLayout {
+            alignment: end;
+            Rectangle {
+                Button {
+                    text: "Columnas";
+                    icon: IconPaths.columns;
+                    variant: ButtonVariant.outline;
+                    size: ButtonSize.sm;
+                    clicked => { menu.open = !menu.open; }
+                }
+                menu := DropdownMenu {
+                    align: OverlayAlign.end;
+                    items: [
+                        { label: "Puesto", checkable: true, checked: !root.columnas[1].hidden },
+                        { label: "Extensión", checkable: true, checked: !root.columnas[2].hidden },
+                        { label: "Sede", checkable: true, checked: !root.columnas[3].hidden },
+                    ];
+                    selected(i) => { root.alternar(i + 1); }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,42 @@
+//! title: Equipo con rol y presencia
+//! size: 620x300
+import { Avatar } from "components/avatar.slint";
+import { Badge, BadgeVariant } from "components/badge.slint";
+import { Table, TableCell, TableColumn, TableRow } from "components/table.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    width: 560px;
+
+    property <[TableColumn]> columnas: [
+        { title: "Persona" },
+        { title: "Rol", width: 130px },
+        { title: "Presencia", width: 130px },
+    ];
+    property <[{ nombre: string, correo: string, iniciales: string, rol: string, presencia: string, color: color }]> equipo: [
+        { nombre: "Mireia Font", correo: "mireia@ejemplo.es", iniciales: "MF", rol: "Administración", presencia: "En línea", color: Theme.success },
+        { nombre: "Gonzalo Ruiz", correo: "gonzalo@ejemplo.es", iniciales: "GR", rol: "Edición", presencia: "Ausente", color: Theme.warning },
+        { nombre: "Naiara Etxeberria", correo: "naiara@ejemplo.es", iniciales: "NE", rol: "Edición", presencia: "En línea", color: Theme.success },
+        { nombre: "Rafael Bueno", correo: "rafael@ejemplo.es", iniciales: "RB", rol: "Lectura", presencia: "Desconectado", color: Theme.muted-foreground },
+    ];
+
+    Table {
+        columns: root.columnas;
+        for p[i] in root.equipo: TableRow {
+            label: p.nombre;
+            divider: i < root.equipo.length - 1;
+            TableCell {
+                column: root.columnas[0];
+                text: p.nombre;
+                description: p.correo;
+                font-weight: 500;
+                Avatar { fallback: p.iniciales; status-color: p.color; status-label: p.presencia; }
+            }
+            TableCell {
+                column: root.columnas[1];
+                Badge { text: p.rol; variant: BadgeVariant.secondary; }
+            }
+            TableCell { column: root.columnas[2]; text: p.presencia; }
+        }
+    }
+}

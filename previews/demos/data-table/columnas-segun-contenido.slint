@@ -1,0 +1,22 @@
+//! title: Columnas según el contenido
+//! size: 640x220
+import { DataTable } from "components/data-table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 580px;
+
+    DataTable {
+        page-size: 0;
+        columns: [
+            { title: "Código", fit: true },
+            { title: "Descripción" },
+            { title: "Uds.", fit: true, align: TextHorizontalAlignment.right },
+            { title: "Almacén", fit: true },
+        ];
+        rows: [
+            ["A-7", "Tornillo de cabeza avellanada", "1.200", "Sevilla"],
+            ["BR-1045-X", "Bisagra", "85", "Vigo"],
+            ["C-22", "Junta tórica de 12 mm", "430", "San Sebastián de los Reyes"],
+        ];
+    }
+}

@@ -1,0 +1,49 @@
+//! title: Con acción destructiva
+//! size: 400x220
+//! top
+//! rclick: 200,76
+//! hover: 260,169
+import { ContextMenu } from "components/context-menu.slint";
+import { Avatar } from "components/avatar.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits ContextMenu {
+    property <bool> deleted;
+
+    min-menu-width: 176px;
+    items: [
+        { label: "Editar contacto", icon: IconPaths.edit },
+        { label: "Enviar mensaje", icon: IconPaths.send },
+        { separator: true },
+        { label: "Eliminar", icon: IconPaths.trash, destructive: true, disabled: root.deleted },
+    ];
+    selected(index) => {
+        if index == 3 {
+            root.deleted = true;
+        }
+    }
+
+    Rectangle {
+        width: 240px;
+        height: 64px;
+        border-width: 1px;
+        border-color: Theme.border;
+        border-radius: Theme.radius-lg;
+
+        HorizontalLayout {
+            padding: 16px;
+            spacing: 12px;
+
+            Avatar {
+                fallback: "MI";
+            }
+            Text {
+                text: root.deleted ? "Contacto eliminado" : "Marta Iglesias";
+                color: root.deleted ? Theme.muted-foreground : Theme.foreground;
+                font-size: Theme.text-sm;
+                vertical-alignment: center;
+            }
+        }
+    }
+}

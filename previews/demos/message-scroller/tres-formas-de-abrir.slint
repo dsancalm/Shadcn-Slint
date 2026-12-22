@@ -1,0 +1,67 @@
+//! title: Por dónde se abre
+//! size: 720x404
+import { MessageScroller, MessageScrollerItem, MessageScrollerPosition } from "components/message-scroller.slint";
+import { Bubble, BubbleVariant } from "components/bubble.slint";
+import { Marker, MarkerContent, MarkerVariant } from "components/marker.slint";
+import { Card } from "components/card.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Canal inherits VerticalLayout {
+    in property <string> titulo;
+    in property <MessageScrollerPosition> abrir: MessageScrollerPosition.end;
+    /// Primer mensaje sin leer; -1 si no hay.
+    in property <int> sin-leer: -1;
+
+    spacing: 8px;
+
+    Text {
+        text: root.titulo;
+        color: Theme.foreground;
+        font-size: Theme.text-sm;
+        font-weight: Theme.font-medium;
+        horizontal-alignment: center;
+    }
+
+    Card {
+        height: 320px;
+        scroller := MessageScroller {
+            default-position: root.abrir;
+            content-padding: 12px;
+            scroll-button-label: "Ir al final";
+
+            for texto[i] in [
+                "Lunes: queda pintar el pasillo.",
+                "He comprado la pintura blanca.",
+                "Faltan rodillos, mañana paso.",
+                "Rodillos en el trastero.",
+                "Pintado el primer tramo.",
+                "La segunda mano, el jueves.",
+                "Hay una gotera en el baño.",
+                "El fontanero viene a las diez.",
+                "Arreglado. Era la junta.",
+                "Queda colocar el zócalo.",
+                "Zócalo puesto.",
+                "Repasamos el viernes.",
+            ]: MessageScrollerItem {
+                spacing: 12px;
+                scroll-request: i == root.sin-leer ? 1 : 0;
+                scroll-requested(y) => { scroller.scroll-to-item(y); }
+
+                if i == root.sin-leer: Marker {
+                    variant: MarkerVariant.separator;
+                    MarkerContent { text: "Sin leer"; }
+                }
+                Bubble { text: texto; variant: BubbleVariant.muted; }
+            }
+        }
+    }
+}
+
+export component Example inherits HorizontalLayout {
+    width: 672px;
+    spacing: 12px;
+
+    Canal { titulo: "Por el principio"; abrir: MessageScrollerPosition.start; }
+    Canal { titulo: "Por lo que no has leído"; sin-leer: 6; }
+    Canal { titulo: "Por el final"; }
+}

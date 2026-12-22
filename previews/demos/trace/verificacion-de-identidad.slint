@@ -1,0 +1,38 @@
+//! title: Verificación de identidad
+//! size: 448x344
+import { Trace, TraceLine, TraceStatus } from "components/trace.slint";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "components/card.slint";
+import { Button } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Card {
+    property <bool> subido;
+
+    width: 384px;
+
+    CardHeader {
+        CardTitle { text: "Verificando tu identidad"; }
+        CardDescription { text: "Suele tardar menos de un minuto."; }
+    }
+    CardContent {
+        Trace {
+            TraceLine { icon: IconPaths.credit-card; title: "DNI leído por las dos caras"; }
+            TraceLine { icon: IconPaths.camera; title: "Selfi tomado"; }
+            TraceLine { icon: IconPaths.user-check; title: "La cara coincide con la del documento"; }
+            TraceLine {
+                icon: IconPaths.home;
+                title: root.subido ? "Revisando el justificante" : "Falta un justificante de domicilio";
+                status: root.subido ? TraceStatus.running : TraceStatus.default;
+            }
+            TraceLine { icon: IconPaths.shield; title: "Cuenta verificada"; status: TraceStatus.pending; }
+        }
+    }
+    CardFooter {
+        Button {
+            text: "Subir justificante";
+            icon: IconPaths.upload;
+            enabled: !root.subido;
+            clicked => { root.subido = true; }
+        }
+    }
+}

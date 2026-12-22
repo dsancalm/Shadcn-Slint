@@ -1,0 +1,59 @@
+//! title: Crear y cuenta, dos menús
+//! size: 420x250
+//! top
+//! click: 60,42
+import { Button, ContentButton, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Avatar, AvatarSize } from "components/avatar.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    width: 340px;
+    alignment: space-between;
+
+    Button {
+        text: "Crear";
+        icon: IconPaths.plus;
+        clicked => { create.open = true; }
+
+        create := DropdownMenu {
+            align: OverlayAlign.start;
+            min-menu-width: 176px;
+            items: [
+                { label: "Documento", icon: IconPaths.file },
+                { label: "Carpeta", icon: IconPaths.folder },
+                { label: "Tablero", icon: IconPaths.columns },
+                { label: "Evento", icon: IconPaths.calendar },
+            ];
+        }
+    }
+
+    Rectangle {
+        width: btn.min-width;
+        height: btn.height;
+
+        btn := ContentButton {
+            accessible-label: "Cuenta";
+            variant: ButtonVariant.ghost;
+            size: ButtonSize.icon;
+            border-radius: self.height / 2;
+            clicked => { account.open = true; }
+
+            Avatar {
+                fallback: "CG";
+                size: AvatarSize.sm;
+                accessible-role: none;
+            }
+        }
+
+        account := DropdownMenu {
+            align: OverlayAlign.end;
+            min-menu-width: 160px;
+            items: [
+                { label: "Perfil", icon: IconPaths.user },
+                { label: "Ajustes", icon: IconPaths.settings },
+                { label: "Salir", icon: IconPaths.log-out },
+            ];
+        }
+    }
+}

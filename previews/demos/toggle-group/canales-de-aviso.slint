@@ -1,0 +1,34 @@
+//! title: Canales de aviso
+//! size: 420x160
+import { ToggleGroup, ToggleGroupType, ToggleVariant } from "components/toggle-group.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    spacing: 12px;
+    alignment: center;
+
+    HorizontalLayout {
+        alignment: center;
+
+        canales := ToggleGroup {
+            type: ToggleGroupType.multiple;
+            variant: ToggleVariant.outline;
+            spacing: 8px;
+            items: [
+                { text: "Correo", icon: IconPaths.mail },
+                { text: "SMS", icon: IconPaths.smartphone },
+                { text: "Notificación", icon: IconPaths.bell },
+            ];
+            checked: [true, false, true];
+        }
+    }
+    Text {
+        text: canales.checked[0] || canales.checked[1] || canales.checked[2]
+            ? "Te avisaremos por los canales marcados."
+            : "No recibirás ningún aviso.";
+        color: Theme.muted-foreground;
+        font-size: Theme.text-sm;
+        horizontal-alignment: center;
+    }
+}

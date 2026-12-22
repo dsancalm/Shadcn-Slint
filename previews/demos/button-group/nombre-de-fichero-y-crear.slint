@@ -1,0 +1,50 @@
+//! title: Nombre de fichero y crear
+//! size: 420x220
+//! top
+import { ButtonGroupText } from "components/button-group.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { Input } from "components/input.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: -1px;
+    alignment: center;
+
+    ButtonGroupText {
+        icon: IconPaths.file;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    Input {
+        width: 200px;
+        placeholder: "presupuesto-enero";
+        accessible-label: "Nombre del fichero";
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    Rectangle {
+        height: menu-boton.height;
+
+        menu-boton := Button {
+            text: "Crear";
+            icon: IconPaths.chevron-down;
+            icon-after: true;
+            variant: ButtonVariant.outline;
+            clicked => { menu.open = true; }
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+        menu := DropdownMenu {
+            align: OverlayAlign.end;
+            min-menu-width: 160px;
+            items: [
+                { label: "Documento", icon: IconPaths.file },
+                { label: "Hoja de cálculo", icon: IconPaths.table },
+                { label: "Carpeta", icon: IconPaths.folder },
+            ];
+        }
+    }
+}

@@ -1,0 +1,40 @@
+//! title: Trabajos de CI y registro
+//! size: 528x376
+import { Trace, TraceLine, TraceCollapsible, TraceStatus } from "components/trace.slint";
+import { CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockActions, CodeBlockCopyButton, CodeBlockContent, CodeBlockSize } from "components/code-block.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Trace {
+    property <string> registro: "$ cargo test --workspace\nrunning 58 tests\ntest pagos::redondea_al_centimo ... FAILED\n  left: 1999\n right: 2000\ntest result: FAILED. 57 passed; 1 failed";
+
+    width: 464px;
+
+    TraceLine { icon: IconPaths.check-circle; title: "formato"; description: "18 s"; }
+    TraceLine { icon: IconPaths.check-circle; title: "compilación"; description: "2 min 4 s"; }
+    TraceCollapsible {
+        icon: IconPaths.circle-x;
+        title: "pruebas";
+        description: "41 s";
+        status: TraceStatus.error;
+        open: true;
+
+        CodeBlock {
+            CodeBlockHeader {
+                size: CodeBlockSize.sm;
+                CodeBlockTitle { text: "Registro"; size: CodeBlockSize.sm; }
+                CodeBlockActions {
+                    CodeBlockCopyButton { value: root.registro; label: "Copiar registro"; copied-label: "Copiado"; }
+                }
+            }
+            CodeBlockContent {
+                size: CodeBlockSize.sm;
+                code: root.registro;
+            }
+        }
+    }
+    TraceLine {
+        icon: IconPaths.upload;
+        title: "publicación (no se ejecuta)";
+        status: TraceStatus.pending;
+    }
+}

@@ -1,0 +1,16 @@
+//! title: Plan con descripción en el campo
+//! size: 320x260
+//! top
+//! click: 160,50
+import { Select } from "components/select.slint";
+
+export component Example inherits Select {
+    width: 260px;
+    trigger-description: true;
+    current-index: 1;
+    items: [
+        { label: "Gratis", description: "1 proyecto y 500 MB" },
+        { label: "Profesional", description: "20 proyectos y 50 GB" },
+        { label: "Empresa", description: "Sin límite de proyectos" },
+    ];
+}

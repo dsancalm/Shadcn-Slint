@@ -1,0 +1,24 @@
+//! title: Con iconos
+//! size: 260x250
+//! top
+//! click: 130,42
+import { Button, ButtonVariant } from "components/button.slint";
+import { DropdownMenu } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    text: "Proyecto";
+    icon: IconPaths.folder;
+    variant: ButtonVariant.outline;
+    clicked => { menu.open = true; }
+
+    menu := DropdownMenu {
+        min-menu-width: 176px;
+        items: [
+            { label: "Editar", icon: IconPaths.edit },
+            { label: "Copiar enlace", icon: IconPaths.link },
+            { label: "Destacar", icon: IconPaths.star },
+            { label: "Archivar", icon: IconPaths.archive },
+        ];
+    }
+}

@@ -1,0 +1,28 @@
+//! title: Notificaciones con avatares
+//! size: 380x340
+//! top
+//! click: 190,42
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { DropdownMenu } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    accessible-label: "Notificaciones";
+    icon: IconPaths.bell;
+    variant: ButtonVariant.outline;
+    size: ButtonSize.icon;
+    clicked => { menu.open = true; }
+
+    menu := DropdownMenu {
+        min-menu-width: 288px;
+        items: [
+            { label: "Notificaciones", heading: true },
+            { separator: true },
+            { label: "Lucía te ha mencionado", description: "En «Plan de obra», hace 5 min", avatar: "LM" },
+            { label: "Omar ha subido 3 archivos", description: "En «Fotos», hace 1 h", avatar: "OB" },
+            { label: "Vera quiere unirse al equipo", description: "Ayer a las 18:20", avatar: "VR" },
+            { separator: true },
+            { label: "Ver todas", icon: IconPaths.inbox },
+        ];
+    }
+}

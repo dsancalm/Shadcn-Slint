@@ -1,0 +1,20 @@
+//! title: Equipo con icono de color
+//! size: 300x270
+//! top
+//! click: 150,42
+import { Combobox } from "components/combobox.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Combobox {
+    width: 240px;
+    search-placeholder: "Buscar equipo…";
+    empty-text: "Sin equipos.";
+    current-index: 0;
+    items: [
+        { label: "Plataforma", icon: IconPaths.server, icon-color: Theme.chart-1 },
+        { label: "Móvil", icon: IconPaths.smartphone, icon-color: Theme.chart-2 },
+        { label: "Seguridad", icon: IconPaths.shield, icon-color: Theme.chart-3 },
+        { label: "Marca", icon: IconPaths.palette, icon-color: Theme.chart-4 },
+    ];
+}

@@ -1,0 +1,10 @@
+//! title: Grupo con recuento
+//! size: 220x100
+import { Avatar, AvatarGroup, AvatarGroupCount } from "components/avatar.slint";
+
+export component Example inherits AvatarGroup {
+    Avatar { fallback: "IR"; alt: "Irene Roca"; ring: true; }
+    Avatar { fallback: "TG"; alt: "Teo Gallego"; ring: true; }
+    Avatar { fallback: "VM"; alt: "Vera Molina"; ring: true; }
+    AvatarGroupCount { text: "+3"; alt: "3 personas más"; }
+}

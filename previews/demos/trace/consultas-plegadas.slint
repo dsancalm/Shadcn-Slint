@@ -1,0 +1,30 @@
+//! title: Consultas plegadas en un resumen
+//! size: 448x264
+//! click: 100,40
+import { Trace, TraceLine, TraceCollapsible } from "components/trace.slint";
+import { Bubble, BubbleVariant } from "components/bubble.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    width: 384px;
+    height: 200px;
+    alignment: start;
+    spacing: 12px;
+
+    Trace {
+        TraceCollapsible {
+            icon: IconPaths.database;
+            title: "Hizo 4 consultas";
+            description: "61 ms";
+
+            TraceLine { title: "Clientes dados de alta en marzo"; description: "8 ms"; }
+            TraceLine { title: "Sus pedidos pagados"; description: "31 ms"; }
+            TraceLine { title: "Devoluciones de esos pedidos"; description: "14 ms"; }
+            TraceLine { title: "Importe medio por cliente"; description: "8 ms"; }
+        }
+    }
+    Bubble {
+        text: "En marzo se dieron de alta 128 clientes. De media han gastado 46,30 € cada uno, ya descontadas las devoluciones.";
+        variant: BubbleVariant.ghost;
+    }
+}

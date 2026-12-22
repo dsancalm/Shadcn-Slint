@@ -1,0 +1,31 @@
+//! title: Escala del 1 al 10
+//! size: 440x160
+import { ButtonGroup, ButtonVariant } from "components/button-group.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    property <int> nota: -1;
+
+    spacing: 12px;
+    alignment: center;
+
+    Text {
+        text: root.nota < 0 ? "¿Recomendarías el curso?" : "Has puntuado con un " + (root.nota + 1);
+        color: Theme.foreground;
+        font-size: Theme.text-sm;
+        horizontal-alignment: center;
+    }
+    HorizontalLayout {
+        alignment: center;
+
+        ButtonGroup {
+            active-index: root.nota;
+            active-variant: ButtonVariant.default;
+            items: [
+                { text: "1" }, { text: "2" }, { text: "3" }, { text: "4" }, { text: "5" },
+                { text: "6" }, { text: "7" }, { text: "8" }, { text: "9" }, { text: "10" },
+            ];
+            clicked(index) => { root.nota = index; }
+        }
+    }
+}

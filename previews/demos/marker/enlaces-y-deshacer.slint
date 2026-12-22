@@ -1,0 +1,38 @@
+//! title: Enlaces y deshacer
+//! size: 480x200
+import { Marker, MarkerIcon, MarkerContent } from "components/marker.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    property <bool> archivada: true;
+    property <bool> detalle;
+
+    width: 432px;
+    spacing: 12px;
+
+    Marker {
+        MarkerIcon { source: IconPaths.archive; }
+        MarkerContent { text: root.archivada ? "Has archivado «Viaje a Oporto»" : "«Viaje a Oporto» vuelve a la bandeja"; }
+        Button {
+            text: root.archivada ? "Deshacer" : "Archivar";
+            variant: ButtonVariant.link;
+            size: ButtonSize.xs;
+            clicked => { root.archivada = !root.archivada; }
+        }
+    }
+    Marker {
+        MarkerIcon { source: IconPaths.edit; }
+        MarkerContent { text: "Marta cambió el presupuesto"; }
+        Button {
+            text: root.detalle ? "Ocultar cambio" : "Ver cambio";
+            variant: ButtonVariant.link;
+            size: ButtonSize.xs;
+            clicked => { root.detalle = !root.detalle; }
+        }
+    }
+    if root.detalle: Marker {
+        MarkerIcon { source: IconPaths.corner-down-left; }
+        MarkerContent { text: "Alojamiento: de 320 € a 285 €"; }
+    }
+}

@@ -1,0 +1,53 @@
+//! title: Gestor de ficheros
+//! size: 620x300
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Table, TableCell, TableColumn, TableRow } from "components/table.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    width: 560px;
+
+    property <[TableColumn]> columnas: [
+        { title: "Nombre" },
+        { title: "Tamaño", width: 90px, align: TextHorizontalAlignment.right },
+        { title: "Modificado", width: 110px },
+        { title: "", width: 48px },
+    ];
+    property <[{ nombre: string, icono: string, tam: string, fecha: string }]> ficheros: [
+        { nombre: "Fotos de la feria", icono: IconPaths.folder, tam: "—", fecha: "Hoy" },
+        { nombre: "cartel-definitivo.png", icono: IconPaths.image, tam: "3,2 MB", fecha: "Ayer" },
+        { nombre: "presupuesto.pdf", icono: IconPaths.file, tam: "480 KB", fecha: "14 mar" },
+        { nombre: "copia-antigua.zip", icono: IconPaths.archive, tam: "96 MB", fecha: "2 ene" },
+    ];
+    property <int> abierto: -1;
+
+    Table {
+        columns: root.columnas;
+        caption: root.abierto < 0 ? "4 elementos" : "Has pedido «\{root.ficheros[root.abierto].nombre}».";
+        for f[i] in root.ficheros: TableRow {
+            label: f.nombre;
+            selected: root.abierto == i;
+            divider: i < root.ficheros.length - 1;
+            TableCell {
+                column: root.columnas[0];
+                text: f.nombre;
+                font-weight: 500;
+                Icon { source: f.icono; color: Theme.muted-foreground; }
+            }
+            TableCell { column: root.columnas[1]; text: f.tam; }
+            TableCell { column: root.columnas[2]; text: f.fecha; }
+            TableCell {
+                column: root.columnas[3];
+                Button {
+                    size: ButtonSize.icon-sm;
+                    variant: ButtonVariant.ghost;
+                    icon: IconPaths.download;
+                    accessible-label: "Descargar " + f.nombre;
+                    // Descarga aquí el fichero desde tu código.
+                    clicked => { root.abierto = i; }
+                }
+            }
+        }
+    }
+}

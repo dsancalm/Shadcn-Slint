@@ -1,0 +1,10 @@
+//! title: Destructivo con icono delante
+//! size: 240x100
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    text: "Vaciar papelera";
+    icon: IconPaths.trash;
+    variant: ButtonVariant.destructive;
+}

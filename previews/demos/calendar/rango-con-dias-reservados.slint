@@ -1,0 +1,23 @@
+//! title: Rango con días reservados
+//! size: 300x360
+import { Calendar, CalendarMode } from "components/calendar.slint";
+
+// Las noches reservadas no se pueden elegir y un rango no puede pasar por encima de ellas.
+export component Example inherits Calendar {
+    mode: CalendarMode.range;
+    week-start: 1;
+    month-names: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+    weekday-names: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
+    previous-month-label: "Mes anterior";
+    next-month-label: "Mes siguiente";
+    min-date: { year: 2026, month: 8, day: 3 };
+    disabled-dates: [
+        { year: 2026, month: 8, day: 13 },
+        { year: 2026, month: 8, day: 14 },
+        { year: 2026, month: 8, day: 15 },
+        { year: 2026, month: 8, day: 24 },
+        { year: 2026, month: 8, day: 25 },
+    ];
+    range-from: { year: 2026, month: 8, day: 17 };
+    range-to: { year: 2026, month: 8, day: 21 };
+}

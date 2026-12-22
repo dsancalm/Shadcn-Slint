@@ -1,0 +1,57 @@
+//! title: Aceptar o rechazar un cambio
+//! size: 528x288
+import { CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockContent, CodeBlockFooter, CodeBlockLineVariant } from "components/code-block.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits CodeBlock {
+    // 0: pendiente; 1: aceptado; -1: rechazado.
+    property <int> decision;
+
+    width: 464px;
+
+    CodeBlockHeader {
+        CodeBlockTitle { text: "compose.yaml"; }
+    }
+    CodeBlockContent {
+        lines: root.decision == 0 ? [
+            { text: "services:" },
+            { text: "  api:" },
+            { text: "    deploy:" },
+            { text: "      replicas: 2", variant: CodeBlockLineVariant.removed },
+            { text: "      replicas: 4", variant: CodeBlockLineVariant.added },
+        ] : [
+            { text: "services:" },
+            { text: "  api:" },
+            { text: "    deploy:" },
+            { text: root.decision > 0 ? "      replicas: 4" : "      replicas: 2" },
+        ];
+    }
+    CodeBlockFooter {
+        padding-top: 4px;
+        Text {
+            text: root.decision == 0 ? "Cambio propuesto" : root.decision > 0 ? "Cambio aceptado" : "Cambio rechazado";
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+            vertical-alignment: center;
+            horizontal-stretch: 1;
+        }
+        if root.decision == 0: Button {
+            text: "Rechazar";
+            variant: ButtonVariant.outline;
+            size: ButtonSize.sm;
+            clicked => { root.decision = -1; }
+        }
+        if root.decision == 0: Button {
+            text: "Aceptar";
+            size: ButtonSize.sm;
+            clicked => { root.decision = 1; }
+        }
+        if root.decision != 0: Button {
+            text: "Deshacer";
+            variant: ButtonVariant.ghost;
+            size: ButtonSize.sm;
+            clicked => { root.decision = 0; }
+        }
+    }
+}

@@ -1,0 +1,21 @@
+//! title: Varias opciones, no válido
+//! size: 360x130
+import { Combobox } from "components/combobox.slint";
+import { FieldError } from "components/field.slint";
+
+export component Example inherits VerticalLayout {
+    width: 300px;
+    spacing: 8px;
+
+    skills := Combobox {
+        multiple: true;
+        chips: true;
+        selected-indices: [1];
+        placeholder: "Añade aptitudes…";
+        search-placeholder: "Buscar aptitud…";
+        empty-text: "Sin resultados.";
+        options: ["Cocina", "Primeros auxilios", "Carretillas", "Inglés"];
+        invalid: self.selected-indices.length < 2;
+    }
+    FieldError { text: skills.invalid ? "Elige al menos dos aptitudes." : ""; }
+}

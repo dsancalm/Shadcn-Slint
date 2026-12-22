@@ -1,0 +1,16 @@
+//! title: Con iconos
+//! size: 280x220
+//! top
+//! click: 140,42
+import { Select } from "components/select.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Select {
+    width: 220px;
+    current-index: 1;
+    items: [
+        { label: "Móvil", icon: IconPaths.smartphone },
+        { label: "Portátil", icon: IconPaths.laptop },
+        { label: "Monitor", icon: IconPaths.monitor },
+    ];
+}

@@ -1,0 +1,18 @@
+//! title: Precio bajo cada día
+//! size: 390x440
+import { Calendar, CalendarMath } from "components/calendar.slint";
+
+export component Example inherits Calendar {
+    week-start: 1;
+    month-names: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+    weekday-names: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
+    previous-month-label: "Mes anterior";
+    next-month-label: "Mes siguiente";
+    day-size: 44px;
+    date: { year: 2026, month: 7, day: 9 };
+    // Viernes y sábado son más caros.
+    day-detail(d) => {
+        let weekday = CalendarMath.weekday(d.year, d.month, d.day);
+        return weekday == 5 || weekday == 6 ? "96 €" : "72 €";
+    }
+}

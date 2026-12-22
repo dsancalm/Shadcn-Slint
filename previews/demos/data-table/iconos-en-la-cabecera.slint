@@ -1,0 +1,23 @@
+//! title: Iconos en la cabecera
+//! size: 620x220
+import { DataTable } from "components/data-table.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    width: 560px;
+
+    DataTable {
+        page-size: 0;
+        columns: [
+            { title: "Contacto", icon: IconPaths.user },
+            { title: "Correo", icon: IconPaths.mail },
+            { title: "Ciudad", icon: IconPaths.map-pin, width: 120px },
+            { title: "Alta", icon: IconPaths.calendar, width: 100px },
+        ];
+        rows: [
+            ["Miriam Roca", "miriam@ejemplo.es", "Girona", "14/01/26"],
+            ["Ángel Duarte", "angel@ejemplo.es", "Cáceres", "02/02/26"],
+            ["Paula Nieto", "paula@ejemplo.es", "Lugo", "19/02/26"],
+        ];
+    }
+}

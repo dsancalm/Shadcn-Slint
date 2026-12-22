@@ -1,0 +1,27 @@
+//! title: Eventos antes de un fallo
+//! size: 528x328
+import { Trace, TraceLine, TraceStatus } from "components/trace.slint";
+import { CodeBlock, CodeBlockContent, CodeBlockVariant, CodeBlockSize } from "components/code-block.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    width: 464px;
+    spacing: 12px;
+
+    Trace {
+        TraceLine { icon: IconPaths.smartphone; title: "18:42:03  Abrió la cesta"; }
+        TraceLine { icon: IconPaths.tag; title: "18:42:19  Aplicó el cupón VERANO10"; }
+        TraceLine { icon: IconPaths.wifi; title: "18:42:31  Pasó de wifi a datos móviles"; }
+        TraceLine { icon: IconPaths.credit-card; title: "18:42:33  Pulsó «Pagar»"; }
+        TraceLine { icon: IconPaths.alert-triangle; title: "18:42:48  POST /pagos agotó el tiempo"; description: "15 s"; }
+        TraceLine { icon: IconPaths.octagon-x; title: "18:42:48  La aplicación se cerró"; status: TraceStatus.error; }
+    }
+    CodeBlock {
+        variant: CodeBlockVariant.destructive;
+        CodeBlockContent {
+            variant: CodeBlockVariant.destructive;
+            size: CodeBlockSize.sm;
+            code: "TypeError: Cannot read properties of undefined (reading 'id')\n    at confirmarPago (checkout.ts:88:31)";
+        }
+    }
+}

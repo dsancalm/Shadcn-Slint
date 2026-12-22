@@ -1,0 +1,19 @@
+//! title: Botón con bandera y búsqueda
+//! size: 260x300
+//! top
+//! click: 130,42
+import { Combobox } from "components/combobox.slint";
+
+export component Example inherits Combobox {
+    width: 190px;
+    search-placeholder: "País o prefijo…";
+    empty-text: "Sin resultados.";
+    current-index: 0;
+    items: [
+        { label: "🇪🇸 +34", detail: "España" },
+        { label: "🇵🇹 +351", detail: "Portugal" },
+        { label: "🇫🇷 +33", detail: "Francia" },
+        { label: "🇮🇹 +39", detail: "Italia" },
+        { label: "🇲🇽 +52", detail: "México" },
+    ];
+}

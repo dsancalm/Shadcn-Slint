@@ -1,0 +1,27 @@
+//! title: Ficheros cambiados
+//! size: 432x232
+import { Marker, MarkerIcon, MarkerContent, MarkerVariant } from "components/marker.slint";
+import { Badge, BadgeVariant, BadgeAppearance, BadgeSize } from "components/badge.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    width: 368px;
+    spacing: 8px;
+
+    for fichero in [
+        { ruta: "src/pagos/bizum.ts", estado: "Nuevo", tono: BadgeVariant.success },
+        { ruta: "src/pagos/pasarela.ts", estado: "Modificado", tono: BadgeVariant.info },
+        { ruta: "src/pagos/tipos.ts", estado: "Renombrado", tono: BadgeVariant.warning },
+        { ruta: "src/pagos/paypal-antiguo.ts", estado: "Borrado", tono: BadgeVariant.destructive },
+    ]: Marker {
+        variant: MarkerVariant.border;
+        MarkerIcon { source: IconPaths.file; }
+        MarkerContent { text: fichero.ruta; }
+        Badge {
+            text: fichero.estado;
+            variant: fichero.tono;
+            appearance: BadgeAppearance.soft;
+            size: BadgeSize.sm;
+        }
+    }
+}

@@ -1,0 +1,26 @@
+//! title: Grupo con botón de añadir
+//! size: 280x100
+import { Avatar, AvatarGroup, AvatarGroupCount } from "components/avatar.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    in-out property <int> hidden: 4;
+
+    spacing: 8px;
+    cross-axis-alignment: center;
+    AvatarGroup {
+        Avatar { fallback: "FH"; ring: true; }
+        Avatar { fallback: "MB"; ring: true; }
+        Avatar { fallback: "QV"; ring: true; }
+        AvatarGroupCount { text: "+" + root.hidden; alt: root.hidden + " personas más"; }
+    }
+    Button {
+        icon: IconPaths.plus;
+        size: ButtonSize.icon-sm;
+        variant: ButtonVariant.outline;
+        border-radius: self.height / 2;
+        accessible-label: "Añadir persona";
+        clicked => { root.hidden += 1; }
+    }
+}

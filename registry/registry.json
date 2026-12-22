@@ -36,7 +36,7 @@
     "button": {
       "type": "registry:ui",
       "title": "Button",
-      "description": "Botón con las variantes de shadcn (default, secondary, destructive, outline, ghost, link), tamaños xs/sm/lg e icono, icono delante o detrás del texto, estado de carga, anillo de foco y Enter/Espacio. ContentButton añade contenido propio: avatar, punto, recuento, atajo o dos líneas.",
+      "description": "Botón con las variantes de shadcn (default, secondary, destructive, outline, ghost, link), tamaños xs/sm/lg e icono, icono delante o detrás del texto, estado de carga y de no válido, anillo de foco y Enter/Espacio. ContentButton añade contenido propio: avatar, punto, recuento, atajo o dos líneas.",
       "category": "actions",
       "files": [
         "components/button.slint"
@@ -138,7 +138,7 @@
     "popup-helpers": {
       "type": "registry:lib",
       "title": "Popup helpers",
-      "description": "Piezas internas de las superposiciones: capa oscura con fundido (Overlay), ámbito de Escape de los modales (ModalScope), montaje de Dialog, AlertDialog y Sheet (Modal), disparador de los selectores (PickerTrigger), botón X, superficie flotante, colocación junto al disparador y la lista de opciones de los menús (MenuList) con navegación por flechas.",
+      "description": "Piezas internas de las superposiciones: capa oscura con fundido (Overlay), ámbito de Escape de los modales (ModalScope), montaje de Dialog, AlertDialog y Sheet (Modal), disparador de los selectores (PickerTrigger), botón X, superficie flotante, colocación junto al disparador y la lista de opciones de los menús (MenuList), con submenú, avatares, logotipos, etiquetas y navegación por flechas.",
       "category": "internal",
       "files": [
         "components/popup-helpers.slint"
@@ -146,7 +146,9 @@
       "requires": [
         "theme",
         "focus-ring",
-        "icon"
+        "icon",
+        "avatar",
+        "badge"
       ],
       "a11y": {
         "focusable": true,
@@ -432,18 +434,35 @@
       ],
       "a11y": { "focusable": true, "keyboard": ["Arrow keys", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
+    "picker": {
+      "type": "registry:lib",
+      "title": "Picker",
+      "description": "Piezas internas de Select y Combobox: la opción (PickerOption), la lista desplegable (PickerList) y el valor que se ve en el campo (PickerValue).",
+      "category": "internal",
+      "files": [
+        "components/picker.slint"
+      ],
+      "requires": [
+        "theme",
+        "icon",
+        "avatar",
+        "badge"
+      ],
+      "a11y": { "focusable": false, "keyboard": ["Enter", "Space", "Arrow keys", "Home", "End"], "focusTrap": false, "escapeDismiss": false }
+    },
     "select": {
       "type": "registry:ui",
       "title": "Select",
-      "description": "Selector de una opción: disparador con placeholder y lista desplegable (PopupWindow) con check en la opción elegida, desplazamiento y teclado; se cierra al elegir, al pulsar fuera o con Escape.",
+      "description": "Selector de una o varias opciones: lista desplegable con grupos, icono, avatar, punto de color o descripción en cada opción, resumen o fichas cuando hay varias, botón de limpiar y teclado. Se cierra al pulsar fuera o con Escape.",
       "category": "form",
       "files": [
         "components/select.slint"
       ],
       "requires": [
-        "theme",
         "icon",
-        "popup-helpers"
+        "popup-helpers",
+        "picker",
+        "badge"
       ],
       "a11y": { "focusable": true, "keyboard": ["Enter", "Space", "Arrow keys", "Home", "End", "Escape", "Tab"], "focusTrap": false, "escapeDismiss": true }
     },
@@ -518,7 +537,7 @@
     "toggle": {
       "type": "registry:ui",
       "title": "Toggle",
-      "description": "Botón de dos estados con texto y/o icono, variantes default y outline y tamaños sm, default y lg; Enter o Espacio lo alternan. Exporta también ToggleItem, su aspecto sin foco propio, que reutiliza ToggleGroup.",
+      "description": "Botón de dos estados con texto y/o icono, variantes default y outline y tamaños sm, default y lg, icono que se rellena al pulsar, badge y punto de color; Enter o Espacio lo alternan. Exporta también ToggleItem, su aspecto sin foco propio, que reutiliza ToggleGroup.",
       "category": "form",
       "files": [
         "components/toggle.slint"
@@ -526,21 +545,24 @@
       "requires": [
         "theme",
         "focus-ring",
-        "icon"
+        "icon",
+        "badge"
       ],
       "a11y": { "focusable": true, "keyboard": ["Enter", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
     "toggle-group": {
       "type": "registry:ui",
       "title": "Toggle Group",
-      "description": "Fila de toggles definida por un modelo de items (texto, icono), de selección única o múltiple, unidos o separados, con las variantes y tamaños de Toggle; una sola parada de Tab con flechas.",
+      "description": "Fila o columna de toggles definida por un modelo de items (texto, icono, badge, punto, ayuda), de selección única o múltiple, unidos o separados, con las variantes y tamaños de Toggle; una sola parada de Tab con flechas.",
       "category": "form",
       "files": [
         "components/toggle-group.slint"
       ],
       "requires": [
         "theme",
-        "toggle"
+        "toggle",
+        "badge",
+        "tooltip"
       ],
       "a11y": { "focusable": true, "keyboard": ["Arrow keys", "Home", "End", "Enter", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
@@ -623,7 +645,7 @@
     "table": {
       "type": "registry:ui",
       "title": "Table",
-      "description": "Tabla de texto con cabecera, filas, pie y leyenda; columnas de ancho fijo o repartido con su alineación, cabeceras ordenables, filas seleccionables y ventana de filas para paginar.",
+      "description": "Tabla con cabecera, filas, pie y leyenda. Las filas son texto, datos con avatar, badge, icono o segunda línea, o las compones con TableRow y TableCell. Tiene selección simple o múltiple, menú por fila, densidad, rayado, bordes, columnas ocultables y de ancho ajustable, filas virtualizadas con cabecera fija y estado de carga.",
       "category": "data",
       "files": [
         "components/table.slint"
@@ -631,7 +653,14 @@
       "requires": [
         "theme",
         "focus-ring",
-        "icon"
+        "icon",
+        "avatar",
+        "badge",
+        "button",
+        "checkbox",
+        "dropdown-menu",
+        "scroll-area",
+        "skeleton"
       ],
       "a11y": {
         "focusable": true,
@@ -641,10 +670,11 @@
           "Home",
           "End",
           "Enter",
-          "Space"
+          "Space",
+          "Escape"
         ],
         "focusTrap": false,
-        "escapeDismiss": false
+        "escapeDismiss": true
       }
     },
     "text": {
@@ -755,7 +785,7 @@
     "context-menu": {
       "type": "registry:ui",
       "title": "Context Menu",
-      "description": "Menú de clic derecho sobre el área que envuelve, abierto en la posición del cursor, con las mismas filas que Dropdown Menu.",
+      "description": "Menú de clic derecho sobre el área que envuelve, abierto en la posición del cursor, con las mismas filas y submenús que Dropdown Menu.",
       "category": "overlay",
       "files": [
         "components/context-menu.slint"
@@ -780,7 +810,7 @@
     "dropdown-menu": {
       "type": "registry:ui",
       "title": "Dropdown Menu",
-      "description": "Menú de acciones anclado a su disparador, con títulos, separadores, iconos, atajos, casillas, acciones destructivas y opciones deshabilitadas; se recorre con las flechas.",
+      "description": "Menú de acciones anclado a su disparador, con títulos, separadores, iconos, atajos, casillas, submenús, acciones destructivas y opciones deshabilitadas. Las filas admiten descripción, avatar, logotipo y etiqueta; se recorre con las flechas.",
       "category": "overlay",
       "files": [
         "components/dropdown-menu.slint"
@@ -827,7 +857,7 @@
     "menubar": {
       "type": "registry:ui",
       "title": "Menubar",
-      "description": "Barra de menús horizontal: cada título abre su menú debajo y las flechas izquierda/derecha pasan de un menú a otro.",
+      "description": "Barra de menús horizontal: cada título abre su menú debajo, con submenús, y las flechas izquierda/derecha pasan de un menú a otro.",
       "category": "overlay",
       "files": [
         "components/menubar.slint"
@@ -854,7 +884,7 @@
     "navigation-menu": {
       "type": "registry:ui",
       "title": "Navigation Menu",
-      "description": "Barra de navegación horizontal con elemento activo; los elementos con enlaces despliegan un panel con título y descripción. Tú controlas el enrutado con navigate.",
+      "description": "Barra de navegación horizontal con elemento activo; los elementos con enlaces despliegan un panel con título y descripción, en una o varias columnas, con iconos y un botón al pie. Tú controlas el enrutado con navigate.",
       "category": "navigation",
       "files": [
         "components/navigation-menu.slint"
@@ -862,7 +892,8 @@
       "requires": [
         "theme",
         "focus-ring",
-        "icon"
+        "icon",
+        "button"
       ],
       "a11y": {
         "focusable": true,
@@ -871,6 +902,8 @@
           "Enter",
           "Space",
           "Arrow keys",
+          "Home",
+          "End",
           "Escape"
         ],
         "focusTrap": false,
@@ -880,23 +913,24 @@
     "combobox": {
       "type": "registry:ui",
       "title": "Combobox",
-      "description": "Selector con búsqueda: el disparador abre una lista con un Input que la filtra mientras escribes (sin distinguir mayúsculas), mensaje si no hay resultados, check en la opción elegida, flechas para recorrer y Enter para elegir.",
+      "description": "Selector con búsqueda: el disparador abre una lista que se filtra al escribir, con las mismas opciones que Select (grupos, icono, avatar, punto, descripción, varias a la vez, limpiar) y una acción opcional al final.",
       "category": "form",
       "files": [
         "components/combobox.slint"
       ],
       "requires": [
-        "theme",
         "icon",
         "input",
-        "popup-helpers"
+        "popup-helpers",
+        "picker",
+        "badge"
       ],
       "a11y": { "focusable": true, "keyboard": ["Enter", "Space", "Arrow keys", "text entry", "Escape", "Tab"], "focusTrap": false, "escapeDismiss": true }
     },
     "command": {
       "type": "registry:ui",
       "title": "Command",
-      "description": "Paleta de comandos: campo de búsqueda y lista agrupada que se filtra al escribir, con estado vacío, atajos y elementos deshabilitados; flechas y Enter para elegir.",
+      "description": "Paleta de comandos: campo de búsqueda y lista agrupada que se filtra al escribir, con estado vacío, atajos, avatar, ruta o badge en cada fila y elementos deshabilitados; flechas y Enter para elegir.",
       "category": "overlay",
       "files": [
         "components/command.slint"
@@ -904,7 +938,9 @@
       "requires": [
         "theme",
         "input",
-        "icon"
+        "icon",
+        "avatar",
+        "badge"
       ],
       "a11y": {
         "focusable": true,
@@ -920,7 +956,7 @@
     "data-table": {
       "type": "registry:ui",
       "title": "Data Table",
-      "description": "Tabla de datos con borde, paginación en el cliente y filas seleccionables: pulsa una cabecera para cambiar el orden (tú reordenas el modelo en sort-changed) y una fila para actuar.",
+      "description": "Table con borde, orden por cabecera y paginación en el cliente o en el servidor. Tú reordenas los datos en sort-changed. Admite selección de varias filas, menú por fila, pie de totales, filas virtualizadas con carga al llegar al final y estado de carga.",
       "category": "data",
       "files": [
         "components/data-table.slint"
@@ -938,16 +974,17 @@
           "Home",
           "End",
           "Enter",
-          "Space"
+          "Space",
+          "Escape"
         ],
         "focusTrap": false,
-        "escapeDismiss": false
+        "escapeDismiss": true
       }
     },
     "calendar": {
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "Calendario mensual para elegir una fecha: calcula los días de cada mes y el día de la semana, marca hoy y la fecha elegida, navega de mes y admite semana desde lunes y nombres traducidos.",
+      "description": "Calendario para elegir un día, un rango o varios días: bloquea fechas, enseña uno o dos meses, números de semana y un texto bajo cada día, y cambia de mes y año con botones, selectores o vistas. Admite semana desde lunes y nombres traducidos.",
       "category": "form",
       "files": [
         "components/calendar.slint"
@@ -956,7 +993,8 @@
         "theme",
         "focus-ring",
         "icon",
-        "button"
+        "button",
+        "select"
       ],
       "a11y": {
         "focusable": true,
@@ -968,7 +1006,8 @@
           "PageUp",
           "PageDown",
           "Enter",
-          "Space"
+          "Space",
+          "Escape"
         ],
         "focusTrap": false,
         "escapeDismiss": false
@@ -1072,14 +1111,15 @@
     "button-group": {
       "type": "registry:ui",
       "title": "Button Group",
-      "description": "Botones (Button) unidos en fila o columna a partir de un modelo de items, con esquinas redondeadas solo en los extremos y línea separadora en las variantes sin borde.",
+      "description": "Botones (Button) unidos en fila o columna a partir de un modelo de items, con item activo o desactivado y línea separadora en las variantes sin borde. ButtonGroupText añade texto, recuentos o avatares a un grupo montado a mano.",
       "category": "actions",
       "files": [
         "components/button-group.slint"
       ],
       "requires": [
         "theme",
-        "button"
+        "button",
+        "icon"
       ],
       "a11y": { "focusable": true, "keyboard": ["Tab", "Enter", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
@@ -1452,7 +1492,7 @@
     "chart": {
       "type": "registry:ui",
       "title": "Chart",
-      "description": "Gráficos de barras, líneas y áreas dibujados con Path a partir de series de datos (ChartSeries), con rejilla, ejes, tooltip al pasar el ratón o con las flechas (ChartTooltip) y leyenda (ChartLegend) en los colores Theme.chart-1…5.",
+      "description": "Gráficos de barras (agrupadas, apiladas u horizontales), líneas, áreas, tarta y dónut, radar y barras radiales dibujados con Path a partir de series de datos (ChartSeries), con degradados y tramas, tooltip con el ratón o las flechas (ChartTooltip) y leyenda (ChartLegend) en los colores Theme.chart-1…5.",
       "category": "data",
       "files": [
         "components/chart.slint"
@@ -1461,7 +1501,7 @@
         "theme",
         "focus-ring"
       ],
-      "a11y": { "focusable": true, "keyboard": ["Arrow keys", "Home", "End"], "focusTrap": false, "escapeDismiss": false }
+      "a11y": { "focusable": true, "keyboard": ["Arrow keys", "Home", "End", "Enter", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
     "sonner": {
       "type": "registry:ui",
@@ -1552,7 +1592,7 @@
     "message-scroller": {
       "type": "registry:ui",
       "title": "Message Scroller",
-      "description": "Vista de conversación que se queda pegada al final cuando llegan mensajes y muestra un botón flotante «ir al final» cuando el usuario sube; MessageScrollerItem envuelve cada mensaje.",
+      "description": "Vista de conversación que se queda pegada al final cuando llegan mensajes y muestra un botón flotante «ir al final» cuando el usuario sube. Puede abrirse por el principio, ir a un mensaje, subir arriba el que se acaba de enviar y mantener la posición al cargar anteriores.",
       "category": "layout",
       "files": [
         "components/message-scroller.slint"

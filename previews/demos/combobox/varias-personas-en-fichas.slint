@@ -1,0 +1,22 @@
+//! title: Varias personas en fichas
+//! size: 420x330
+//! top
+//! click: 210,42
+import { Combobox } from "components/combobox.slint";
+
+export component Example inherits Combobox {
+    width: 360px;
+    multiple: true;
+    chips: true;
+    selected-indices: [0, 3];
+    placeholder: "Invitar a la reunión…";
+    search-placeholder: "Buscar persona…";
+    empty-text: "Sin resultados.";
+    items: [
+        { label: "Aitana Vidal", avatar: "AV" },
+        { label: "Mateo Cruz", avatar: "MC" },
+        { label: "Irene Soto", avatar: "IS" },
+        { label: "Pablo Nieto", avatar: "PN" },
+        { label: "Leire Campos", avatar: "LC" },
+    ];
+}

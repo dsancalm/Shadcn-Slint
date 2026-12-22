@@ -1,0 +1,16 @@
+//! title: No válido
+//! size: 300x130
+import { Select } from "components/select.slint";
+import { FieldError } from "components/field.slint";
+
+export component Example inherits VerticalLayout {
+    width: 240px;
+    spacing: 8px;
+
+    reason := Select {
+        placeholder: "Motivo de la baja";
+        options: ["Ya no lo uso", "Es demasiado caro", "Me cambio de servicio"];
+        invalid: self.current-index < 0;
+    }
+    FieldError { text: reason.invalid ? "Elige un motivo para darte de baja." : ""; }
+}

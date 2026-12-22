@@ -1,0 +1,51 @@
+//! title: Persona unida a botones
+//! size: 380x280
+//! top
+//! click: 125,42
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Select } from "components/select.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+// Caja con borde para un Select sin borde: así puede unirse a lo que tenga al lado.
+component Marco inherits Rectangle {
+    height: 36px;
+    border-width: 1px;
+    border-color: Theme.input;
+    background: Theme.is-dark ? Theme.input.transparentize(70%) : Theme.background;
+}
+
+export component Example inherits HorizontalLayout {
+    spacing: -1px;
+    alignment: center;
+
+    Marco {
+        width: 190px;
+        border-top-left-radius: Theme.radius-md;
+        border-bottom-left-radius: Theme.radius-md;
+
+        persona := Select {
+            borderless: true;
+            accessible-label: "Responsable";
+            current-index: 0;
+            items: [
+                { label: "Marta Solís", avatar: "MS" },
+                { label: "Iker Zubiri", avatar: "IZ" },
+                { label: "Noa Ferrer", avatar: "NF" },
+            ];
+        }
+    }
+    Button {
+        icon: IconPaths.mail;
+        accessible-label: "Escribir a " + persona.current-value;
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon;
+        border-radius: 0;
+    }
+    Button {
+        text: "Asignar";
+        variant: ButtonVariant.outline;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+}

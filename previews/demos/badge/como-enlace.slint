@@ -1,0 +1,16 @@
+//! title: Como enlace
+//! size: 280x90
+import { Badge, BadgeVariant } from "components/badge.slint";
+import { ContentButton, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+// El botón pone el foco, el teclado y el clic; el Badge, el aspecto.
+export component Example inherits ContentButton {
+    variant: ButtonVariant.ghost;
+    size: ButtonSize.xs;
+    border-radius: self.height / 2;
+    accessible-label: "Ver las notas de la versión";
+    clicked => { Platform.open-url("https://example.com/notas"); }
+
+    Badge { text: "Notas de la versión"; icon: IconPaths.external-link; variant: BadgeVariant.link; }
+}

@@ -1,0 +1,28 @@
+//! title: Punto de estado que late
+//! size: 260x100
+import { ContentButton, ButtonVariant } from "components/button.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits ContentButton {
+    text: "Emitiendo en directo";
+    variant: ButtonVariant.outline;
+
+    Rectangle {
+        property <float> fase: mod(animation-tick(), 1.6s) / 1.6s;
+
+        width: 8px;
+        height: 8px;
+
+        Rectangle {
+            width: parent.width * (1 + 1.2 * parent.fase);
+            height: self.width;
+            border-radius: self.width / 2;
+            background: Theme.success;
+            opacity: 0.6 * (1 - parent.fase);
+        }
+        Rectangle {
+            border-radius: self.width / 2;
+            background: Theme.success;
+        }
+    }
+}

@@ -1,0 +1,14 @@
+//! title: Pequeño
+//! size: 280x100
+import { NativeSelect, NativeSelectSize } from "components/native-select.slint";
+
+export component Example inherits NativeSelect {
+    label: "Filas por página";
+    size: NativeSelectSize.sm;
+    current-index: 1;
+    options: [
+        { value: "10", label: "10 filas" },
+        { value: "25", label: "25 filas" },
+        { value: "50", label: "50 filas" },
+    ];
+}

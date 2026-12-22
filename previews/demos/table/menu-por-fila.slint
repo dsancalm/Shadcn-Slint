@@ -1,0 +1,64 @@
+//! title: Con menú por fila
+//! size: 560x300
+//! click: 494,105
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Table, TableCell, TableColumn, TableRow } from "components/table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 500px;
+
+    property <[TableColumn]> columnas: [
+        { title: "Documento" },
+        { title: "Modificado", width: 120px },
+        { title: "", width: 48px, align: TextHorizontalAlignment.right },
+    ];
+    property <[{ nombre: string, fecha: string }]> documentos: [
+        { nombre: "Contrato de alquiler", fecha: "Ayer" },
+        { nombre: "Memoria anual", fecha: "12 mar" },
+        { nombre: "Acta de la junta", fecha: "3 mar" },
+        { nombre: "Plan de obra", fecha: "21 feb" },
+    ];
+
+    function accion(fila: int, opcion: int) {
+        if opcion == 0 {
+            documentos.push({ nombre: documentos[fila].nombre + " (copia)", fecha: "Ahora" });
+        } else {
+            documentos.remove(fila);
+        }
+    }
+
+    Table {
+        columns: root.columnas;
+        for doc[i] in root.documentos: TableRow {
+            label: doc.nombre;
+            divider: i < root.documentos.length - 1;
+            TableCell { column: root.columnas[0]; text: doc.nombre; font-weight: 500; }
+            TableCell { column: root.columnas[1]; text: doc.fecha; }
+            TableCell {
+                column: root.columnas[2];
+                Rectangle {
+                    width: 32px;
+                    height: 32px;
+                    Button {
+                        width: parent.width;
+                        size: ButtonSize.icon-sm;
+                        variant: ButtonVariant.ghost;
+                        icon: IconPaths.more-horizontal;
+                        accessible-label: "Acciones de " + doc.nombre;
+                        clicked => { menu.open = true; }
+                    }
+                    menu := DropdownMenu {
+                        align: OverlayAlign.end;
+                        items: [
+                            { label: "Duplicar", icon: IconPaths.copy },
+                            { label: "Eliminar", icon: IconPaths.trash, destructive: true },
+                        ];
+                        selected(opcion) => { root.accion(i, opcion); }
+                    }
+                }
+            }
+        }
+    }
+}

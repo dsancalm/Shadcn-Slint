@@ -1,0 +1,28 @@
+//! title: Botón unido a un campo
+//! size: 360x100
+import { Button, ButtonVariant } from "components/button.slint";
+import { Input } from "components/input.slint";
+
+export component Example inherits HorizontalLayout {
+    property <bool> aplicado;
+
+    spacing: -1px;
+    alignment: center;
+
+    campo := Input {
+        width: 200px;
+        placeholder: "Código de descuento";
+        accessible-label: "Código de descuento";
+        edited => { root.aplicado = false; }
+        accepted => { root.aplicado = self.text != ""; }
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    Button {
+        text: root.aplicado ? "Aplicado" : "Aplicar";
+        variant: ButtonVariant.outline;
+        clicked => { root.aplicado = campo.text != ""; }
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+}

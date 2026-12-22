@@ -1,0 +1,44 @@
+//! title: Respuesta escrita
+//! size: 448x232
+import {
+    Questionnaire, QuestionnaireItem, QuestionnaireInput, QuestionnaireError,
+    QuestionnaireActions, QuestionnaireSubmit,
+} from "components/questionnaire.slint";
+
+export component Example inherits Questionnaire {
+    property <string> motivo;
+    property <string> error;
+    property <bool> enviado;
+
+    function enviar() {
+        if root.motivo == "" {
+            root.error = "Escribe el motivo antes de enviar.";
+        } else {
+            root.error = "";
+            root.enviado = true;
+        }
+    }
+
+    width: 384px;
+
+    QuestionnaireItem {
+        title: "¿Por qué quieres cancelar la suscripción?";
+        description: root.enviado ? "Recibido. Lo leerá una persona del equipo." : "Cuéntalo con tus palabras.";
+        QuestionnaireInput {
+            text <=> root.motivo;
+            placeholder: "Por ejemplo: ya no la uso";
+            accessible-label: "Motivo de la cancelación";
+            invalid: root.error != "";
+            accepted => { root.enviar(); }
+        }
+        if root.error != "": QuestionnaireError { text: root.error; }
+    }
+
+    QuestionnaireActions {
+        alignment: end;
+        QuestionnaireSubmit {
+            text: "Enviar";
+            clicked => { root.enviar(); }
+        }
+    }
+}

@@ -1,0 +1,12 @@
+//! title: Cambia el texto y el icono
+//! size: 220x100
+import { Toggle, ToggleVariant } from "components/toggle.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Toggle {
+    text: self.checked ? "Guardado" : "Guardar";
+    icon: IconPaths.bookmark;
+    fill-when-checked: true;
+    variant: ToggleVariant.outline;
+    width: 128px;
+}

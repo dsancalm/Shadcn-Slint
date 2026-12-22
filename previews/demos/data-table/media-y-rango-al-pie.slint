@@ -1,0 +1,24 @@
+//! title: Media y rango al pie
+//! size: 540x310
+import { DataTable } from "components/data-table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 480px;
+
+    DataTable {
+        page-size: 0;
+        columns: [
+            { title: "Día" },
+            { title: "Mínima", width: 120px, align: TextHorizontalAlignment.right },
+            { title: "Máxima", width: 120px, align: TextHorizontalAlignment.right },
+        ];
+        rows: [
+            ["Lunes", "9 °C", "18 °C"],
+            ["Martes", "11 °C", "21 °C"],
+            ["Miércoles", "12 °C", "24 °C"],
+            ["Jueves", "10 °C", "19 °C"],
+            ["Viernes", "8 °C", "18 °C"],
+        ];
+        footer: ["Media\nRango", "10 °C\n8 – 12 °C", "20 °C\n18 – 24 °C"];
+    }
+}

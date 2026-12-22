@@ -1,0 +1,11 @@
+//! title: Enlace con icono detrás
+//! size: 260x100
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    text: "Leer la documentación";
+    icon: IconPaths.arrow-right;
+    icon-after: true;
+    variant: ButtonVariant.link;
+}

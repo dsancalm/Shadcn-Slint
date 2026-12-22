@@ -1,0 +1,16 @@
+//! title: Modo de vista
+//! size: 200x100
+import { ToggleGroup, ToggleVariant, ToggleSize } from "components/toggle-group.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits ToggleGroup {
+    variant: ToggleVariant.outline;
+    size: ToggleSize.sm;
+    items: [
+        { icon: IconPaths.list, label: "Lista" },
+        { icon: IconPaths.grid, label: "Cuadrícula" },
+        { icon: IconPaths.columns, label: "Columnas" },
+    ];
+    current-index: 1;
+    toggled(index) => { self.current-index = index; }
+}

@@ -1,0 +1,32 @@
+//! title: Barra de menús básica
+//! size: 420x220
+//! top
+//! click: 148,42
+import { Menubar } from "components/menubar.slint";
+
+export component Example inherits Menubar {
+    menus: [
+        {
+            title: "Archivo",
+            items: [
+                { label: "Nuevo" },
+                { label: "Abrir…" },
+                { label: "Guardar" },
+            ],
+        },
+        {
+            title: "Editar",
+            items: [
+                { label: "Deshacer" },
+                { label: "Rehacer" },
+            ],
+        },
+        {
+            title: "Ayuda",
+            items: [
+                { label: "Documentación" },
+                { label: "Acerca de" },
+            ],
+        },
+    ];
+}

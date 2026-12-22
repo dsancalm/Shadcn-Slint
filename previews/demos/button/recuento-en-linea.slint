@@ -1,0 +1,18 @@
+//! title: Recuento dentro del botón
+//! size: 280x100
+import { ContentButton, ButtonVariant } from "components/button.slint";
+import { Badge, BadgeSize } from "components/badge.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits ContentButton {
+    text: "Bandeja de entrada";
+    icon: IconPaths.inbox;
+    variant: ButtonVariant.secondary;
+    children-after: true;
+    accessible-label: "Bandeja de entrada, 12 sin leer";
+
+    Badge {
+        text: "12";
+        size: BadgeSize.sm;
+    }
+}

@@ -1,0 +1,47 @@
+//! title: Buscador con menú al final
+//! size: 380x220
+//! top
+import { Button, ButtonVariant } from "components/button.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { Input } from "components/input.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    property <[string]> ambitos: ["Todo", "Clientes", "Facturas"];
+    property <int> ambito;
+
+    spacing: -1px;
+    alignment: center;
+
+    Input {
+        width: 220px;
+        placeholder: "Buscar en " + root.ambitos[root.ambito];
+        accessible-label: "Buscar";
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    Rectangle {
+        height: menu-boton.height;
+
+        menu-boton := Button {
+            text: root.ambitos[root.ambito];
+            icon: IconPaths.chevron-down;
+            icon-after: true;
+            variant: ButtonVariant.outline;
+            accessible-label: "Dónde buscar: " + root.ambitos[root.ambito];
+            clicked => { menu.open = true; }
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+        menu := DropdownMenu {
+            align: OverlayAlign.end;
+            min-menu-width: 160px;
+            items: [
+                { label: "Todo", checkable: true, checked: root.ambito == 0 },
+                { label: "Clientes", checkable: true, checked: root.ambito == 1 },
+                { label: "Facturas", checkable: true, checked: root.ambito == 2 },
+            ];
+            selected(index) => { root.ambito = index; }
+        }
+    }
+}

@@ -1,0 +1,25 @@
+//! title: Radar con contorno
+//! size: 440x340
+import { Theme } from "theme/tokens.slint";
+import { RadarChart, ChartLegend, ChartSeries } from "components/chart.slint";
+
+export component Example inherits VerticalLayout {
+    property <[ChartSeries]> data: [
+        { label: "Este año", color: Theme.chart-4, values: [72, 81, 68, 90, 54, 63] },
+        { label: "Año pasado", color: Theme.chart-2, values: [58, 60, 75, 66, 70, 49] },
+    ];
+
+    width: 380px;
+    spacing: 8px;
+
+    RadarChart {
+        height: 260px;
+        filled: false;
+        show-dots: true;
+        labels: ["Diseño", "Código", "Pruebas", "Soporte", "Ventas", "Gestión"];
+        series: root.data;
+        max-value: 100;
+        label: "Satisfacción por área, este año y el anterior";
+    }
+    ChartLegend { series: root.data; }
+}

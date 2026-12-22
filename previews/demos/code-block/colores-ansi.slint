@@ -1,0 +1,30 @@
+//! title: Colores ANSI
+//! size: 528x296
+import { CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockContent, CodeBlockLineData } from "components/code-block.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits CodeBlock {
+    // Los códigos ANSI 31 a 36, que Slint no interpreta: traduce cada uno al color de su tramo.
+    property <color> rojo: Theme.destructive;
+    property <color> verde: Theme.success;
+    property <color> amarillo: Theme.warning;
+    property <color> azul: Theme.info;
+    property <color> magenta: Theme.is-dark ? #e879f9 : #a21caf;
+    property <color> cian: Theme.is-dark ? #22d3ee : #0e7490;
+
+    width: 464px;
+
+    CodeBlockHeader {
+        CodeBlockTitle { text: "ls --color -l"; }
+    }
+    CodeBlockContent {
+        lines: [
+            { spans: [{ text: "drwxr-xr-x  4096  " }, { text: "fotos/", color: root.azul }] },
+            { spans: [{ text: "-rwxr-xr-x   812  " }, { text: "copiar.sh", color: root.verde }] },
+            { spans: [{ text: "-rw-r--r--  9.4M  " }, { text: "copia.tar.gz", color: root.rojo }] },
+            { spans: [{ text: "-rw-r--r--  2.1M  " }, { text: "portada.png", color: root.magenta }] },
+            { spans: [{ text: "lrwxrwxrwx    11  " }, { text: "actual", color: root.cian }, { text: " -> " }, { text: "fotos/", color: root.azul }] },
+            { spans: [{ text: "prw-r--r--     0  " }, { text: "cola", color: root.amarillo }] },
+        ];
+    }
+}

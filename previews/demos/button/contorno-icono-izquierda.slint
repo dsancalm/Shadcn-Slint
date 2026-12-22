@@ -1,0 +1,10 @@
+//! title: Contorno con icono delante
+//! size: 240x100
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    text: "Descargar informe";
+    icon: IconPaths.download;
+    variant: ButtonVariant.outline;
+}

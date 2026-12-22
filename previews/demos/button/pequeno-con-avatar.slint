@@ -1,0 +1,18 @@
+//! title: Pequeño con avatar
+//! size: 220x90
+import { ContentButton, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Avatar } from "components/avatar.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits ContentButton {
+    text: "Nerea Vidal";
+    variant: ButtonVariant.secondary;
+    size: ButtonSize.sm;
+
+    Avatar {
+        box-size: 20px;
+        fallback: "NV";
+        alt: "";
+        fallback-background: Theme.background;
+    }
+}

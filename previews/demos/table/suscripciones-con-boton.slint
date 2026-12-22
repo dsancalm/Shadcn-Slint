@@ -1,0 +1,49 @@
+//! title: Suscripciones con botón
+//! size: 660x260
+import { Badge, BadgeAppearance, BadgeVariant } from "components/badge.slint";
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Table, TableCell, TableColumn, TableRow } from "components/table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 600px;
+
+    property <[TableColumn]> columnas: [
+        { title: "Suscripción" },
+        { title: "Cuota", width: 110px },
+        { title: "Estado", width: 110px },
+        { title: "", width: 116px, align: TextHorizontalAlignment.right },
+    ];
+    property <[{ nombre: string, cuota: string, activa: bool }]> suscripciones: [
+        { nombre: "Prensa digital", cuota: "9,99 €/mes", activa: true },
+        { nombre: "Almacenamiento 200 GB", cuota: "2,49 €/mes", activa: true },
+        { nombre: "Gimnasio del barrio", cuota: "34,00 €/mes", activa: false },
+    ];
+
+    Table {
+        columns: root.columnas;
+        for s[i] in root.suscripciones: TableRow {
+            label: s.nombre;
+            divider: i < root.suscripciones.length - 1;
+            row-height: 48px;
+            TableCell { column: root.columnas[0]; text: s.nombre; font-weight: 500; }
+            TableCell { column: root.columnas[1]; text: s.cuota; }
+            TableCell {
+                column: root.columnas[2];
+                Badge {
+                    text: s.activa ? "Activa" : "En pausa";
+                    variant: s.activa ? BadgeVariant.success : BadgeVariant.secondary;
+                    appearance: BadgeAppearance.soft;
+                }
+            }
+            TableCell {
+                column: root.columnas[3];
+                Button {
+                    text: s.activa ? "Pausar" : "Reactivar";
+                    size: ButtonSize.sm;
+                    variant: s.activa ? ButtonVariant.outline : ButtonVariant.default;
+                    clicked => { root.suscripciones[i].activa = !s.activa; }
+                }
+            }
+        }
+    }
+}

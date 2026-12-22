@@ -1,0 +1,35 @@
+//! size: 620x300
+import { PickerList, PickerValue } from "components/picker.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component PickerDemo inherits HorizontalLayout {
+    spacing: 32px;
+
+    // La lista de Select y Combobox, con grupos, detalle y acción final.
+    VerticalLayout {
+        width: 260px;
+        alignment: center;
+        PickerList {
+            current-index: 1;
+            highlight: 1;
+            action-text: "Crear zona";
+            items: [
+                { label: "Canarias", detail: "UTC+0", group: "España" },
+                { label: "Península", detail: "UTC+1", group: "España" },
+                { label: "Bogotá", detail: "UTC−5", group: "América" },
+            ];
+        }
+    }
+
+    // Lo que se ve dentro del campo: una opción con su avatar.
+    VerticalLayout {
+        width: 220px;
+        alignment: center;
+        PickerValue {
+            current-index: 0;
+            content-color: Theme.foreground;
+            show-description: true;
+            items: [{ label: "Nerea Ibáñez", description: "Diseñadora de producto", avatar: "NI" }];
+        }
+    }
+}

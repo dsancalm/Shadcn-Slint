@@ -1,0 +1,24 @@
+//! title: Entornos con ayuda e indicador
+//! size: 480x130
+//! hover: 227,81
+import { ToggleGroup, ToggleVariant } from "components/toggle-group.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    padding-top: 32px;
+    alignment: center;
+
+    HorizontalLayout {
+        alignment: center;
+
+        ToggleGroup {
+            variant: ToggleVariant.outline;
+            current-index: 0;
+            items: [
+                { text: "Desarrollo", dot-color: Theme.info, tooltip: "Datos de prueba, se reinicia cada noche" },
+                { text: "Preproducción", dot-color: Theme.warning, tooltip: "Copia de ayer de los datos reales" },
+                { text: "Producción", dot-color: Theme.success, tooltip: "Lo que ven los clientes" },
+            ];
+        }
+    }
+}

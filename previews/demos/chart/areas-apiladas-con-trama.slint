@@ -1,0 +1,27 @@
+//! title: Áreas apiladas con trama
+//! size: 496x292
+import { Theme } from "theme/tokens.slint";
+import { ChartContainer, ChartFill, ChartType, ChartCurve, ChartLegend, ChartSeries } from "components/chart.slint";
+
+export component Example inherits VerticalLayout {
+    property <[ChartSeries]> data: [
+        { label: "Solar", color: Theme.chart-3, values: [18, 24, 33, 41, 48, 55], fill: ChartFill.stripes },
+        { label: "Eólica", color: Theme.chart-2, values: [42, 38, 36, 30, 28, 26], fill: ChartFill.dots },
+    ];
+
+    width: 440px;
+    spacing: 8px;
+
+    ChartContainer {
+        height: 220px;
+        type: ChartType.area;
+        curve: ChartCurve.linear;
+        stacked: true;
+        show-y-axis: true;
+        labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"];
+        series: root.data;
+        max-value: 100;
+        label: "Energía producida por fuente, en megavatios hora";
+    }
+    ChartLegend { series: root.data; }
+}

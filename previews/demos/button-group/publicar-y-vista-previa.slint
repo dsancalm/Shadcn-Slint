@@ -1,0 +1,48 @@
+//! title: Publicar, vista previa y menú
+//! size: 380x220
+//! top
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: -1px;
+    alignment: center;
+
+    Button {
+        text: "Publicar";
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    Button {
+        text: "Vista previa";
+        icon: IconPaths.eye;
+        variant: ButtonVariant.outline;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    Rectangle {
+        height: menu-boton.height;
+
+        menu-boton := Button {
+            icon: IconPaths.more-vertical;
+            accessible-label: "Más opciones de la entrada";
+            variant: ButtonVariant.outline;
+            size: ButtonSize.icon;
+            clicked => { menu.open = true; }
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+        menu := DropdownMenu {
+            align: OverlayAlign.end;
+            min-menu-width: 160px;
+            items: [
+                { label: "Programar", icon: IconPaths.clock },
+                { label: "Guardar borrador", icon: IconPaths.file },
+                { label: "Descartar", icon: IconPaths.trash, destructive: true },
+            ];
+        }
+    }
+}

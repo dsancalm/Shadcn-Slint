@@ -1,0 +1,12 @@
+//! title: Varias opciones, desactivado
+//! size: 360x100
+import { Combobox } from "components/combobox.slint";
+
+export component Example inherits Combobox {
+    width: 300px;
+    multiple: true;
+    chips: true;
+    selected-indices: [0, 1];
+    options: ["Lunes", "Miércoles", "Viernes"];
+    enabled: false;
+}

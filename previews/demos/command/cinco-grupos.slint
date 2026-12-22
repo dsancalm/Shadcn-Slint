@@ -1,0 +1,34 @@
+//! title: Cinco grupos y 23 filas
+//! size: 420x390
+import { Command } from "components/command.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Command {
+    width: 360px;
+    border-width: 1px;
+    border-color: Theme.border;
+    placeholder: "Buscar una acción…";
+    empty-text: "Sin resultados.";
+    groups: [
+        {
+            heading: "Archivo",
+            items: [{ label: "Nuevo documento" }, { label: "Abrir…" }, { label: "Guardar una copia" }, { label: "Exportar a PDF" }, { label: "Imprimir" }],
+        },
+        {
+            heading: "Edición",
+            items: [{ label: "Deshacer" }, { label: "Rehacer" }, { label: "Buscar y reemplazar" }, { label: "Seleccionar todo" }],
+        },
+        {
+            heading: "Ver",
+            items: [{ label: "Acercar" }, { label: "Alejar" }, { label: "Pantalla completa" }, { label: "Mostrar la regla" }, { label: "Modo oscuro" }],
+        },
+        {
+            heading: "Insertar",
+            items: [{ label: "Imagen" }, { label: "Tabla" }, { label: "Enlace" }, { label: "Salto de página" }, { label: "Nota al pie" }],
+        },
+        {
+            heading: "Herramientas",
+            items: [{ label: "Contar palabras" }, { label: "Revisar ortografía" }, { label: "Traducir" }, { label: "Preferencias" }],
+        },
+    ];
+}

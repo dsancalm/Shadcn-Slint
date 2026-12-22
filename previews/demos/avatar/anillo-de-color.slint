@@ -1,0 +1,18 @@
+//! title: Anillo exterior de color
+//! size: 300x120
+import { Avatar } from "components/avatar.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 16px;
+    for person in [
+        { initials: "AR", color: Theme.success },
+        { initials: "KP", color: Theme.info },
+        { initials: "NT", color: Theme.warning },
+        { initials: "ZV", color: Theme.destructive },
+    ]: Avatar {
+        fallback: person.initials;
+        box-size: 40px;
+        ring-color: person.color;
+    }
+}

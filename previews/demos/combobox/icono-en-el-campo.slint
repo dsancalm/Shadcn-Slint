@@ -1,0 +1,13 @@
+//! title: Icono en el campo
+//! size: 300x100
+import { Combobox } from "components/combobox.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Combobox {
+    width: 240px;
+    icon: IconPaths.map-pin;
+    placeholder: "¿Dónde recoges?";
+    search-placeholder: "Buscar oficina…";
+    empty-text: "Sin oficinas.";
+    options: ["Atocha", "Chamartín", "Aeropuerto T4", "Moncloa"];
+}

@@ -1,0 +1,22 @@
+//! title: Acciones con atajos
+//! size: 420x300
+import { Command } from "components/command.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Command {
+    width: 360px;
+    border-width: 1px;
+    border-color: Theme.border;
+    placeholder: "¿Qué quieres hacer?";
+    empty-text: "Sin resultados.";
+    groups: [{
+        items: [
+            { label: "Responder", icon: IconPaths.corner-down-left, shortcut: "R" },
+            { label: "Reenviar", icon: IconPaths.send, shortcut: "F" },
+            { label: "Archivar", icon: IconPaths.archive, shortcut: "E" },
+            { label: "Fijar arriba", icon: IconPaths.pin, shortcut: "⇧P" },
+            { label: "Mover a la papelera", icon: IconPaths.trash, shortcut: "⌘⌫" },
+        ],
+    }];
+}

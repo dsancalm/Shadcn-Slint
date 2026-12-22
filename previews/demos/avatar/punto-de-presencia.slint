@@ -1,0 +1,11 @@
+//! title: Punto de presencia
+//! size: 260x110
+import { Avatar, AvatarSize } from "components/avatar.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 20px;
+    Avatar { fallback: "LM"; size: AvatarSize.lg; status-color: Theme.success; status-label: "En línea"; }
+    Avatar { fallback: "RC"; size: AvatarSize.lg; status-color: Theme.warning; status-label: "Ausente"; }
+    Avatar { fallback: "SN"; size: AvatarSize.lg; status-color: Theme.destructive; status-label: "No molestar"; }
+}

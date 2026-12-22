@@ -1,0 +1,15 @@
+//! title: Una opción desactivada
+//! size: 300x220
+//! top
+//! click: 150,42
+import { Select } from "components/select.slint";
+
+export component Example inherits Select {
+    width: 240px;
+    placeholder: "Forma de envío";
+    items: [
+        { label: "Recogida en tienda" },
+        { label: "Mensajería en 24 h" },
+        { label: "Taquilla (sin huecos)", disabled: true },
+    ];
+}

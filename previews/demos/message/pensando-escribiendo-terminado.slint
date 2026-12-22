@@ -1,0 +1,63 @@
+//! title: Pensando, escribiendo y terminado
+//! size: 528x168
+import { Message, MessageContent, MessageHeader, MessageFooter } from "components/message.slint";
+import { Bubble, BubbleVariant } from "components/bubble.slint";
+import { Marker, MarkerContent } from "components/marker.slint";
+import { Spinner } from "components/spinner.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Message {
+    property <[string]> trozos: [
+        "La garantía legal de un electrodoméstico nuevo es de tres años. ",
+        "Guarda la factura: es lo que te van a pedir. ",
+        "Los dos primeros años no tienes que demostrar que el fallo venía de fábrica.",
+    ];
+    // 0: pensando; de 1 a `trozos.length`: escribiendo; después, terminado.
+    property <int> paso;
+    property <string> texto;
+    property <bool> terminado: paso > trozos.length;
+
+    width: 464px;
+    height: 120px;
+    avatar: "IA";
+
+    Timer {
+        interval: 1200ms;
+        running: !root.terminado;
+        triggered => {
+            if root.paso < root.trozos.length {
+                root.texto += root.trozos[root.paso];
+            }
+            root.paso += 1;
+        }
+    }
+
+    MessageContent {
+        alignment: end;
+        spacing: 4px;
+        MessageHeader {
+            text: root.paso > 0 && !root.terminado ? "Asistente · escribiendo…" : "Asistente";
+            ghost: true;
+        }
+        if root.paso == 0: Marker {
+            Spinner { size: 16px; color: Theme.muted-foreground; label: "Pensando"; }
+            MarkerContent { text: "Pensando…"; }
+        }
+        if root.paso > 0: Bubble { text: root.texto; variant: BubbleVariant.ghost; }
+        if root.terminado: MessageFooter {
+            ghost: true;
+            Button {
+                text: "Preguntar otra vez";
+                icon: IconPaths.refresh;
+                variant: ButtonVariant.outline;
+                size: ButtonSize.xs;
+                clicked => {
+                    root.texto = "";
+                    root.paso = 0;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,20 @@
+//! title: No válido
+//! size: 300x130
+import { NativeSelect } from "components/native-select.slint";
+import { FieldError } from "components/field.slint";
+
+export component Example inherits VerticalLayout {
+    width: 240px;
+    spacing: 8px;
+
+    shift := NativeSelect {
+        label: "Turno";
+        invalid: self.current-index == 0;
+        options: [
+            { value: "", label: "Sin turno" },
+            { value: "manana", label: "Mañana" },
+            { value: "tarde", label: "Tarde" },
+        ];
+    }
+    FieldError { text: shift.invalid ? "Elige un turno para fichar." : ""; }
+}

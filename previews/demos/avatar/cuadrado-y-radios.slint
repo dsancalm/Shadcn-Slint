@@ -1,0 +1,14 @@
+//! title: Cuadrado y con esquinas
+//! size: 420x120
+import { Avatar } from "components/avatar.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 16px;
+    for radius in [0px, Theme.radius-sm, Theme.radius-lg, 16px]: Avatar {
+        fallback: "DT";
+        box-size: 48px;
+        border-radius: radius;
+    }
+    Avatar { fallback: "DT"; box-size: 48px; }
+}

@@ -1,0 +1,45 @@
+//! title: Con opciones excluyentes
+//! size: 420x390
+//! top
+//! rclick: 110,64
+import { ContextMenu } from "components/context-menu.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits ContextMenu {
+    property <string> sort: "fecha";
+    property <bool> ascending;
+
+    min-menu-width: 208px;
+    items: [
+        { label: "Ordenar por", heading: true, inset: true },
+        { label: "Nombre", checkable: true, checked: root.sort == "nombre" },
+        { label: "Fecha", checkable: true, checked: root.sort == "fecha" },
+        { label: "Tamaño", checkable: true, checked: root.sort == "tamaño" },
+        { separator: true },
+        { label: "Sentido", heading: true, inset: true },
+        { label: "Ascendente", checkable: true, checked: root.ascending },
+        { label: "Descendente", checkable: true, checked: !root.ascending },
+    ];
+    selected(index) => {
+        if index <= 3 {
+            root.sort = index == 1 ? "nombre" : index == 2 ? "fecha" : "tamaño";
+        } else {
+            root.ascending = index == 6;
+        }
+    }
+
+    Rectangle {
+        width: 320px;
+        height: 120px;
+        border-width: 1px;
+        border-color: Theme.border;
+        border-radius: Theme.radius-md;
+
+        Text {
+            y: 16px;
+            text: "Ordenado por " + root.sort + (root.ascending ? ", ascendente" : ", descendente");
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+        }
+    }
+}

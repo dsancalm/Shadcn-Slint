@@ -1,0 +1,9 @@
+//! title: Suave de advertencia
+//! size: 210x80
+import { Badge, BadgeVariant, BadgeAppearance } from "components/badge.slint";
+
+export component Example inherits Badge {
+    text: "Falta una firma";
+    variant: BadgeVariant.warning;
+    appearance: BadgeAppearance.soft;
+}

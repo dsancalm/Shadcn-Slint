@@ -1,0 +1,19 @@
+//! title: Responsable con avatar y grupo
+//! size: 320x380
+//! top
+//! click: 160,42
+import { Combobox } from "components/combobox.slint";
+
+export component Example inherits Combobox {
+    width: 260px;
+    placeholder: "Sin responsable";
+    search-placeholder: "Buscar responsable…";
+    empty-text: "Sin resultados.";
+    current-index: 0;
+    items: [
+        { label: "Marta Gil", avatar: "MG", group: "Soporte" },
+        { label: "Andrés Pons", avatar: "AP", group: "Soporte" },
+        { label: "Yasmin Ortega", avatar: "YO", group: "Ingeniería" },
+        { label: "Unai Aguirre", avatar: "UA", group: "Ingeniería" },
+    ];
+}

@@ -1,0 +1,15 @@
+//! title: Botón píldora con foto
+//! size: 260x110
+import { ContentButton, ButtonVariant } from "components/button.slint";
+import { Avatar, AvatarSize } from "components/avatar.slint";
+
+export component Example inherits ContentButton {
+    text: "Ver mi perfil";
+    variant: ButtonVariant.outline;
+    border-radius: self.height / 2;
+
+    Avatar {
+        fallback: "IM";
+        size: AvatarSize.sm;
+    }
+}

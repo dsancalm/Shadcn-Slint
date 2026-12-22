@@ -1,0 +1,27 @@
+//! title: Rayada
+//! size: 540x300
+import { DataTable } from "components/data-table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 480px;
+
+    DataTable {
+        page-size: 0;
+        striped: true;
+        row-lines: false;
+        columns: [
+            { title: "Línea" },
+            { title: "Destino" },
+            { title: "Sale", width: 80px },
+            { title: "Andén", width: 80px, align: TextHorizontalAlignment.right },
+        ];
+        rows: [
+            ["C1", "Aeropuerto", "08:05", "2"],
+            ["C3", "Puerto", "08:12", "4"],
+            ["R2", "Universidad", "08:20", "1"],
+            ["C1", "Aeropuerto", "08:35", "2"],
+            ["R5", "Polígono Norte", "08:41", "3"],
+            ["C3", "Puerto", "08:52", "4"],
+        ];
+    }
+}

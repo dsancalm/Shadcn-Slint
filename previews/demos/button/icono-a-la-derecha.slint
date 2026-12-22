@@ -1,0 +1,10 @@
+//! title: Icono a la derecha
+//! size: 240x100
+import { Button } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    text: "Continuar";
+    icon: IconPaths.arrow-right;
+    icon-after: true;
+}

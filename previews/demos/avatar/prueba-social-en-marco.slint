@@ -1,0 +1,31 @@
+//! title: Prueba social en un marco
+//! size: 380x120
+import { Avatar, AvatarGroup } from "components/avatar.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    border-width: 1px;
+    border-color: Theme.border;
+    border-radius: self.height / 2;
+    background: Theme.card;
+
+    HorizontalLayout {
+        padding: 6px;
+        padding-right: 16px;
+        spacing: 10px;
+        cross-axis-alignment: center;
+        AvatarGroup {
+            Avatar { fallback: "EG"; ring: true; }
+            Avatar { fallback: "PA"; ring: true; }
+            Avatar { fallback: "SM"; ring: true; }
+        }
+        Icon { source: IconPaths.star; size: 16px; color: Theme.warning; }
+        Text {
+            text: "4,8 en 2.300 reseñas";
+            color: Theme.card-foreground;
+            font-size: Theme.text-sm;
+            vertical-alignment: center;
+        }
+    }
+}

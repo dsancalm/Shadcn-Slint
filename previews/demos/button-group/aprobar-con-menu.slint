@@ -1,0 +1,31 @@
+//! title: Aprobar con menú
+//! size: 300x240
+//! top
+//! click: 204,42
+import { ButtonGroup } from "components/button-group.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Rectangle {
+    width: grupo.preferred-width;
+    height: grupo.preferred-height;
+
+    grupo := ButtonGroup {
+        items: [{ text: "Aprobar", icon: IconPaths.check-check }, { icon: IconPaths.chevron-down, label: "Otras decisiones" }];
+        clicked(index) => {
+            if index == 1 {
+                menu.open = true;
+            }
+        }
+    }
+    menu := DropdownMenu {
+        align: OverlayAlign.end;
+        min-menu-width: 220px;
+        items: [
+                { label: "Aprobar con comentarios", icon: IconPaths.edit },
+                { label: "Pedir cambios", icon: IconPaths.refresh },
+                { separator: true },
+                { label: "Rechazar", icon: IconPaths.x, destructive: true },
+            ];
+    }
+}

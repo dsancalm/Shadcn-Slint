@@ -1,0 +1,38 @@
+//! title: Plegado con «ver más»
+//! size: 528x296
+import { CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockContent, CodeBlockFooter } from "components/code-block.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    property <bool> abierto;
+    property <string> dockerfile: "FROM node:22-alpine AS build\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build\n\nFROM node:22-alpine\nWORKDIR /app\nENV NODE_ENV=production\nCOPY package*.json ./\nRUN npm ci --omit=dev\nCOPY --from=build /app/dist ./dist\nUSER node\nCMD [\"node\", \"dist/server.js\"]";
+
+    width: 464px;
+
+    CodeBlock {
+        CodeBlockHeader {
+            CodeBlockTitle { text: "Dockerfile"; }
+        }
+        Rectangle {
+            height: root.abierto ? codigo.preferred-height : 128px;
+            clip: true;
+            animate height { duration: Theme.duration-normal; easing: ease-out; }
+
+            codigo := CodeBlockContent {
+                y: 0;
+                height: self.preferred-height;
+                code: root.dockerfile;
+            }
+        }
+        CodeBlockFooter {
+            alignment: center;
+            Button {
+                text: root.abierto ? "Ver menos" : "Ver las 15 líneas";
+                variant: ButtonVariant.secondary;
+                size: ButtonSize.xs;
+                clicked => { root.abierto = !root.abierto; }
+            }
+        }
+    }
+}

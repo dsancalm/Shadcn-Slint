@@ -1,0 +1,15 @@
+//! title: Dos meses a la vez
+//! size: 540x360
+import { Calendar } from "components/calendar.slint";
+
+export component Example inherits Calendar {
+    number-of-months: 2;
+    week-start: 1;
+    month-names: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+    weekday-names: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
+    previous-month-label: "Mes anterior";
+    next-month-label: "Mes siguiente";
+    date: { year: 2027, month: 1, day: 5 };
+    month: 12;
+    year: 2026;
+}

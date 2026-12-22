@@ -1,0 +1,41 @@
+//! title: Con estados en una Card
+//! size: 600x380
+import { Badge, BadgeAppearance, BadgeVariant } from "components/badge.slint";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "components/card.slint";
+import { Table, TableCell, TableColumn, TableRow } from "components/table.slint";
+
+export component Example inherits Card {
+    width: 540px;
+
+    property <[TableColumn]> columnas: [
+        { title: "Servicio" },
+        { title: "Versión", width: 100px },
+        { title: "Estado", width: 130px },
+    ];
+    property <[{ servicio: string, version: string, estado: string, tono: BadgeVariant }]> despliegues: [
+        { servicio: "api-pedidos", version: "4.12.0", estado: "En marcha", tono: BadgeVariant.success },
+        { servicio: "web-tienda", version: "2.3.1", estado: "Desplegando", tono: BadgeVariant.info },
+        { servicio: "cola-correos", version: "1.0.8", estado: "Degradado", tono: BadgeVariant.warning },
+        { servicio: "informes", version: "0.9.4", estado: "Caído", tono: BadgeVariant.destructive },
+    ];
+
+    CardHeader {
+        CardTitle { text: "Despliegues"; }
+        CardDescription { text: "Entorno de producción, hoy."; }
+    }
+    CardContent {
+        Table {
+            columns: root.columnas;
+            for d[i] in root.despliegues: TableRow {
+                label: d.servicio;
+                divider: i < root.despliegues.length - 1;
+                TableCell { column: root.columnas[0]; text: d.servicio; font-weight: 500; }
+                TableCell { column: root.columnas[1]; text: d.version; }
+                TableCell {
+                    column: root.columnas[2];
+                    Badge { text: d.estado; variant: d.tono; appearance: BadgeAppearance.soft; dot: true; }
+                }
+            }
+        }
+    }
+}

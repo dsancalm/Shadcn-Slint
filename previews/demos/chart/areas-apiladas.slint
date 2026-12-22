@@ -1,0 +1,26 @@
+//! title: Áreas apiladas
+//! size: 496x292
+import { Theme } from "theme/tokens.slint";
+import { ChartContainer, ChartType, ChartLegend, ChartSeries } from "components/chart.slint";
+
+export component Example inherits VerticalLayout {
+    property <[ChartSeries]> data: [
+        { label: "Web", color: Theme.chart-1, values: [34, 42, 39, 51, 48, 60] },
+        { label: "Tienda", color: Theme.chart-2, values: [22, 25, 31, 28, 35, 33] },
+        { label: "Teléfono", color: Theme.chart-3, values: [14, 12, 15, 11, 13, 10] },
+    ];
+
+    width: 440px;
+    spacing: 8px;
+
+    ChartContainer {
+        height: 220px;
+        type: ChartType.area;
+        stacked: true;
+        labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"];
+        series: root.data;
+        max-value: 120;
+        label: "Ventas apiladas por canal";
+    }
+    ChartLegend { series: root.data; }
+}

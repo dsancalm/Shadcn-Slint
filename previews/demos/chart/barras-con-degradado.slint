@@ -1,0 +1,15 @@
+//! title: Barras con degradado
+//! size: 496x268
+import { Theme } from "theme/tokens.slint";
+import { ChartContainer, ChartFill } from "components/chart.slint";
+
+export component Example inherits ChartContainer {
+    width: 440px;
+    height: 220px;
+    labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"];
+    series: [
+        { label: "Kilómetros", color: Theme.chart-5, values: [86, 104, 132, 118, 156, 171], fill: ChartFill.gradient },
+    ];
+    max-value: 200;
+    label: "Kilómetros recorridos por mes";
+}

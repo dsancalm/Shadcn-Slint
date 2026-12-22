@@ -1,0 +1,25 @@
+//! title: Terminal con ajuste de línea
+//! size: 448x272
+import { CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockContent, CodeBlockSize } from "components/code-block.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits CodeBlock {
+    width: 384px;
+
+    CodeBlockHeader {
+        CodeBlockTitle { text: "Terminal"; icon: IconPaths.terminal; }
+    }
+    CodeBlockContent {
+        size: CodeBlockSize.sm;
+        wrap: true;
+        lines: [
+            { text: "$ git push origin main" },
+            { text: "Enumerating objects: 14, done." },
+            { text: "Writing objects: 100% (9/9), 1.42 KiB | 1.42 MiB/s, done." },
+            { text: "To github.com:equipo/reservas.git" },
+            { text: " ! [rejected]        main -> main (fetch first)" },
+            { text: "error: failed to push some refs to 'github.com:equipo/reservas.git'" },
+            { text: "hint: Updates were rejected because the remote contains work that you do not have locally." },
+        ];
+    }
+}

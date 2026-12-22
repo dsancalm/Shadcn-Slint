@@ -1,0 +1,45 @@
+//! title: Varias respuestas
+//! size: 448x368
+import {
+    Questionnaire, QuestionnaireItem, QuestionnaireChoices, QuestionnaireActions, QuestionnaireSubmit,
+} from "components/questionnaire.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Questionnaire {
+    property <[bool]> dias: [true, false, true, false];
+    property <bool> guardado;
+    property <int> elegidos: (dias[0] ? 1 : 0) + (dias[1] ? 1 : 0) + (dias[2] ? 1 : 0) + (dias[3] ? 1 : 0);
+
+    width: 384px;
+
+    QuestionnaireItem {
+        title: "¿Qué días puedes hacer voluntariado?";
+        description: "Marca todos los que te vengan bien.";
+        QuestionnaireChoices {
+            multiple: true;
+            checked <=> root.dias;
+            toggled => { root.guardado = false; }
+            choices: [
+                { label: "Lunes por la tarde" },
+                { label: "Miércoles por la tarde" },
+                { label: "Sábado por la mañana" },
+                { label: "Domingo por la mañana" },
+            ];
+        }
+    }
+
+    QuestionnaireActions {
+        Text {
+            text: root.guardado ? "Disponibilidad guardada" : "Días marcados: " + root.elegidos;
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+            vertical-alignment: center;
+            horizontal-stretch: 1;
+        }
+        QuestionnaireSubmit {
+            text: "Guardar";
+            enabled: root.elegidos > 0;
+            clicked => { root.guardado = true; }
+        }
+    }
+}

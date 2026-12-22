@@ -1,0 +1,31 @@
+//! title: Asignar a alguien
+//! size: 420x270
+//! top
+//! click: 260,42
+import { Select } from "components/select.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    width: 360px;
+    spacing: 12px;
+
+    Text {
+        text: "Asignar a";
+        color: Theme.foreground;
+        font-size: Theme.text-sm;
+        font-weight: Theme.font-medium;
+        vertical-alignment: center;
+    }
+    Select {
+        horizontal-stretch: 1;
+        current-index: 0;
+        accessible-label: "Asignar a";
+        items: [
+            { label: "Sin asignar", icon: IconPaths.user },
+            { label: "Candela Prieto", avatar: "CP" },
+            { label: "Rubén Arias", avatar: "RA" },
+            { label: "Mireia Font", avatar: "MF" },
+        ];
+    }
+}

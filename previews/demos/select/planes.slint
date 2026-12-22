@@ -1,0 +1,15 @@
+//! title: Planes con descripción
+//! size: 360x260
+//! top
+//! click: 180,42
+import { Select } from "components/select.slint";
+
+export component Example inherits Select {
+    width: 300px;
+    placeholder: "Elige una cuota";
+    items: [
+        { label: "Mañanas", description: "De 7:00 a 14:00", detail: "25 € al mes" },
+        { label: "Completa", description: "Todo el horario", detail: "39 € al mes" },
+        { label: "Familiar", description: "Hasta cuatro personas", detail: "89 € al mes" },
+    ];
+}

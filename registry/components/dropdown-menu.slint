@@ -1,5 +1,5 @@
 // Menú de acciones anclado a su disparador (shadcn Dropdown Menu), con separadores, títulos,
-// casillas, atajos y opciones deshabilitadas. Ponlo dentro del disparador y ábrelo con `open = true`.
+// casillas, atajos, submenús y opciones deshabilitadas. Ponlo dentro del disparador y ábrelo con `open = true`.
 
 import { MenuList, MenuOption, OverlayAlign, OverlayPlacement, OverlaySide } from "popup-helpers.slint";
 
@@ -14,12 +14,16 @@ export component DropdownMenu inherits Rectangle {
     in property <OverlayAlign> align: OverlayAlign.center;
     /// Separación entre disparador y menú.
     in property <length> side-offset: 4px;
+    /// Submenús: la fila con `submenu: n` abre `submenus[n - 1]`.
+    in property <[[MenuOption]]> submenus;
     /// Ancho mínimo del menú.
     in property <length> min-menu-width: 128px;
     /// Abierto o cerrado. Se pone a false al elegir una opción, pulsar fuera o pulsar Escape.
     in-out property <bool> open;
     /// Se eligió la opción `index` de `items`.
     callback selected(index: int);
+    /// Se eligió la opción `index` del submenú de la fila `parent` de `items`.
+    callback sub-selected(parent: int, index: int);
 
     property <bool> popup-open: popup.is-open;
 
@@ -38,18 +42,24 @@ export component DropdownMenu inherits Rectangle {
     }
 
     popup := PopupWindow {
-        x: OverlayPlacement.x(root.side, root.align, root.width, self.width, root.side-offset);
-        y: OverlayPlacement.y(root.side, root.align, root.height, self.height, root.side-offset);
+        x: OverlayPlacement.x(root.side, root.align, root.width, list.menu-width, root.side-offset);
+        y: OverlayPlacement.y(root.side, root.align, root.height, list.menu-height, root.side-offset);
         close-policy: PopupClosePolicy.close-on-click-outside;
         forward-focus: list;
 
         list := MenuList {
             options: root.items;
+            submenus: root.submenus;
             min-menu-width: root.min-menu-width;
             selected(index) => {
                 root.selected(index);
                 popup.close();
             }
+            sub-selected(parent, index) => {
+                root.sub-selected(parent, index);
+                popup.close();
+            }
+            dismissed => { popup.close(); }
         }
     }
 }

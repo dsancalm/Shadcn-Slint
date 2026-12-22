@@ -1,0 +1,26 @@
+//! title: Doscientas filas virtualizadas
+//! size: 540x350
+import { DataTable } from "components/data-table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 480px;
+
+    DataTable {
+        page-size: 0;
+        body-height: 216px;
+        summary: "200 lecturas; solo se crean las que se ven";
+        columns: [
+            { title: "Lectura", width: 100px },
+            { title: "Contador" },
+            { title: "Consumo", width: 110px, align: TextHorizontalAlignment.right },
+        ];
+        row-count: 200;
+        row-at(i) => {
+            [
+                { text: "#\{i + 1}" },
+                { text: "Portal \{mod(i, 4) + 1}, piso \{mod(i, 7) + 1}" },
+                { text: "\{120 + mod(i * 37, 260)} kWh" },
+            ]
+        }
+    }
+}

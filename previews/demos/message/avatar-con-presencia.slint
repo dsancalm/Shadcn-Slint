@@ -1,0 +1,33 @@
+//! title: Avatar con presencia
+//! size: 528x288
+import { Message, MessageContent, MessageHeader } from "components/message.slint";
+import { Bubble, BubbleVariant } from "components/bubble.slint";
+import { Avatar } from "components/avatar.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    width: 464px;
+    spacing: 20px;
+
+    for mensaje in [
+        { nombre: "Ainhoa", iniciales: "AI", estado: "En línea", color: Theme.success, texto: "Ya estoy revisando el contrato." },
+        { nombre: "Bruno", iniciales: "BR", estado: "Ausente", color: Theme.warning, texto: "Vuelvo a las cuatro y lo vemos." },
+        { nombre: "Carmen", iniciales: "CA", estado: "No molestar", color: Theme.destructive, texto: "En reunión. Escribidme solo si es urgente." },
+    ]: Message {
+        // El avatar va como hijo, sin `avatar`, para poder ponerle el punto de estado.
+        VerticalLayout {
+            alignment: end;
+            Avatar {
+                fallback: mensaje.iniciales;
+                alt: mensaje.nombre;
+                status-color: mensaje.color;
+                status-label: mensaje.estado;
+            }
+        }
+        MessageContent {
+            spacing: 4px;
+            MessageHeader { text: mensaje.nombre + " · " + mensaje.estado; }
+            Bubble { text: mensaje.texto; variant: BubbleVariant.muted; }
+        }
+    }
+}
