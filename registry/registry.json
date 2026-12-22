@@ -309,11 +309,12 @@
       ],
       "requires": [
         "theme",
+        "focus-ring",
         "popup-helpers"
       ],
       "a11y": {
-        "focusable": false,
-        "keyboard": [],
+        "focusable": true,
+        "keyboard": ["Tab", "Enter", "Space"],
         "focusTrap": false,
         "escapeDismiss": false
       }
