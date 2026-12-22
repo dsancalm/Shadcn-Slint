@@ -55,12 +55,15 @@ const schema = {
   {item.examples.length > 0 && (
     <>
       <h2 id="ejemplos">Ejemplos</h2>
-      <a class="examples-link" href={url(examplesPath(item))}>
-        <span class="examples-strip" aria-hidden="true">
-          {item.examples.slice(-4).map((e: any) => <span class="thumb"><Thumb name={e.name} title={e.title} /></span>)}
-        </span>
-        <span class="examples-count">{item.examples.length === 1 ? "Ver 1 ejemplo" : `Ver los ${item.examples.length} ejemplos`} de {item.title}</span>
-      </a>
+      <div class="grid">
+        {item.examples.slice(-3).map((e: any) => (
+          <a class="card-link" href={`${url(examplesPath(item))}#${e.name.split("/")[1]}`}>
+            <span class="thumb"><Thumb name={e.name} title={e.title} /></span>
+            <span class="body">{e.title}</span>
+          </a>
+        ))}
+      </div>
+      <p><a class="btn" href={url(examplesPath(item))}>{item.examples.length === 1 ? "Ver 1 ejemplo" : `Ver los ${item.examples.length} ejemplos`} de {item.title}</a></p>
     </>
   )}
 

@@ -8,7 +8,7 @@ const { name, title, demo } = Astro.props.example;
 const slug = name.split("/")[1];
 const size = previewSize(name);
 ---
-<article class:list={["example", { wide: size && size.width > 340 }]} id={slug}>
+<article class="example" id={slug} data-find={title} style={`--w:${Math.max(size?.width ?? 0, 300)}px`}>
   <div class="preview">
     {size ? (
       <>
@@ -19,12 +19,22 @@ const size = previewSize(name);
       <div class="placeholder">Falta la imagen: genera las previews con <code>npm run previews</code>.</div>
     )}
   </div>
-  <div class="example-bar">
-    <h2>{title}</h2>
-    <a href={url(`playground/?demo=${name}`)} aria-label={`Abrir «${title}» en el playground`}>Playground</a>
+  <h2><a href={`#${slug}`}>{title}</a></h2>
+  <div class="example-foot">
+    <details>
+      <summary aria-label={`Código de «${title}»`}>Código</summary>
+      <CodeBlock code={demo} />
+    </details>
+    <div class="example-actions">
+      <button class="copy-btn" type="button" aria-label={`Copiar el código de «${title}»`}>Copiar</button>
+      <a class="example-open" href={url(`playground/?demo=${name}`)} aria-label={`Abrir «${title}» en el playground`}>Playground</a>
+    </div>
   </div>
-  <details>
-    <summary aria-label={`Código de «${title}»`}>Código</summary>
-    <CodeBlock code={demo} />
-  </details>
 </article>
+
+<script>
+  // Al abrirse, el código ocupa la fila entera y la tarjeta puede saltar de sitio: se la sigue.
+  for (const d of document.querySelectorAll<HTMLDetailsElement>(".example details")) {
+    d.addEventListener("toggle", () => d.open && d.closest(".example")!.scrollIntoView({ block: "nearest" }));
+  }
+</script>

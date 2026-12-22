@@ -6,8 +6,9 @@ import { componentGroups, blocks, docsPages, itemPath } from "../lib/registry.mj
 interface Props {
   title: string; description?: string; path: string; toc?: { id: string; label: string }[]; section?: string;
   crumbs?: { name: string; path: string }[]; image?: string; schema?: Record<string, unknown>;
+  wide?: boolean; // sin índice a la derecha y sin tope de ancho: las rejillas de ejemplos
 }
-const { title, description, path, toc = [], section = "docs", image, schema } = Astro.props;
+const { title, description, path, toc = [], section = "docs", image, schema, wide = false } = Astro.props;
 const crumbs = Astro.props.crumbs ?? (path === "docs/" ? [{ name: "Docs", path }] : [{ name: "Docs", path: "docs/" }, { name: title, path }]);
 const here = url(path);
 const current = (p: string) => (url(p) === here ? "page" : undefined);
@@ -39,7 +40,7 @@ const current = (p: string) => (url(p) === here ? "page" : undefined);
       })();
     </script>
     <div class:list={["page", { "no-toc": toc.length === 0 }]}>
-      <main class="content" id="contenido"><slot /></main>
+      <main class:list={["content", { wide }]} id="contenido"><slot /></main>
       {toc.length > 0 && (
         <nav class="toc" aria-label="En esta página">
           <p>En esta página</p>
