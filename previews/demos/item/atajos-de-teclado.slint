@@ -1,0 +1,26 @@
+//! title: Atajos de teclado
+//! size: 420x300
+import { Item, ItemContent, ItemTitle, ItemActions, ItemGroup, ItemSeparator, ItemSize } from "components/item.slint";
+import { Kbd, KbdGroup } from "components/kbd.slint";
+
+export component Example inherits ItemGroup {
+    width: 340px;
+
+    for shortcut[i] in [
+        { action: "Buscar en todo", keys: ["Ctrl", "K"] },
+        { action: "Nueva nota", keys: ["Ctrl", "N"] },
+        { action: "Duplicar línea", keys: ["Ctrl", "Mayús", "D"] },
+        { action: "Cerrar pestaña", keys: ["Ctrl", "W"] },
+    ]: VerticalLayout {
+        if i > 0: ItemSeparator { }
+        Item {
+            size: ItemSize.sm;
+            ItemContent { ItemTitle { text: shortcut.action; } }
+            ItemActions {
+                KbdGroup {
+                    for key in shortcut.keys: Kbd { text: key; }
+                }
+            }
+        }
+    }
+}

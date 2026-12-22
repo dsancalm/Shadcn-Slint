@@ -1,0 +1,52 @@
+//! title: Miembros con rol y menú
+//! size: 500x330
+//! click: 437,92
+import { Item, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, ItemVariant, ItemSize } from "components/item.slint";
+import { Avatar } from "components/avatar.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+struct Member { name: string, initials: string, email: string, role: string }
+
+export component Example inherits VerticalLayout {
+    in-out property <[Member]> members: [
+        { name: "Lorena Vidal", initials: "LV", email: "lorena@ejemplo.es", role: "Propietaria" },
+        { name: "Daniel Oyarzábal", initials: "DO", email: "daniel@ejemplo.es", role: "Editor" },
+        { name: "Samira Haddad", initials: "SH", email: "samira@ejemplo.es", role: "Lectora" },
+    ];
+
+    width: 440px;
+    spacing: 8px;
+
+    for member in root.members: Item {
+        variant: ItemVariant.outline;
+        size: ItemSize.sm;
+        ItemMedia { Avatar { fallback: member.initials; size: lg; } }
+        ItemContent {
+            ItemTitle { text: member.name; }
+            ItemDescription { text: member.email; }
+        }
+        ItemActions {
+            Text { text: member.role; color: Theme.muted-foreground; font-size: Theme.text-sm; vertical-alignment: center; }
+            VerticalLayout {
+                alignment: center;
+                Button {
+                    width: self.height;
+                    icon: IconPaths.more-horizontal;
+                    variant: ButtonVariant.ghost;
+                    size: ButtonSize.icon-sm;
+                    accessible-label: "Cambiar el rol de " + member.name;
+                    clicked => { menu.open = true; }
+
+                    menu := DropdownMenu {
+                        align: OverlayAlign.end;
+                        items: [{ label: "Propietaria" }, { label: "Editor" }, { label: "Lectora" }];
+                        selected(index) => { member.role = self.items[index].label; }
+                    }
+                }
+            }
+        }
+    }
+}
