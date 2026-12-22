@@ -7,12 +7,12 @@ export component ButtonDemo inherits VerticalLayout {
     HorizontalLayout {
         spacing: 8px;
         alignment: start;
-        Button { text: "Default"; }
-        Button { text: "Secondary"; variant: ButtonVariant.secondary; }
-        Button { text: "Destructive"; variant: ButtonVariant.destructive; }
-        Button { text: "Outline"; variant: ButtonVariant.outline; }
-        Button { text: "Ghost"; variant: ButtonVariant.ghost; }
-        Button { text: "Link"; variant: ButtonVariant.link; }
+        Button { text: "Principal"; }
+        Button { text: "Secundario"; variant: ButtonVariant.secondary; }
+        Button { text: "Destructivo"; variant: ButtonVariant.destructive; }
+        Button { text: "Contorno"; variant: ButtonVariant.outline; }
+        Button { text: "Fantasma"; variant: ButtonVariant.ghost; }
+        Button { text: "Enlace"; variant: ButtonVariant.link; }
     }
     HorizontalLayout {
         spacing: 8px;
@@ -20,7 +20,7 @@ export component ButtonDemo inherits VerticalLayout {
         Button { text: "Mini"; size: ButtonSize.xs; }
         Button { text: "Pequeño"; size: ButtonSize.sm; }
         Button { text: "Grande"; size: ButtonSize.lg; }
-        Button { icon: IconPaths.plus; size: ButtonSize.icon; variant: ButtonVariant.outline; }
+        Button { icon: IconPaths.plus; size: ButtonSize.icon; variant: ButtonVariant.outline; accessible-label: "Añadir"; }
         Button { text: "Con icono"; icon: IconPaths.mail; }
         Button { text: "Siguiente"; icon: IconPaths.chevron-right; icon-after: true; variant: ButtonVariant.outline; }
         Button { text: "Desactivado"; enabled: false; }

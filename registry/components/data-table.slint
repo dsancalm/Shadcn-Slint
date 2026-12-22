@@ -27,6 +27,15 @@ export component DataTable inherits VerticalLayout {
     in property <string> empty-text: "No results.";
     in property <string> previous-text: "Previous";
     in property <string> next-text: "Next";
+    /// Nombres accesibles de los botones de página anterior y siguiente.
+    in property <string> previous-label: "Go to previous page";
+    in property <string> next-label: "Go to next page";
+    /// Nombre accesible de la paginación y descripción de su página activa.
+    in property <string> pagination-label: "pagination";
+    in property <string> current-label: "page";
+    /// Descripción accesible de la cabecera por la que se ordena.
+    in property <string> ascending-label: "ascending";
+    in property <string> descending-label: "descending";
     out property <int> total-pages: page-size <= 0 ? 1 : Math.max(1, Math.ceil(rows.length / page-size));
     /// El usuario pide otro orden: reordena `rows` según `column` y `ascending`.
     callback sort-changed(column: int, ascending: bool);
@@ -55,6 +64,8 @@ export component DataTable inherits VerticalLayout {
                 row-limit: root.page-size <= 0 ? -1 : root.page-size;
                 sort-column: root.sort-column;
                 sort-ascending: root.sort-ascending;
+                ascending-label: root.ascending-label;
+                descending-label: root.descending-label;
                 header-clicked(column) => {
                     root.sort-ascending = column == root.sort-column ? !root.sort-ascending : true;
                     root.sort-column = column;
@@ -90,6 +101,10 @@ export component DataTable inherits VerticalLayout {
             current-page <=> root.current-page;
             previous-text: root.previous-text;
             next-text: root.next-text;
+            previous-label: root.previous-label;
+            next-label: root.next-label;
+            label: root.pagination-label;
+            current-label: root.current-label;
             page-changed(page) => { root.page-changed(page); }
         }
     }

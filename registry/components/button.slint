@@ -33,7 +33,7 @@ export component Button inherits Rectangle {
     property <color> fg: variant == ButtonVariant.default ? Theme.primary-foreground
         : variant == ButtonVariant.destructive ? Theme.destructive-foreground
         : variant == ButtonVariant.secondary ? Theme.secondary-foreground
-        : variant == ButtonVariant.link ? Theme.primary
+        : variant == ButtonVariant.link ? Theme.primary-text
         : hovered ? Theme.accent-foreground : Theme.foreground;
 
     min-width: icon-only ? box : 0;
@@ -54,13 +54,13 @@ export component Button inherits Rectangle {
     accessible-enabled: enabled;
     accessible-action-default => { clicked(); }
 
+    forward-focus: focus;
     focus := FocusScope {
         enabled: root.enabled;
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => { root.keyboard-focus = false; }
+        focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation || reason == FocusReason.programmatic; } }
         key-pressed(event) => {
             if event.text == Key.Return || event.text == Key.Space {
-                root.clicked();
+                if !event.repeat { root.clicked(); }
                 return accept;
             }
             reject

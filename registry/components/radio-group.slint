@@ -49,7 +49,7 @@ component RadioGroupItem inherits Rectangle {
                 width: 8px;
                 height: 8px;
                 border-radius: self.height / 2;
-                background: Theme.primary;
+                background: Theme.primary-text;
             }
 
             FocusRing {
@@ -103,10 +103,10 @@ export component RadioGroup inherits Rectangle {
     accessible-role: radio-group;
     accessible-enabled: enabled;
 
+    forward-focus: focus;
     focus := FocusScope {
         enabled: root.enabled && root.options.length > 0;
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => { root.keyboard-focus = false; }
+        focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation || reason == FocusReason.programmatic; } }
         key-pressed(event) => {
             if event.text == Key.DownArrow || event.text == Key.RightArrow {
                 root.keyboard-focus = true;
@@ -119,7 +119,7 @@ export component RadioGroup inherits Rectangle {
                 return accept;
             }
             if event.text == Key.Space {
-                root.select(root.focus-index);
+                if !event.repeat { root.select(root.focus-index); }
                 return accept;
             }
             reject
@@ -140,6 +140,7 @@ export component RadioGroup inherits Rectangle {
                 count: root.options.length;
                 clicked => {
                     focus.focus();
+                    root.keyboard-focus = false;
                     root.select(i);
                 }
             }
@@ -158,6 +159,7 @@ export component RadioGroup inherits Rectangle {
                 count: root.options.length;
                 clicked => {
                     focus.focus();
+                    root.keyboard-focus = false;
                     root.select(i);
                 }
             }

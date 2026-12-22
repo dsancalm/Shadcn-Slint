@@ -57,15 +57,14 @@ export component Hotbar inherits Rectangle {
 
     focus := FocusScope {
         enabled: root.enabled;
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => { root.keyboard-focus = false; }
+        focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation; } }
         key-pressed(event) => {
             if event.text == Key.RightArrow { root.step(1); return accept; }
             if event.text == Key.LeftArrow { root.step(-1); return accept; }
             if event.text == Key.Home { root.select(0); return accept; }
             if event.text == Key.End { root.select(root.items.length - 1); return accept; }
             if event.text == Key.Return || event.text == Key.Space {
-                root.activated(root.current-index);
+                if !event.repeat { root.activated(root.current-index); }
                 return accept;
             }
             // 1…9 eligen las casillas 0…8 y 0 la décima.

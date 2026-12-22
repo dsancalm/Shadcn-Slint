@@ -8,8 +8,8 @@ export component FocusRing {
     in property <bool> active;
     /// Radio del control que rodea.
     in property <length> radius: Theme.radius-md;
-    /// Color del anillo; por defecto el del foco del tema, a medio transparentar.
-    in property <color> color: Theme.ring.transparentize(50%);
+    /// Color del anillo; por defecto `Theme.focus-ring`.
+    in property <color> color: Theme.focus-ring;
 
     // Sin `inherits Rectangle` (cuyo `color` es un alias de `background`), así que ocupa al padre a mano.
     width: 100%;

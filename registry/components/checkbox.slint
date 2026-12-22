@@ -41,13 +41,13 @@ export component Checkbox inherits Rectangle {
     accessible-enabled: enabled;
     accessible-action-default => { toggle(); }
 
+    forward-focus: focus;
     focus := FocusScope {
         enabled: root.enabled;
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => { root.keyboard-focus = false; }
+        focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation || reason == FocusReason.programmatic; } }
         key-pressed(event) => {
             if event.text == Key.Space {
-                root.toggle();
+                if !event.repeat { root.toggle(); }
                 return accept;
             }
             reject
@@ -59,6 +59,7 @@ export component Checkbox inherits Rectangle {
         mouse-cursor: pointer;
         clicked => {
             focus.focus();
+            root.keyboard-focus = false;
             root.toggle();
         }
     }

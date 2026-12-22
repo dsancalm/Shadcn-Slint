@@ -67,6 +67,7 @@ export component Combobox inherits Rectangle {
     min-width: 128px;
     height: 36px;
 
+    forward-focus: trigger;
     accessible-role: combobox;
     accessible-value: current-value;
     accessible-placeholder-text: placeholder;
@@ -137,7 +138,7 @@ export component Combobox inherits Rectangle {
                                 return accept;
                             }
                             if event.text == Key.Return {
-                                if panel.match-count > 0 {
+                                if !event.repeat && panel.match-count > 0 {
                                     root.choose(root.highlight-index);
                                 }
                                 return accept;

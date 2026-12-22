@@ -24,8 +24,8 @@ export component SpinnerDemo inherits VerticalLayout {
     HorizontalLayout {
         spacing: 24px;
         alignment: center;
-        Spinner { y: (parent.height - self.height) / 2; size: 16px; }
-        Spinner { y: (parent.height - self.height) / 2; size: 24px; }
-        Spinner { y: (parent.height - self.height) / 2; size: 32px; color: Theme.muted-foreground; }
+        Spinner { label: "Cargando"; y: (parent.height - self.height) / 2; size: 16px; }
+        Spinner { label: "Cargando"; y: (parent.height - self.height) / 2; size: 24px; }
+        Spinner { label: "Cargando"; y: (parent.height - self.height) / 2; size: 32px; color: Theme.muted-foreground; }
     }
 }

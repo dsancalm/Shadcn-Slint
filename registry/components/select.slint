@@ -55,6 +55,7 @@ export component Select inherits Rectangle {
     min-width: 128px;
     height: size == SelectSize.sm ? 32px : 36px;
 
+    forward-focus: trigger;
     accessible-role: combobox;
     accessible-value: current-value;
     accessible-placeholder-text: placeholder;
@@ -112,7 +113,7 @@ export component Select inherits Rectangle {
                     } else if event.text == Key.End {
                         root.highlight = root.options.length - 1;
                     } else if event.text == Key.Return || event.text == Key.Space {
-                        root.choose(root.highlight);
+                        if !event.repeat { root.choose(root.highlight); }
                     } else if event.text == Key.Tab || event.text == Key.Backtab {
                         root.close-list();
                     } else {

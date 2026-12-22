@@ -95,6 +95,6 @@ export component Textarea inherits Rectangle {
     FocusRing {
         active: input.has-focus;
         radius: root.border-radius;
-        color: root.invalid ? Theme.destructive.transparentize(Theme.is-dark ? 60% : 80%) : Theme.ring.transparentize(50%);
+        color: root.invalid ? Theme.destructive-ring : Theme.focus-ring;
     }
 }

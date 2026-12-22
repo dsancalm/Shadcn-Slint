@@ -92,6 +92,7 @@ export component NativeSelect inherits Rectangle {
     min-width: labels.min-width + 48px;
     height: size == NativeSelectSize.sm ? 32px : 36px;
 
+    forward-focus: trigger;
     accessible-role: combobox;
     accessible-label: label;
     accessible-value: options[current-index].label;
@@ -150,7 +151,7 @@ export component NativeSelect inherits Rectangle {
                     } else if event.text == Key.End {
                         if last-enabled.found >= 0 { root.highlight = last-enabled.found; }
                     } else if event.text == Key.Return || event.text == Key.Space {
-                        root.choose(root.highlight);
+                        if !event.repeat { root.choose(root.highlight); }
                     } else if event.text == Key.Escape || event.text == Key.Tab || event.text == Key.Backtab {
                         root.close-list();
                     } else {
@@ -166,14 +167,17 @@ export component NativeSelect inherits Rectangle {
                 for option[index] in root.options: VerticalLayout {
                     property <bool> header: option.group != "" && (index == 0 || root.options[index - 1].group != option.group);
 
-                    if header: Text {
+                    if header: HorizontalLayout {
                         height: 28px;
-                        text: option.group;
-                        color: Theme.muted-foreground;
-                        font-size: Theme.text-xs;
-                        font-weight: Theme.font-semibold;
-                        vertical-alignment: center;
-                        x: 8px;
+                        padding-left: 8px;
+
+                        Text {
+                            text: option.group;
+                            color: Theme.muted-foreground;
+                            font-size: Theme.text-xs;
+                            font-weight: Theme.font-semibold;
+                            vertical-alignment: center;
+                        }
                     }
 
                     Rectangle {
