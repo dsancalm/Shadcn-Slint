@@ -1,0 +1,56 @@
+//! title: Anidado con tirador
+//! size: 500x320
+import { Theme } from "theme/tokens.slint";
+import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "components/resizable.slint";
+
+component Label inherits Text {
+    color: Theme.foreground;
+    font-size: Theme.text-sm;
+    horizontal-alignment: center;
+    vertical-alignment: center;
+}
+
+export component Example inherits Rectangle {
+    width: 440px;
+    height: 260px;
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: Theme.border;
+
+    group := ResizablePanelGroup {
+        left := ResizablePanel {
+            default-size: 30;
+            min-size: 20;
+            Label { text: "Capas"; }
+        }
+        ResizableHandle {
+            with-handle: true;
+            group-length: group.width;
+            previous <=> left.size;
+            next <=> right.size;
+        }
+        right := ResizablePanel {
+            default-size: 70;
+            min-size: 20;
+            column := ResizablePanelGroup {
+                orientation: Orientation.vertical;
+                top := ResizablePanel {
+                    default-size: 55;
+                    min-size: 20;
+                    Label { text: "Lienzo"; }
+                }
+                ResizableHandle {
+                    with-handle: true;
+                    group-length: column.height;
+                    previous <=> top.size;
+                    next <=> bottom.size;
+                }
+                bottom := ResizablePanel {
+                    default-size: 45;
+                    min-size: 20;
+                    Label { text: "Propiedades"; }
+                }
+            }
+        }
+    }
+}

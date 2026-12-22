@@ -1424,7 +1424,7 @@
     "resizable": {
       "type": "registry:ui",
       "title": "Resizable",
-      "description": "Grupo de paneles redimensionables en horizontal o vertical, con tamaños por defecto, mínimos y máximos, y asas que se arrastran o se mueven con el teclado.",
+      "description": "Grupo de paneles redimensionables en horizontal o vertical, con tamaños por defecto, mínimos y máximos, y asas que se arrastran o se mueven con el teclado. Asidero con puntos o en forma de píldora que crece.",
       "category": "layout",
       "files": [
         "components/resizable.slint"
