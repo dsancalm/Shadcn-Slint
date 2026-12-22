@@ -1,0 +1,30 @@
+//! title: Guardar con menú
+//! size: 300x240
+//! top
+import { ButtonGroup, ButtonVariant } from "components/button-group.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Rectangle {
+    width: grupo.preferred-width;
+    height: grupo.preferred-height;
+
+    grupo := ButtonGroup {
+        variant: ButtonVariant.secondary;
+        items: [{ text: "Guardar" }, { icon: IconPaths.chevron-down, label: "Más formas de guardar" }];
+        clicked(index) => {
+            if index == 1 {
+                menu.open = true;
+            }
+        }
+    }
+    menu := DropdownMenu {
+        align: OverlayAlign.end;
+        min-menu-width: 230px;
+        items: [
+                { label: "Guardar como…", shortcut: "Ctrl+Mayús+S" },
+                { label: "Guardar una copia" },
+                { label: "Guardar y cerrar" },
+            ];
+    }
+}

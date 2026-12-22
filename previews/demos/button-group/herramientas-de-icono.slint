@@ -1,0 +1,14 @@
+//! title: Herramientas de solo icono
+//! size: 280x100
+import { ButtonGroup } from "components/button-group.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits ButtonGroup {
+    items: [
+        { icon: IconPaths.copy, label: "Copiar" },
+        { icon: IconPaths.edit, label: "Editar" },
+        { icon: IconPaths.share, label: "Compartir" },
+        { icon: IconPaths.archive, label: "Archivar" },
+        { icon: IconPaths.trash, label: "Eliminar" },
+    ];
+}

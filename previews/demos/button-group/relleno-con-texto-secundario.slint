@@ -1,0 +1,23 @@
+//! title: Relleno con texto secundario
+//! size: 320x100
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 0;
+    alignment: center;
+
+    Button {
+        text: "Descargar";
+        icon: IconPaths.download;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    Button {
+        text: "v2.4 · 38 MB";
+        variant: ButtonVariant.secondary;
+        accessible-label: "Notas de la versión 2.4, 38 MB";
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+}

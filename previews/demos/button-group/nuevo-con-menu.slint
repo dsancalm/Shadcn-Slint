@@ -1,0 +1,31 @@
+//! title: Nuevo con menú
+//! size: 260x260
+//! top
+import { ButtonGroup, ButtonVariant, ButtonSize } from "components/button-group.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Rectangle {
+    width: grupo.preferred-width;
+    height: grupo.preferred-height;
+
+    grupo := ButtonGroup {
+        variant: ButtonVariant.default;
+        size: ButtonSize.sm;
+        items: [{ text: "Nuevo", icon: IconPaths.plus }, { icon: IconPaths.chevron-down, label: "Elegir qué crear" }];
+        clicked(index) => {
+            if index == 1 {
+                menu.open = true;
+            }
+        }
+    }
+    menu := DropdownMenu {
+        align: OverlayAlign.end;
+        min-menu-width: 180px;
+        items: [
+                { label: "Cliente", icon: IconPaths.user-plus },
+                { label: "Presupuesto", icon: IconPaths.calculator },
+                { label: "Factura", icon: IconPaths.file },
+            ];
+    }
+}

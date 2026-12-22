@@ -1,0 +1,50 @@
+//! title: Rama, despliegue y acciones
+//! size: 480x100
+import { ButtonGroupText } from "components/button-group.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { BadgeVariant } from "components/toggle-group.slint";
+import { Badge, BadgeAppearance } from "components/badge.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: -1px;
+    alignment: center;
+
+    ButtonGroupText {
+        icon: IconPaths.git-branch;
+        text: "main";
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    ButtonGroupText {
+        accessible-label: "Desplegado";
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+
+        Badge {
+            text: "Desplegado";
+            variant: BadgeVariant.success;
+            appearance: BadgeAppearance.soft;
+            dot: true;
+        }
+    }
+    Button {
+        text: "Redesplegar";
+        icon: IconPaths.refresh;
+        variant: ButtonVariant.outline;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    Button {
+        icon: IconPaths.external-link;
+        accessible-label: "Abrir el sitio";
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+}

@@ -1,0 +1,32 @@
+//! title: Cambiar de vista
+//! size: 380x160
+import { ButtonGroup } from "components/button-group.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    property <int> vista;
+    property <[string]> resumen: [
+        "18 tareas ordenadas por fecha de entrega",
+        "3 columnas: pendiente, en curso y hecho",
+        "4 entregas esta semana",
+    ];
+
+    spacing: 16px;
+    alignment: center;
+
+    HorizontalLayout {
+        alignment: center;
+
+        ButtonGroup {
+            active-index: root.vista;
+            items: [{ text: "Lista" }, { text: "Tablero" }, { text: "Calendario" }];
+            clicked(index) => { root.vista = index; }
+        }
+    }
+    Text {
+        text: root.resumen[root.vista];
+        color: Theme.muted-foreground;
+        font-size: Theme.text-sm;
+        horizontal-alignment: center;
+    }
+}

@@ -1,0 +1,31 @@
+//! title: Botón con menú
+//! size: 320x260
+//! top
+//! click: 244,42
+import { ButtonGroup } from "components/button-group.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Rectangle {
+    width: grupo.preferred-width;
+    height: grupo.preferred-height;
+
+    grupo := ButtonGroup {
+        items: [{ text: "Seguir conversación" }, { icon: IconPaths.chevron-down, label: "Más acciones" }];
+        clicked(index) => {
+            if index == 1 {
+                menu.open = true;
+            }
+        }
+    }
+    menu := DropdownMenu {
+        align: OverlayAlign.end;
+        min-menu-width: 180px;
+        items: [
+                { label: "Silenciar", icon: IconPaths.volume-off },
+                { label: "Marcar como leída", icon: IconPaths.check },
+                { separator: true },
+                { label: "Abandonar", icon: IconPaths.log-out, destructive: true },
+            ];
+    }
+}

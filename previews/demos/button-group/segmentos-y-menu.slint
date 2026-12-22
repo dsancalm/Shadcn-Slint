@@ -1,0 +1,39 @@
+//! title: Segmentos con uno activo y menú
+//! size: 420x240
+//! top
+import { ButtonGroup } from "components/button-group.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Rectangle {
+    property <int> filtro;
+
+    width: grupo.preferred-width;
+    height: grupo.preferred-height;
+
+    grupo := ButtonGroup {
+        active-index: root.filtro;
+        items: [
+            { text: "Todas" },
+            { text: "Pendientes" },
+            { text: "Pagadas" },
+            { icon: IconPaths.chevron-down, label: "Más filtros" },
+        ];
+        clicked(index) => {
+            if index == 3 {
+                menu.open = true;
+            } else {
+                root.filtro = index;
+            }
+        }
+    }
+    menu := DropdownMenu {
+        align: OverlayAlign.end;
+        min-menu-width: 180px;
+        items: [
+                { label: "Vencidas", icon: IconPaths.alert-circle },
+                { label: "Anuladas", icon: IconPaths.circle-x },
+                { label: "Borradores", icon: IconPaths.edit },
+            ];
+    }
+}

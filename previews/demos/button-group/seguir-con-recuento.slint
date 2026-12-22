@@ -1,0 +1,26 @@
+//! title: Seguir con recuento al lado
+//! size: 280x100
+import { ButtonGroupText } from "components/button-group.slint";
+import { Button } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    property <bool> siguiendo;
+
+    spacing: 0;
+    alignment: center;
+
+    Button {
+        text: root.siguiendo ? "Siguiendo" : "Seguir";
+        icon: root.siguiendo ? IconPaths.check : IconPaths.plus;
+        width: 128px;
+        clicked => { root.siguiendo = !root.siguiendo; }
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    ButtonGroupText {
+        text: root.siguiendo ? "1.305" : "1.304";
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+}

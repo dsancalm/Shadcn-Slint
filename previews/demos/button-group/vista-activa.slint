@@ -1,0 +1,15 @@
+//! title: Vista activa con iconos
+//! size: 240x100
+import { ButtonGroup, ButtonVariant } from "components/button-group.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits ButtonGroup {
+    active-index: 1;
+    active-variant: ButtonVariant.default;
+    items: [
+        { icon: IconPaths.list, label: "Lista" },
+        { icon: IconPaths.grid, label: "Cuadrícula" },
+        { icon: IconPaths.columns, label: "Columnas" },
+    ];
+    clicked(index) => { self.active-index = index; }
+}

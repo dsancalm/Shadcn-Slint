@@ -1,0 +1,40 @@
+//! title: Botón con menú largo
+//! size: 360x500
+//! top
+//! click: 243,41
+import { ButtonGroup } from "components/button-group.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Rectangle {
+    width: grupo.preferred-width;
+    height: grupo.preferred-height;
+
+    grupo := ButtonGroup {
+        items: [{ text: "Responder", icon: IconPaths.corner-down-left }, { icon: IconPaths.more-horizontal, label: "Más acciones" }];
+        clicked(index) => {
+            if index == 1 {
+                menu.open = true;
+            }
+        }
+    }
+    menu := DropdownMenu {
+        align: OverlayAlign.end;
+        min-menu-width: 210px;
+        items: [
+                { label: "Mensaje", heading: true },
+                { label: "Responder a todos", icon: IconPaths.users },
+                { label: "Reenviar", icon: IconPaths.arrow-right },
+                { label: "Archivar", icon: IconPaths.archive },
+                { separator: true },
+                { label: "Organizar", heading: true },
+                { label: "Marcar como no leído", icon: IconPaths.mail },
+                { label: "Fijar arriba", icon: IconPaths.pin },
+                { label: "Añadir etiqueta", icon: IconPaths.tag },
+                { label: "Posponer", icon: IconPaths.clock },
+                { separator: true },
+                { label: "Denunciar", icon: IconPaths.shield },
+                { label: "Eliminar", icon: IconPaths.trash, destructive: true },
+            ];
+    }
+}

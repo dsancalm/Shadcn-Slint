@@ -1,0 +1,38 @@
+//! title: Modos con menú de límite
+//! size: 340x240
+//! top
+//! click: 263,41
+import { ButtonGroup } from "components/button-group.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Rectangle {
+    property <int> modo;
+    property <int> limite: 2;
+
+    width: grupo.preferred-width;
+    height: grupo.preferred-height;
+
+    grupo := ButtonGroup {
+        active-index: root.modo;
+        items: [{ text: "Automático" }, { text: "Manual" }, { icon: IconPaths.settings, label: "Límite de gasto" }];
+        clicked(index) => {
+            if index == 2 {
+                menu.open = true;
+            } else {
+                root.modo = index;
+            }
+        }
+    }
+    menu := DropdownMenu {
+        align: OverlayAlign.end;
+        min-menu-width: 180px;
+        items: [
+            { label: "Límite de gasto", heading: true },
+            { label: "10 € al día", checkable: true, checked: root.limite == 1 },
+            { label: "25 € al día", checkable: true, checked: root.limite == 2 },
+            { label: "Sin límite", checkable: true, checked: root.limite == 3 },
+        ];
+        selected(index) => { root.limite = index; }
+    }
+}
