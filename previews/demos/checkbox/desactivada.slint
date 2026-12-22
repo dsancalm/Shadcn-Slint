@@ -1,0 +1,17 @@
+//! title: Desactivada
+//! size: 320x130
+import { Checkbox } from "components/checkbox.slint";
+
+export component Example inherits VerticalLayout {
+    spacing: 12px;
+
+    Checkbox {
+        text: "Sincronizar con el móvil";
+        enabled: false;
+    }
+    Checkbox {
+        text: "Copia de seguridad (incluida)";
+        checked: true;
+        enabled: false;
+    }
+}
