@@ -138,7 +138,7 @@
     "popup-helpers": {
       "type": "registry:lib",
       "title": "Popup helpers",
-      "description": "Piezas internas de las superposiciones: capa oscura con fundido (Overlay), ámbito de Escape de los modales (ModalScope), montaje de Dialog, AlertDialog y Sheet (Modal), disparador de los selectores (PickerTrigger), botón X, superficie flotante, colocación junto al disparador y la lista de opciones de los menús (MenuList) con navegación por flechas.",
+      "description": "Piezas internas de las superposiciones: capa oscura con fundido (Overlay), ámbito de Escape de los modales (ModalScope), montaje de Dialog, AlertDialog y Sheet (Modal), disparador de los selectores (PickerTrigger), botón X, superficie flotante, colocación junto al disparador y la lista de opciones de los menús (MenuList), con submenú, avatares, logotipos, etiquetas y navegación por flechas.",
       "category": "internal",
       "files": [
         "components/popup-helpers.slint"
@@ -146,7 +146,9 @@
       "requires": [
         "theme",
         "focus-ring",
-        "icon"
+        "icon",
+        "avatar",
+        "badge"
       ],
       "a11y": {
         "focusable": true,
@@ -755,7 +757,7 @@
     "context-menu": {
       "type": "registry:ui",
       "title": "Context Menu",
-      "description": "Menú de clic derecho sobre el área que envuelve, abierto en la posición del cursor, con las mismas filas que Dropdown Menu.",
+      "description": "Menú de clic derecho sobre el área que envuelve, abierto en la posición del cursor, con las mismas filas y submenús que Dropdown Menu.",
       "category": "overlay",
       "files": [
         "components/context-menu.slint"
@@ -780,7 +782,7 @@
     "dropdown-menu": {
       "type": "registry:ui",
       "title": "Dropdown Menu",
-      "description": "Menú de acciones anclado a su disparador, con títulos, separadores, iconos, atajos, casillas, acciones destructivas y opciones deshabilitadas; se recorre con las flechas.",
+      "description": "Menú de acciones anclado a su disparador, con títulos, separadores, iconos, atajos, casillas, submenús, acciones destructivas y opciones deshabilitadas. Las filas admiten descripción, avatar, logotipo y etiqueta; se recorre con las flechas.",
       "category": "overlay",
       "files": [
         "components/dropdown-menu.slint"
@@ -827,7 +829,7 @@
     "menubar": {
       "type": "registry:ui",
       "title": "Menubar",
-      "description": "Barra de menús horizontal: cada título abre su menú debajo y las flechas izquierda/derecha pasan de un menú a otro.",
+      "description": "Barra de menús horizontal: cada título abre su menú debajo, con submenús, y las flechas izquierda/derecha pasan de un menú a otro.",
       "category": "overlay",
       "files": [
         "components/menubar.slint"
@@ -854,7 +856,7 @@
     "navigation-menu": {
       "type": "registry:ui",
       "title": "Navigation Menu",
-      "description": "Barra de navegación horizontal con elemento activo; los elementos con enlaces despliegan un panel con título y descripción. Tú controlas el enrutado con navigate.",
+      "description": "Barra de navegación horizontal con elemento activo; los elementos con enlaces despliegan un panel con título y descripción, en una o varias columnas, con iconos y un botón al pie. Tú controlas el enrutado con navigate.",
       "category": "navigation",
       "files": [
         "components/navigation-menu.slint"
@@ -862,7 +864,8 @@
       "requires": [
         "theme",
         "focus-ring",
-        "icon"
+        "icon",
+        "button"
       ],
       "a11y": {
         "focusable": true,
@@ -871,6 +874,8 @@
           "Enter",
           "Space",
           "Arrow keys",
+          "Home",
+          "End",
           "Escape"
         ],
         "focusTrap": false,
