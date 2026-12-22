@@ -1,0 +1,24 @@
+//! title: Con recuento encima
+//! size: 160x100
+import { Toggle, ToggleVariant } from "components/toggle.slint";
+import { Badge, BadgeSize } from "components/badge.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Rectangle {
+    width: toggle.preferred-width;
+    height: toggle.height;
+
+    toggle := Toggle {
+        icon: IconPaths.filter;
+        accessible-label: "Filtros, 2 aplicados";
+        variant: ToggleVariant.outline;
+    }
+    Badge {
+        x: parent.width - self.width + 6px;
+        y: -6px;
+        width: self.preferred-width;
+        height: self.preferred-height;
+        text: "2";
+        size: BadgeSize.sm;
+    }
+}

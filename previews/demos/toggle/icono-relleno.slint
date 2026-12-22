@@ -1,0 +1,21 @@
+//! title: El icono se rellena
+//! size: 180x100
+import { Toggle } from "components/toggle.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 8px;
+    alignment: center;
+
+    Toggle {
+        icon: IconPaths.heart;
+        accessible-label: "Me gusta";
+        fill-when-checked: true;
+        checked: true;
+    }
+    Toggle {
+        icon: IconPaths.star;
+        accessible-label: "Destacar";
+        fill-when-checked: true;
+    }
+}
