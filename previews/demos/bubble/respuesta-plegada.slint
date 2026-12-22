@@ -1,0 +1,44 @@
+//! title: Respuesta larga plegada
+//! size: 448x176
+import { BubbleContent, BubbleVariant } from "components/bubble.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    property <string> respuesta: "Para cambiar la titularidad del contrato de luz necesitas el DNI del nuevo titular, el código CUPS que aparece en la factura, la dirección del suministro y una cuenta para domiciliar los recibos. El cambio es gratuito, no corta el suministro y suele aplicarse en la siguiente factura. Si además quieres cambiar la potencia contratada, pídelo en la misma llamada.";
+    property <bool> abierta;
+
+    width: 384px;
+
+    BubbleContent {
+        variant: BubbleVariant.muted;
+
+        // Plegada se ven tres líneas y la última acaba en «…».
+        if !root.abierta: Text {
+            height: 52px;
+            text: root.respuesta;
+            color: Theme.foreground;
+            font-size: Theme.text-sm;
+            wrap: word-wrap;
+            overflow: elide;
+        }
+        if root.abierta: Text {
+            text: root.respuesta;
+            color: Theme.foreground;
+            font-size: Theme.text-sm;
+            wrap: word-wrap;
+        }
+        HorizontalLayout {
+            alignment: start;
+            Button {
+                text: root.abierta ? "Ver menos" : "Ver la respuesta entera";
+                icon: root.abierta ? IconPaths.chevron-up : IconPaths.chevron-down;
+                icon-after: true;
+                variant: ButtonVariant.outline;
+                size: ButtonSize.xs;
+                clicked => { root.abierta = !root.abierta; }
+            }
+        }
+    }
+}

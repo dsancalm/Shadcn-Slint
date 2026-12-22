@@ -53,7 +53,8 @@ export component Example inherits Card {
         padding-left: 16px;
         padding-right: 16px;
         InputGroup {
-            InputGroupInput {
+            focused: campo.has-focus;
+            campo := InputGroupInput {
                 text <=> root.borrador;
                 label: "Mensaje";
                 placeholder: "Escribe un mensaje";
