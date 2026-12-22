@@ -301,7 +301,7 @@
     "tooltip": {
       "type": "registry:ui",
       "title": "Tooltip",
-      "description": "Burbuja de ayuda con colores invertidos y flecha que aparece al pasar el ratón sobre lo que envuelve, en cualquiera de los cuatro lados.",
+      "description": "Burbuja de ayuda con colores invertidos y flecha que aparece al pasar el ratón sobre lo que envuelve, en cualquiera de los cuatro lados. Con TooltipContent lleva contenido propio y sigue abierta mientras el ratón está encima.",
       "category": "overlay",
       "files": [
         "components/tooltip.slint"
