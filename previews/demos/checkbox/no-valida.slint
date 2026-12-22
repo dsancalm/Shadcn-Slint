@@ -1,0 +1,19 @@
+//! title: No válida
+//! size: 360x130
+import { Theme } from "theme/tokens.slint";
+import { Checkbox } from "components/checkbox.slint";
+import { FieldError } from "components/field.slint";
+
+export component Example inherits VerticalLayout {
+    width: 300px;
+    spacing: 8px;
+
+    terms := Checkbox {
+        text: "He leído la política de privacidad";
+        invalid: !self.checked;
+    }
+    FieldError {
+        height: 20px;
+        text: terms.checked ? "" : "Tienes que aceptarla para continuar.";
+    }
+}

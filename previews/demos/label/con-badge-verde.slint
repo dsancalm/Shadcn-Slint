@@ -1,0 +1,23 @@
+//! title: Con badge verde
+//! size: 360x130
+import { Label } from "components/label.slint";
+import { Input } from "components/input.slint";
+import { Badge, BadgeVariant, BadgeAppearance, BadgeSize } from "components/badge.slint";
+
+export component Example inherits VerticalLayout {
+    width: 300px;
+    spacing: 8px;
+
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: start;
+        Label { text: "Dominio"; }
+        Badge {
+            text: "Verificado";
+            variant: BadgeVariant.success;
+            appearance: BadgeAppearance.soft;
+            size: BadgeSize.sm;
+        }
+    }
+    Input { accessible-label: "Dominio verificado"; text: "estudiomarea.es"; }
+}

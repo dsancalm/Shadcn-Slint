@@ -1,0 +1,30 @@
+//! title: Redonda y con texto tachado
+//! size: 300x170
+import { Checkbox } from "components/checkbox.slint";
+
+export component Example inherits VerticalLayout {
+    spacing: 14px;
+
+    Checkbox {
+        text: "Comprar café en grano";
+        checked: true;
+        box-radius: 8px;
+        strikethrough: self.checked;
+    }
+    Checkbox {
+        text: "Llamar al fontanero";
+        checked: true;
+        box-radius: 8px;
+        strikethrough: self.checked;
+    }
+    Checkbox {
+        text: "Renovar el abono del tren";
+        box-radius: 8px;
+        strikethrough: self.checked;
+    }
+    Checkbox {
+        text: "Regar las plantas";
+        box-radius: 8px;
+        strikethrough: self.checked;
+    }
+}

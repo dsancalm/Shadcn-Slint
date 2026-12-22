@@ -1,0 +1,48 @@
+//! title: Rejilla de módulos
+//! size: 500x270
+import { Theme } from "theme/tokens.slint";
+import { Checkbox } from "components/checkbox.slint";
+
+component Module inherits Rectangle {
+    in property <string> name;
+    in property <string> detail;
+    in-out property <bool> checked <=> box.checked;
+
+    height: 64px;
+    border-radius: Theme.radius-md;
+    border-width: 1px;
+    border-color: box.checked ? Theme.primary : Theme.border;
+    background: box.checked ? Theme.primary.transparentize(94%) : transparent;
+
+    TouchArea {
+        mouse-cursor: pointer;
+        clicked => { box.checked = !box.checked; }
+    }
+    HorizontalLayout {
+        padding: 12px;
+        spacing: 12px;
+        VerticalLayout {
+            horizontal-stretch: 1;
+            alignment: center;
+            spacing: 4px;
+            Text { text: root.name; color: Theme.foreground; font-size: Theme.text-sm; font-weight: Theme.font-medium; }
+            Text { text: root.detail; color: Theme.muted-foreground; font-size: Theme.text-xs; }
+        }
+        VerticalLayout {
+            alignment: start;
+            box := Checkbox { box-radius: 8px; accessible-label: root.name; }
+        }
+    }
+}
+
+export component Example inherits GridLayout {
+    width: 440px;
+    spacing: 12px;
+
+    Module { row: 0; col: 0; name: "Facturación"; detail: "Cobros y recibos"; checked: true; }
+    Module { row: 0; col: 1; name: "Inventario"; detail: "Existencias y pedidos"; }
+    Module { row: 1; col: 0; name: "Nóminas"; detail: "Sueldos y retenciones"; }
+    Module { row: 1; col: 1; name: "Clientes"; detail: "Fichas y contactos"; checked: true; }
+    Module { row: 2; col: 0; name: "Informes"; detail: "Ventas por periodo"; checked: true; }
+    Module { row: 2; col: 1; name: "Soporte"; detail: "Incidencias abiertas"; }
+}

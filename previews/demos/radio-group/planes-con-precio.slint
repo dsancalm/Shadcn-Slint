@@ -1,0 +1,53 @@
+//! title: Planes con precio
+//! size: 420x290
+import { Theme } from "theme/tokens.slint";
+import { RadioGroup, RadioGroupItem, RadioGroupState } from "components/radio-group.slint";
+
+component Price inherits VerticalLayout {
+    in property <string> amount;
+
+    alignment: center;
+
+    Text {
+        text: root.amount;
+        color: Theme.foreground;
+        font-size: Theme.text-lg;
+        font-weight: Theme.font-semibold;
+        horizontal-alignment: right;
+    }
+    Text {
+        text: "al mes";
+        color: Theme.muted-foreground;
+        font-size: Theme.text-xs;
+        horizontal-alignment: right;
+    }
+}
+
+export component Example inherits RadioGroup {
+    property <RadioGroupState> plan: { current: 1, count: 3 };
+
+    width: 360px;
+    accessible-label: "Plan";
+
+    RadioGroupItem {
+        group <=> root.plan; value: 0; card: true; children-after: true;
+        text: "Personal";
+        description: "1 usuario y 5 GB";
+        accessible-description: "1 usuario y 5 GB, 0 € al mes";
+        Price { amount: "0 €"; }
+    }
+    RadioGroupItem {
+        group <=> root.plan; value: 1; card: true; children-after: true;
+        text: "Equipo";
+        description: "10 usuarios y 200 GB";
+        accessible-description: "10 usuarios y 200 GB, 24 € al mes";
+        Price { amount: "24 €"; }
+    }
+    RadioGroupItem {
+        group <=> root.plan; value: 2; card: true; children-after: true;
+        text: "Empresa";
+        description: "Usuarios ilimitados y 2 TB";
+        accessible-description: "Usuarios ilimitados y 2 TB, 89 € al mes";
+        Price { amount: "89 €"; }
+    }
+}

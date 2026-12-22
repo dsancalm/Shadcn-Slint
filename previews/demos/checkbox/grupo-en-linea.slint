@@ -1,0 +1,17 @@
+//! title: Grupo en línea
+//! size: 420x130
+import { Checkbox } from "components/checkbox.slint";
+import { FieldSet, FieldLegend, FieldLegendVariant } from "components/field.slint";
+
+export component Example inherits FieldSet {
+    spacing: 14px;
+
+    FieldLegend { text: "Días de reparto"; variant: FieldLegendVariant.label; }
+    HorizontalLayout {
+        spacing: 20px;
+        Checkbox { text: "Lunes"; checked: true; }
+        Checkbox { text: "Martes"; }
+        Checkbox { text: "Jueves"; checked: true; }
+        Checkbox { text: "Sábado"; }
+    }
+}

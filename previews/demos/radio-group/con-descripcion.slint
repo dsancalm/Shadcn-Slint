@@ -1,0 +1,30 @@
+//! title: Con descripción
+//! size: 400x250
+import { RadioGroup, RadioGroupItem, RadioGroupState } from "components/radio-group.slint";
+
+export component Example inherits RadioGroup {
+    property <RadioGroupState> mode: { current: 0, count: 3 };
+
+    width: 340px;
+    spacing: 16px;
+    accessible-label: "Avisos";
+
+    RadioGroupItem {
+        group <=> root.mode;
+        value: 0;
+        text: "Todo";
+        description: "Cada mensaje, reacción y cambio en tus proyectos.";
+    }
+    RadioGroupItem {
+        group <=> root.mode;
+        value: 1;
+        text: "Solo menciones";
+        description: "Cuando alguien escribe tu nombre o te asigna algo.";
+    }
+    RadioGroupItem {
+        group <=> root.mode;
+        value: 2;
+        text: "Nada";
+        description: "Lo verás al entrar en la aplicación.";
+    }
+}

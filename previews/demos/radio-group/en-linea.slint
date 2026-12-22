@@ -1,0 +1,16 @@
+//! title: En línea
+//! size: 380x120
+import { RadioGroup, RadioGroupOrientation } from "components/radio-group.slint";
+import { Label } from "components/label.slint";
+
+export component Example inherits VerticalLayout {
+    spacing: 12px;
+
+    Label { text: "Talla"; }
+    RadioGroup {
+        accessible-label: "Talla";
+        orientation: RadioGroupOrientation.horizontal;
+        options: ["XS", "S", "M", "L", "XL"];
+        current-index: 2;
+    }
+}

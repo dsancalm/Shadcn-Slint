@@ -1,0 +1,9 @@
+//! title: Básico
+//! size: 300x150
+import { RadioGroup } from "components/radio-group.slint";
+
+export component Example inherits RadioGroup {
+    accessible-label: "Ordenar por";
+    options: ["Más recientes", "Más antiguos", "Por nombre"];
+    current-index: 0;
+}

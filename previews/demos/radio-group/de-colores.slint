@@ -1,0 +1,16 @@
+//! title: De colores
+//! size: 300x170
+import { Theme } from "theme/tokens.slint";
+import { RadioGroup, RadioGroupItem, RadioGroupState } from "components/radio-group.slint";
+
+export component Example inherits RadioGroup {
+    property <RadioGroupState> priority: { current: 1, count: 4 };
+
+    width: 160px;
+    accessible-label: "Prioridad";
+
+    RadioGroupItem { group <=> root.priority; value: 0; text: "Baja"; accent-color: Theme.success; }
+    RadioGroupItem { group <=> root.priority; value: 1; text: "Media"; accent-color: Theme.info; }
+    RadioGroupItem { group <=> root.priority; value: 2; text: "Alta"; accent-color: Theme.warning; }
+    RadioGroupItem { group <=> root.priority; value: 3; text: "Urgente"; accent-color: Theme.destructive; }
+}

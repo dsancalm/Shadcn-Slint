@@ -1,0 +1,29 @@
+//! title: Destructivo
+//! size: 420x150
+import { Theme } from "theme/tokens.slint";
+import { Switch } from "components/switch.slint";
+
+export component Example inherits Rectangle {
+    width: 360px;
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: toggle.checked ? Theme.destructive : Theme.border;
+
+    HorizontalLayout {
+        padding: 16px;
+        spacing: 16px;
+
+        VerticalLayout {
+            horizontal-stretch: 1;
+            spacing: 4px;
+            Text { text: "Borrar los archivos al salir"; color: Theme.destructive; font-size: Theme.text-sm; font-weight: Theme.font-medium; }
+            Text { text: "No se pueden recuperar después."; color: Theme.muted-foreground; font-size: Theme.text-sm; }
+        }
+        toggle := Switch {
+            y: (parent.height - self.height) / 2;
+            checked: true;
+            accent-color: Theme.destructive;
+            accessible-label: "Borrar los archivos al salir";
+        }
+    }
+}

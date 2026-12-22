@@ -1,0 +1,27 @@
+//! title: Con badges
+//! size: 380x160
+import { RadioGroup, RadioGroupItem, RadioGroupState } from "components/radio-group.slint";
+import { Badge, BadgeVariant, BadgeAppearance } from "components/badge.slint";
+
+export component Example inherits RadioGroup {
+    property <RadioGroupState> region: { current: 0, count: 3 };
+
+    width: 300px;
+    accessible-label: "Región del servidor";
+
+    RadioGroupItem {
+        group <=> root.region; value: 0; children-after: true;
+        text: "Madrid";
+        Badge { text: "12 ms"; variant: BadgeVariant.success; appearance: BadgeAppearance.soft; }
+    }
+    RadioGroupItem {
+        group <=> root.region; value: 1; children-after: true;
+        text: "Fráncfort";
+        Badge { text: "38 ms"; variant: BadgeVariant.warning; appearance: BadgeAppearance.soft; }
+    }
+    RadioGroupItem {
+        group <=> root.region; value: 2; children-after: true;
+        text: "Virginia";
+        Badge { text: "104 ms"; variant: BadgeVariant.destructive; appearance: BadgeAppearance.soft; }
+    }
+}

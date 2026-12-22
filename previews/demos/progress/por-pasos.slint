@@ -1,0 +1,44 @@
+//! title: Por pasos
+//! size: 420x170
+import { Theme } from "theme/tokens.slint";
+import { Progress } from "components/progress.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+
+export component Example inherits VerticalLayout {
+    width: 340px;
+    spacing: 16px;
+
+    property <int> step: 2;
+    property <[string]> names: ["Cuenta", "Empresa", "Facturación", "Invitaciones"];
+
+    Text {
+        text: "Paso " + root.step + " de 4: " + root.names[root.step - 1];
+        color: Theme.foreground;
+        font-size: Theme.text-sm;
+        font-weight: Theme.font-medium;
+    }
+    HorizontalLayout {
+        spacing: 6px;
+        for i in 4: Progress {
+            value: i < root.step ? 100 : 0;
+            height: 6px;
+            accessible-label: "Paso " + (i + 1);
+        }
+    }
+    HorizontalLayout {
+        alignment: space-between;
+        Button {
+            text: "Atrás";
+            variant: ButtonVariant.outline;
+            size: ButtonSize.sm;
+            enabled: root.step > 1;
+            clicked => { root.step -= 1; }
+        }
+        Button {
+            text: "Siguiente";
+            size: ButtonSize.sm;
+            enabled: root.step < 4;
+            clicked => { root.step += 1; }
+        }
+    }
+}

@@ -1,0 +1,20 @@
+//! title: Tres tiradores
+//! size: 380x130
+import { Theme } from "theme/tokens.slint";
+import { Slider } from "components/slider.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    spacing: 14px;
+
+    phases := Slider {
+        accessible-label: "Hitos del proyecto";
+        values: [15, 50, 85];
+    }
+    Text {
+        text: "Diseño el día " + phases.values[0] + ", pruebas el " + phases.values[1] + " y entrega el " + phases.values[2];
+        color: Theme.muted-foreground;
+        font-size: Theme.text-sm;
+        horizontal-alignment: center;
+    }
+}

@@ -1,0 +1,23 @@
+//! title: Valor sobre el tirador
+//! size: 380x150
+import { Slider } from "components/slider.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    spacing: 16px;
+
+    Slider {
+        accessible-label: "Descuento";
+        show-value: true;
+        value-suffix: " %";
+        value: 35;
+    }
+    Slider {
+        accessible-label: "Horario de reparto";
+        show-value: true;
+        value-suffix: " h";
+        minimum: 8;
+        maximum: 22;
+        values: [10, 18];
+    }
+}

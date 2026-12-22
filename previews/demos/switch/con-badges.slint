@@ -1,0 +1,25 @@
+//! title: Con badges
+//! size: 380x180
+import { Switch } from "components/switch.slint";
+import { Badge, BadgeVariant, BadgeAppearance } from "components/badge.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    spacing: 16px;
+
+    HorizontalLayout {
+        alignment: space-between;
+        Switch { text: "Traducción en directo"; checked: true; }
+        Badge { text: "Nuevo"; variant: BadgeVariant.info; appearance: BadgeAppearance.soft; }
+    }
+    HorizontalLayout {
+        alignment: space-between;
+        Switch { text: "Resumen de reuniones"; }
+        Badge { text: "En pruebas"; variant: BadgeVariant.warning; appearance: BadgeAppearance.soft; }
+    }
+    HorizontalLayout {
+        alignment: space-between;
+        Switch { text: "Editor antiguo"; }
+        Badge { text: "Se retira"; variant: BadgeVariant.destructive; appearance: BadgeAppearance.soft; }
+    }
+}

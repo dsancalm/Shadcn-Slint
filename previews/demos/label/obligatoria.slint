@@ -1,0 +1,15 @@
+//! title: Obligatoria
+//! size: 360x130
+import { Label } from "components/label.slint";
+import { Input } from "components/input.slint";
+
+export component Example inherits VerticalLayout {
+    width: 300px;
+    spacing: 8px;
+
+    Label { text: "Correo de trabajo"; required: true; }
+    Input {
+        accessible-label: "Correo de trabajo, obligatorio";
+        placeholder: "nombre@empresa.es";
+    }
+}

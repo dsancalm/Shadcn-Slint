@@ -1,0 +1,32 @@
+//! title: Dos selectores
+//! size: 480x170
+import { Field, FieldLabel, FieldDescription } from "components/field.slint";
+import { Select } from "components/select.slint";
+
+export component Example inherits VerticalLayout {
+    width: 400px;
+    spacing: 12px;
+
+    HorizontalLayout {
+        spacing: 16px;
+        Field {
+            spacing: 8px;
+            FieldLabel { text: "Idioma"; }
+            language := Select {
+                accessible-label: "Idioma";
+                options: ["Castellano", "Català", "Euskara", "Galego"];
+                current-index: 0;
+            }
+        }
+        Field {
+            spacing: 8px;
+            FieldLabel { text: "Zona horaria"; }
+            zone := Select {
+                accessible-label: "Zona horaria";
+                options: ["Península", "Canarias"];
+                current-index: 0;
+            }
+        }
+    }
+    FieldDescription { text: "Verás la aplicación en " + language.current-value + ", con la hora de " + zone.current-value + "."; }
+}

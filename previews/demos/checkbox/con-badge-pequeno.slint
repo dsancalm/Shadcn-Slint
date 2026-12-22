@@ -1,0 +1,14 @@
+//! title: Con badge pequeño
+//! size: 340x90
+import { Checkbox } from "components/checkbox.slint";
+import { Badge, BadgeSize, BadgeVariant } from "components/badge.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 8px;
+
+    Checkbox { text: "Acceso anticipado"; }
+    VerticalLayout {
+        alignment: center;
+        Badge { text: "Gratis"; size: BadgeSize.sm; variant: BadgeVariant.success; }
+    }
+}

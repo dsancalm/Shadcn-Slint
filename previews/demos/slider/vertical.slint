@@ -1,0 +1,39 @@
+//! title: Vertical, simple y de rango
+//! size: 300x270
+import { Theme } from "theme/tokens.slint";
+import { Slider, SliderOrientation } from "components/slider.slint";
+
+component Caption inherits Text {
+    color: Theme.muted-foreground;
+    font-size: Theme.text-sm;
+    horizontal-alignment: center;
+}
+
+export component Example inherits HorizontalLayout {
+    spacing: 56px;
+
+    VerticalLayout {
+        spacing: 12px;
+        HorizontalLayout {
+            alignment: center;
+            gain := Slider {
+                orientation: SliderOrientation.vertical;
+                accessible-label: "Ganancia";
+                value: 70;
+            }
+        }
+        Caption { text: "Ganancia " + gain.value; }
+    }
+    VerticalLayout {
+        spacing: 12px;
+        HorizontalLayout {
+            alignment: center;
+            band := Slider {
+                orientation: SliderOrientation.vertical;
+                accessible-label: "Banda de paso";
+                values: [25, 75];
+            }
+        }
+        Caption { text: "Banda " + band.values[0] + " a " + band.values[1]; }
+    }
+}

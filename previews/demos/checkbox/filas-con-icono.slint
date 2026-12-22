@@ -1,0 +1,40 @@
+//! title: Filas con icono
+//! size: 380x210
+import { Theme } from "theme/tokens.slint";
+import { Checkbox } from "components/checkbox.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+component Row inherits HorizontalLayout {
+    in property <string> icon;
+    in property <string> text;
+    in-out property <bool> checked <=> box.checked;
+
+    spacing: 12px;
+
+    Icon {
+        y: (parent.height - self.height) / 2;
+        source: root.icon;
+        size: 18px;
+        color: Theme.muted-foreground;
+    }
+    Text {
+        text: root.text;
+        color: Theme.foreground;
+        font-size: Theme.text-sm;
+        vertical-alignment: center;
+        horizontal-stretch: 1;
+    }
+    box := Checkbox { accessible-label: root.text; }
+}
+
+export component Example inherits VerticalLayout {
+    width: 300px;
+    spacing: 18px;
+
+    Row { icon: IconPaths.camera; text: "Cámara"; checked: true; }
+    Row { icon: IconPaths.mic; text: "Micrófono"; checked: true; }
+    Row { icon: IconPaths.map-pin; text: "Ubicación"; }
+    Row { icon: IconPaths.bell; text: "Notificaciones"; checked: true; }
+    Row { icon: IconPaths.users; text: "Contactos"; }
+}

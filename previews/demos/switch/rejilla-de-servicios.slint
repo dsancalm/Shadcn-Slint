@@ -1,0 +1,45 @@
+//! title: Rejilla de servicios
+//! size: 500x290
+import { Theme } from "theme/tokens.slint";
+import { Switch } from "components/switch.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+component Service inherits Rectangle {
+    in property <string> icon;
+    in property <string> name;
+    in-out property <bool> checked <=> toggle.checked;
+
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: Theme.border;
+
+    VerticalLayout {
+        padding: 14px;
+        spacing: 12px;
+
+        HorizontalLayout {
+            alignment: space-between;
+            Icon { source: root.icon; size: 20px; color: Theme.foreground; }
+            toggle := Switch { accessible-label: root.name; }
+        }
+        Text { text: root.name; color: Theme.foreground; font-size: Theme.text-sm; font-weight: Theme.font-medium; }
+        Text {
+            text: toggle.checked ? "Conectado" : "Sin conectar";
+            color: toggle.checked ? Theme.success : Theme.muted-foreground;
+            font-size: Theme.text-xs;
+        }
+    }
+}
+
+export component Example inherits GridLayout {
+    width: 440px;
+    spacing: 12px;
+
+    Service { row: 0; col: 0; icon: IconPaths.calendar; name: "Calendario"; checked: true; }
+    Service { row: 0; col: 1; icon: IconPaths.mail; name: "Correo"; checked: true; }
+    Service { row: 0; col: 2; icon: IconPaths.cloud; name: "Nube"; }
+    Service { row: 1; col: 0; icon: IconPaths.database; name: "Base de datos"; }
+    Service { row: 1; col: 1; icon: IconPaths.git-branch; name: "Repositorio"; checked: true; }
+    Service { row: 1; col: 2; icon: IconPaths.video; name: "Videollamadas"; }
+}

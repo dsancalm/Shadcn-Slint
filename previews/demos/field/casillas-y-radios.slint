@@ -1,0 +1,29 @@
+//! title: Casillas y radios
+//! size: 360x310
+import { FieldGroup, FieldSet, FieldLegend, FieldLegendVariant, FieldSeparator, Field } from "components/field.slint";
+import { Checkbox } from "components/checkbox.slint";
+import { RadioGroup } from "components/radio-group.slint";
+
+export component Example inherits FieldGroup {
+    width: 280px;
+    spacing: 16px;
+
+    FieldSet {
+        spacing: 12px;
+        FieldLegend { text: "Extras del viaje"; variant: FieldLegendVariant.label; }
+        Field {
+            Checkbox { text: "Maleta facturada"; checked: true; }
+            Checkbox { text: "Seguro de cancelación"; }
+        }
+    }
+    FieldSeparator { }
+    FieldSet {
+        spacing: 12px;
+        FieldLegend { text: "Asiento"; variant: FieldLegendVariant.label; }
+        RadioGroup {
+            accessible-label: "Asiento";
+            options: ["Ventanilla", "Pasillo", "Me da igual"];
+            current-index: 0;
+        }
+    }
+}

@@ -1,0 +1,33 @@
+//! title: Slider y Switch
+//! size: 420x220
+import { Field, FieldGroup, FieldLabel, FieldDescription, FieldSeparator, HorizontalField, FieldContent, FieldTitle } from "components/field.slint";
+import { Slider } from "components/slider.slint";
+import { Switch } from "components/switch.slint";
+
+export component Example inherits FieldGroup {
+    width: 340px;
+    spacing: 16px;
+
+    Field {
+        spacing: 8px;
+        FieldLabel { text: "Brillo de la pantalla"; }
+        brightness := Slider {
+            accessible-label: "Brillo de la pantalla";
+            value: 70;
+            enabled: !automatic.checked;
+        }
+        FieldDescription { text: automatic.checked ? "Lo ajusta el sensor de luz." : "Fijo al " + brightness.value + " %."; }
+    }
+    FieldSeparator { }
+    HorizontalField {
+        alignment: stretch;
+        FieldContent {
+            FieldTitle { text: "Brillo automático"; }
+            FieldDescription { text: "Según la luz de la sala."; }
+        }
+        VerticalLayout {
+            alignment: center;
+            automatic := Switch { accessible-label: "Brillo automático"; }
+        }
+    }
+}

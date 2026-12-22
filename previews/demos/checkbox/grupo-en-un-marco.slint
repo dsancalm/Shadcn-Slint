@@ -1,0 +1,29 @@
+//! title: Grupo en un marco
+//! size: 360x260
+import { Theme } from "theme/tokens.slint";
+import { Checkbox } from "components/checkbox.slint";
+import { Separator } from "components/separator.slint";
+
+export component Example inherits Rectangle {
+    width: 300px;
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: Theme.border;
+
+    VerticalLayout {
+        padding: 16px;
+        spacing: 14px;
+
+        Text {
+            text: "Columnas visibles";
+            color: Theme.foreground;
+            font-size: Theme.text-sm;
+            font-weight: Theme.font-semibold;
+        }
+        Separator { }
+        Checkbox { text: "Referencia"; checked: true; }
+        Checkbox { text: "Cliente"; checked: true; }
+        Checkbox { text: "Importe"; checked: true; }
+        Checkbox { text: "Fecha de envío"; }
+    }
+}
