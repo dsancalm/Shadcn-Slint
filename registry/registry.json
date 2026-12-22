@@ -723,7 +723,7 @@
     "scroll-area": {
       "type": "registry:ui",
       "title": "Scroll Area",
-      "description": "Zona desplazable recortada (vertical, horizontal o ambas) con barras finas propias que se arrastran o se pulsan para saltar, rueda del ratón y desplazamiento con teclado.",
+      "description": "Zona desplazable recortada (vertical, horizontal o ambas) con barras finas propias que se arrastran o se pulsan para saltar, rueda del ratón y desplazamiento con teclado. Puede difuminar los bordes donde queda contenido.",
       "category": "layout",
       "files": [
         "components/scroll-area.slint"
