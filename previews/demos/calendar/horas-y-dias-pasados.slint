@@ -1,0 +1,46 @@
+//! title: Hora de la cita y fechas pasadas
+//! size: 440x400
+import { Calendar } from "components/calendar.slint";
+import { Theme } from "theme/tokens.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+
+component Calendario inherits Calendar {
+    week-start: 1;
+    month-names: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+    weekday-names: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
+    previous-month-label: "Mes anterior";
+    next-month-label: "Mes siguiente";
+}
+
+export component Example inherits Rectangle {
+    property <[string]> hours: ["09:00", "09:30", "10:00", "11:30", "12:00", "16:00", "17:30"];
+    property <int> hour: 2;
+
+    width: cal.width + 121px;
+    height: cal.preferred-height;
+    border-width: 1px;
+    border-color: Theme.border;
+    border-radius: Theme.radius-md;
+
+    HorizontalLayout {
+        cal := Calendario {
+            today: { year: 2026, month: 11, day: 12 };
+            min-date: self.today;
+            date: { year: 2026, month: 11, day: 17 };
+            background: transparent;
+        }
+        Rectangle { width: 1px; background: Theme.border; }
+        VerticalLayout {
+            width: 120px;
+            padding: 12px;
+            spacing: 4px;
+            alignment: start;
+            for h[i] in root.hours: Button {
+                text: h;
+                variant: i == root.hour ? ButtonVariant.default : ButtonVariant.outline;
+                size: ButtonSize.sm;
+                clicked => { root.hour = i; }
+            }
+        }
+    }
+}

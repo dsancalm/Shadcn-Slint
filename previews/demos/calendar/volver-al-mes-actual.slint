@@ -1,0 +1,32 @@
+//! title: Volver al mes actual
+//! size: 300x400
+import { Calendar } from "components/calendar.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Calendario inherits Calendar {
+    week-start: 1;
+    month-names: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+    weekday-names: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
+    previous-month-label: "Mes anterior";
+    next-month-label: "Mes siguiente";
+    border-width: 1px;
+    border-color: Theme.border;
+}
+
+export component Example inherits VerticalLayout {
+    spacing: 8px;
+
+    cal := Calendario {
+        today: { year: 2026, month: 12, day: 22 };
+        month: 3;
+        year: 2027;
+    }
+    Button {
+        text: "Volver a diciembre de 2026";
+        variant: ButtonVariant.link;
+        size: ButtonSize.sm;
+        enabled: cal.month != cal.today.month || cal.year != cal.today.year;
+        clicked => { cal.show-date(cal.today); }
+    }
+}

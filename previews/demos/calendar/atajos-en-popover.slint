@@ -1,0 +1,58 @@
+//! title: Atajos en popover sin futuro
+//! size: 480x420
+//! top
+//! click: 240,42
+import { Calendar, CalendarDate, CalendarMath } from "components/calendar.slint";
+import { Popover } from "components/popover.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+
+component Calendario inherits Calendar {
+    week-start: 1;
+    month-names: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+    weekday-names: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
+    previous-month-label: "Mes anterior";
+    next-month-label: "Mes siguiente";
+    inset: 0;
+    background: transparent;
+}
+
+export component Example inherits Rectangle {
+    property <CalendarDate> today: { year: 2026, month: 11, day: 24 };
+    property <CalendarDate> date: today;
+
+    width: 240px;
+    height: 36px;
+
+    Button {
+        width: parent.width;
+        variant: ButtonVariant.outline;
+        icon: IconPaths.calendar;
+        text: "Gasto del " + date.day + "/" + date.month + "/" + date.year;
+        clicked => { popover.open = !popover.open; }
+    }
+    popover := Popover {
+        content-width: 384px;
+        HorizontalLayout {
+            spacing: 16px;
+            VerticalLayout {
+                alignment: start;
+                spacing: 4px;
+                for p in [{ label: "Hoy", days: 0 }, { label: "Ayer", days: -1 }, { label: "Hace 7 días", days: -7 }]: Button {
+                    text: p.label;
+                    variant: ButtonVariant.ghost;
+                    size: ButtonSize.sm;
+                    clicked => {
+                        root.date = CalendarMath.add-days(root.today, p.days);
+                        cal.show-date(root.date);
+                    }
+                }
+            }
+            cal := Calendario {
+                today: root.today;
+                max-date: root.today;
+                date <=> root.date;
+            }
+        }
+    }
+}

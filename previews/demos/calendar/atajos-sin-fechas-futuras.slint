@@ -1,0 +1,55 @@
+//! title: Atajos sin fechas futuras
+//! size: 500x390
+import { Calendar, CalendarDate, CalendarMath } from "components/calendar.slint";
+import { Theme } from "theme/tokens.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+
+component Calendario inherits Calendar {
+    week-start: 1;
+    month-names: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+    weekday-names: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
+    previous-month-label: "Mes anterior";
+    next-month-label: "Mes siguiente";
+}
+
+export component Example inherits Rectangle {
+    property <CalendarDate> today: { year: 2026, month: 9, day: 16 };
+    property <[{ label: string, days: int }]> presets: [
+        { label: "Hoy", days: 0 },
+        { label: "Ayer", days: -1 },
+        { label: "Hace 3 días", days: -3 },
+        { label: "Hace una semana", days: -7 },
+        { label: "Hace dos semanas", days: -14 },
+    ];
+
+    width: cal.width + 169px;
+    height: cal.preferred-height;
+    border-width: 1px;
+    border-color: Theme.border;
+    border-radius: Theme.radius-md;
+
+    HorizontalLayout {
+        VerticalLayout {
+            width: 168px;
+            padding: 12px;
+            spacing: 4px;
+            alignment: start;
+            for p in root.presets: Button {
+                text: p.label;
+                variant: cal.date == CalendarMath.add-days(root.today, p.days) ? ButtonVariant.secondary : ButtonVariant.ghost;
+                size: ButtonSize.sm;
+                clicked => {
+                    cal.date = CalendarMath.add-days(root.today, p.days);
+                    cal.show-date(cal.date);
+                }
+            }
+        }
+        Rectangle { width: 1px; background: Theme.border; }
+        cal := Calendario {
+            today: root.today;
+            max-date: root.today;
+            date: root.today;
+            background: transparent;
+        }
+    }
+}

@@ -947,7 +947,7 @@
     "calendar": {
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "Calendario mensual para elegir una fecha: calcula los días de cada mes y el día de la semana, marca hoy y la fecha elegida, navega de mes y admite semana desde lunes y nombres traducidos.",
+      "description": "Calendario para elegir un día, un rango o varios días: bloquea fechas, enseña uno o dos meses, números de semana y un texto bajo cada día, y cambia de mes y año con botones, selectores o vistas. Admite semana desde lunes y nombres traducidos.",
       "category": "form",
       "files": [
         "components/calendar.slint"
@@ -956,7 +956,8 @@
         "theme",
         "focus-ring",
         "icon",
-        "button"
+        "button",
+        "select"
       ],
       "a11y": {
         "focusable": true,
@@ -968,7 +969,8 @@
           "PageUp",
           "PageDown",
           "Enter",
-          "Space"
+          "Space",
+          "Escape"
         ],
         "focusTrap": false,
         "escapeDismiss": false

@@ -1,0 +1,44 @@
+//! title: Vista de años en popover
+//! size: 320x420
+//! top
+//! click: 160,42
+//! click: 160,98
+//! click: 160,98
+import { Calendar, CalendarDate, CalendarCaption } from "components/calendar.slint";
+import { Popover } from "components/popover.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+
+component Calendario inherits Calendar {
+    week-start: 1;
+    month-names: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+    weekday-names: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
+    previous-month-label: "Mes anterior";
+    next-month-label: "Mes siguiente";
+    previous-year-label: "Año anterior";
+    next-year-label: "Año siguiente";
+    inset: 0;
+    background: transparent;
+}
+
+export component Example inherits Rectangle {
+    property <CalendarDate> date: { year: 2026, month: 2, day: 17 };
+
+    width: 240px;
+    height: 36px;
+
+    Button {
+        width: parent.width;
+        variant: ButtonVariant.outline;
+        icon: IconPaths.calendar;
+        text: "Alta: " + date.day + "/" + date.month + "/" + date.year;
+        clicked => { popover.open = !popover.open; }
+    }
+    popover := Popover {
+        content-width: 256px;
+        Calendario {
+            caption: CalendarCaption.views;
+            date <=> root.date;
+        }
+    }
+}
