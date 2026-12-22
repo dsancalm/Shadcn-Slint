@@ -1,0 +1,29 @@
+//! title: Mensual o anual, con ahorro
+//! size: 340x160
+import { ToggleGroup, ToggleVariant, BadgeVariant } from "components/toggle-group.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    spacing: 12px;
+    alignment: center;
+
+    HorizontalLayout {
+        alignment: center;
+
+        pago := ToggleGroup {
+            variant: ToggleVariant.outline;
+            items: [
+                { text: "Mensual" },
+                { text: "Anual", badge: "−20 %", badge-variant: BadgeVariant.success },
+            ];
+            current-index: 1;
+            toggled(index) => { self.current-index = index; }
+        }
+    }
+    Text {
+        text: pago.current-index == 0 ? "15 € al mes" : "144 € al año, 12 € al mes";
+        color: Theme.foreground;
+        font-size: Theme.text-sm;
+        horizontal-alignment: center;
+    }
+}

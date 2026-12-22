@@ -1,0 +1,27 @@
+//! title: Filtro de estado
+//! size: 380x160
+import { ToggleGroup, ToggleVariant } from "components/toggle-group.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    spacing: 12px;
+    alignment: center;
+
+    HorizontalLayout {
+        alignment: center;
+
+        filtro := ToggleGroup {
+            variant: ToggleVariant.outline;
+            items: [{ text: "Todas" }, { text: "Abiertas" }, { text: "Resueltas" }];
+            current-index: 0;
+            // Un filtro no se puede quedar sin opción.
+            toggled(index) => { self.current-index = index; }
+        }
+    }
+    Text {
+        text: ["37 incidencias", "5 incidencias abiertas", "32 incidencias resueltas"][filtro.current-index];
+        color: Theme.muted-foreground;
+        font-size: Theme.text-sm;
+        horizontal-alignment: center;
+    }
+}
