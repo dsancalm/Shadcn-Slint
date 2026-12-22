@@ -1,0 +1,20 @@
+//! title: Con iconos
+//! size: 380x80
+import { Breadcrumb } from "components/breadcrumb.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    alignment: center;
+
+    HorizontalLayout {
+        alignment: center;
+        Breadcrumb {
+            items: [
+                { text: "Inicio", icon: IconPaths.home },
+                { text: "Archivos", icon: IconPaths.folder },
+                { text: "memoria.pdf", icon: IconPaths.file },
+            ];
+            label: "Ruta";
+        }
+    }
+}

@@ -1,0 +1,34 @@
+//! title: Con avatares
+//! size: 440x80
+import { BreadcrumbLink } from "components/breadcrumb.slint";
+import { Avatar } from "components/avatar.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Person inherits HorizontalLayout {
+    in property <string> name;
+    in property <string> initials;
+    in property <bool> current;
+    spacing: 6px;
+
+    Avatar { y: (parent.height - self.height) / 2; box-size: 20px; fallback: root.initials; }
+    BreadcrumbLink { text: root.name; current: root.current; }
+}
+
+component Chevron inherits Icon {
+    source: IconPaths.chevron-right;
+    size: 14px;
+    color: Theme.muted-foreground;
+}
+
+export component Example inherits HorizontalLayout {
+    alignment: center;
+    cross-axis-alignment: center;
+    spacing: 10px;
+
+    Person { name: "Cooperativa Sur"; initials: "CS"; }
+    Chevron { }
+    Person { name: "Diseño"; initials: "DI"; }
+    Chevron { }
+    Person { name: "Elena Mora"; initials: "EM"; current: true; }
+}

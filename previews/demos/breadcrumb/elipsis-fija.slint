@@ -1,0 +1,24 @@
+//! title: Elipsis fija
+//! size: 420x80
+import { BreadcrumbLink } from "components/breadcrumb.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Glyph inherits Icon {
+    size: 14px;
+    color: Theme.muted-foreground;
+}
+
+export component Example inherits HorizontalLayout {
+    alignment: center;
+    cross-axis-alignment: center;
+    spacing: 10px;
+
+    BreadcrumbLink { text: "Manual"; }
+    Glyph { source: IconPaths.chevron-right; }
+    Glyph { source: IconPaths.more-horizontal; size: 16px; accessible-label: "Niveles omitidos"; }
+    Glyph { source: IconPaths.chevron-right; }
+    BreadcrumbLink { text: "Instalación"; }
+    Glyph { source: IconPaths.chevron-right; }
+    BreadcrumbLink { text: "Windows"; current: true; }
+}

@@ -1,0 +1,19 @@
+//! title: Dentro de una Card
+//! size: 420x220
+import { Breadcrumb } from "components/breadcrumb.slint";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "components/card.slint";
+
+export component Example inherits Card {
+    width: 360px;
+
+    CardContent {
+        Breadcrumb {
+            items: [{ text: "Almacén" }, { text: "Pasillo 4" }, { text: "Estante C" }];
+            label: "Ruta";
+        }
+    }
+    CardHeader {
+        CardTitle { text: "Estante C"; }
+        CardDescription { text: "18 referencias, la última revisada el lunes."; }
+    }
+}

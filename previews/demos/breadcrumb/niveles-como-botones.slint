@@ -1,0 +1,31 @@
+//! title: Niveles como botones
+//! size: 480x80
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    property <[string]> levels: ["Obras", "Calle Mayor 8", "Planos"];
+
+    alignment: center;
+    cross-axis-alignment: center;
+    spacing: 4px;
+    accessible-role: navigation;
+    accessible-label: "Ruta";
+
+    for level[i] in root.levels: HorizontalLayout {
+        spacing: 4px;
+        cross-axis-alignment: center;
+
+        if i > 0: Icon {
+            source: IconPaths.chevron-right;
+            size: 14px;
+            color: Theme.muted-foreground;
+        }
+        Button {
+            text: level;
+            variant: i == root.levels.length - 1 ? ButtonVariant.secondary : ButtonVariant.ghost;
+            size: ButtonSize.sm;
+        }
+    }
+}
