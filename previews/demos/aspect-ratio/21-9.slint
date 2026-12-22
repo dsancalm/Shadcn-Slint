@@ -1,0 +1,24 @@
+//! title: Cabecera panorámica 21:9
+//! size: 600x300
+import { AspectRatio } from "components/aspect-ratio.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits AspectRatio {
+    width: 525px;
+    ratio: 21 / 9;
+    border-radius: Theme.radius-lg;
+
+    Rectangle {
+        background: @linear-gradient(90deg, Theme.chart-3, Theme.chart-5);
+
+        Icon { x: parent.width - 120px; source: IconPaths.sun; size: 72px; color: white; }
+        VerticalLayout {
+            padding: 24px;
+            spacing: 4px;
+            alignment: end;
+            Text { text: "Fiestas de invierno"; color: white; font-size: Theme.text-2xl; font-weight: Theme.font-semibold; }
+            Text { text: "Del 20 al 23 de enero"; color: white; font-size: Theme.text-sm; }
+        }
+    }
+}

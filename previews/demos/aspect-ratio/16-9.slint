@@ -1,0 +1,31 @@
+//! title: Vídeo en 16:9
+//! size: 440x270
+import { AspectRatio } from "components/aspect-ratio.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits AspectRatio {
+    width: 380px;
+    ratio: 16 / 9;
+    border-radius: Theme.radius-lg;
+
+    callback play();
+
+    Rectangle {
+        background: @linear-gradient(160deg, Theme.chart-1, Theme.chart-4);
+
+        Button {
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            width: 56px;
+            height: 56px;
+            border-radius: 28px;
+            variant: ButtonVariant.secondary;
+            size: ButtonSize.icon-lg;
+            icon: IconPaths.play;
+            accessible-label: "Reproducir la visita guiada";
+            clicked => { root.play(); }
+        }
+    }
+}

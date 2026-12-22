@@ -1,0 +1,28 @@
+//! title: Publicación en 4:5
+//! size: 320x410
+import { AspectRatio } from "components/aspect-ratio.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Badge } from "components/badge.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits AspectRatio {
+    width: 256px;
+    ratio: 4 / 5;
+    border-radius: Theme.radius-lg;
+
+    Rectangle {
+        background: Theme.muted;
+        border-width: 1px;
+        border-color: Theme.border;
+        border-radius: Theme.radius-lg;
+
+        Icon { source: IconPaths.heart; size: 48px; color: Theme.muted-foreground; }
+        HorizontalLayout {
+            x: parent.width - self.preferred-width - 12px;
+            y: 12px;
+            width: self.preferred-width;
+            height: self.preferred-height;
+            Badge { text: "1 de 6"; }
+        }
+    }
+}

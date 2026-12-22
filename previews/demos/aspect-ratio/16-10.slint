@@ -1,0 +1,38 @@
+//! title: Pantalla en 16:10
+//! size: 440x300
+import { AspectRatio } from "components/aspect-ratio.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits AspectRatio {
+    width: 380px;
+    ratio: 16 / 10;
+    border-radius: Theme.radius-lg;
+
+    // Maqueta de una ventana de la app.
+    Rectangle {
+        background: Theme.card;
+        border-width: 1px;
+        border-color: Theme.border;
+        border-radius: Theme.radius-lg;
+
+        VerticalLayout {
+            padding: 12px;
+            spacing: 10px;
+            HorizontalLayout {
+                spacing: 6px;
+                alignment: start;
+                for i in 3: Rectangle { width: 8px; height: 8px; border-radius: 4px; background: Theme.muted-foreground.transparentize(50%); }
+            }
+            HorizontalLayout {
+                spacing: 10px;
+                Rectangle { width: 80px; border-radius: Theme.radius-md; background: Theme.muted; }
+                Rectangle {
+                    border-radius: Theme.radius-md;
+                    background: Theme.muted;
+                    Icon { source: IconPaths.chart; size: 32px; color: Theme.muted-foreground; }
+                }
+            }
+        }
+    }
+}
