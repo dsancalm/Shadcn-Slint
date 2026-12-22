@@ -1,0 +1,25 @@
+//! title: Vertical
+//! size: 320x340
+import { ScrollArea } from "components/scroll-area.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits ScrollArea {
+    width: 240px;
+    height: 260px;
+    border-radius: Theme.radius-md;
+    border-width: 1px;
+    border-color: Theme.border;
+
+    VerticalLayout {
+        padding: 16px;
+        spacing: 12px;
+        for stop[i] in [
+            "Atocha", "Antón Martín", "Tirso de Molina", "Sol", "Gran Vía", "Tribunal", "Bilbao",
+            "Iglesia", "Ríos Rosas", "Cuatro Caminos", "Alvarado", "Estrecho", "Tetuán",
+        ]: Text {
+            text: (i + 1) + ". " + stop;
+            color: Theme.foreground;
+            font-size: Theme.text-sm;
+        }
+    }
+}

@@ -1,0 +1,51 @@
+//! title: Ajustes con icono en un marco
+//! size: 500x340
+//! top
+import { AccordionItem } from "components/accordion.slint";
+import { Switch } from "components/switch.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    in-out property <int> current: 0;
+
+    width: 440px;
+    border-radius: Theme.radius-xl;
+    border-width: 1px;
+    border-color: Theme.border;
+    background: Theme.card;
+
+    VerticalLayout {
+        padding-left: 16px;
+        padding-right: 16px;
+
+        AccordionItem {
+            title: "Notificaciones";
+            description: "Qué avisos te llegan";
+            icon: IconPaths.bell;
+            open: root.current == 0;
+            toggle => { root.current = root.current == 0 ? -1 : 0; }
+            Switch { text: "Menciones y respuestas"; checked: true; }
+            Switch { text: "Resumen semanal por correo"; }
+        }
+        AccordionItem {
+            title: "Apariencia";
+            description: "Tema y densidad";
+            icon: IconPaths.palette;
+            open: root.current == 1;
+            toggle => { root.current = root.current == 1 ? -1 : 1; }
+            Switch { text: "Tema oscuro"; checked: true; }
+            Switch { text: "Vista compacta"; }
+        }
+        AccordionItem {
+            title: "Privacidad";
+            description: "Quién ve tu actividad";
+            icon: IconPaths.lock;
+            divider: false;
+            open: root.current == 2;
+            toggle => { root.current = root.current == 2 ? -1 : 2; }
+            Switch { text: "Mostrar cuándo estoy en línea"; checked: true; }
+            Switch { text: "Compartir estadísticas de uso"; }
+        }
+    }
+}

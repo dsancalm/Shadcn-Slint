@@ -1,0 +1,47 @@
+//! title: Fila bloqueada y fila resaltada
+//! size: 500x270
+//! top
+import { AccordionItem } from "components/accordion.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    in-out property <int> current: 0;
+
+    width: 440px;
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: Theme.border;
+    clip: true;
+
+    VerticalLayout {
+        padding: 1px;
+
+        for row[i] in [
+            { title: "Copias de seguridad", text: "Cada noche guardamos una copia y la conservamos 30 días.", locked: false },
+            { title: "Registro de actividad", text: "Disponible en el plan de empresa.", locked: true },
+            { title: "Exportar datos", text: "Descarga tus proyectos en CSV o JSON cuando quieras.", locked: false },
+        ]: Rectangle {
+            // Fondo tenue en la fila abierta.
+            background: root.current == i ? Theme.muted.transparentize(50%) : transparent;
+
+            VerticalLayout {
+                padding-left: 16px;
+                padding-right: 16px;
+
+                AccordionItem {
+                    title: row.title;
+                    enabled: !row.locked;
+                    divider: false;
+                    open: root.current == i;
+                    toggle => { root.current = root.current == i ? -1 : i; }
+                    Text { text: row.text; color: Theme.muted-foreground; font-size: Theme.text-sm; wrap: word-wrap; }
+                }
+            }
+            if i < 2: Rectangle {
+                y: parent.height - 1px;
+                height: 1px;
+                background: Theme.border;
+            }
+        }
+    }
+}

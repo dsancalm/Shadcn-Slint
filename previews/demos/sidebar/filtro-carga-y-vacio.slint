@@ -1,0 +1,78 @@
+//! title: Filtro, carga y estado vacío
+//! size: 500x440
+//! click: 130,110
+//! key: z
+import { Sidebar, SidebarItem } from "components/sidebar.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    property <[SidebarItem]> clients: [
+        { text: "Autoescuela Norte", icon: IconPaths.car },
+        { text: "Bodega Ruiz", icon: IconPaths.gift },
+        { text: "Clínica Sol", icon: IconPaths.heart },
+        { text: "Droguería Vera", icon: IconPaths.shopping-bag },
+    ];
+    property <[SidebarItem]> results: clients;
+    in-out property <bool> loading;
+
+    function match(item: SidebarItem, query: string) {
+        if item.text.to-lowercase().starts-with(query.to-lowercase()) {
+            root.results.push(item);
+        }
+    }
+
+    function filter(query: string) {
+        root.results = [];
+        root.match(root.clients[0], query);
+        root.match(root.clients[1], query);
+        root.match(root.clients[2], query);
+        root.match(root.clients[3], query);
+    }
+
+    width: 440px;
+    height: 380px;
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: Theme.border;
+
+    HorizontalLayout {
+        padding: 1px;
+
+        Sidebar {
+
+            border-top-left-radius: Theme.radius-lg;
+
+            border-bottom-left-radius: Theme.radius-lg;
+            title: "Clientes";
+            logo: IconPaths.briefcase;
+            searchable: true;
+            search-placeholder: "Filtrar por nombre…";
+            loading: root.loading;
+            empty-text: "Ningún cliente empieza así.";
+            groups: [{ label: "Activos", items: root.results }];
+            search-edited(query) => { root.filter(query); }
+        }
+        VerticalLayout {
+            alignment: center;
+            HorizontalLayout {
+                alignment: center;
+                Button {
+                    text: "Volver a cargar";
+                    icon: IconPaths.refresh;
+                    variant: ButtonVariant.outline;
+                    size: ButtonSize.sm;
+                    clicked => { root.loading = true; }
+                }
+            }
+        }
+    }
+
+    // Aquí iría la petición; la demo termina la carga a los dos segundos.
+    Timer {
+        interval: 2s;
+        running: root.loading;
+        triggered => { root.loading = false; }
+    }
+}

@@ -1,0 +1,21 @@
+//! title: Básica
+//! size: 420x220
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "components/card.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Card {
+    width: 340px;
+
+    CardHeader {
+        CardTitle { text: "Huerto compartido"; }
+        CardDescription { text: "Parcela 7, turno de los sábados"; }
+    }
+    CardContent {
+        Text {
+            text: "Esta semana toca regar los tomates y recoger las primeras judías.";
+            color: Theme.card-foreground;
+            font-size: Theme.text-sm;
+            wrap: word-wrap;
+        }
+    }
+}

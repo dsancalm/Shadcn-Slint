@@ -1,0 +1,39 @@
+//! title: Icono, título y enlace
+//! size: 360x300
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "components/card.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Card {
+    callback contact();
+
+    width: 280px;
+
+    CardContent {
+        HorizontalLayout {
+            alignment: start;
+            Rectangle {
+                width: 44px;
+                height: 44px;
+                border-radius: Theme.radius-lg;
+                background: Theme.muted;
+                Icon { source: IconPaths.help-circle; size: 24px; }
+            }
+        }
+    }
+    CardHeader {
+        CardTitle { text: "¿Necesitas ayuda?"; }
+        CardDescription { text: "Respondemos en menos de un día laborable."; }
+    }
+    CardFooter {
+        padding-left: 8px;
+        Button {
+            text: "Escribir a soporte";
+            icon: IconPaths.external-link;
+            icon-after: true;
+            variant: ButtonVariant.link;
+            clicked => { root.contact(); }
+        }
+    }
+}

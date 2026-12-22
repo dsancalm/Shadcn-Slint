@@ -1,0 +1,66 @@
+//! title: Miniaturas sobre la imagen
+//! size: 480x300
+import { Carousel, CarouselItem } from "components/carousel.slint";
+import { ContentButton, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+// En tu app, cambia el degradado por `Image { source: …; image-fit: cover; }`.
+component Photo inherits Rectangle {
+    in property <int> tone;
+    in property <string> icon;
+
+    border-radius: Theme.radius-lg;
+    background: tone == 0 ? @linear-gradient(135deg, Theme.chart-1, Theme.chart-2)
+        : tone == 1 ? @linear-gradient(135deg, Theme.chart-3, Theme.chart-5)
+        : tone == 2 ? @linear-gradient(135deg, Theme.chart-4, Theme.chart-1)
+        : @linear-gradient(135deg, Theme.chart-2, Theme.chart-3);
+
+    Icon { source: root.icon; size: min(48px, root.height / 2); color: white; }
+}
+
+export component Example inherits Rectangle {
+    width: 360px;
+    height: 240px;
+
+    show := Carousel {
+        count: 4;
+        current-index: 1;
+        show-controls: false;
+        label: "Fotos del alojamiento";
+        for place[i] in ["Playa", "Mirador", "Aeródromo", "Faro"]: CarouselItem {
+            accessible-label: place;
+            Photo { tone: i; icon: [IconPaths.sun, IconPaths.map-pin, IconPaths.plane, IconPaths.camera][i]; }
+        }
+    }
+    // Tira de miniaturas encima, sobre fondo del tema para que se lea con cualquier foto.
+    Rectangle {
+        x: (parent.width - self.width) / 2;
+        y: parent.height - self.height - 12px;
+        width: thumbs.preferred-width;
+        height: thumbs.preferred-height;
+        border-radius: Theme.radius-lg;
+        background: Theme.background.transparentize(15%);
+
+        thumbs := HorizontalLayout {
+            padding: 4px;
+            spacing: 4px;
+            for place[i] in ["Playa", "Mirador", "Aeródromo", "Faro"]: ContentButton {
+            width: 56px;
+            size: ButtonSize.icon;
+            variant: show.current-index == i ? ButtonVariant.outline : ButtonVariant.ghost;
+            accessible-label: "Ver " + place;
+            accessible-description: show.current-index == i ? "actual" : "";
+            clicked => { show.current-index = i; }
+            Photo {
+                width: 48px;
+                height: 32px;
+                border-radius: Theme.radius-sm;
+                tone: i;
+                icon: [IconPaths.sun, IconPaths.map-pin, IconPaths.plane, IconPaths.camera][i];
+                opacity: show.current-index == i ? 1 : 0.5;
+            }
+        }
+        }
+    }
+}

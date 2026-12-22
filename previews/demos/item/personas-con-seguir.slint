@@ -1,0 +1,37 @@
+//! title: Personas con botón de seguir
+//! size: 460x300
+import { Item, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, ItemGroup, ItemSize } from "components/item.slint";
+import { Avatar } from "components/avatar.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+
+struct Person { name: string, initials: string, bio: string, following: bool }
+
+export component Example inherits ItemGroup {
+    in-out property <[Person]> people: [
+        { name: "Elena Marqués", initials: "EM", bio: "Ilustradora botánica" },
+        { name: "Tomás Arrieta", initials: "TA", bio: "Panadero y divulgador", following: true },
+        { name: "Noa Castiñeira", initials: "NC", bio: "Fotografía de montaña" },
+    ];
+
+    width: 400px;
+
+    for person in root.people: Item {
+        size: ItemSize.sm;
+        ItemMedia { Avatar { fallback: person.initials; size: lg; } }
+        ItemContent {
+            ItemTitle { text: person.name; }
+            ItemDescription { text: person.bio; }
+        }
+        ItemActions {
+            VerticalLayout {
+                alignment: center;
+                Button {
+                    text: person.following ? "Siguiendo" : "Seguir";
+                    variant: person.following ? ButtonVariant.secondary : ButtonVariant.default;
+                    size: ButtonSize.sm;
+                    clicked => { person.following = !person.following; }
+                }
+            }
+        }
+    }
+}

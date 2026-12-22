@@ -61,6 +61,10 @@ export component ScrollArea inherits Rectangle {
     /// Desplazamiento del contenido (0 o negativo), para leerlo o moverlo desde fuera.
     in-out property <length> content-x <=> flick.content-x;
     in-out property <length> content-y <=> flick.content-y;
+    /// Ancho del difuminado en los bordes donde queda contenido por ver (0: sin él).
+    in property <length> fade;
+    /// Color del difuminado: el del fondo que haya detrás.
+    in property <color> fade-color: Theme.background;
 
     property <bool> vertical: orientation != ScrollAreaOrientation.horizontal;
     property <bool> horizontal: orientation != ScrollAreaOrientation.vertical;
@@ -110,6 +114,35 @@ export component ScrollArea inherits Rectangle {
                     @children
                 }
             }
+        }
+
+        if root.fade > 0 && flick.content-y < -0.5px: Rectangle {
+            x: focus.x;
+            y: focus.y;
+            width: focus.width;
+            height: root.fade;
+            background: @linear-gradient(180deg, root.fade-color, root.fade-color.transparentize(100%));
+        }
+        if root.fade > 0 && flick.content-y > flick.height - flick.content-height + 0.5px: Rectangle {
+            x: focus.x;
+            y: focus.y + focus.height - self.height;
+            width: focus.width;
+            height: root.fade;
+            background: @linear-gradient(0deg, root.fade-color, root.fade-color.transparentize(100%));
+        }
+        if root.fade > 0 && flick.content-x < -0.5px: Rectangle {
+            x: focus.x;
+            y: focus.y;
+            width: root.fade;
+            height: focus.height;
+            background: @linear-gradient(90deg, root.fade-color, root.fade-color.transparentize(100%));
+        }
+        if root.fade > 0 && flick.content-x > flick.width - flick.content-width + 0.5px: Rectangle {
+            x: focus.x + focus.width - self.width;
+            y: focus.y;
+            width: root.fade;
+            height: focus.height;
+            background: @linear-gradient(270deg, root.fade-color, root.fade-color.transparentize(100%));
         }
 
         if root.vertical && flick.content-height > flick.height: ScrollBar {

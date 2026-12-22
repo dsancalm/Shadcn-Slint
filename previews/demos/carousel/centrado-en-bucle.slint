@@ -1,0 +1,41 @@
+//! title: Centrado y en bucle
+//! size: 600x260
+import { Carousel, CarouselItem } from "components/carousel.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+// En tu app, cambia el degradado por `Image { source: …; image-fit: cover; }`.
+component Photo inherits Rectangle {
+    in property <int> tone;
+    in property <string> icon;
+
+    border-radius: Theme.radius-lg;
+    background: tone == 0 ? @linear-gradient(135deg, Theme.chart-1, Theme.chart-2)
+        : tone == 1 ? @linear-gradient(135deg, Theme.chart-3, Theme.chart-5)
+        : tone == 2 ? @linear-gradient(135deg, Theme.chart-4, Theme.chart-1)
+        : tone == 3 ? @linear-gradient(135deg, Theme.chart-2, Theme.chart-3)
+        : @linear-gradient(135deg, Theme.chart-5, Theme.chart-4);
+
+    Icon { source: root.icon; size: min(48px, root.height / 2); color: white; }
+}
+
+export component Example inherits Rectangle {
+    width: 440px;
+    height: 180px;
+
+    show := Carousel {
+        count: 5;
+        loop: true;
+        peek: 72px;
+        gap: 12px;
+        label: "Destinos";
+        previous-label: "Anterior";
+        next-label: "Siguiente";
+
+        for icon[i] in [IconPaths.sun, IconPaths.map-pin, IconPaths.plane, IconPaths.camera, IconPaths.car]: CarouselItem {
+            shift: show.shift(i);
+            accessible-label: "Destino " + (i + 1) + " de 5";
+            Photo { tone: i; icon: icon; }
+        }
+    }
+}

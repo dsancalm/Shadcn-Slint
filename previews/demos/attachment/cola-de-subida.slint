@@ -1,0 +1,47 @@
+//! title: Cola con los cinco estados
+//! size: 420x460
+import { Attachment, AttachmentAction, AttachmentState } from "components/attachment.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    callback cancel(name: string);
+    callback retry(name: string);
+
+    width: 340px;
+    spacing: 8px;
+
+    Attachment {
+        title: "contrato-firmado.pdf";
+        description: "Completado · 480 KB";
+        icon: IconPaths.file;
+        state: AttachmentState.done;
+        AttachmentAction { icon: IconPaths.check; label: "Subido"; enabled: false; }
+    }
+    Attachment {
+        title: "video-recorrido.mp4";
+        description: "Subiendo… 42 %";
+        icon: IconPaths.video;
+        state: AttachmentState.uploading;
+        AttachmentAction { icon: IconPaths.x; label: "Cancelar la subida"; clicked => { root.cancel("video-recorrido.mp4"); } }
+    }
+    Attachment {
+        title: "escaneo-dni.png";
+        description: "Comprobando el fichero…";
+        icon: IconPaths.image;
+        state: AttachmentState.processing;
+    }
+    Attachment {
+        title: "planos.zip";
+        description: "Pasa de los 20 MB";
+        icon: IconPaths.archive;
+        state: AttachmentState.error;
+        AttachmentAction { icon: IconPaths.refresh; label: "Reintentar"; clicked => { root.retry("planos.zip"); } }
+    }
+    Attachment {
+        title: "nomina-noviembre.pdf";
+        description: "En espera";
+        icon: IconPaths.file;
+        state: AttachmentState.idle;
+        AttachmentAction { icon: IconPaths.x; label: "Quitar de la cola"; clicked => { root.cancel("nomina-noviembre.pdf"); } }
+    }
+}

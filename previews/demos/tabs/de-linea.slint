@@ -1,0 +1,20 @@
+//! title: De línea
+//! size: 480x200
+//! top
+import { Tabs, TabsContent, TabsVariant } from "components/tabs.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Tabs {
+    width: 400px;
+    variant: TabsVariant.line;
+    tabs: [{ text: "Actividad" }, { text: "Archivos" }, { text: "Miembros" }, { text: "Ajustes" }];
+
+    TabsContent {
+        padding-top: 8px;
+        Text {
+            text: ["Marta subió dos fotos hace una hora.", "14 archivos, 320 MB en total.", "Seis personas con acceso.", "El proyecto es privado."][root.current-index];
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+        }
+    }
+}

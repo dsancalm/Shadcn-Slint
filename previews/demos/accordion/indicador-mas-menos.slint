@@ -1,0 +1,15 @@
+//! title: Indicador más y menos
+//! size: 500x250
+//! top
+import { Accordion, AccordionIndicator } from "components/accordion.slint";
+
+export component Example inherits Accordion {
+    width: 440px;
+    indicator: AccordionIndicator.plus-minus;
+    current-index: 0;
+    items: [
+        { title: "¿Hacéis envíos a las islas?", content: "Enviamos a Baleares y Canarias. El plazo es de 4 a 6 días laborables." },
+        { title: "¿Se puede recoger en tienda?", content: "Sí, en cualquiera de nuestras tres tiendas, sin coste." },
+        { title: "¿Envolvéis para regalo?", content: "Marca la opción al pagar. Cuesta 2,50 € por paquete." },
+    ];
+}

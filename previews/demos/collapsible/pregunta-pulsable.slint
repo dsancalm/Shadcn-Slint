@@ -1,0 +1,42 @@
+//! title: Pregunta entera pulsable
+//! size: 480x180
+//! top
+//! set: open=true
+import { CollapsibleContent } from "components/collapsible.slint";
+import { ContentButton, ButtonVariant } from "components/button.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    in-out property <bool> open;
+
+    width: 420px;
+
+    question := ContentButton {
+        variant: ButtonVariant.ghost;
+        accessible-label: "¿Puedo cambiar el titular del contrato?";
+        accessible-expandable: true;
+        accessible-expanded: root.open;
+        clicked => { root.open = !root.open; }
+
+        HorizontalLayout {
+            width: question.width - 32px;
+            spacing: 12px;
+            Text { text: "¿Puedo cambiar el titular del contrato?"; color: question.content-color; font-size: Theme.text-sm; font-weight: Theme.font-medium; horizontal-stretch: 1; vertical-alignment: center; }
+            Icon { source: root.open ? IconPaths.chevron-up : IconPaths.chevron-down; color: Theme.muted-foreground; }
+        }
+    }
+    CollapsibleContent {
+        open: root.open;
+        VerticalLayout {
+            padding-left: 16px;
+            padding-right: 16px;
+            Text {
+                text: "Sí. Envía el DNI de la persona que entra y un recibo reciente desde el área de cliente. El cambio tarda unos tres días.";
+                color: Theme.muted-foreground;
+                font-size: Theme.text-sm;
+                wrap: word-wrap;
+            }
+        }
+    }
+}

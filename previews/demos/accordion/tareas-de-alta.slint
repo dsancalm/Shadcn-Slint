@@ -1,0 +1,105 @@
+//! title: Tareas de alta con estado
+//! size: 500x380
+//! top
+import { AccordionItem } from "components/accordion.slint";
+import { BadgeVariant } from "components/badge.slint";
+import { Button, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Note inherits Text {
+    color: Theme.muted-foreground;
+    font-size: Theme.text-sm;
+    wrap: word-wrap;
+}
+
+// Código QR de «ejemplo.es/app», en una cuadrícula de 21×21. Va siempre en negro sobre blanco.
+component QrCode inherits Rectangle {
+    width: 116px;
+    height: 116px;
+    background: white;
+    border-radius: Theme.radius-md;
+
+    Path {
+        width: 100px;
+        height: 100px;
+        viewbox-width: 21;
+        viewbox-height: 21;
+        fill: black;
+        stroke-width: 0;
+        commands:
+            "M0 0H7v1H0zM8 0H9v1H8zM14 0H21v1H14z"
+            + "M0 1H1v1H0zM6 1H7v1H6zM9 1H11v1H9zM14 1H15v1H14zM20 1H21v1H20z"
+            + "M0 2H1v1H0zM2 2H5v1H2zM6 2H7v1H6zM9 2H10v1H9zM14 2H15v1H14zM16 2H19v1H16zM20 2H21v1H20z"
+            + "M0 3H1v1H0zM2 3H5v1H2zM6 3H7v1H6zM8 3H9v1H8zM10 3H12v1H10zM14 3H15v1H14zM16 3H19v1H16zM20 3H21v1H20z"
+            + "M0 4H1v1H0zM2 4H5v1H2zM6 4H7v1H6zM8 4H10v1H8zM12 4H13v1H12zM14 4H15v1H14zM16 4H19v1H16zM20 4H21v1H20z"
+            + "M0 5H1v1H0zM6 5H7v1H6zM8 5H9v1H8zM12 5H13v1H12zM14 5H15v1H14zM20 5H21v1H20z"
+            + "M0 6H7v1H0zM8 6H9v1H8zM10 6H11v1H10zM12 6H13v1H12zM14 6H21v1H14z"
+            + "M8 7H10v1H8zM11 7H12v1H11z"
+            + "M0 8H1v1H0zM4 8H5v1H4zM6 8H9v1H6zM10 8H11v1H10zM12 8H18v1H12zM20 8H21v1H20z"
+            + "M0 9H4v1H0zM5 9H6v1H5zM7 9H8v1H7zM11 9H12v1H11zM16 9H17v1H16zM19 9H20v1H19z"
+            + "M1 10H2v1H1zM4 10H7v1H4zM8 10H11v1H8zM14 10H20v1H14z"
+            + "M0 11H6v1H0zM7 11H8v1H7zM11 11H12v1H11zM13 11H14v1H13zM19 11H20v1H19z"
+            + "M0 12H1v1H0zM6 12H11v1H6zM12 12H14v1H12zM15 12H17v1H15zM20 12H21v1H20z"
+            + "M8 13H12v1H8zM14 13H15v1H14zM16 13H20v1H16z"
+            + "M0 14H7v1H0zM8 14H11v1H8zM13 14H14v1H13zM16 14H17v1H16zM19 14H20v1H19z"
+            + "M0 15H1v1H0zM6 15H7v1H6zM13 15H14v1H13zM15 15H17v1H15zM20 15H21v1H20z"
+            + "M0 16H1v1H0zM2 16H5v1H2zM6 16H7v1H6zM8 16H9v1H8zM10 16H11v1H10zM12 16H13v1H12zM15 16H17v1H15z"
+            + "M0 17H1v1H0zM2 17H5v1H2zM6 17H7v1H6zM9 17H11v1H9zM13 17H15v1H13zM16 17H18v1H16zM19 17H21v1H19z"
+            + "M0 18H1v1H0zM2 18H5v1H2zM6 18H7v1H6zM9 18H11v1H9zM13 18H15v1H13zM16 18H17v1H16z"
+            + "M0 19H1v1H0zM6 19H7v1H6zM10 19H11v1H10zM12 19H13v1H12zM15 19H17v1H15z"
+            + "M0 20H7v1H0zM8 20H9v1H8zM10 20H12v1H10zM13 20H14v1H13zM17 20H18v1H17zM20 20H21v1H20z";
+    }
+}
+
+export component Example inherits VerticalLayout {
+    in-out property <int> current: 2;
+    in-out property <bool> photo-added: false;
+
+    width: 440px;
+
+    AccordionItem {
+        title: "Confirmar el correo";
+        icon: IconPaths.check-circle;
+        icon-color: Theme.success;
+        badge: "Hecho";
+        badge-variant: BadgeVariant.success;
+        open: root.current == 0;
+        toggle => { root.current = root.current == 0 ? -1 : 0; }
+        Note { text: "Confirmaste lucia@ejemplo.es el 2 de diciembre."; }
+    }
+    AccordionItem {
+        title: "Subir una foto";
+        icon: root.photo-added ? IconPaths.check-circle : IconPaths.circle;
+        icon-color: root.photo-added ? Theme.success : Theme.muted-foreground;
+        badge: root.photo-added ? "Hecho" : "Pendiente";
+        badge-variant: root.photo-added ? BadgeVariant.success : BadgeVariant.warning;
+        open: root.current == 1;
+        toggle => { root.current = root.current == 1 ? -1 : 1; }
+        Note { text: "Ayuda a tu equipo a reconocerte."; }
+        HorizontalLayout {
+            alignment: start;
+            Button { text: "Elegir foto"; size: ButtonSize.sm; clicked => { root.photo-added = true; } }
+        }
+    }
+    AccordionItem {
+        title: "Instalar la app del móvil";
+        icon: IconPaths.circle;
+        icon-color: Theme.muted-foreground;
+        badge: "Pendiente";
+        badge-variant: BadgeVariant.warning;
+        divider: false;
+        open: root.current == 2;
+        toggle => { root.current = root.current == 2 ? -1 : 2; }
+        HorizontalLayout {
+            spacing: 16px;
+            alignment: start;
+            QrCode { }
+            VerticalLayout {
+                width: 260px;
+                alignment: center;
+                Note { text: "Apunta con la cámara al código para descargarla. Después entra con este mismo correo."; }
+            }
+        }
+    }
+}

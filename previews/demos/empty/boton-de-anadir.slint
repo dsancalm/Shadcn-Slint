@@ -1,0 +1,21 @@
+//! title: Con botón de añadir
+//! size: 360x280
+import { Empty, EmptyHeader, EmptyMedia, EmptyMediaVariant, EmptyContent, EmptyTitle, EmptyDescription } from "components/empty.slint";
+import { Button } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Empty {
+    in-out property <int> contacts;
+
+    width: 300px;
+    border-width: 1px;
+
+    EmptyHeader {
+        EmptyMedia { icon: IconPaths.user-plus; variant: EmptyMediaVariant.icon; }
+        EmptyTitle { text: root.contacts == 0 ? "Sin contactos" : "Contactos: " + root.contacts; }
+        EmptyDescription { text: "Añade a quien reciba tus facturas."; }
+    }
+    EmptyContent {
+        Button { text: "Añadir contacto"; icon: IconPaths.plus; clicked => { root.contacts += 1; } }
+    }
+}

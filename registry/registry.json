@@ -337,7 +337,7 @@
     "tabs": {
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "Pestañas con lista segmentada o variante de línea, iconos y pestañas desactivadas; flechas, Inicio y Fin cambian de pestaña y TabsContent agrupa el panel.",
+      "description": "Pestañas con lista segmentada o variante de línea, iconos, contador y pestañas desactivadas, en horizontal o en vertical; flechas, Inicio y Fin cambian de pestaña y TabsContent agrupa el panel.",
       "category": "navigation",
       "files": [
         "components/tabs.slint"
@@ -345,7 +345,8 @@
       "requires": [
         "theme",
         "focus-ring",
-        "icon"
+        "icon",
+        "badge"
       ],
       "a11y": {
         "focusable": true,
@@ -574,7 +575,7 @@
     "accordion": {
       "type": "registry:ui",
       "title": "Accordion",
-      "description": "Secciones plegables desde un modelo, con una (single) o varias (multiple) abiertas, altura animada y chevron que gira; AccordionItem suelto admite contenido propio.",
+      "description": "Secciones plegables desde un modelo, con una (single) o varias (multiple) abiertas, altura animada y chevron o más/menos; AccordionItem suelto admite contenido propio e icono, avatar, segunda línea y etiqueta en la cabecera.",
       "category": "display",
       "files": [
         "components/accordion.slint"
@@ -582,7 +583,9 @@
       "requires": [
         "theme",
         "focus-ring",
-        "icon"
+        "icon",
+        "avatar",
+        "badge"
       ],
       "a11y": { "focusable": true, "keyboard": ["Enter", "Space", "Tab"], "focusTrap": false, "escapeDismiss": false }
     },
@@ -755,7 +758,7 @@
     "scroll-area": {
       "type": "registry:ui",
       "title": "Scroll Area",
-      "description": "Zona desplazable recortada (vertical, horizontal o ambas) con barras finas propias que se arrastran o se pulsan para saltar, rueda del ratón y desplazamiento con teclado.",
+      "description": "Zona desplazable recortada (vertical, horizontal o ambas) con barras finas propias que se arrastran o se pulsan para saltar, rueda del ratón y desplazamiento con teclado. Puede difuminar los bordes donde queda contenido.",
       "category": "layout",
       "files": [
         "components/scroll-area.slint"
@@ -1051,7 +1054,7 @@
     "sidebar": {
       "type": "registry:ui",
       "title": "Sidebar",
-      "description": "Barra lateral con cabecera, grupos de elementos con icono y contador, elemento activo y modo plegado solo iconos (256 px / 48 px); SidebarTrigger la abre y cierra y tus hijos van al pie. Usa los tokens sidebar-* del tema.",
+      "description": "Barra lateral con cabecera, grupos de elementos con icono y contador, elemento activo y modo plegado solo iconos (256 px / 48 px) con nombres emergentes. Admite buscador, grupos plegables, subelementos, menú por fila, carga y estado vacío. SidebarTrigger la abre y cierra y tus hijos van al pie. Usa los tokens sidebar-* del tema.",
       "category": "navigation",
       "files": [
         "components/sidebar.slint"
@@ -1060,14 +1063,20 @@
         "theme",
         "focus-ring",
         "icon",
-        "button"
+        "button",
+        "dropdown-menu",
+        "tooltip",
+        "input",
+        "skeleton"
       ],
       "a11y": {
         "focusable": true,
         "keyboard": [
           "Tab",
           "Enter",
-          "Space"
+          "Space",
+          "Arrow keys",
+          "Escape"
         ],
         "focusTrap": false,
         "escapeDismiss": false
@@ -1101,7 +1110,7 @@
     "collapsible": {
       "type": "registry:ui",
       "title": "Collapsible",
-      "description": "Sección plegable: fila con título y botón disparador que muestra u oculta el contenido con altura animada; open controlable y aviso toggled.",
+      "description": "Sección plegable: fila con título y botón disparador que muestra u oculta el contenido con altura animada; open controlable y aviso toggled. CollapsibleContent despliega el contenido bajo tu propia cabecera.",
       "category": "display",
       "files": [
         "components/collapsible.slint"
@@ -1466,7 +1475,7 @@
     "resizable": {
       "type": "registry:ui",
       "title": "Resizable",
-      "description": "Grupo de paneles redimensionables en horizontal o vertical, con tamaños por defecto, mínimos y máximos, y asas que se arrastran o se mueven con el teclado.",
+      "description": "Grupo de paneles redimensionables en horizontal o vertical, con tamaños por defecto, mínimos y máximos, y asas que se arrastran o se mueven con el teclado. Asidero con puntos o en forma de píldora que crece.",
       "category": "layout",
       "files": [
         "components/resizable.slint"
@@ -1481,7 +1490,7 @@
     "carousel": {
       "type": "registry:ui",
       "title": "Carousel",
-      "description": "Carrusel de diapositivas horizontal o vertical con botones anterior/siguiente, flechas del teclado, arrastre y desplazamiento animado.",
+      "description": "Carrusel de diapositivas horizontal o vertical con botones anterior/siguiente, flechas del teclado, arrastre y desplazamiento animado; puede dejar asomar las diapositivas vecinas y dar la vuelta en bucle.",
       "category": "display",
       "files": [
         "components/carousel.slint"

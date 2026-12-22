@@ -1,0 +1,15 @@
+//! title: Sin notificaciones
+//! size: 360x240
+import { Empty, EmptyHeader, EmptyMedia, EmptyMediaVariant, EmptyTitle, EmptyDescription } from "components/empty.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Empty {
+    width: 300px;
+    border-width: 1px;
+
+    EmptyHeader {
+        EmptyMedia { icon: IconPaths.bell; variant: EmptyMediaVariant.icon; }
+        EmptyTitle { text: "No hay novedades"; }
+        EmptyDescription { text: "Te avisaremos cuando alguien te mencione o responda."; }
+    }
+}

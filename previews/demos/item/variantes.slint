@@ -1,0 +1,29 @@
+//! title: Las tres variantes
+//! size: 460x320
+import { Item, ItemContent, ItemTitle, ItemDescription, ItemVariant } from "components/item.slint";
+
+export component Example inherits VerticalLayout {
+    width: 400px;
+    spacing: 16px;
+
+    Item {
+        ItemContent {
+            ItemTitle { text: "Sin borde"; }
+            ItemDescription { text: "La variante por defecto, para listas dentro de una tarjeta."; }
+        }
+    }
+    Item {
+        variant: ItemVariant.outline;
+        ItemContent {
+            ItemTitle { text: "Con contorno"; }
+            ItemDescription { text: "Separa cada elemento cuando va suelto en la página."; }
+        }
+    }
+    Item {
+        variant: ItemVariant.muted;
+        ItemContent {
+            ItemTitle { text: "Con fondo tenue"; }
+            ItemDescription { text: "Para lo secundario, como una nota o una ayuda."; }
+        }
+    }
+}

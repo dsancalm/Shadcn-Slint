@@ -1,0 +1,29 @@
+//! title: Icono en recuadro y etiqueta
+//! size: 500x270
+//! top
+import { AccordionItem } from "components/accordion.slint";
+import { BadgeVariant } from "components/badge.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    in-out property <int> current: 0;
+
+    width: 440px;
+
+    for section[i] in [
+        { title: "Seguridad", icon: IconPaths.shield, badge: "Revisar", tone: BadgeVariant.warning, text: "Activa la verificación en dos pasos para proteger la cuenta." },
+        { title: "Pagos", icon: IconPaths.credit-card, badge: "Al día", tone: BadgeVariant.success, text: "Tu tarjeta acaba en 4821 y caduca en septiembre de 2028." },
+        { title: "Integraciones", icon: IconPaths.zap, badge: "3 activas", tone: BadgeVariant.secondary, text: "Calendario, correo y almacenamiento están conectados." },
+    ]: AccordionItem {
+        title: section.title;
+        icon: section.icon;
+        icon-boxed: true;
+        badge: section.badge;
+        badge-variant: section.tone;
+        divider: i < 2;
+        open: root.current == i;
+        toggle => { root.current = root.current == i ? -1 : i; }
+        Text { text: section.text; color: Theme.muted-foreground; font-size: Theme.text-sm; wrap: word-wrap; }
+    }
+}

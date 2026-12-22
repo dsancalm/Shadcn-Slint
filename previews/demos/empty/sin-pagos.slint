@@ -1,0 +1,36 @@
+//! title: Sin pagos
+//! size: 440x360
+import { Empty, EmptyHeader, EmptyContent, EmptyTitle, EmptyDescription } from "components/empty.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Empty {
+    callback request-payment();
+    callback add-manual();
+
+    width: 380px;
+
+    // Ilustración de una tarjeta bancaria.
+    Rectangle {
+        width: 176px;
+        height: 108px;
+        border-radius: Theme.radius-xl;
+        background: @linear-gradient(135deg, Theme.chart-1, Theme.chart-4);
+
+        Rectangle { x: 16px; y: 24px; width: 28px; height: 20px; border-radius: 4px; background: white.transparentize(30%); }
+        for group in 4: Rectangle { x: 16px + group * 38px; y: 64px; width: 30px; height: 6px; border-radius: 3px; background: white.transparentize(40%); }
+        Rectangle { x: 16px; y: 84px; width: 64px; height: 6px; border-radius: 3px; background: white.transparentize(60%); }
+    }
+    EmptyHeader {
+        EmptyTitle { text: "No has cobrado nada todavía"; }
+        EmptyDescription { text: "Envía un enlace de pago o apunta un cobro en efectivo."; }
+    }
+    EmptyContent {
+        HorizontalLayout {
+            spacing: 8px;
+            Button { text: "Pedir un pago"; clicked => { root.request-payment(); } }
+            Button { text: "Apuntar cobro"; variant: ButtonVariant.outline; clicked => { root.add-manual(); } }
+        }
+    }
+}

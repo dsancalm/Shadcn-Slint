@@ -1,0 +1,45 @@
+//! title: Imagen con degradado y autor
+//! size: 380x440
+import { Card } from "components/card.slint";
+import { Avatar } from "components/avatar.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Card {
+    width: 300px;
+    height: 360px;
+    top-space: 0;
+    bottom-space: 0;
+
+    Rectangle {
+        border-radius: Theme.radius-xl;
+        clip: true;
+        background: @linear-gradient(160deg, Theme.chart-4, Theme.chart-1);
+
+        Icon { y: 90px; source: IconPaths.camera; size: 56px; color: white; }
+
+        // Oscurece la parte baja para que el texto se lea sobre cualquier foto.
+        Rectangle {
+            y: parent.height - self.height;
+            height: 200px;
+            background: @linear-gradient(180deg, black.transparentize(100%), black.transparentize(20%));
+        }
+        VerticalLayout {
+            padding: 20px;
+            spacing: 12px;
+            alignment: end;
+            Text {
+                text: "Amanecer en los Monegros";
+                color: white;
+                font-size: Theme.text-xl;
+                font-weight: Theme.font-semibold;
+                wrap: word-wrap;
+            }
+            HorizontalLayout {
+                spacing: 8px;
+                Avatar { fallback: "IP"; size: sm; }
+                Text { text: "Inés Pardo"; color: white; font-size: Theme.text-sm; vertical-alignment: center; }
+            }
+        }
+    }
+}

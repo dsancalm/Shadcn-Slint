@@ -1,0 +1,27 @@
+//! title: Vertical 9:16
+//! size: 280x410
+import { AspectRatio } from "components/aspect-ratio.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Avatar } from "components/avatar.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits AspectRatio {
+    width: 200px;
+    ratio: 9 / 16;
+    border-radius: Theme.radius-xl;
+
+    Rectangle {
+        background: @linear-gradient(200deg, Theme.chart-4, Theme.chart-5);
+
+        Icon { source: IconPaths.camera; size: 40px; color: white; }
+        HorizontalLayout {
+            y: 12px;
+            height: 24px;
+            padding-left: 12px;
+            spacing: 8px;
+            alignment: start;
+            Avatar { fallback: "ML"; size: sm; }
+            Text { text: "Mario Lluch"; color: white; font-size: Theme.text-xs; font-weight: Theme.font-medium; vertical-alignment: center; }
+        }
+    }
+}

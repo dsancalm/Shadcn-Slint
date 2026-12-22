@@ -1,0 +1,31 @@
+//! title: Sin tareas
+//! size: 440x300
+import { Empty, EmptyHeader, EmptyMedia, EmptyMediaVariant, EmptyContent, EmptyTitle, EmptyDescription } from "components/empty.slint";
+import { Input } from "components/input.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Empty {
+    in-out property <int> pending;
+    in-out property <string> draft;
+
+    width: 380px;
+
+    EmptyHeader {
+        EmptyMedia { icon: IconPaths.check-circle; variant: EmptyMediaVariant.icon; }
+        EmptyTitle { text: root.pending == 0 ? "Nada pendiente" : "Tareas pendientes: " + root.pending; }
+        EmptyDescription { text: "Escribe una tarea y pulsa Intro."; }
+    }
+    EmptyContent {
+        Input {
+            width: 280px;
+            text <=> root.draft;
+            placeholder: "Llamar al fontanero";
+            accepted(text) => {
+                if text != "" {
+                    root.pending += 1;
+                    root.draft = "";
+                }
+            }
+        }
+    }
+}

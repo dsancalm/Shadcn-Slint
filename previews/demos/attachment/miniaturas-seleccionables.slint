@@ -1,0 +1,51 @@
+//! title: Miniaturas seleccionables
+//! size: 500x250
+import { Attachment, AttachmentAction, AttachmentOrientation } from "components/attachment.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+struct Photo { name: string, selected: bool }
+
+export component Example inherits VerticalLayout {
+    in-out property <[Photo]> photos: [
+        { name: "fachada.jpg", selected: true },
+        { name: "tejado.jpg" },
+        { name: "patio.jpg", selected: true },
+    ];
+
+    spacing: 12px;
+
+    HorizontalLayout {
+        spacing: 12px;
+        alignment: center;
+
+        for photo in root.photos: Rectangle {
+            width: card.min-width + 8px;
+            height: card.max-height + 8px;
+            border-radius: Theme.radius-xl + 4px;
+            border-width: 2px;
+            border-color: photo.selected ? Theme.ring : transparent;
+
+            // Un clic en la miniatura la marca; con el teclado, usa su botón.
+            TouchArea {
+                mouse-cursor: pointer;
+                clicked => { photo.selected = !photo.selected; }
+            }
+            card := Attachment {
+                x: 4px;
+                y: 4px;
+                width: self.min-width;
+                height: self.max-height;
+                orientation: AttachmentOrientation.vertical;
+                title: photo.name;
+                icon: IconPaths.image;
+
+                AttachmentAction {
+                    icon: photo.selected ? IconPaths.check-circle : IconPaths.circle;
+                    label: (photo.selected ? "Desmarcar " : "Marcar ") + photo.name;
+                    clicked => { photo.selected = !photo.selected; }
+                }
+            }
+        }
+    }
+}
