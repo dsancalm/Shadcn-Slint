@@ -1,0 +1,10 @@
+//! title: Enlace con icono delante
+//! size: 280x100
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    text: "Copiar enlace de invitación";
+    icon: IconPaths.link;
+    variant: ButtonVariant.link;
+}

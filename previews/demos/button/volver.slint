@@ -1,0 +1,10 @@
+//! title: Volver atrás
+//! size: 260x100
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    text: "Volver a proyectos";
+    icon: IconPaths.arrow-left;
+    variant: ButtonVariant.ghost;
+}

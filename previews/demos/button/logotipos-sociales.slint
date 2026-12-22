@@ -1,0 +1,72 @@
+//! title: Seis accesos sociales
+//! size: 360x100
+import { ContentButton, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Letra inherits Rectangle {
+    in property <string> letra;
+    in property <color> tinta;
+
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border-width: 1px;
+    border-color: tinta;
+
+    Text {
+        text: root.letra;
+        color: root.tinta;
+        font-size: 11px;
+        font-weight: Theme.font-bold;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+}
+
+export component Example inherits HorizontalLayout {
+    spacing: 8px;
+    alignment: center;
+
+    ContentButton {
+        accessible-label: "Entrar con Google";
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon;
+
+        Letra { letra: "G"; tinta: Theme.foreground; }
+    }
+    ContentButton {
+        accessible-label: "Entrar con GitHub";
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon;
+
+        Letra { letra: "H"; tinta: Theme.foreground; }
+    }
+    ContentButton {
+        accessible-label: "Entrar con Microsoft";
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon;
+
+        Letra { letra: "M"; tinta: Theme.foreground; }
+    }
+    ContentButton {
+        accessible-label: "Entrar con Apple";
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon;
+
+        Letra { letra: "A"; tinta: Theme.foreground; }
+    }
+    ContentButton {
+        accessible-label: "Entrar con Facebook";
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon;
+
+        Letra { letra: "F"; tinta: Theme.foreground; }
+    }
+    ContentButton {
+        accessible-label: "Entrar con LinkedIn";
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon;
+
+        Letra { letra: "L"; tinta: Theme.foreground; }
+    }
+}

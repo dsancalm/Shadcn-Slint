@@ -1,0 +1,23 @@
+//! title: Guardar, guardando y guardado
+//! size: 260x100
+import { Button } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    // 0: sin guardar, 1: guardando, 2: guardado.
+    property <int> estado;
+
+    text: estado == 0 ? "Guardar cambios" : estado == 1 ? "Guardando" : "Guardado";
+    icon: estado == 2 ? IconPaths.check : "";
+    loading: estado == 1;
+    loading-label: "Guardando";
+    width: 180px;
+    clicked => { self.estado = 1; }
+
+    // Sustituye el temporizador por la respuesta de tu guardado.
+    Timer {
+        interval: 1500ms;
+        running: root.estado > 0;
+        triggered => { root.estado = root.estado == 1 ? 2 : 0; }
+    }
+}

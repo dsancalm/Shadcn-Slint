@@ -1,0 +1,11 @@
+//! title: Icono extra pequeño
+//! size: 100x80
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    icon: IconPaths.x;
+    size: ButtonSize.icon-xs;
+    variant: ButtonVariant.secondary;
+    accessible-label: "Quitar filtro";
+}

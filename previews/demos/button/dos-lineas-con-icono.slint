@@ -1,0 +1,35 @@
+//! title: Dos líneas con icono
+//! size: 360x120
+import { ContentButton, ButtonVariant } from "components/button.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits ContentButton {
+    variant: ButtonVariant.outline;
+    accessible-label: "Importar contactos desde un archivo CSV";
+    width: 280px;
+
+    Icon {
+        source: IconPaths.upload;
+        size: 20px;
+        color: root.content-color;
+    }
+    VerticalLayout {
+        padding-top: 4px;
+        padding-bottom: 4px;
+        spacing: 2px;
+
+        Text {
+            text: "Importar contactos";
+            color: root.content-color;
+            font-size: Theme.text-sm;
+            font-weight: Theme.font-medium;
+        }
+        Text {
+            text: "Desde un CSV de hasta 5 MB";
+            color: Theme.muted-foreground;
+            font-size: Theme.text-xs;
+        }
+    }
+}

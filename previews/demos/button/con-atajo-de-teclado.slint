@@ -1,0 +1,18 @@
+//! title: Con atajo de teclado
+//! size: 280x100
+import { ContentButton, ButtonVariant } from "components/button.slint";
+import { Kbd, KbdGroup } from "components/kbd.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits ContentButton {
+    text: "Buscar";
+    icon: IconPaths.search;
+    variant: ButtonVariant.outline;
+    children-after: true;
+    accessible-label: "Buscar, Ctrl K";
+
+    KbdGroup {
+        Kbd { text: "Ctrl"; }
+        Kbd { text: "K"; }
+    }
+}
