@@ -1,0 +1,44 @@
+//! title: En una ayuda emergente
+//! size: 300x130
+//! hover: 150,81
+import { Kbd, KbdGroup } from "components/kbd.slint";
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Tooltip, TooltipContent } from "components/tooltip.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    alignment: start;
+    padding-top: 32px;
+
+    HorizontalLayout {
+        alignment: center;
+
+        tip := Tooltip {
+            Button {
+                icon: IconPaths.download;
+                variant: ButtonVariant.outline;
+                size: ButtonSize.icon;
+                accessible-label: "Descargar informe";
+            }
+            TooltipContent {
+                trigger-hover: tip.has-hover;
+
+                HorizontalLayout {
+                    spacing: 8px;
+
+                    Text {
+                        text: "Descargar";
+                        color: Theme.background;
+                        font-size: Theme.text-xs;
+                        vertical-alignment: center;
+                    }
+                    KbdGroup {
+                        Kbd { text: "Ctrl"; }
+                        Kbd { text: "D"; }
+                    }
+                }
+            }
+        }
+    }
+}
