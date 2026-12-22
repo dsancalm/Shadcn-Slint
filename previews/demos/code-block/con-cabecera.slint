@@ -1,0 +1,27 @@
+//! title: Cabecera, números y copiar
+//! size: 624x248
+import { CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockActions, CodeBlockCopyButton, CodeBlockContent } from "components/code-block.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits CodeBlock {
+    property <string> codigo: "from decimal import Decimal, ROUND_HALF_UP\n\ndef con_iva(base: Decimal, tipo=Decimal(\"0.21\")) -> Decimal:\n    total = base * (1 + tipo)\n    return total.quantize(Decimal(\"0.01\"), ROUND_HALF_UP)";
+
+    width: 560px;
+
+    CodeBlockHeader {
+        CodeBlockTitle { text: "facturacion/iva.py"; icon: IconPaths.file; }
+        CodeBlockActions {
+            CodeBlockCopyButton { value: root.codigo; label: "Copiar"; copied-label: "Copiado"; }
+        }
+    }
+    CodeBlockContent {
+        line-numbers: true;
+        lines: [
+            { text: "from decimal import Decimal, ROUND_HALF_UP" },
+            { text: "" },
+            { text: "def con_iva(base: Decimal, tipo=Decimal(\"0.21\")) -> Decimal:" },
+            { text: "    total = base * (1 + tipo)" },
+            { text: "    return total.quantize(Decimal(\"0.01\"), ROUND_HALF_UP)" },
+        ];
+    }
+}

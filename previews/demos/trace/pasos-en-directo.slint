@@ -1,0 +1,45 @@
+//! title: Pasos que llegan en directo
+//! size: 432x232
+import { Trace, TraceLine, TraceStatus } from "components/trace.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    property <[{ icono: string, texto: string, hecho: string }]> pasos: [
+        { icono: IconPaths.search, texto: "Comprobando que quedan dos butacas", hecho: "Fila 7, butacas 11 y 12" },
+        { icono: IconPaths.lock, texto: "Reservando las butacas", hecho: "Reservadas 10 minutos" },
+        { icono: IconPaths.credit-card, texto: "Cobrando 19,80 €", hecho: "Pago aceptado" },
+        { icono: IconPaths.mail, texto: "Enviando las entradas", hecho: "Entradas en tu correo" },
+    ];
+    // Paso en curso; `pasos.length` cuando ha terminado.
+    property <int> paso;
+
+    width: 368px;
+    height: 168px;
+    alignment: space-between;
+
+    Timer {
+        interval: 1400ms;
+        running: root.paso < root.pasos.length;
+        triggered => { root.paso += 1; }
+    }
+
+    Trace {
+        for i in min(root.paso + 1, root.pasos.length): TraceLine {
+            icon: root.pasos[i].icono;
+            title: i < root.paso ? root.pasos[i].hecho : root.pasos[i].texto;
+            status: i == root.paso ? TraceStatus.running : TraceStatus.default;
+        }
+    }
+
+    HorizontalLayout {
+        alignment: start;
+        Button {
+            text: "Repetir la compra";
+            variant: ButtonVariant.outline;
+            size: ButtonSize.sm;
+            enabled: root.paso == root.pasos.length;
+            clicked => { root.paso = 0; }
+        }
+    }
+}

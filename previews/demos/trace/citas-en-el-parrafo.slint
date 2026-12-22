@@ -1,0 +1,35 @@
+//! title: Citas dentro del párrafo
+//! size: 488x272
+import { Trace, TraceLine } from "components/trace.slint";
+import { Separator } from "components/separator.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    // Fuente señalada al pulsar su número en el texto.
+    property <string> citada: "1";
+
+    width: 424px;
+    spacing: 12px;
+
+    StyledText {
+        text: @markdown("Puedes devolver una compra por internet durante 14 días naturales desde que la recibes [[1]](1). El vendedor tiene otros 14 para devolverte el dinero [[2]](2), aunque puede esperar a tener el paquete [[3]](3).");
+        default-color: Theme.foreground;
+        default-font-size: Theme.text-sm;
+        link-color: Theme.info;
+        link-clicked(numero) => { root.citada = numero; }
+    }
+    Separator { }
+    Trace {
+        for fuente[i] in [
+            "Ley de consumidores, artículo 102: desistimiento",
+            "Ley de consumidores, artículo 107: reembolso",
+            "Condiciones de venta de la tienda, apartado 6",
+        ]: TraceLine {
+            icon: root.citada == i + 1 ? IconPaths.check : IconPaths.book;
+            title: "[" + (i + 1) + "] " + fuente;
+            interactive: true;
+            clicked => { root.citada = i + 1; }
+        }
+    }
+}

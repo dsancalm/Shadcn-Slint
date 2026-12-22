@@ -1,0 +1,40 @@
+//! title: Orquestador con tres agentes
+//! size: 448x376
+import { Trace, TraceLine, TraceCollapsible, TraceStatus } from "components/trace.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Trace {
+    width: 384px;
+
+    TraceCollapsible {
+        icon: IconPaths.users;
+        title: "Organizando el viaje a Lisboa";
+        description: "3 agentes";
+        open: true;
+
+        TraceCollapsible {
+            icon: IconPaths.plane;
+            title: "Agente de vuelos";
+            description: "8 s";
+            open: true;
+
+            TraceLine { title: "Comparó 14 vuelos"; }
+            TraceLine { title: "Eligió la ida del viernes a las 7:40"; }
+        }
+        TraceCollapsible {
+            icon: IconPaths.building;
+            title: "Agente de alojamiento";
+            status: TraceStatus.running;
+            open: true;
+
+            TraceLine { title: "Buscando en Alfama y Baixa"; status: TraceStatus.running; }
+        }
+        TraceCollapsible {
+            icon: IconPaths.map-pin;
+            title: "Agente de actividades";
+            status: TraceStatus.pending;
+
+            TraceLine { title: "Espera a saber dónde dormís"; }
+        }
+    }
+}

@@ -1,0 +1,34 @@
+//! title: Importación de CSV
+//! size: 448x360
+import { Trace, TraceLine, TraceCollapsible, TraceStatus } from "components/trace.slint";
+import { Progress } from "components/progress.slint";
+import { Card, CardHeader, CardTitle, CardContent } from "components/card.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Card {
+    width: 384px;
+
+    CardHeader {
+        CardTitle { text: "socios-2026.csv"; }
+    }
+    CardContent {
+        spacing: 16px;
+
+        Progress { value: 1187; max: 1204; }
+        Trace {
+            TraceLine { icon: IconPaths.upload; title: "1 204 filas leídas"; }
+            TraceLine { icon: IconPaths.check; title: "1 187 socios importados"; }
+            TraceCollapsible {
+                icon: IconPaths.alert-triangle;
+                title: "17 filas sin importar";
+                status: TraceStatus.error;
+                open: true;
+
+                TraceLine { title: "Fila 88: la fecha 31/02/2001 no existe"; }
+                TraceLine { title: "Fila 203: correo sin arroba"; }
+                TraceLine { title: "Fila 517: DNI repetido"; }
+                TraceLine { title: "14 filas más en errores.csv"; }
+            }
+        }
+    }
+}

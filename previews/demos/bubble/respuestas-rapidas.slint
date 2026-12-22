@@ -1,0 +1,32 @@
+//! title: Burbujas que son botones
+//! size: 448x312
+import { Bubble, BubbleAlign, BubbleVariant } from "components/bubble.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+
+export component Example inherits VerticalLayout {
+    property <[string]> opciones: ["Cambiar la fecha", "Añadir equipaje", "Hablar con una persona"];
+    property <string> elegida;
+
+    width: 384px;
+    spacing: 8px;
+
+    Bubble {
+        text: "Tu vuelo a Tenerife sale el viernes. ¿Qué necesitas?";
+        variant: BubbleVariant.muted;
+    }
+
+    for opcion in root.opciones: HorizontalLayout {
+        alignment: end;
+        Button {
+            text: opcion;
+            variant: root.elegida == opcion ? ButtonVariant.default : ButtonVariant.outline;
+            border-radius: self.height / 2;
+            clicked => { root.elegida = opcion; }
+        }
+    }
+
+    if root.elegida != "": Bubble {
+        text: "Vale: «" + root.elegida + "». Dame un momento.";
+        variant: BubbleVariant.muted;
+    }
+}

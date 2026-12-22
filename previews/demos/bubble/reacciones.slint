@@ -1,0 +1,42 @@
+//! title: Reacciones que se pulsan
+//! size: 448x300
+import { Bubble, BubbleAlign, BubbleVariant, BubbleReactionsSide } from "components/bubble.slint";
+import { Toggle, ToggleVariant, ToggleSize } from "components/toggle.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    property <bool> me-gusta;
+
+    width: 384px;
+    spacing: 16px;
+
+    Bubble {
+        text: "He reservado la casa rural para el puente de mayo.";
+        variant: BubbleVariant.muted;
+        reactions: "3";
+        reactions-icon: IconPaths.heart;
+    }
+    Bubble {
+        text: "¡Qué bien! Yo me encargo de la compra.";
+        align: BubbleAlign.end;
+        reactions: "Vista por todos";
+        reactions-icon: IconPaths.check-check;
+        reactions-side: BubbleReactionsSide.top;
+        reactions-align: BubbleAlign.start;
+    }
+    Bubble {
+        text: "Las fotos de la casa están en el grupo.";
+        variant: BubbleVariant.muted;
+
+        HorizontalLayout {
+            alignment: start;
+            Toggle {
+                variant: ToggleVariant.outline;
+                size: ToggleSize.sm;
+                icon: IconPaths.heart;
+                text: "Me gusta · " + (self.checked ? 5 : 4);
+                checked <=> root.me-gusta;
+            }
+        }
+    }
+}

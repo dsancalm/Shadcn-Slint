@@ -1,0 +1,38 @@
+//! title: Reglas de permisos
+//! size: 512x336
+import { Trace, TraceLine, TraceCollapsible, TraceStatus } from "components/trace.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    property <bool> permitido;
+
+    width: 448px;
+    height: 272px;
+    alignment: start;
+
+    Trace {
+        TraceLine { icon: IconPaths.check; title: "Leer src/config.ts"; description: "permitido por «leer src/**»"; }
+        TraceLine { icon: IconPaths.check; title: "Ejecutar npm run lint"; description: "permitido por «npm run *»"; }
+        TraceLine { icon: IconPaths.lock; title: "Leer .env.produccion"; description: "denegado por «.env*»"; status: TraceStatus.error; }
+        TraceCollapsible {
+            icon: root.permitido ? IconPaths.check : IconPaths.help-circle;
+            title: "git push origin main";
+            description: root.permitido ? "permitido esta vez" : "ninguna regla lo cubre";
+            open: true;
+
+            TraceLine { title: "Publica en la rama principal."; }
+            HorizontalLayout {
+                alignment: start;
+                spacing: 8px;
+                padding-top: 4px;
+                Button {
+                    text: "Permitir una vez";
+                    size: ButtonSize.sm;
+                    enabled: !root.permitido;
+                    clicked => { root.permitido = true; }
+                }
+            }
+        }
+    }
+}

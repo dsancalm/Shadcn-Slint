@@ -1,0 +1,41 @@
+//! title: Instalación de componentes
+//! size: 448x304
+import { Trace, TraceLine, TraceStatus } from "components/trace.slint";
+import { Progress } from "components/progress.slint";
+import { Card, CardContent } from "components/card.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Card {
+    property <[string]> ficheros: [
+        "theme/tokens.slint",
+        "components/icon.slint",
+        "components/focus-ring.slint",
+        "components/spinner.slint",
+        "components/button.slint",
+    ];
+    property <int> copiados;
+
+    width: 384px;
+
+    Timer {
+        interval: 900ms;
+        running: root.copiados < root.ficheros.length;
+        triggered => { root.copiados += 1; }
+    }
+
+    CardContent {
+        spacing: 16px;
+
+        Progress {
+            value: root.copiados;
+            max: root.ficheros.length;
+        }
+        Trace {
+            for fichero[i] in root.ficheros: TraceLine {
+                icon: i < root.copiados ? IconPaths.check : IconPaths.file;
+                title: fichero;
+                status: i < root.copiados ? TraceStatus.default : i == root.copiados ? TraceStatus.running : TraceStatus.pending;
+            }
+        }
+    }
+}

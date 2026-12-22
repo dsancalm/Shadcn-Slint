@@ -1,0 +1,50 @@
+//! title: Pregunta que se salta
+//! size: 448x304
+import {
+    Questionnaire, QuestionnaireItem, QuestionnaireChoices,
+    QuestionnaireActions, QuestionnaireSkip, QuestionnaireNext,
+} from "components/questionnaire.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Questionnaire {
+    property <int> eleccion: -1;
+    property <string> resultado;
+
+    width: 384px;
+
+    QuestionnaireItem {
+        title: "¿Cómo nos has conocido?";
+        description: "Es opcional: puedes saltarla.";
+        QuestionnaireChoices {
+            selected-index <=> root.eleccion;
+            selected => { root.resultado = ""; }
+            choices: [
+                { label: "Por una amistad" },
+                { label: "Buscando en internet" },
+                { label: "En un cartel o folleto" },
+            ];
+        }
+    }
+
+    QuestionnaireActions {
+        Text {
+            text: root.resultado;
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+            vertical-alignment: center;
+            horizontal-stretch: 1;
+        }
+        QuestionnaireSkip {
+            text: "Saltar";
+            clicked => {
+                root.eleccion = -1;
+                root.resultado = "Pregunta saltada";
+            }
+        }
+        QuestionnaireNext {
+            text: "Continuar";
+            enabled: root.eleccion >= 0;
+            clicked => { root.resultado = "Respuesta guardada"; }
+        }
+    }
+}
