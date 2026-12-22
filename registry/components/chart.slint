@@ -31,7 +31,9 @@ component ChartIndicator inherits Rectangle {
     background: indicator == ChartTooltipIndicator.dashed ? transparent : tint;
 
     // Slint no tiene bordes discontinuos: la variante `dashed` se dibuja con trazos de 3px.
+    // Con `y`, el número de trazos depende del alto sin influir en él.
     if indicator == ChartTooltipIndicator.dashed: VerticalLayout {
+        y: 0;
         spacing: 2px;
         for i in max(1, floor((root.height + 2px) / 5px)): Rectangle {
             height: 3px;
