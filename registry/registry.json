@@ -476,13 +476,14 @@
     "avatar": {
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "Imagen circular recortada con iniciales de respaldo cuando no hay imagen, en tamaños sm, default y lg; incluye AvatarGroup (avatares superpuestos) y AvatarGroupCount.",
+      "description": "Imagen recortada con iniciales o icono de respaldo, en tamaños sm, default, lg o libre, redonda o cuadrada, con anillo de color y punto de estado en cualquier esquina. Incluye AvatarGroup (avatares superpuestos) y AvatarGroupCount.",
       "category": "media",
       "files": [
         "components/avatar.slint"
       ],
       "requires": [
-        "theme"
+        "theme",
+        "icon"
       ],
       "a11y": { "focusable": false, "keyboard": [], "focusTrap": false, "escapeDismiss": false }
     },
