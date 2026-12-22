@@ -1,0 +1,17 @@
+//! title: Con descripción
+//! size: 380x200
+import { Textarea } from "components/textarea.slint";
+import { Field, FieldDescription, FieldLabel } from "components/field.slint";
+
+export component Example inherits Field {
+    width: 320px;
+    alignment: center;
+    spacing: 8px;
+
+    FieldLabel { text: "Alergias o intolerancias"; }
+    Textarea {
+        placeholder: "Frutos secos, lactosa…";
+        accessible-label: "Alergias o intolerancias";
+    }
+    FieldDescription { text: "La cocina lo verá junto a tu reserva."; }
+}

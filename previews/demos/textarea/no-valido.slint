@@ -1,0 +1,20 @@
+//! title: Texto no válido
+//! size: 380x180
+import { Textarea } from "components/textarea.slint";
+import { Field, FieldError, FieldLabel } from "components/field.slint";
+
+export component Example inherits Field {
+    property <bool> valid: reason.text.character-count >= 20;
+
+    width: 320px;
+    alignment: center;
+    spacing: 8px;
+
+    FieldLabel { text: "Motivo de la devolución"; invalid: !root.valid; }
+    reason := Textarea {
+        text: "No me vale.";
+        invalid: !root.valid;
+        accessible-label: "Motivo de la devolución";
+    }
+    if !root.valid: FieldError { text: "Cuéntanos algo más: mínimo 20 caracteres."; }
+}
