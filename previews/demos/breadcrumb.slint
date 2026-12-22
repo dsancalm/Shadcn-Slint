@@ -7,14 +7,20 @@ export component BreadcrumbDemo inherits VerticalLayout {
     alignment: center;
 
     Breadcrumb {
+        label: "Ruta";
+        current-label: "página actual";
         items: [{ text: "Inicio", icon: IconPaths.home }, { text: "Componentes" }, { text: "Breadcrumb" }];
         navigate(index) => { debug("Ir a", index); }
     }
     Breadcrumb {
+        label: "Ruta";
+        current-label: "página actual";
         separator: IconPaths.slash;
         items: [{ text: "Inicio" }, { text: "Documentación" }, { text: "Construcción" }];
     }
     Breadcrumb {
+        label: "Ruta";
+        current-label: "página actual";
         max-items: 3;
         ellipsis-label: "Más";
         items: [{ text: "Inicio" }, { text: "Proyectos" }, { text: "2026" }, { text: "Informes" }, { text: "Trimestre 4" }];

@@ -31,6 +31,8 @@ export component Calendar inherits Rectangle {
     in property <[string]> weekday-names: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
     in property <string> previous-month-label: "Previous month";
     in property <string> next-month-label: "Next month";
+    /// Descripción accesible del día de hoy.
+    in property <string> today-label: "today";
     /// Muestra los días de los meses vecinos para completar las semanas.
     in property <bool> show-outside-days: true;
     /// Se elige un día (con clic, Enter o Espacio); `date` ya está actualizado.
@@ -145,8 +147,7 @@ export component Calendar inherits Rectangle {
 
         Rectangle {
             grid-focus := FocusScope {
-                focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-                focus-lost => { root.keyboard-focus = false; }
+                focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation; } }
                 key-pressed(event) => {
                     root.keyboard-focus = true;
                     if event.text == Key.LeftArrow { root.move-focus(root.add-days(root.focused, -1)); return accept; }
@@ -206,7 +207,7 @@ export component Calendar inherits Rectangle {
                             accessible-label: day.day + " " + root.month-names[day.month - 1] + " " + day.year;
                             accessible-item-selectable: true;
                             accessible-item-selected: chosen;
-                            accessible-description: is-today ? "today" : "";
+                            accessible-description: is-today ? root.today-label : "";
                             accessible-action-default => { root.choose(day); }
 
                             touch := TouchArea {

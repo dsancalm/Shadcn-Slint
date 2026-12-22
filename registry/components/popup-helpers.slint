@@ -133,9 +133,9 @@ export component CloseButton inherits Rectangle {
 
     animate opacity { duration: Theme.duration-fast; easing: ease-out; }
 
+    forward-focus: focus;
     focus := FocusScope {
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => { root.keyboard-focus = false; }
+        focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation || reason == FocusReason.programmatic; } }
         key-pressed(event) => {
             if event.text == Key.Return || event.text == Key.Space {
                 if !event.repeat { root.clicked(); }
@@ -187,8 +187,8 @@ export component PickerTrigger inherits Rectangle {
 
     property <bool> hovered: touch.has-hover && enabled;
     property <bool> keyboard-focus;
-    // La lista se abrió con el teclado: al cerrarse, el foco vuelve con el anillo visible.
-    property <bool> opened-by-keyboard;
+    // La lista se abrió con el puntero: al cerrarse, el foco vuelve sin anillo.
+    property <bool> opened-by-pointer;
     property <color> content-color: text == "" ? Theme.muted-foreground : outline && hovered ? Theme.accent-foreground : Theme.foreground;
 
     forward-focus: focus;
@@ -202,16 +202,15 @@ export component PickerTrigger inherits Rectangle {
     focus := FocusScope {
         enabled: root.enabled;
         focus-gained(reason) => {
-            root.keyboard-focus = reason == FocusReason.tab-navigation || (root.opened-by-keyboard && reason != FocusReason.pointer-click);
+            if reason != FocusReason.window-activation { root.keyboard-focus = reason == FocusReason.tab-navigation || (!root.opened-by-pointer && reason != FocusReason.pointer-click); }
         }
-        focus-lost => { root.keyboard-focus = false; }
         key-pressed(event) => {
             if root.key-pressed(event) == EventResult.accept {
                 return accept;
             }
             if event.text == Key.Return || event.text == Key.Space || event.text == Key.DownArrow || event.text == Key.UpArrow {
                 if !event.repeat {
-                    root.opened-by-keyboard = true;
+                    root.opened-by-pointer = false;
                     root.open-requested();
                 }
                 return accept;
@@ -224,7 +223,7 @@ export component PickerTrigger inherits Rectangle {
         enabled: root.enabled;
         mouse-cursor: pointer;
         clicked => {
-            root.opened-by-keyboard = false;
+            root.opened-by-pointer = true;
             focus.focus();
             root.open-requested();
         }

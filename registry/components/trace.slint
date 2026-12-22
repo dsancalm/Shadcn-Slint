@@ -151,8 +151,8 @@ export component TraceLine inherits Rectangle {
         accessible-label: root.title;
         accessible-enabled: root.enabled;
         accessible-action-default => { root.clicked(); }
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => { root.keyboard-focus = false; }
+        focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation; } }
+        focus-lost(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = false; } }
         key-pressed(event) => {
             if event.text == Key.Return || event.text == Key.Space {
                 if !event.repeat { root.clicked(); }
@@ -216,8 +216,7 @@ export component TraceCollapsible inherits VerticalLayout {
 
         focus := FocusScope {
             enabled: root.enabled;
-            focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-            focus-lost => { root.keyboard-focus = false; }
+            focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation; } }
             key-pressed(event) => {
                 if event.text == Key.Return || event.text == Key.Space {
                     if !event.repeat { root.toggle(); }

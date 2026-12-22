@@ -268,8 +268,7 @@ export component QuestionnaireChoices inherits Rectangle {
 
     focus := FocusScope {
         enabled: root.enabled;
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => { root.keyboard-focus = false; }
+        focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation; } }
         key-pressed(event) => {
             if event.text == Key.DownArrow || event.text == Key.RightArrow {
                 root.keyboard-focus = true;

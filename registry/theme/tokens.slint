@@ -88,6 +88,8 @@ export global Theme {
     out property <color> ring: is-dark ? scale.c500 : scale.c400;
     // Anillo que rodea al control enfocado (ring-ring/50 en shadcn). Para un contraste de 3:1, ponlo sólido.
     out property <color> focus-ring: ring.transparentize(50%);
+    /// Anillo de un campo no válido con foco.
+    out property <color> destructive-ring: destructive.transparentize(is-dark ? 60% : 80%);
 
     // Capa bajo diálogos y paneles (bg-black/50 en shadcn)
     out property <color> overlay: #00000080;

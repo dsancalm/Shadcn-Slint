@@ -23,6 +23,7 @@ export component DatePicker inherits Rectangle {
     in property <[string]> weekday-names: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
     in property <string> previous-month-label: "Previous month";
     in property <string> next-month-label: "Next month";
+    in property <string> today-label: "today";
     out property <bool> open: popup.is-open;
     /// Texto del disparador para una fecha; cámbialo para tu idioma o formato.
     pure callback format-date(date: CalendarDate) -> string;
@@ -35,6 +36,7 @@ export component DatePicker inherits Rectangle {
 
     width: 280px;
     height: 36px;
+    forward-focus: trigger;
     accessible-role: combobox;
     accessible-label: placeholder;
     accessible-value: has-date ? format-date(date) : "";
@@ -43,7 +45,7 @@ export component DatePicker inherits Rectangle {
     accessible-expanded: popup.is-open;
     accessible-action-default => { popup.show(); }
 
-    PickerTrigger {
+    trigger := PickerTrigger {
         enabled: root.enabled;
         text: root.has-date ? root.format-date(root.date) : "";
         placeholder: root.placeholder;
@@ -78,6 +80,7 @@ export component DatePicker inherits Rectangle {
                     weekday-names: root.weekday-names;
                     previous-month-label: root.previous-month-label;
                     next-month-label: root.next-month-label;
+                    today-label: root.today-label;
                     init => { self.focus(); }
                     selected(d) => {
                         root.date = d;

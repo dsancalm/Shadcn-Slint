@@ -6,6 +6,8 @@ export component PaginationDemo inherits VerticalLayout {
     alignment: center;
 
     Pagination {
+        label: "Paginación";
+        current-label: "página actual";
         total-pages: 10;
         current-page: 5;
         previous-text: "Anterior";
@@ -15,6 +17,8 @@ export component PaginationDemo inherits VerticalLayout {
         page-changed(page) => { debug("Página", page); }
     }
     Pagination {
+        label: "Paginación";
+        current-label: "página actual";
         total-pages: 3;
         current-page: 1;
         previous-text: "";

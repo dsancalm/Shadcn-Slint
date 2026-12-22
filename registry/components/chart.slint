@@ -177,7 +177,7 @@ export component ChartContainer inherits Rectangle {
     in property <bool> show-dots;
     in property <ChartTooltipIndicator> indicator: ChartTooltipIndicator.dot;
     /// Categoría resaltada: la que está bajo el puntero o la elegida con las flechas; -1 si ninguna.
-    out property <int> active-index: hover-index >= 0 ? hover-index : keyboard-focus ? key-index : -1;
+    out property <int> active-index: hover-index >= 0 ? hover-index : focus.has-focus && keyboard-focus ? key-index : -1;
 
     property <int> count: labels.length;
     property <bool> is-bar: type == ChartType.bar;
@@ -248,8 +248,7 @@ export component ChartContainer inherits Rectangle {
 
     focus := FocusScope {
         enabled: root.enabled;
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => { root.keyboard-focus = false; }
+        focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation; } }
         key-pressed(event) => {
             if event.text == Key.RightArrow {
                 root.key-index = min(root.key-index + 1, root.count - 1);

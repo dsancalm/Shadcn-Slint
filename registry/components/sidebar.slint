@@ -36,6 +36,8 @@ component SidebarMenuButton inherits Rectangle {
     in property <string> icon;
     in property <string> badge;
     in property <bool> active;
+    /// Descripción accesible de la entrada activa.
+    in property <string> current-label: "page";
     in property <bool> collapsed;
     in property <bool> enabled: true;
     callback clicked();
@@ -49,7 +51,7 @@ component SidebarMenuButton inherits Rectangle {
     background: highlighted ? Theme.sidebar-accent : transparent;
     accessible-role: button;
     accessible-label: text;
-    accessible-description: active ? "page" : "";
+    accessible-description: active ? current-label : "";
     accessible-enabled: enabled;
     accessible-action-default => {
         if root.enabled {
@@ -59,8 +61,7 @@ component SidebarMenuButton inherits Rectangle {
 
     focus := FocusScope {
         enabled: root.enabled;
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => { root.keyboard-focus = false; }
+        focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation; } }
         key-pressed(event) => {
             if event.text == Key.Return || event.text == Key.Space {
                 if !event.repeat { root.clicked(); }

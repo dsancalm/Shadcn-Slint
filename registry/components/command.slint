@@ -136,8 +136,12 @@ export component Command inherits Rectangle {
                         // Esquinas rectas: así el anillo queda entero fuera del recorte (el arco de una esquina redonda asomaría).
                         border-radius: 0;
                         background: transparent;
-                        accepted => { root.choose(); }
                         key-pressed(event) => {
+                            // Aquí y no en `accepted`, que se repite mientras se mantiene la tecla.
+                            if event.text == Key.Return {
+                                if !event.repeat { root.choose(); }
+                                return accept;
+                            }
                             if event.text == Key.DownArrow {
                                 root.move(1);
                                 return accept;
