@@ -1,0 +1,50 @@
+//! title: Búsqueda con fichas apiladas
+//! size: 440x360
+import { Empty, EmptyHeader, EmptyContent, EmptyTitle, EmptyDescription } from "components/empty.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Slip inherits Rectangle {
+    height: 44px;
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: Theme.input;
+    background: Theme.card;
+
+    Rectangle { x: 10px; y: 10px; width: 24px; height: 24px; border-radius: 12px; background: Theme.muted; }
+    Rectangle { x: 44px; y: 14px; width: 90px; height: 5px; border-radius: 2px; background: Theme.muted; }
+    Rectangle { x: 44px; y: 26px; width: 56px; height: 5px; border-radius: 2px; background: Theme.muted; }
+}
+
+export component Example inherits Empty {
+    callback clear-filters();
+
+    width: 380px;
+
+    // Fichas en abanico con una lupa encima.
+    Rectangle {
+        width: 220px;
+        height: 118px;
+
+        Slip { x: 24px; y: 0; width: 172px; opacity: 0.5; }
+        Slip { x: 12px; y: 30px; width: 196px; opacity: 0.75; }
+        Slip { x: 0; y: 60px; width: 220px; }
+        Rectangle {
+            x: parent.width - 36px;
+            y: parent.height - 36px;
+            width: 40px;
+            height: 40px;
+            border-radius: 20px;
+            background: Theme.primary;
+            Icon { source: IconPaths.search; size: 20px; color: Theme.primary-foreground; }
+        }
+    }
+    EmptyHeader {
+        EmptyTitle { text: "Ninguna ficha coincide"; }
+        EmptyDescription { text: "Con los filtros de ahora no queda ningún paciente."; }
+    }
+    EmptyContent {
+        Button { text: "Quitar filtros"; variant: ButtonVariant.outline; size: ButtonSize.sm; clicked => { root.clear-filters(); } }
+    }
+}

@@ -1,0 +1,42 @@
+//! title: Sin mensajes
+//! size: 440x340
+import { Empty, EmptyHeader, EmptyContent, EmptyTitle, EmptyDescription } from "components/empty.slint";
+import { Button } from "components/button.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Empty {
+    callback write();
+
+    width: 380px;
+
+    // Un sobre que sale volando.
+    Rectangle {
+        width: 160px;
+        height: 96px;
+
+        Rectangle {
+            width: 96px;
+            height: 96px;
+            border-radius: 48px;
+            background: Theme.muted;
+            Icon { source: IconPaths.mail; size: 44px; color: Theme.foreground; }
+        }
+        for trail in [{ x: 8px, y: 34px, w: 20px }, { x: 0px, y: 48px, w: 28px }, { x: 12px, y: 62px, w: 16px }]: Rectangle {
+            x: trail.x;
+            y: trail.y;
+            width: trail.w;
+            height: 2px;
+            border-radius: 1px;
+            background: Theme.muted-foreground;
+        }
+        Icon { x: 124px; y: 8px; source: IconPaths.send; size: 28px; color: Theme.muted-foreground; }
+    }
+    EmptyHeader {
+        EmptyTitle { text: "Aún no hay conversaciones"; }
+        EmptyDescription { text: "Escribe a tu casera o a tus vecinos desde aquí."; }
+    }
+    EmptyContent {
+        Button { text: "Nuevo mensaje"; icon: IconPaths.send; clicked => { root.write(); } }
+    }
+}

@@ -1,0 +1,45 @@
+//! title: Sin comentarios
+//! size: 440x340
+import { Empty, EmptyHeader, EmptyContent, EmptyTitle, EmptyDescription } from "components/empty.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Bubble inherits Rectangle {
+    in property <bool> mine;
+
+    height: 38px;
+    border-radius: Theme.radius-xl;
+    background: mine ? Theme.primary : Theme.muted;
+
+    for line in [{ y: 12px, w: 70px }, { y: 22px, w: 44px }]: Rectangle {
+        x: 16px;
+        y: line.y;
+        width: line.w;
+        height: 4px;
+        border-radius: 2px;
+        background: (root.mine ? Theme.primary-foreground : Theme.muted-foreground).transparentize(40%);
+    }
+}
+
+export component Example inherits Empty {
+    callback comment();
+
+    width: 380px;
+
+    // Ilustración: dos bocadillos.
+    Rectangle {
+        width: 160px;
+        height: 80px;
+
+        Bubble { x: 0; y: 0; width: 110px; }
+        Bubble { x: 50px; y: 42px; width: 110px; mine: true; }
+    }
+    EmptyHeader {
+        EmptyTitle { text: "Nadie ha comentado"; }
+        EmptyDescription { text: "Sé la primera persona en opinar sobre este plano."; }
+    }
+    EmptyContent {
+        Button { text: "Escribir comentario"; icon: IconPaths.edit; variant: ButtonVariant.outline; size: ButtonSize.sm; clicked => { root.comment(); } }
+    }
+}

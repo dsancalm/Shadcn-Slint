@@ -1,0 +1,30 @@
+//! title: Sin datos de analítica
+//! size: 460x340
+import { Empty, EmptyHeader, EmptyMedia, EmptyMediaVariant, EmptyContent, EmptyTitle, EmptyDescription } from "components/empty.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Empty {
+    callback install();
+
+    width: 400px;
+    border-width: 1px;
+
+    // Siluetas de las barras que aparecerán.
+    HorizontalLayout {
+        height: 72px;
+        spacing: 8px;
+        for bar in [28px, 44px, 36px, 60px, 48px, 72px, 56px]: VerticalLayout {
+            alignment: end;
+            Rectangle { width: 20px; height: bar; border-radius: Theme.radius-sm; background: Theme.muted; }
+        }
+    }
+    EmptyHeader {
+        EmptyTitle { text: "Aún no hay visitas"; }
+        EmptyDescription { text: "Los gráficos se llenan un día después de instalar el contador."; }
+    }
+    EmptyContent {
+        Button { text: "Instalar el contador"; icon: IconPaths.code; size: ButtonSize.sm; clicked => { root.install(); } }
+    }
+}
