@@ -1,0 +1,22 @@
+//! title: Ficha vertical de empleado
+//! size: 480x290
+import { Table } from "components/table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 420px;
+
+    Table {
+        columns: [
+            { title: "Empleada", width: 150px },
+            { title: "Nuria Campos" },
+        ];
+        rows: [
+            ["Puesto", "Jefa de almacén"],
+            ["Departamento", "Logística"],
+            ["Alta", "1 de septiembre de 2019"],
+            ["Correo", "nuria.campos@ejemplo.es"],
+            ["Extensión", "142"],
+            ["Turno", "De 7:00 a 15:00"],
+        ];
+    }
+}

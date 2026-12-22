@@ -623,7 +623,7 @@
     "table": {
       "type": "registry:ui",
       "title": "Table",
-      "description": "Tabla de texto con cabecera, filas, pie y leyenda; columnas de ancho fijo o repartido con su alineación, cabeceras ordenables, filas seleccionables y ventana de filas para paginar.",
+      "description": "Tabla con cabecera, filas, pie y leyenda. Las filas son texto, datos con avatar, badge, icono o segunda línea, o las compones con TableRow y TableCell. Tiene selección simple o múltiple, menú por fila, densidad, rayado, bordes, columnas ocultables y de ancho ajustable, filas virtualizadas con cabecera fija y estado de carga.",
       "category": "data",
       "files": [
         "components/table.slint"
@@ -631,7 +631,14 @@
       "requires": [
         "theme",
         "focus-ring",
-        "icon"
+        "icon",
+        "avatar",
+        "badge",
+        "button",
+        "checkbox",
+        "dropdown-menu",
+        "scroll-area",
+        "skeleton"
       ],
       "a11y": {
         "focusable": true,
@@ -641,10 +648,11 @@
           "Home",
           "End",
           "Enter",
-          "Space"
+          "Space",
+          "Escape"
         ],
         "focusTrap": false,
-        "escapeDismiss": false
+        "escapeDismiss": true
       }
     },
     "text": {

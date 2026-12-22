@@ -1,0 +1,48 @@
+//! title: Clasificación con niveles
+//! size: 580x300
+import { Avatar, AvatarSize } from "components/avatar.slint";
+import { Badge, BadgeAppearance, BadgeVariant } from "components/badge.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Table, TableCell, TableColumn, TableRow } from "components/table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 520px;
+
+    property <[TableColumn]> columnas: [
+        { title: "Puesto", width: 70px, align: TextHorizontalAlignment.center },
+        { title: "Jugador" },
+        { title: "Nivel", width: 120px },
+        { title: "Puntos", width: 90px, align: TextHorizontalAlignment.right },
+    ];
+    property <[{ nombre: string, iniciales: string, puntos: int }]> jugadores: [
+        { nombre: "Alba Ferrándiz", iniciales: "AF", puntos: 2480 },
+        { nombre: "Unai Goikoetxea", iniciales: "UG", puntos: 2115 },
+        { nombre: "Lucía Ocaña", iniciales: "LO", puntos: 1630 },
+        { nombre: "Mateo Sandoval", iniciales: "MS", puntos: 920 },
+        { nombre: "Jimena Soto", iniciales: "JS", puntos: 640 },
+    ];
+
+    Table {
+        columns: root.columnas;
+        for j[i] in root.jugadores: TableRow {
+            label: j.nombre;
+            divider: i < root.jugadores.length - 1;
+            TableCell { column: root.columnas[0]; text: i + 1; font-weight: 600; }
+            TableCell {
+                column: root.columnas[1];
+                text: j.nombre;
+                Avatar { fallback: j.iniciales; size: AvatarSize.sm; }
+            }
+            TableCell {
+                column: root.columnas[2];
+                Badge {
+                    text: j.puntos >= 2000 ? "Oro" : j.puntos >= 1000 ? "Plata" : "Bronce";
+                    icon: IconPaths.star;
+                    variant: j.puntos >= 2000 ? BadgeVariant.warning : j.puntos >= 1000 ? BadgeVariant.secondary : BadgeVariant.outline;
+                    appearance: BadgeAppearance.soft;
+                }
+            }
+            TableCell { column: root.columnas[3]; text: j.puntos; }
+        }
+    }
+}
