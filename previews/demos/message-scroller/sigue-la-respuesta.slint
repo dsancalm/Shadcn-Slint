@@ -1,11 +1,11 @@
 //! title: Sigue la respuesta en directo
-//! size: 432x408
+//! size: 448x424
 import { MessageScroller, MessageScrollerItem } from "components/message-scroller.slint";
 import { Bubble, BubbleAlign, BubbleVariant } from "components/bubble.slint";
 import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
-import { Card } from "components/card.slint";
+import { Theme } from "theme/tokens.slint";
 
-export component Example inherits Card {
+export component Example inherits Rectangle {
     property <[string]> trozos: [
         "Para preparar la mudanza, empieza por lo que no usas a diario. ",
         "Los libros van en cajas pequeñas: llenas pesan mucho. ",
@@ -20,6 +20,10 @@ export component Example inherits Card {
 
     width: 384px;
     height: 360px;
+    border-radius: Theme.radius-xl;
+    border-width: 1px;
+    border-color: Theme.border;
+    background: Theme.card;
 
     Timer {
         interval: 700ms;
@@ -31,35 +35,39 @@ export component Example inherits Card {
         }
     }
 
-    MessageScroller {
-        content-padding: 16px;
-        scroll-button-label: "Ir al final";
+    VerticalLayout {
+        padding-bottom: 12px;
 
-        MessageScrollerItem {
-            Bubble { text: "¿Cuántas cajas necesito para un piso de dos habitaciones?"; align: BubbleAlign.end; }
-        }
-        MessageScrollerItem {
-            Bubble { text: "Entre 30 y 40, contando la cocina."; variant: BubbleVariant.ghost; }
-        }
-        MessageScrollerItem {
-            Bubble { text: "Me mudo el sábado. ¿Cómo lo organizo?"; align: BubbleAlign.end; }
-        }
-        MessageScrollerItem {
-            Bubble { text: root.respuesta; variant: BubbleVariant.ghost; }
-        }
-    }
+        MessageScroller {
+            content-padding: 16px;
+            scroll-button-label: "Ir al final";
 
-    HorizontalLayout {
-        alignment: center;
-        Button {
-            text: root.escribiendo ? "Escribiendo…" : "Repetir respuesta";
-            variant: ButtonVariant.outline;
-            size: ButtonSize.sm;
-            enabled: !root.escribiendo;
-            clicked => {
-                root.respuesta = "";
-                root.siguiente = 0;
-                root.escribiendo = true;
+            MessageScrollerItem {
+                Bubble { text: "¿Cuántas cajas necesito para un piso de dos habitaciones?"; align: BubbleAlign.end; }
+            }
+            MessageScrollerItem {
+                Bubble { text: "Entre 30 y 40, contando la cocina."; variant: BubbleVariant.ghost; }
+            }
+            MessageScrollerItem {
+                Bubble { text: "Me mudo el sábado. ¿Cómo lo organizo?"; align: BubbleAlign.end; }
+            }
+            MessageScrollerItem {
+                Bubble { text: root.respuesta; variant: BubbleVariant.ghost; }
+            }
+        }
+
+        HorizontalLayout {
+            alignment: center;
+            Button {
+                text: root.escribiendo ? "Escribiendo…" : "Repetir respuesta";
+                variant: ButtonVariant.outline;
+                size: ButtonSize.sm;
+                enabled: !root.escribiendo;
+                clicked => {
+                    root.respuesta = "";
+                    root.siguiente = 0;
+                    root.escribiendo = true;
+                }
             }
         }
     }

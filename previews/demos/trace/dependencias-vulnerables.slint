@@ -1,10 +1,11 @@
 //! title: Dependencias vulnerables
-//! size: 512x320
+//! size: 422x175
+//! top
 import { Trace, TraceLine, TraceCollapsible } from "components/trace.slint";
 import { Badge, BadgeVariant, BadgeAppearance, BadgeSize } from "components/badge.slint";
 
 export component Example inherits Trace {
-    width: 448px;
+    width: 368px;
 
     for aviso[i] in [
         { paquete: "lector-xml 2.3.1", gravedad: "Crítica", tono: BadgeVariant.destructive, fallo: "Lee ficheros del servidor desde un XML.", arreglo: "Actualiza a 2.3.4", ruta: "informes → exportador → lector-xml" },

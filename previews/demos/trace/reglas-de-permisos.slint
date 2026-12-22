@@ -1,5 +1,6 @@
 //! title: Reglas de permisos
-//! size: 512x336
+//! size: 414x213
+//! top
 import { Trace, TraceLine, TraceCollapsible, TraceStatus } from "components/trace.slint";
 import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
 import { IconPaths } from "components/icon-paths.slint";
@@ -7,9 +8,7 @@ import { IconPaths } from "components/icon-paths.slint";
 export component Example inherits VerticalLayout {
     property <bool> permitido;
 
-    width: 448px;
-    height: 272px;
-    alignment: start;
+    width: 352px;
 
     Trace {
         TraceLine { icon: IconPaths.check; title: "Leer src/config.ts"; description: "permitido por «leer src/**»"; }

@@ -1,5 +1,5 @@
 //! title: Código que se escribe solo
-//! size: 528x320
+//! size: 528x296
 import { CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockContent, CodeBlockLineData } from "components/code-block.slint";
 import { Spinner } from "components/spinner.slint";
 import { Theme } from "theme/tokens.slint";
@@ -23,10 +23,10 @@ export component Example inherits CodeBlock {
     }
 
     width: 464px;
-    height: 256px;
+    height: 232px;
 
     Timer {
-        interval: 450ms;
+        interval: 340ms;
         running: root.escritas.length < root.fuente.length;
         triggered => { root.escribir(); }
     }

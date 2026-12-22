@@ -3,7 +3,6 @@
 import { MessageScroller, MessageScrollerItem, MessageScrollerPosition } from "components/message-scroller.slint";
 import { Bubble, BubbleVariant } from "components/bubble.slint";
 import { Marker, MarkerContent, MarkerVariant } from "components/marker.slint";
-import { Card } from "components/card.slint";
 import { Theme } from "theme/tokens.slint";
 
 component Canal inherits VerticalLayout {
@@ -22,8 +21,12 @@ component Canal inherits VerticalLayout {
         horizontal-alignment: center;
     }
 
-    Card {
+    Rectangle {
         height: 320px;
+        border-radius: Theme.radius-xl;
+        border-width: 1px;
+        border-color: Theme.border;
+        background: Theme.card;
         scroller := MessageScroller {
             default-position: root.abrir;
             content-padding: 12px;

@@ -1,14 +1,14 @@
 //! title: Sube el mensaje enviado
-//! size: 432x448
-//! click: 367,381
+//! size: 448x368
+//! click: 375,302
 import { MessageScroller, MessageScrollerItem } from "components/message-scroller.slint";
 import { Bubble, BubbleAlign, BubbleVariant } from "components/bubble.slint";
 import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupInput, InputGroupButton, InputGroupButtonSize } from "components/input-group.slint";
 import { ButtonVariant } from "components/button.slint";
 import { IconPaths } from "components/icon-paths.slint";
-import { Card } from "components/card.slint";
+import { Theme } from "theme/tokens.slint";
 
-export component Example inherits Card {
+export component Example inherits Rectangle {
     property <[{ text: string, mine: bool }]> mensajes: [
         { text: "¿Qué me falta para renovar el pasaporte?", mine: true },
         { text: "El DNI en vigor, una foto reciente, el pasaporte anterior y la tasa pagada.", mine: false },
@@ -29,45 +29,54 @@ export component Example inherits Card {
     }
 
     width: 384px;
-    height: 400px;
+    height: 304px;
+    border-radius: Theme.radius-xl;
+    border-width: 1px;
+    border-color: Theme.border;
+    background: Theme.card;
 
-    scroller := MessageScroller {
-        content-padding: 16px;
-        // Deja asomar el final de la respuesta anterior.
-        scroll-margin: 56px;
-        scroll-button-label: "Ir al final";
+    VerticalLayout {
+        padding-bottom: 16px;
+        spacing: 8px;
 
-        for message[i] in root.mensajes: MessageScrollerItem {
-            scroll-request: i == root.enviado ? 1 : 0;
-            scroll-requested(y) => { scroller.anchor-item(y); }
+        scroller := MessageScroller {
+            content-padding: 16px;
+            // Deja asomar el final de la respuesta anterior.
+            scroll-margin: 56px;
+            scroll-button-label: "Ir al final";
 
-            Bubble {
-                text: message.text;
-                align: message.mine ? BubbleAlign.end : BubbleAlign.start;
-                variant: message.mine ? BubbleVariant.default : BubbleVariant.muted;
+            for message[i] in root.mensajes: MessageScrollerItem {
+                scroll-request: i == root.enviado ? 1 : 0;
+                scroll-requested(y) => { scroller.anchor-item(y); }
+
+                Bubble {
+                    text: message.text;
+                    align: message.mine ? BubbleAlign.end : BubbleAlign.start;
+                    variant: message.mine ? BubbleVariant.default : BubbleVariant.muted;
+                }
             }
         }
-    }
 
-    HorizontalLayout {
-        padding-left: 16px;
-        padding-right: 16px;
-        InputGroup {
-            focused: campo.has-focus;
-            campo := InputGroupInput {
-                text <=> root.borrador;
-                label: "Mensaje";
-                placeholder: "Escribe un mensaje";
-                accepted => { root.enviar(); }
-            }
-            InputGroupAddon {
-                align: InputGroupAddonAlign.inline-end;
-                InputGroupButton {
-                    icon: IconPaths.arrow-up;
-                    label: "Enviar";
-                    size: InputGroupButtonSize.icon-xs;
-                    variant: ButtonVariant.default;
-                    clicked => { root.enviar(); }
+        HorizontalLayout {
+            padding-left: 16px;
+            padding-right: 16px;
+            InputGroup {
+                focused: campo.has-focus;
+                campo := InputGroupInput {
+                    text <=> root.borrador;
+                    label: "Mensaje";
+                    placeholder: "Escribe un mensaje";
+                    accepted => { root.enviar(); }
+                }
+                InputGroupAddon {
+                    align: InputGroupAddonAlign.inline-end;
+                    InputGroupButton {
+                        icon: IconPaths.arrow-up;
+                        label: "Enviar";
+                        size: InputGroupButtonSize.icon-xs;
+                        variant: ButtonVariant.default;
+                        clicked => { root.enviar(); }
+                    }
                 }
             }
         }

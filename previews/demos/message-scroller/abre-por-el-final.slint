@@ -1,16 +1,21 @@
 //! title: Abre por el final
-//! size: 432x368
+//! size: 448x384
 //! key: Tab
 //! key: PageUp
 import { MessageScroller, MessageScrollerItem } from "components/message-scroller.slint";
 import { Bubble, BubbleAlign, BubbleVariant } from "components/bubble.slint";
-import { Card } from "components/card.slint";
+import { Theme } from "theme/tokens.slint";
 
-export component Example inherits Card {
+export component Example inherits Rectangle {
     width: 384px;
     height: 320px;
+    border-radius: Theme.radius-xl;
+    border-width: 1px;
+    border-color: Theme.border;
+    background: Theme.card;
 
     MessageScroller {
+        border-radius: Theme.radius-xl;
         content-padding: 16px;
         scroll-button-label: "Ir al último mensaje";
 

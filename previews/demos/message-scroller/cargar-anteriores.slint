@@ -1,16 +1,16 @@
 //! title: Cargar anteriores sin saltos
-//! size: 432x448
+//! size: 448x448
 //! key: Tab
 //! key: Tab
 //! key: Home
-//! click: 216,59
+//! click: 224,60
 import { MessageScroller, MessageScrollerItem } from "components/message-scroller.slint";
 import { Bubble, BubbleAlign, BubbleVariant } from "components/bubble.slint";
 import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
 import { Separator } from "components/separator.slint";
-import { Card } from "components/card.slint";
+import { Theme } from "theme/tokens.slint";
 
-export component Example inherits Card {
+export component Example inherits Rectangle {
     property <[{ text: string, mine: bool }]> mensajes: [
         { text: "Ya tengo los billetes: salimos el 3 a las 8:15.", mine: true },
         { text: "Genial. ¿Facturamos maleta?", mine: false },
@@ -29,28 +29,37 @@ export component Example inherits Card {
     }
 
     width: 384px;
-    height: 400px;
+    height: 384px;
+    border-radius: Theme.radius-xl;
+    border-width: 1px;
+    border-color: Theme.border;
+    background: Theme.card;
 
-    HorizontalLayout {
-        alignment: center;
-        Button {
-            text: root.paginas > 0 ? "Cargar anteriores" : "No hay más mensajes";
-            variant: ButtonVariant.outline;
-            size: ButtonSize.sm;
-            enabled: root.paginas > 0;
-            clicked => { root.cargar(); }
+    VerticalLayout {
+        padding-top: 12px;
+        spacing: 12px;
+
+        HorizontalLayout {
+            alignment: center;
+            Button {
+                text: root.paginas > 0 ? "Cargar anteriores" : "No hay más mensajes";
+                variant: ButtonVariant.outline;
+                size: ButtonSize.sm;
+                enabled: root.paginas > 0;
+                clicked => { root.cargar(); }
+            }
         }
-    }
-    Separator { }
-    scroller := MessageScroller {
-        content-padding: 16px;
-        scroll-button-label: "Ir al final";
+        Separator { }
+        scroller := MessageScroller {
+            content-padding: 16px;
+            scroll-button-label: "Ir al final";
 
-        for message in root.mensajes: MessageScrollerItem {
-            Bubble {
-                text: message.text;
-                align: message.mine ? BubbleAlign.end : BubbleAlign.start;
-                variant: message.mine ? BubbleVariant.default : BubbleVariant.muted;
+            for message in root.mensajes: MessageScrollerItem {
+                Bubble {
+                    text: message.text;
+                    align: message.mine ? BubbleAlign.end : BubbleAlign.start;
+                    variant: message.mine ? BubbleVariant.default : BubbleVariant.muted;
+                }
             }
         }
     }

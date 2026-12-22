@@ -1,5 +1,6 @@
 //! title: Entregas de webhook
-//! size: 528x368
+//! size: 528x300
+//! top
 import { Trace, TraceLine, TraceCollapsible, TraceStatus } from "components/trace.slint";
 import { CodeBlock, CodeBlockContent, CodeBlockSize } from "components/code-block.slint";
 import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
@@ -9,8 +10,6 @@ export component Example inherits VerticalLayout {
     property <bool> reenviado;
 
     width: 464px;
-    height: 304px;
-    alignment: start;
 
     Trace {
         TraceLine { icon: IconPaths.check-circle; title: "pedido.creado"; description: "200 · 84 ms"; }
