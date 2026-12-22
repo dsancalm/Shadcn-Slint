@@ -1,0 +1,15 @@
+//! title: Fichas que no se quitan
+//! size: 360x100
+import { Combobox } from "components/combobox.slint";
+
+// Las fichas no llevan aspa: se desmarcan en la lista.
+export component Example inherits Combobox {
+    width: 300px;
+    multiple: true;
+    chips: true;
+    chips-removable: false;
+    selected-indices: [0, 1];
+    search-placeholder: "Buscar permiso…";
+    empty-text: "Sin resultados.";
+    options: ["Leer", "Escribir", "Publicar", "Administrar"];
+}

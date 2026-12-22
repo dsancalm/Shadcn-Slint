@@ -1,0 +1,22 @@
+//! title: Varias personas resumidas
+//! size: 320x330
+//! top
+//! click: 160,42
+import { Combobox } from "components/combobox.slint";
+
+export component Example inherits Combobox {
+    width: 260px;
+    multiple: true;
+    selected-indices: [0, 1, 2];
+    count-label: "personas";
+    placeholder: "Compartir con…";
+    search-placeholder: "Buscar persona…";
+    empty-text: "Sin resultados.";
+    items: [
+        { label: "Clara Benítez", avatar: "CB" },
+        { label: "Samuel Ríos", avatar: "SR" },
+        { label: "Alba Morales", avatar: "AM" },
+        { label: "Javier Luna", avatar: "JL" },
+        { label: "Vera Castaño", avatar: "VC" },
+    ];
+}

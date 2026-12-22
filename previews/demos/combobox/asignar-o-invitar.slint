@@ -1,0 +1,24 @@
+//! title: Asignar o invitar
+//! size: 320x300
+//! top
+//! click: 160,42
+import { Combobox } from "components/combobox.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Combobox {
+    width: 260px;
+    placeholder: "Asignar a…";
+    search-placeholder: "Buscar persona…";
+    empty-text: "Nadie con ese nombre.";
+    action-text: "Invitar a alguien";
+    action-icon: IconPaths.user-plus;
+    items: [
+        { label: "Rocío Paredes", avatar: "RP" },
+        { label: "Adrián Vega", avatar: "AV" },
+        { label: "Fátima Haddad", avatar: "FH" },
+    ];
+    action-clicked => {
+        self.items.push({ label: "Invitación pendiente", icon: IconPaths.mail });
+        self.current-index = self.items.length - 1;
+    }
+}

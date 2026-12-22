@@ -1,0 +1,14 @@
+//! title: Con botón de limpiar
+//! size: 300x100
+import { Combobox } from "components/combobox.slint";
+
+export component Example inherits Combobox {
+    width: 240px;
+    placeholder: "Filtrar por autor…";
+    search-placeholder: "Buscar autor…";
+    empty-text: "Sin resultados.";
+    options: ["Ainhoa Etxeberria", "Bruno Salas", "Carmen Ocaña", "Diego Pineda"];
+    current-index: 2;
+    clearable: true;
+    clear-label: "Quitar el filtro de autor";
+}

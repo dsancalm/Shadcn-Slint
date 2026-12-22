@@ -1,0 +1,10 @@
+//! title: Desactivado
+//! size: 280x100
+import { Combobox } from "components/combobox.slint";
+
+export component Example inherits Combobox {
+    width: 220px;
+    options: ["Tarifa plana", "Tarifa por horas"];
+    current-index: 0;
+    enabled: false;
+}
