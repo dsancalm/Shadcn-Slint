@@ -1,0 +1,24 @@
+---
+import Docs from "../../../../layouts/Docs.astro";
+import Example from "../../../../components/Example.astro";
+import { url } from "../../../../lib/url.mjs";
+import { byName, examplesPath, itemPath, withExamples } from "../../../../lib/registry.mjs";
+
+export function getStaticPaths() {
+  return withExamples.map((item) => ({ params: { name: item.name } }));
+}
+const item = byName[Astro.params.name!];
+const count = item.examples.length === 1 ? "1 ejemplo" : `${item.examples.length} ejemplos`;
+const crumbs = [{ name: "Docs", path: "docs/" }, { name: "Componentes", path: "docs/components/" }, { name: item.title, path: itemPath(item) }, { name: "Ejemplos", path: examplesPath(item) }];
+---
+<Docs title={`Ejemplos de ${item.title}`} description={`${count} de ${item.title} en Slint, con su captura y el código para copiarlo.`} path={examplesPath(item)} section="components" crumbs={crumbs} image={`previews/${item.name}-dark.png`}>
+  <div class="crumbs">
+    {crumbs.slice(0, -1).map((c) => <><a href={url(c.path)}>{c.name}</a><svg class="crumb-sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></>)}
+    <span>Ejemplos</span>
+  </div>
+  <h1>Ejemplos de {item.title}</h1>
+  <p class="lead">{count}, del más corto al más largo. Antes de copiar uno, <a href={url(`${itemPath(item)}#instalacion`)}>instala {item.title}</a> y los componentes que importe.</p>
+  <div class="examples">
+    {item.examples.map((example: any) => <Example example={example} />)}
+  </div>
+</Docs>

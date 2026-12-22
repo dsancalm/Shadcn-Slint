@@ -1,0 +1,30 @@
+---
+import CodeBlock from "./CodeBlock.astro";
+import { url } from "../lib/url.mjs";
+import { previewSize } from "../lib/previews.mjs";
+
+interface Props { example: { name: string; title: string; demo: string } }
+const { name, title, demo } = Astro.props.example;
+const slug = name.split("/")[1];
+const size = previewSize(name);
+---
+<article class:list={["example", { wide: size && size.width > 340 }]} id={slug}>
+  <div class="preview">
+    {size ? (
+      <>
+        <img class="only-dark" src={url(`previews/${name}-dark.png`)} width={size.width} height={size.height} alt={`${title}, renderizado con Slint (tema oscuro)`} loading="lazy" decoding="async" style={`max-width:${size.width}px`} />
+        <img class="only-light" src={url(`previews/${name}-light.png`)} width={size.width} height={size.height} alt={`${title}, renderizado con Slint (tema claro)`} loading="lazy" decoding="async" style={`max-width:${size.width}px`} />
+      </>
+    ) : (
+      <div class="placeholder">Falta la imagen: genera las previews con <code>npm run previews</code>.</div>
+    )}
+  </div>
+  <div class="example-bar">
+    <h2>{title}</h2>
+    <a href={url(`playground/?demo=${name}`)} aria-label={`Abrir «${title}» en el playground`}>Playground</a>
+  </div>
+  <details>
+    <summary aria-label={`Código de «${title}»`}>Código</summary>
+    <CodeBlock code={demo} />
+  </details>
+</article>

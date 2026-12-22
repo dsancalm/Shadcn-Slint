@@ -4,8 +4,9 @@ import Preview from "./Preview.astro";
 import InstallTabs from "./InstallTabs.astro";
 import CodeBlock from "./CodeBlock.astro";
 import ApiTables from "./ApiTables.astro";
+import Thumb from "./Thumb.astro";
 import { url, repo } from "../lib/url.mjs";
-import { byName, isBlock as isBlockItem, itemPath, license } from "../lib/registry.mjs";
+import { byName, examplesPath, isBlock as isBlockItem, itemPath, license } from "../lib/registry.mjs";
 import { keys } from "../data/es.mjs";
 
 interface Props { name: string; prev?: any; next?: any }
@@ -14,6 +15,7 @@ const item = byName[name];
 const isBlock = isBlockItem(item);
 const toc = [
   { id: "vista-previa", label: "Vista previa" },
+  ...(item.examples.length ? [{ id: "ejemplos", label: "Ejemplos" }] : []),
   { id: "instalacion", label: "Instalación" },
   ...(item.usage ? [{ id: "uso", label: "Uso" }] : []),
   { id: "api", label: "API" },
@@ -49,6 +51,18 @@ const schema = {
 
   <h2 id="vista-previa">Vista previa</h2>
   <Preview name={name} title={item.title} demo={item.demo} />
+
+  {item.examples.length > 0 && (
+    <>
+      <h2 id="ejemplos">Ejemplos</h2>
+      <a class="examples-link" href={url(examplesPath(item))}>
+        <span class="examples-strip" aria-hidden="true">
+          {item.examples.slice(-4).map((e: any) => <span class="thumb"><Thumb name={e.name} title={e.title} /></span>)}
+        </span>
+        <span class="examples-count">{item.examples.length === 1 ? "Ver 1 ejemplo" : `Ver los ${item.examples.length} ejemplos`} de {item.title}</span>
+      </a>
+    </>
+  )}
 
   <h2 id="instalacion">Instalación</h2>
   <InstallTabs name={name} />

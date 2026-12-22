@@ -1,7 +1,7 @@
 // Lógica del playground que no necesita navegador. Ejecuta: npm test
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { APP, WRAPPER, entryFor, registryUrl, visibleDiagnostics, encodeShare, decodeShare } from "../src/scripts/playground-core.js";
+import { APP, WRAPPER, entryFor, exampleUrl, playgroundCode, registryUrl, visibleDiagnostics, encodeShare, decodeShare } from "../src/scripts/playground-core.js";
 
 test("una demo se envuelve en una ventana con el tema, para poder cambiar claro/oscuro desde la página", () => {
   const entry = entryFor(`import { Button } from "components/button.slint";\nexport component ButtonDemo inherits HorizontalLayout { Button { text: "Hola"; } }\n`);
@@ -65,4 +65,13 @@ test("un enlace compartido devuelve exactamente el mismo código, acentos inclui
   assert.match(encoded, /^[\w-]+$/, "solo caracteres seguros en una URL");
   assert.ok(encoded.length < code.length, "comprimido para que el enlace no sea enorme");
   assert.equal(await decodeShare(encoded), code);
+});
+
+test("un ejemplo de ?demo= solo puede apuntar a los que publica la web", () => {
+  assert.equal(exampleUrl("button/con-avatar", "/Shadcn-Slint/"), "/Shadcn-Slint/r/examples/button/con-avatar.slint");
+  for (const name of [null, "button", "../button/x", "button/../../x", "//evil.com/x", "a/b/c"]) assert.equal(exampleUrl(name, "/b"), null);
+});
+
+test("en el editor solo quedan las directivas que colocan la demo", () => {
+  assert.equal(playgroundCode("//! title: Uno\n//! size: 10x10\n//! fill\nexport component D { }\n"), "//! fill\nexport component D { }\n");
 });

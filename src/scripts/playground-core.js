@@ -47,6 +47,16 @@ export component PlaygroundWindow inherits Window {
 }
 
 /**
+ * Código de una demo tal como lo enseña el editor: de las directivas `//!` solo quedan `fill`
+ * y `top`, que deciden cómo se coloca; las demás solo sirven para la captura.
+ */
+export const playgroundCode = (source) =>
+  source.split("\n").filter((l) => !l.startsWith("//!") || /^\/\/! *(fill|top) *$/.test(l)).join("\n").trim() + "\n";
+
+/** URL del código de un ejemplo (`<item>/<slug>`, el valor de `?demo=`). `null` si no tiene esa forma. */
+export const exampleUrl = (name, base) => (/^[\w-]+\/[\w-]+$/.test(name ?? "") ? `${base.replace(/\/?$/, "/")}r/examples/${name}.slint` : null);
+
+/**
  * URL de un fichero importado: lo que cuelga de `ui/` sale de los ficheros crudos que la
  * web publica en `r/files/`. `null` para cualquier otra ruta (el compilador dará el error).
  */

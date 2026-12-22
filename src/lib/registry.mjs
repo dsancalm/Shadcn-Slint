@@ -1,6 +1,6 @@
 // Single source of the site's data: the repo's own `registry/` (index in
 // registry.json, sources next to it) plus the demos in previews/demos.
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { parseSlintApi } from "./slint-api.mjs";
 import { categories } from "../data/es.mjs";
@@ -17,13 +17,27 @@ export const registryIndex = registry;
 export const slintVersion = registry.slintVersion;
 export const license = registry.license;
 
+/** A demo's code as the docs show it: its `//!` directives only drive the screenshot and the playground's layout. */
+const withoutDirectives = (source) => source.split("\n").filter((l) => !l.startsWith("//!")).join("\n").trim() + "\n";
+
+/** The examples of an item (previews/demos/<item>/<slug>.slint), the shortest code first. */
+function examplesOf(item) {
+  const dir = path.join(DEMOS, item);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((f) => f.endsWith(".slint")).map((f) => {
+    const name = `${item}/${f.slice(0, -6)}`;
+    const source = read(path.join(dir, f));
+    const title = source.match(/^\/\/! title: (.+)$/m)?.[1];
+    if (!title) throw new Error(`previews/demos/${name}.slint: falta la directiva //! title`);
+    return { name, title, source, demo: withoutDirectives(source) };
+  }).sort((a, b) => a.demo.length - b.demo.length || a.name.localeCompare(b.name));
+}
+
 /** All registry items except the theme, with their resolved docs data. */
 export const items = Object.entries(registry.components).map(([name, spec]) => {
   const files = spec.files.map((rel) => ({ path: rel, content: read(path.join(REGISTRY_DIR, rel)) }));
-  // Every item has a demo; its `//!` directives only drive the screenshot (and the
-  // playground's layout), so the docs show it without them.
+  // Every item has a demo.
   const demoSource = read(path.join(DEMOS, `${name}.slint`));
-  const demo = demoSource.split("\n").filter((l) => !l.startsWith("//!")).join("\n").trim() + "\n";
   // Re-exports and empty subclasses (toast.slint) resolve against the file they import.
   const api = files.map((f) => parseSlintApi(f.content, (spec) => read(path.join(REGISTRY_DIR, path.dirname(f.path), spec))));
   // "Uso": the import line for everything the item's files export.
@@ -40,8 +54,9 @@ export const items = Object.entries(registry.components).map(([name, spec]) => {
     description: spec.description,
     requires: spec.requires ?? [],
     files,
-    demo,
+    demo: withoutDirectives(demoSource),
     demoSource,
+    examples: examplesOf(name),
     usage: usage || null,
     a11y: spec.a11y ?? null,
     api: {
@@ -57,7 +72,7 @@ export const byName = Object.fromEntries(items.map((i) => [i.name, i]));
 // registry.json lists every source and every demo is an item: nothing is left out of the site.
 const listed = new Set([...registry.theme.files, ...items.flatMap((i) => i.files.map((f) => f.path))]);
 const unlisted = readdirSync(REGISTRY_DIR, { recursive: true }).filter((f) => f.endsWith(".slint") && !listed.has(f.split(path.sep).join("/")));
-const orphanDemos = readdirSync(DEMOS).filter((f) => f.endsWith(".slint") && !byName[f.slice(0, -6)]);
+const orphanDemos = readdirSync(DEMOS).filter((f) => !byName[f.replace(/\.slint$/, "")]);
 if (unlisted.length || orphanDemos.length) throw new Error(`Fuera de registry.json: ${[...unlisted, ...orphanDemos.map((d) => `previews/demos/${d}`)].join(", ")}`);
 
 // The icon-paths demo is the icon catalogue: every IconPaths entry must be in it.
@@ -74,6 +89,10 @@ export const uiComponents = components.filter((c) => c.category !== "internal");
 /** Site path of an item's docs page. */
 export const itemPath = (item) => `docs/${isBlock(item) ? "blocks" : "components"}/${item.name}/`;
 
+/** Items with an examples page, and its path. */
+export const withExamples = items.filter((i) => i.examples.length).sort((a, b) => a.title.localeCompare(b.title));
+export const examplesPath = (item) => `${itemPath(item)}examples/`;
+
 /** "Primeros pasos" pages, shared by the sidebar and the ⌘K search. */
 export const docsPages = [
   { label: "Introducción", path: "docs/" },
@@ -81,6 +100,7 @@ export const docsPages = [
   { label: "Tema y colores", path: "docs/theming/" },
   { label: "Registro", path: "docs/registry/" },
   { label: "Todos los componentes", path: "docs/components/" },
+  { label: "Ejemplos", path: "docs/examples/" },
   { label: "Bloques", path: "docs/blocks/" },
 ];
 

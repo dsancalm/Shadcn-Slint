@@ -2,11 +2,13 @@
 // shadcn/ui registry (https://ui.shadcn.com/docs/registry):
 //   public/r/files/<path>    every source file, raw (for curl)
 //   public/r/<name>.json     one registry item per item, files with their content
+//   public/r/examples/<item>/<slug>.slint   every example, for the playground
 //   public/r/registry.json   the registry index (`items`, files without content)
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { registryIndex as source } from "../src/lib/registry.mjs";
+import { registryIndex as source, items as docItems } from "../src/lib/registry.mjs";
 import { absoluteUrl } from "../src/lib/url.mjs";
+import { playgroundCode } from "../src/scripts/playground-core.js";
 
 const ROOT = process.cwd();
 const SRC = path.join(ROOT, "registry");
@@ -15,6 +17,12 @@ const OUT = path.join(ROOT, "public", "r");
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 for (const dir of ["theme", "components", "blocks"]) cpSync(path.join(SRC, dir), path.join(OUT, "files", dir), { recursive: true });
+
+for (const { name, source: code } of docItems.flatMap((i) => i.examples)) {
+  const to = path.join(OUT, "examples", `${name}.slint`);
+  mkdirSync(path.dirname(to), { recursive: true });
+  writeFileSync(to, playgroundCode(code));
+}
 
 // Custom registry dependencies are referenced by the URL of their item.
 const itemUrl = (name) => absoluteUrl(`r/${name}.json`);

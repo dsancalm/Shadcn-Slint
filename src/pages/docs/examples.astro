@@ -1,0 +1,20 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import Thumb from "../../components/Thumb.astro";
+import { url } from "../../lib/url.mjs";
+import { examplesPath, withExamples } from "../../lib/registry.mjs";
+
+const total = withExamples.reduce((n, i) => n + i.examples.length, 0);
+---
+<Docs title="Ejemplos" description={`${total} ejemplos de uso de los componentes, con su captura y el código para copiarlos.`} path="docs/examples/">
+  <h1>Ejemplos</h1>
+  <p class="lead">{total} ejemplos de uso, agrupados por componente. Cada uno trae su captura y su código, y se abre en el playground.</p>
+  <div class="grid">
+    {withExamples.map((i) => (
+      <a class="card-link" href={url(examplesPath(i))}>
+        <div class="thumb"><Thumb name={i.examples.at(-1).name} title={i.title} /></div>
+        <div class="body"><strong>{i.title}</strong><span>{i.examples.length === 1 ? "1 ejemplo" : `${i.examples.length} ejemplos`}</span></div>
+      </a>
+    ))}
+  </div>
+</Docs>

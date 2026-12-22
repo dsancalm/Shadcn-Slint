@@ -11,7 +11,7 @@ import rehypeRemark from "rehype-remark";
 import remarkGfm from "remark-gfm";
 import remarkStringify from "remark-stringify";
 import { select, selectAll } from "hast-util-select";
-import { items, componentGroups, blocks, docsPages, itemPath, theme } from "../src/lib/registry.mjs";
+import { items, componentGroups, blocks, docsPages, itemPath, examplesPath, withExamples, theme } from "../src/lib/registry.mjs";
 import { site, base, url } from "../src/lib/url.mjs";
 
 const ROOT = process.cwd();
@@ -111,8 +111,8 @@ for (const d of docs) {
 for (const item of items) {
   const md = docByPath[itemPath(item)]?.markdown ?? "";
   for (const f of item.files) if (!md.includes(f.content.trim())) problems.push(`${item.name}: su Markdown no incluye ${f.path}`);
-  for (const mode of ["dark", "light"]) {
-    if (!existsSync(path.join(DIST, "previews", `${item.name}-${mode}.png`))) problems.push(`${item.name}: sin preview ${mode} (npm run previews)`);
+  for (const { name } of [item, ...item.examples]) for (const mode of ["dark", "light"]) {
+    if (!existsSync(path.join(DIST, "previews", `${name}-${mode}.png`))) problems.push(`${name}: sin preview ${mode} (npm run previews)`);
   }
 }
 for (const f of theme.files) {
@@ -129,7 +129,7 @@ const section = (heading, entries) => {
   return [`## ${heading}`, "", ...entries.map((e) => link(e.path, e.label, e.note)), ""];
 };
 const machineFiles = [
-  ["llms-full.txt", "Toda la documentación en un único fichero Markdown"],
+  ["llms-full.txt", "Toda la documentación en un único fichero Markdown, sin las páginas de ejemplos"],
   ["sitemap.xml", "Mapa del sitio"],
   ["r/registry.json", "Índice del registro (JSON)"],
 ];
@@ -147,6 +147,7 @@ const llms = [
   ...section("Docs", docsPages.map((p) => entry(p.path, p.label))),
   ...componentGroups.flatMap((g) => section(`Componentes: ${g.label}`, g.items.map((i) => entry(itemPath(i), i.title)))),
   ...section("Bloques", blocks.map((b) => entry(itemPath(b), b.title))),
+  ...section("Ejemplos por componente", withExamples.map((i) => entry(examplesPath(i), i.title))),
 ];
 const rest = docs.filter((d) => d.path && !listed.has(d.path));
 if (rest.length) llms.push(...section("Otras páginas", rest.map((d) => entry(d.path, d.title.replace(` · ${siteName}`, "")))));
@@ -154,8 +155,10 @@ llms.push("## Ficheros para máquinas", "", ...machineFiles.map(([f, label]) => 
 for (const p of listed) if (!docByPath[p]) problems.push(`llms.txt enlaza a una página que no existe: ${p}`);
 writeFileSync(path.join(DIST, "llms.txt"), llms.join("\n"));
 
-// llms-full.txt: the home page first, then the same order as llms.txt.
-const order = ["", ...listed, ...rest.map((d) => d.path)].filter((p, i, a) => docByPath[p] && a.indexOf(p) === i);
+// llms-full.txt: the home page first, then the same order as llms.txt. The examples
+// would double its size, so they stay in their own pages.
+const examplePages = new Set(withExamples.map(examplesPath));
+const order = ["", ...listed, ...rest.map((d) => d.path)].filter((p, i, a) => docByPath[p] && !examplePages.has(p) && a.indexOf(p) === i);
 writeFileSync(
   path.join(DIST, "llms-full.txt"),
   order.map((p) => `<!-- Fuente: ${abs(p)} -->\n\n${docByPath[p].markdown}`).join("\n---\n\n"),
