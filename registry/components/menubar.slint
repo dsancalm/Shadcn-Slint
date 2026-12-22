@@ -56,15 +56,14 @@ export component Menubar inherits Rectangle {
 
     focus := FocusScope {
         enabled: root.enabled;
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => { root.keyboard-focus = false; }
+        focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation; } }
         key-pressed(event) => {
             if event.text == Key.LeftArrow || event.text == Key.RightArrow {
                 root.step(event.text == Key.LeftArrow ? -1 : 1);
                 return accept;
             }
             if event.text == Key.Return || event.text == Key.Space || event.text == Key.DownArrow {
-                root.open-index = root.focused-index;
+                if !event.repeat { root.open-index = root.focused-index; }
                 return accept;
             }
             reject

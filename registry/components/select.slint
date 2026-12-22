@@ -113,6 +113,7 @@ export component Select inherits Rectangle {
     min-width: 128px;
     height: max(size == SelectSize.sm ? 32px : 36px, value.preferred-height + 12px);
 
+    forward-focus: trigger;
     accessible-role: combobox;
     accessible-value: value.text;
     accessible-placeholder-text: placeholder;

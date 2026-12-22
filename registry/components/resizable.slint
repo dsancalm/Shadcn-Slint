@@ -102,8 +102,7 @@ export component ResizableHandle inherits Rectangle {
         width: root.width;
         height: root.height;
         enabled: root.enabled;
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => { root.keyboard-focus = false; }
+        focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation; } }
         key-pressed(event) => {
             if (root.splits-row && event.text == Key.LeftArrow) || (!root.splits-row && event.text == Key.UpArrow) {
                 root.move-to(root.previous.value - root.step);

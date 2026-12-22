@@ -65,17 +65,21 @@ previews/demos/<nombre>/<slug>.slint   # ejemplos del item, los que quieras
 
 ```slint
 property <bool> keyboard-focus;
+forward-focus: focus;
 focus := FocusScope {
     enabled: root.enabled;
-    focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-    focus-lost => { root.keyboard-focus = false; }
+    focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation || reason == FocusReason.programmatic; } }
     key-pressed(event) => { /* Enter, Space, flechas… */ reject }
 }
 FocusRing { active: focus.has-focus && root.keyboard-focus; radius: root.border-radius; }
 ```
 
 - `FocusRing` va como último hijo de un elemento que **no** sea un layout (ocupa su tamaño). Si el componente raíz es un layout, envuelve el control en un `Rectangle`.
+- `forward-focus` deja que quien usa el control lo enfoque con `control.focus()`, y entonces se ve el anillo. Si el control se enfoca a sí mismo al hacer clic, pon `root.keyboard-focus = false;` justo después de `focus.focus();`.
+- Al volver a la ventana (`window-activation`) o cerrar un popup (`popup-activation`) el anillo queda como estaba: por eso esos motivos no tocan `keyboard-focus` y no se borra en `focus-lost`.
 - Teclado según WAI-ARIA: Enter/Espacio activan, flechas mueven en grupos, Escape cierra superposiciones, Home/End en listas.
+- Todo texto que se oiga o se lea es una propiedad, también las descripciones accesibles («page», «today»…).
+- Mantener pulsado Enter o Espacio activa una sola vez: `if !event.repeat { root.clicked(); }` y después `return accept;`.
 - Popups: `PopupWindow` con `close-policy` adecuada; un diálogo modal atrapa el foco y se cierra con Escape.
 - Animaciones con `animate … { duration: Theme.duration-fast; easing: ease-out; }`; nada que dependa de temporizadores para verse bien en una captura estática.
 

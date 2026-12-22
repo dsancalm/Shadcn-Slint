@@ -56,7 +56,7 @@ export component Badge inherits HorizontalLayout {
         : variant == BadgeVariant.success ? Theme.success-foreground
         : variant == BadgeVariant.warning ? Theme.warning-foreground
         : variant == BadgeVariant.info ? Theme.info-foreground
-        : variant == BadgeVariant.link ? Theme.primary
+        : variant == BadgeVariant.link ? Theme.primary-text
         : Theme.foreground;
     property <length> box: size == BadgeSize.sm ? 18px : size == BadgeSize.lg ? 26px : 22px;
     property <length> glyph: size == BadgeSize.sm ? 10px : size == BadgeSize.lg ? 14px : 12px;
@@ -115,11 +115,10 @@ export component Badge inherits HorizontalLayout {
                 accessible-action-default => { root.removed(); }
 
                 focus := FocusScope {
-                    focus-gained(reason) => { close.keyboard-focus = reason == FocusReason.tab-navigation; }
-                    focus-lost => { close.keyboard-focus = false; }
+                    focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { close.keyboard-focus = reason == FocusReason.tab-navigation; } }
                     key-pressed(event) => {
                         if event.text == Key.Return || event.text == Key.Space {
-                            root.removed();
+                            if !event.repeat { root.removed(); }
                             return accept;
                         }
                         reject

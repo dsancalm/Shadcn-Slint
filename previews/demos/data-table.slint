@@ -5,6 +5,10 @@ export component DataTableDemo inherits VerticalLayout {
     width: 640px;
 
     DataTable {
+        pagination-label: "Paginación";
+        current-label: "página actual";
+        ascending-label: "orden ascendente";
+        descending-label: "orden descendente";
         page-size: 5;
         sort-column: 3;
         sort-ascending: false;
@@ -12,6 +16,8 @@ export component DataTableDemo inherits VerticalLayout {
         summary: "5 de 8 pagos";
         previous-text: "";
         next-text: "";
+        previous-label: "Página anterior";
+        next-label: "Página siguiente";
         columns: [
             { title: "Estado", width: 110px, sortable: true },
             { title: "Correo", sortable: true },

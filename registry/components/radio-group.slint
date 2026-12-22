@@ -19,7 +19,7 @@ component RadioDot inherits Rectangle {
     border-radius: self.height / 2;
     border-width: 1px;
     // Con un color propio, el borde lo lleva siempre para que se distinga sin marcar.
-    border-color: invalid ? Theme.destructive : accent-color != Theme.primary ? accent-color : Theme.input;
+    border-color: invalid ? Theme.destructive : accent-color != Theme.primary-text ? accent-color : Theme.input;
     background: Theme.input-background;
 
     if root.checked: Rectangle {
@@ -116,7 +116,7 @@ export component RadioGroupItem inherits Rectangle {
     in property <bool> children-after;
     /// Aire alrededor del contenido; también responde al clic.
     in property <length> content-padding: card ? 16px : 0;
-    in property <color> accent-color: Theme.primary;
+    in property <color> accent-color: Theme.primary-text;
     in property <bool> enabled: true;
     in property <bool> invalid;
     out property <bool> checked: group.current == value;
@@ -169,21 +169,19 @@ export component RadioGroupItem inherits Rectangle {
     accessible-item-count: group.count;
     accessible-action-default => { pick(0); }
 
+    forward-focus: focus;
     focus := FocusScope {
         enabled: root.enabled;
         focus-on-tab-navigation: root.checked || root.group.current < 0;
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => {
-            root.keyboard-focus = false;
-            root.group.step = 0;
-        }
+        focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation || reason == FocusReason.programmatic; } }
+        focus-lost => { root.group.step = 0; }
         key-pressed(event) => {
             if event.text == Key.DownArrow || event.text == Key.RightArrow {
                 root.move(1);
             } else if event.text == Key.UpArrow || event.text == Key.LeftArrow {
                 root.move(-1);
             } else if event.text == Key.Space {
-                root.pick(0);
+                if !event.repeat { root.pick(0); }
             } else {
                 return reject;
             }
@@ -196,6 +194,7 @@ export component RadioGroupItem inherits Rectangle {
         mouse-cursor: pointer;
         clicked => {
             focus.focus();
+            root.keyboard-focus = false;
             root.pick(0);
         }
     }
@@ -285,7 +284,7 @@ export component RadioGroup inherits Rectangle {
     /// Marca el grupo como erróneo (aria-invalid): círculos con borde destructivo.
     in property <bool> invalid;
     /// Color del punto marcado en las opciones de `options`.
-    in property <color> accent-color: Theme.primary;
+    in property <color> accent-color: Theme.primary-text;
     /// Separación entre las piezas `RadioGroupItem` que metas dentro.
     in property <length> spacing: 12px;
     /// El usuario marcó otra opción.
@@ -311,10 +310,10 @@ export component RadioGroup inherits Rectangle {
     accessible-role: radio-group;
     accessible-enabled: enabled;
 
+    forward-focus: focus;
     focus := FocusScope {
         enabled: root.enabled && root.options.length > 0;
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => { root.keyboard-focus = false; }
+        focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation || reason == FocusReason.programmatic; } }
         key-pressed(event) => {
             if event.text == Key.DownArrow || event.text == Key.RightArrow {
                 root.keyboard-focus = true;
@@ -327,7 +326,7 @@ export component RadioGroup inherits Rectangle {
                 return accept;
             }
             if event.text == Key.Space {
-                root.select(root.focus-index);
+                if !event.repeat { root.select(root.focus-index); }
                 return accept;
             }
             reject
@@ -351,6 +350,7 @@ export component RadioGroup inherits Rectangle {
                 count: root.options.length;
                 clicked => {
                     focus.focus();
+                    root.keyboard-focus = false;
                     root.select(i);
                 }
             }
@@ -370,6 +370,7 @@ export component RadioGroup inherits Rectangle {
                 count: root.options.length;
                 clicked => {
                     focus.focus();
+                    root.keyboard-focus = false;
                     root.select(i);
                 }
             }

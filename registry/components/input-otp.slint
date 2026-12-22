@@ -88,7 +88,7 @@ component InputOTPGroup inherits Rectangle {
             width: parent.width + 6px;
             height: parent.height + 6px;
             border-width: 3px;
-            border-color: root.invalid ? Theme.destructive.transparentize(Theme.is-dark ? 60% : 80%) : Theme.ring.transparentize(50%);
+            border-color: root.invalid ? Theme.destructive.transparentize(Theme.is-dark ? 60% : 80%) : Theme.focus-ring;
             border-top-left-radius: parent.first ? parent.left-radius + 3px : 0;
             border-bottom-left-radius: parent.first ? parent.left-radius + 3px : 0;
             border-top-right-radius: parent.last ? parent.right-radius + 3px : 0;

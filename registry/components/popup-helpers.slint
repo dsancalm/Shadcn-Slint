@@ -137,12 +137,12 @@ export component CloseButton inherits Rectangle {
 
     animate opacity { duration: Theme.duration-fast; easing: ease-out; }
 
+    forward-focus: focus;
     focus := FocusScope {
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => { root.keyboard-focus = false; }
+        focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation || reason == FocusReason.programmatic; } }
         key-pressed(event) => {
             if event.text == Key.Return || event.text == Key.Space {
-                root.clicked();
+                if !event.repeat { root.clicked(); }
                 return accept;
             }
             reject
@@ -200,8 +200,8 @@ export component PickerTrigger inherits Rectangle {
 
     property <bool> hovered: touch.has-hover && enabled;
     property <bool> keyboard-focus;
-    // La lista se abrió con el teclado: al cerrarse, el foco vuelve con el anillo visible.
-    property <bool> opened-by-keyboard;
+    // La lista se abrió con el puntero: al cerrarse, el foco vuelve sin anillo.
+    property <bool> opened-by-pointer;
     out property <color> content-color: text == "" ? Theme.muted-foreground : outline && hovered ? Theme.accent-foreground : Theme.foreground;
 
     forward-focus: focus;
@@ -216,16 +216,17 @@ export component PickerTrigger inherits Rectangle {
     focus := FocusScope {
         enabled: root.enabled;
         focus-gained(reason) => {
-            root.keyboard-focus = reason == FocusReason.tab-navigation || (root.opened-by-keyboard && reason != FocusReason.pointer-click);
+            if reason != FocusReason.window-activation { root.keyboard-focus = reason == FocusReason.tab-navigation || (!root.opened-by-pointer && reason != FocusReason.pointer-click); }
         }
-        focus-lost => { root.keyboard-focus = false; }
         key-pressed(event) => {
             if root.key-pressed(event) == EventResult.accept {
                 return accept;
             }
             if event.text == Key.Return || event.text == Key.Space || event.text == Key.DownArrow || event.text == Key.UpArrow {
-                root.opened-by-keyboard = true;
-                root.open-requested();
+                if !event.repeat {
+                    root.opened-by-pointer = false;
+                    root.open-requested();
+                }
                 return accept;
             }
             reject
@@ -236,7 +237,7 @@ export component PickerTrigger inherits Rectangle {
         enabled: root.enabled;
         mouse-cursor: pointer;
         clicked => {
-            root.opened-by-keyboard = false;
+            root.opened-by-pointer = true;
             focus.focus();
             root.open-requested();
         }
@@ -266,7 +267,9 @@ export component PickerTrigger inherits Rectangle {
         if root.clearable: clear := Rectangle {
             property <bool> keyboard-focus;
             function run() {
+                let by-keyboard = clear-focus.has-focus && clear.keyboard-focus;
                 focus.focus();
+                root.keyboard-focus = by-keyboard;
                 root.cleared();
             }
             y: (parent.height - self.height) / 2;
@@ -279,11 +282,10 @@ export component PickerTrigger inherits Rectangle {
 
             clear-focus := FocusScope {
                 enabled: root.enabled;
-                focus-gained(reason) => { clear.keyboard-focus = reason == FocusReason.tab-navigation; }
-                focus-lost => { clear.keyboard-focus = false; }
+                focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { clear.keyboard-focus = reason == FocusReason.tab-navigation; } }
                 key-pressed(event) => {
                     if event.text == Key.Return || event.text == Key.Space {
-                        clear.run();
+                        if !event.repeat { clear.run(); }
                         return accept;
                     }
                     reject
@@ -674,7 +676,7 @@ export component MenuList inherits Rectangle {
                     return accept;
                 }
                 if event.text == Key.Return || event.text == Key.Space {
-                    sub.choose(sub.highlighted);
+                    if !event.repeat { sub.choose(sub.highlighted); }
                     return accept;
                 }
             } else {
@@ -684,12 +686,14 @@ export component MenuList inherits Rectangle {
                 }
                 if (event.text == Key.RightArrow || event.text == Key.Return || event.text == Key.Space)
                         && root.options[main.highlighted].submenu > 0 {
-                    root.open-row(main.highlighted);
-                    sub.highlight-first();
+                    if !event.repeat {
+                        root.open-row(main.highlighted);
+                        sub.highlight-first();
+                    }
                     return accept;
                 }
                 if event.text == Key.Return || event.text == Key.Space {
-                    main.choose(main.highlighted);
+                    if !event.repeat { main.choose(main.highlighted); }
                     return accept;
                 }
                 if event.text == Key.Escape && root.open-submenu >= 0 {

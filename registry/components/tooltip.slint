@@ -165,11 +165,10 @@ export component TooltipLink inherits Rectangle {
     accessible-action-default => { clicked(); }
 
     focus := FocusScope {
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => { root.keyboard-focus = false; }
+        focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation; } }
         key-pressed(event) => {
             if event.text == Key.Return || event.text == Key.Space {
-                root.clicked();
+                if !event.repeat { root.clicked(); }
                 return accept;
             }
             reject

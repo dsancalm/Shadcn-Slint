@@ -83,10 +83,10 @@ export component Command inherits Rectangle {
 
     // Desplaza la lista para que se vea la fila que empieza en `top` (coordenadas del contenido).
     function reveal(top: length, height: length) {
-        if top < -scroller.viewport-y {
-            scroller.viewport-y = -top;
-        } else if top + height > -scroller.viewport-y + scroller.height {
-            scroller.viewport-y = scroller.height - top - height;
+        if top < -scroller.content-y {
+            scroller.content-y = -top;
+        } else if top + height > -scroller.content-y + scroller.height {
+            scroller.content-y = scroller.height - top - height;
         }
     }
 
@@ -159,8 +159,12 @@ export component Command inherits Rectangle {
                         // Esquinas rectas: así el anillo queda entero fuera del recorte (el arco de una esquina redonda asomaría).
                         border-radius: 0;
                         background: transparent;
-                        accepted => { root.choose(); }
                         key-pressed(event) => {
+                            // Aquí y no en `accepted`, que se repite mientras se mantiene la tecla.
+                            if event.text == Key.Return {
+                                if !event.repeat { root.choose(); }
+                                return accept;
+                            }
                             if event.text == Key.DownArrow {
                                 root.move(1);
                                 return accept;
@@ -193,7 +197,7 @@ export component Command inherits Rectangle {
 
         scroller := Flickable {
             height: min(content.preferred-height, root.max-list-height);
-            viewport-height: content.preferred-height;
+            content-height: content.preferred-height;
             accessible-role: list;
 
             content := VerticalLayout {

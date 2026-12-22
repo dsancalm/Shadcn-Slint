@@ -100,7 +100,7 @@ export component Button inherits Rectangle {
     property <color> fg: variant == ButtonVariant.default ? Theme.primary-foreground
         : variant == ButtonVariant.destructive ? Theme.destructive-foreground
         : variant == ButtonVariant.secondary ? Theme.secondary-foreground
-        : variant == ButtonVariant.link ? Theme.primary
+        : variant == ButtonVariant.link ? Theme.primary-text
         : hovered ? Theme.accent-foreground : Theme.foreground;
 
     min-width: icon-only ? box : 0;
@@ -122,13 +122,13 @@ export component Button inherits Rectangle {
     accessible-description: loading ? loading-label : "";
     accessible-action-default => { if active { clicked(); } }
 
+    forward-focus: focus;
     focus := FocusScope {
         enabled: root.enabled;
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => { root.keyboard-focus = false; }
+        focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation || reason == FocusReason.programmatic; } }
         key-pressed(event) => {
             if event.text == Key.Return || event.text == Key.Space {
-                if root.active {
+                if root.active && !event.repeat {
                     root.clicked();
                 }
                 return accept;
@@ -165,7 +165,7 @@ export component Button inherits Rectangle {
     FocusRing {
         active: focus.has-focus && root.keyboard-focus;
         radius: root.border-radius;
-        color: root.invalid ? Theme.destructive.transparentize(Theme.is-dark ? 60% : 80%) : Theme.ring.transparentize(50%);
+        color: root.invalid ? Theme.destructive-ring : Theme.focus-ring;
     }
 }
 

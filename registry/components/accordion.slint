@@ -64,6 +64,8 @@ export component AccordionItem inherits VerticalLayout {
     property <float> turn: open ? 1 : 0;
     animate turn { duration: Theme.duration-normal; easing: ease-out; }
 
+    forward-focus: focus;
+
     trigger := Rectangle {
         border-radius: Theme.radius-md;
         opacity: root.enabled ? 1 : 0.5;
@@ -79,11 +81,10 @@ export component AccordionItem inherits VerticalLayout {
 
         focus := FocusScope {
             enabled: root.enabled;
-            focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-            focus-lost => { root.keyboard-focus = false; }
+            focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation || reason == FocusReason.programmatic; } }
             key-pressed(event) => {
                 if event.text == Key.Return || event.text == Key.Space {
-                    root.toggle();
+                    if !event.repeat { root.toggle(); }
                     return accept;
                 }
                 reject

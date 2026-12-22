@@ -7,7 +7,7 @@ export component Progress inherits Rectangle {
     in property <float> value;
     in property <float> max: 100;
     /// Color del relleno; el carril usa el mismo, atenuado.
-    in property <color> accent-color: Theme.primary;
+    in property <color> accent-color: Theme.primary-text;
 
     property <float> ratio: max > 0 ? clamp(value / max, 0, 1) : 0;
 

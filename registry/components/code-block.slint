@@ -126,8 +126,9 @@ export component CodeBlockCopyButton inherits Rectangle {
 
     width: 24px;
     height: 24px;
+    forward-focus: button;
 
-    Button {
+    button := Button {
         width: 100%;
         height: 100%;
         icon: root.done ? IconPaths.check : IconPaths.copy;
@@ -257,23 +258,22 @@ export component CodeBlockContent inherits Rectangle {
     accessible-role: none;
 
     focus := FocusScope {
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => { root.keyboard-focus = false; }
+        focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation; } }
         key-pressed(event) => {
             if event.text == Key.RightArrow {
-                flick.viewport-x = max(flick.viewport-x - 40px, flick.width - flick.viewport-width);
+                flick.content-x = max(flick.content-x - 40px, flick.width - flick.content-width);
                 return accept;
             }
             if event.text == Key.LeftArrow {
-                flick.viewport-x = min(flick.viewport-x + 40px, 0);
+                flick.content-x = min(flick.content-x + 40px, 0);
                 return accept;
             }
             if event.text == Key.Home {
-                flick.viewport-x = 0;
+                flick.content-x = 0;
                 return accept;
             }
             if event.text == Key.End {
-                flick.viewport-x = min(0, flick.width - flick.viewport-width);
+                flick.content-x = min(0, flick.width - flick.content-width);
                 return accept;
             }
             reject
@@ -281,11 +281,11 @@ export component CodeBlockContent inherits Rectangle {
     }
 
     flick := Flickable {
-        viewport-width: root.wrap ? self.width : max(self.width, body.preferred-width);
-        viewport-height: self.height;
+        content-width: root.wrap ? self.width : max(self.width, body.preferred-width);
+        content-height: self.height;
 
         body := VerticalLayout {
-            width: flick.viewport-width;
+            width: flick.content-width;
             padding-top: root.pad-y;
             padding-bottom: root.pad-y;
 
@@ -310,7 +310,7 @@ export component CodeBlockContent inherits Rectangle {
     // Anillo de foco por dentro: el marco del bloque recorta lo que sale fuera.
     Rectangle {
         border-width: 2px;
-        border-color: Theme.ring.transparentize(50%);
+        border-color: Theme.focus-ring;
         visible: focus.has-focus && root.keyboard-focus;
     }
 }

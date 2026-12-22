@@ -126,6 +126,8 @@ export component Calendar inherits Rectangle {
     in property <[string]> weekday-names: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
     in property <string> previous-month-label: "Previous month";
     in property <string> next-month-label: "Next month";
+    /// Descripción accesible del día de hoy.
+    in property <string> today-label: "today";
     /// Nombres accesibles de los selectores de `caption: dropdown`.
     in property <string> month-label: "Month";
     in property <string> year-label: "Year";
@@ -456,7 +458,7 @@ export component Calendar inherits Rectangle {
                                 accessible-enabled: shown && !blocked;
                                 accessible-item-selectable: true;
                                 accessible-item-selected: chosen || middle;
-                                accessible-description: is-today ? "today" : "";
+                                accessible-description: is-today ? root.today-label : "";
                                 accessible-action-default => { root.choose(day); }
 
                                 Rectangle {
@@ -548,7 +550,7 @@ export component Calendar inherits Rectangle {
                             if event.text == Key.DownArrow { picker.cursor = min(picker.cursor + 3, 11); return accept; }
                             if event.text == Key.Home { picker.cursor = 0; return accept; }
                             if event.text == Key.End { picker.cursor = 11; return accept; }
-                            if event.text == Key.Return || event.text == Key.Space { picker.pick(picker.cursor); return accept; }
+                            if event.text == Key.Return || event.text == Key.Space { if !event.repeat { picker.pick(picker.cursor); } return accept; }
                             if event.text == Key.Escape { root.close-view(); return accept; }
                             reject
                         }
@@ -601,8 +603,7 @@ export component Calendar inherits Rectangle {
     grid-focus := FocusScope {
         width: 0;
         height: 0;
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => { root.keyboard-focus = false; }
+        focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation; } }
         key-pressed(event) => {
             if root.view != 0 {
                 return reject;

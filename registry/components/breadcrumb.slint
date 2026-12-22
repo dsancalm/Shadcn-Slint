@@ -17,6 +17,8 @@ export component BreadcrumbLink inherits Rectangle {
     in property <string> icon;
     /// Página actual: color de texto principal y no pulsable.
     in property <bool> current;
+    /// Descripción accesible de la página actual.
+    in property <string> current-label: "page";
     callback clicked();
 
     property <bool> keyboard-focus;
@@ -27,16 +29,16 @@ export component BreadcrumbLink inherits Rectangle {
     accessible-role: button;
     accessible-label: text;
     accessible-enabled: !current;
-    accessible-description: current ? "page" : "";
+    accessible-description: current ? current-label : "";
     accessible-action-default => { if !current { clicked(); } }
 
+    forward-focus: focus;
     focus := FocusScope {
         enabled: !root.current;
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => { root.keyboard-focus = false; }
+        focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation || reason == FocusReason.programmatic; } }
         key-pressed(event) => {
             if event.text == Key.Return {
-                root.clicked();
+                if !event.repeat { root.clicked(); }
                 return accept;
             }
             reject
@@ -80,6 +82,8 @@ export component Breadcrumb inherits HorizontalLayout {
     in property <string> label: "breadcrumb";
     /// Nombre accesible de la elipsis.
     in property <string> ellipsis-label: "More";
+    /// Descripción accesible de la página actual.
+    in property <string> current-label: "page";
     /// Se pulsa un paso que no es la página actual.
     callback navigate(index: int);
     /// Se pulsa la elipsis (abre ahí un menú con los pasos ocultos).
@@ -110,6 +114,7 @@ export component Breadcrumb inherits HorizontalLayout {
             text: item.text;
             icon: item.icon;
             current: i == root.items.length - 1;
+            current-label: root.current-label;
             clicked => { root.navigate(i); }
         }
         if i == 0 && root.collapsed: Icon {
@@ -128,11 +133,10 @@ export component Breadcrumb inherits HorizontalLayout {
             accessible-action-default => { root.ellipsis-clicked(); }
 
             ellipsis-focus := FocusScope {
-                focus-gained(reason) => { ellipsis.keyboard-focus = reason == FocusReason.tab-navigation; }
-                focus-lost => { ellipsis.keyboard-focus = false; }
+                focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { ellipsis.keyboard-focus = reason == FocusReason.tab-navigation; } }
                 key-pressed(event) => {
                     if event.text == Key.Return || event.text == Key.Space {
-                        root.ellipsis-clicked();
+                        if !event.repeat { root.ellipsis-clicked(); }
                         return accept;
                     }
                     reject

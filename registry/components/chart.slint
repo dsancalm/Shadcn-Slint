@@ -148,7 +148,9 @@ component ChartIndicator inherits Rectangle {
     background: indicator == ChartTooltipIndicator.dashed ? transparent : tint;
 
     // Slint no tiene bordes discontinuos: la variante `dashed` se dibuja con trazos de 3px.
+    // Con `y`, el número de trazos depende del alto sin influir en él.
     if indicator == ChartTooltipIndicator.dashed: VerticalLayout {
+        y: 0;
         spacing: 2px;
         for i in max(1, floor((root.height + 2px) / 5px)): Rectangle {
             height: 3px;
@@ -300,7 +302,7 @@ export component ChartContainer inherits Rectangle {
     in property <int> forecast-from: -1;
     in property <ChartTooltipIndicator> indicator: ChartTooltipIndicator.dot;
     /// Categoría resaltada: la que está bajo el puntero o la elegida con las flechas; -1 si ninguna.
-    out property <int> active-index: hover-index >= 0 ? hover-index : keyboard-focus ? key-index : -1;
+    out property <int> active-index: hover-index >= 0 ? hover-index : focus.has-focus && keyboard-focus ? key-index : -1;
 
     property <int> count: labels.length;
     property <bool> is-bar: type == ChartType.bar;
@@ -403,8 +405,7 @@ export component ChartContainer inherits Rectangle {
 
     focus := FocusScope {
         enabled: root.enabled;
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => { root.keyboard-focus = false; }
+        focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation; } }
         key-pressed(event) => {
             if event.text == Key.RightArrow || (root.flipped && event.text == Key.DownArrow) {
                 root.key-index = min(root.key-index + 1, root.count - 1);
@@ -611,7 +612,7 @@ component PolarFrame inherits Rectangle {
     in property <int> tip-index;
     in-out property <int> selected-index: -1;
     in-out property <int> hover-index: -1;
-    out property <int> active-index: hover-index >= 0 ? hover-index : keyboard-focus ? key-index : selected-index;
+    out property <int> active-index: hover-index >= 0 ? hover-index : focus.has-focus && keyboard-focus ? key-index : selected-index;
 
     out property <bool> pointing: touch.has-hover;
     property <float> dx: (touch.mouse-x - self.width / 2) / 1px;
@@ -638,15 +639,14 @@ component PolarFrame inherits Rectangle {
     focus := FocusScope {
         width: 0;
         enabled: root.enabled && root.count > 0;
-        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-        focus-lost => { root.keyboard-focus = false; }
+        focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation; } }
         key-pressed(event) => {
             if event.text == Key.RightArrow || event.text == Key.DownArrow { root.move(root.key-index + 1); return accept; }
             if event.text == Key.LeftArrow || event.text == Key.UpArrow { root.move(root.key-index - 1); return accept; }
             if event.text == Key.Home { root.move(0); return accept; }
             if event.text == Key.End { root.move(root.count - 1); return accept; }
             if event.text == Key.Return || event.text == Key.Space {
-                root.selected-index = root.selected-index == root.key-index ? -1 : root.key-index;
+                if !event.repeat { root.selected-index = root.selected-index == root.key-index ? -1 : root.key-index; }
                 return accept;
             }
             reject
@@ -664,7 +664,7 @@ component PolarFrame inherits Rectangle {
 
     @children
 
-    if root.show-tooltip && (root.hover-index >= 0 || root.keyboard-focus) && root.active-index >= 0: ChartTooltip {
+    if root.show-tooltip && (root.hover-index >= 0 || (focus.has-focus && root.keyboard-focus)) && root.active-index >= 0: ChartTooltip {
         property <length> anchor-x: root.hover-index >= 0 ? touch.mouse-x : root.width / 2;
         property <length> anchor-y: root.hover-index >= 0 ? touch.mouse-y : root.height / 2;
         x: self.anchor-x + 12px + self.width <= root.width ? self.anchor-x + 12px : max(0, self.anchor-x - 12px - self.width);

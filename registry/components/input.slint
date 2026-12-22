@@ -115,6 +115,6 @@ export component Input inherits Rectangle {
     FocusRing {
         active: input.has-focus && !root.underline;
         radius: root.border-radius;
-        color: root.invalid ? Theme.destructive.transparentize(Theme.is-dark ? 60% : 80%) : root.ring-color.transparentize(50%);
+        color: root.invalid ? Theme.destructive-ring : root.ring-color == Theme.ring ? Theme.focus-ring : root.ring-color.transparentize(50%);
     }
 }

@@ -105,11 +105,11 @@ export component InputGroupButton inherits Rectangle {
     // El Button de tamaño icon-sm no lleva relleno lateral: aquí se le dan 8px (xs) o 10px (sm) por lado.
     width: icon-only ? box : button.preferred-width + (size == InputGroupButtonSize.xs ? 16px : 20px);
     height: box;
+    forward-focus: button;
 
     button := Button {
         width: parent.width;
         height: parent.height;
-        min-width: 0;
         text: root.text;
         icon: root.icon;
         variant: root.variant;

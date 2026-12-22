@@ -58,6 +58,8 @@ component SidebarMenuButton inherits Rectangle {
     in property <string> icon;
     in property <string> badge;
     in property <bool> active;
+    /// Descripción accesible de la entrada activa.
+    in property <string> current-label: "page";
     in property <bool> collapsed;
     in property <bool> enabled: true;
     /// Subelemento: fila de 28px.
@@ -80,7 +82,7 @@ component SidebarMenuButton inherits Rectangle {
     property <bool> hovered;
     property <bool> highlighted: active || hovered;
     property <color> fg: highlighted ? Theme.sidebar-accent-foreground : Theme.sidebar-foreground;
-    property <bool> hinting: collapsed && (touch.has-hover || keyboard-focus);
+    property <bool> hinting: collapsed && (touch.has-hover || (focus.has-focus && keyboard-focus));
 
     changed hinting => { root.hint(hinting); }
 
@@ -89,7 +91,7 @@ component SidebarMenuButton inherits Rectangle {
     background: highlighted ? Theme.sidebar-accent : transparent;
     accessible-role: button;
     accessible-label: badge == "" ? text : text + ", " + badge;
-    accessible-description: active ? "page" : "";
+    accessible-description: active ? current-label : "";
     accessible-enabled: enabled;
     accessible-expandable: expandable;
     accessible-expanded: expanded;
@@ -102,13 +104,12 @@ component SidebarMenuButton inherits Rectangle {
     focus := FocusScope {
         enabled: root.enabled;
         focus-gained(reason) => {
-            root.keyboard-focus = reason == FocusReason.tab-navigation;
+            if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation; }
             if root.keyboard-focus { root.focused(); }
         }
-        focus-lost => { root.keyboard-focus = false; }
         key-pressed(event) => {
             if event.text == Key.Return || event.text == Key.Space {
-                root.clicked();
+                if !event.repeat { root.clicked(); }
                 return accept;
             }
             if root.expandable && (event.text == Key.RightArrow || event.text == Key.LeftArrow) {
@@ -166,7 +167,7 @@ component SidebarMenuButton inherits Rectangle {
         height: 24px;
         border-radius: Theme.radius-sm;
         // Se ve al pasar el ratón por la fila, con el foco o con el menú abierto.
-        opacity: root.hovered || more-touch.has-hover || more-focus.has-focus || root.keyboard-focus || menu.open ? 1 : 0;
+        opacity: root.hovered || more-touch.has-hover || more-focus.has-focus || (focus.has-focus && root.keyboard-focus) || menu.open ? 1 : 0;
         accessible-role: button;
         accessible-label: root.actions-label + " " + root.text;
         accessible-enabled: root.enabled;
@@ -174,11 +175,10 @@ component SidebarMenuButton inherits Rectangle {
 
         more-focus := FocusScope {
             enabled: root.enabled;
-            focus-gained(reason) => { more.keyboard-focus = reason == FocusReason.tab-navigation; }
-            focus-lost => { more.keyboard-focus = false; }
+            focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { more.keyboard-focus = reason == FocusReason.tab-navigation; } }
             key-pressed(event) => {
                 if event.text == Key.Return || event.text == Key.Space {
-                    menu.open = true;
+                    if !event.repeat { menu.open = true; }
                     return accept;
                 }
                 reject
@@ -258,11 +258,10 @@ component SidebarGroupLabel inherits Rectangle {
 
         focus := FocusScope {
             enabled: root.enabled;
-            focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
-            focus-lost => { root.keyboard-focus = false; }
+            focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation; } }
             key-pressed(event) => {
                 if event.text == Key.Return || event.text == Key.Space {
-                    root.toggled();
+                    if !event.repeat { root.toggled(); }
                     return accept;
                 }
                 reject

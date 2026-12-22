@@ -282,6 +282,9 @@ export component Table inherits VerticalLayout {
     /// Columna por la que están ordenados los datos (-1 = ninguna); solo cambia el indicador.
     in property <int> sort-column: -1;
     in property <bool> sort-ascending: true;
+    /// Descripción accesible de la cabecera por la que se ordena.
+    in property <string> ascending-label: "ascending";
+    in property <string> descending-label: "descending";
     /// Añade una casilla por fila y otra en la cabecera. Espacio marca la fila actual.
     in property <bool> multi-select;
     /// Todas las filas están marcadas, salvo las de `toggled-rows`.
@@ -309,6 +312,8 @@ export component Table inherits VerticalLayout {
     in property <length> body-height;
     /// Muestra Skeleton en lugar de las filas.
     in property <bool> loading;
+    /// Descripción accesible mientras carga.
+    in property <string> loading-label: "loading";
     in property <int> loading-rows: 5;
     /// Menú de cada fila, en una columna al final.
     in property <[MenuOption]> row-actions;
@@ -360,8 +365,8 @@ export component Table inherits VerticalLayout {
     }
 
     function activate(row: int) {
-        keyboard-focus = false;
         focus.focus();
+        keyboard-focus = false;
         current-row = row;
         if selectable { row-clicked(row); }
     }
@@ -374,7 +379,7 @@ export component Table inherits VerticalLayout {
     spacing: 16px;
     accessible-role: table;
     accessible-item-count: total-rows;
-    accessible-description: loading ? "loading" : "";
+    accessible-description: loading ? loading-label : "";
 
     Rectangle {
         accessible-role: none;
@@ -392,21 +397,20 @@ export component Table inherits VerticalLayout {
         focus := FocusScope {
             enabled: root.selectable || root.multi-select;
             focus-gained(reason) => {
-                root.keyboard-focus = reason == FocusReason.tab-navigation;
+                if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { root.keyboard-focus = reason == FocusReason.tab-navigation; }
                 if root.current-row < root.first-row || root.current-row > root.last-row { root.choose(root.first-row); }
             }
-            focus-lost => { root.keyboard-focus = false; }
             key-pressed(event) => {
                 if event.text == Key.DownArrow { root.keyboard-focus = true; root.choose(root.current-row + 1); return accept; }
                 if event.text == Key.UpArrow { root.keyboard-focus = true; root.choose(root.current-row - 1); return accept; }
                 if event.text == Key.Home { root.keyboard-focus = true; root.choose(root.first-row); return accept; }
                 if event.text == Key.End { root.keyboard-focus = true; root.choose(root.last-row); return accept; }
                 if event.text == Key.Space && root.multi-select && root.current-row >= 0 && root.current-row < root.total-rows {
-                    root.toggle-row(root.current-row);
+                    if !event.repeat { root.toggle-row(root.current-row); }
                     return accept;
                 }
                 if (event.text == Key.Return || event.text == Key.Space) && root.current-row >= 0 && root.current-row < root.total-rows {
-                    root.row-clicked(root.current-row);
+                    if !event.repeat { root.row-clicked(root.current-row); }
                     return accept;
                 }
                 reject
@@ -484,15 +488,14 @@ export component Table inherits VerticalLayout {
                             background: sort-touch.has-hover ? Theme.muted.transparentize(50%) : transparent;
                             accessible-role: button;
                             accessible-label: column.title;
-                            accessible-description: !head.sorted ? "" : root.sort-ascending ? "ascending" : "descending";
+                            accessible-description: !head.sorted ? "" : root.sort-ascending ? root.ascending-label : root.descending-label;
                             accessible-action-default => { root.header-clicked(c); }
 
                             sort-focus := FocusScope {
-                                focus-gained(reason) => { sort-button.keyboard-focus = reason == FocusReason.tab-navigation; }
-                                focus-lost => { sort-button.keyboard-focus = false; }
+                                focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { sort-button.keyboard-focus = reason == FocusReason.tab-navigation; } }
                                 key-pressed(event) => {
                                     if event.text == Key.Return || event.text == Key.Space {
-                                        root.header-clicked(c);
+                                        if !event.repeat { root.header-clicked(c); }
                                         return accept;
                                     }
                                     reject
@@ -519,8 +522,7 @@ export component Table inherits VerticalLayout {
                             accessible-action-decrement => { root.resize(c, head.width - 16px); }
 
                             resize-focus := FocusScope {
-                                focus-gained(reason) => { handle.keyboard-focus = reason == FocusReason.tab-navigation; }
-                                focus-lost => { handle.keyboard-focus = false; }
+                                focus-gained(reason) => { if reason != FocusReason.window-activation && reason != FocusReason.popup-activation { handle.keyboard-focus = reason == FocusReason.tab-navigation; } }
                                 key-pressed(event) => {
                                     if event.text == Key.RightArrow { root.resize(c, head.width + 16px); return accept; }
                                     if event.text == Key.LeftArrow { root.resize(c, head.width - 16px); return accept; }

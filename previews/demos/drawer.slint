@@ -37,6 +37,7 @@ export component DrawerDemo inherits Rectangle {
                 Button {
                     y: (parent.height - self.height) / 2;
                     icon: IconPaths.minus;
+                    accessible-label: "Bajar el objetivo";
                     size: ButtonSize.icon-sm;
                     variant: ButtonVariant.outline;
                     border-radius: 16px;
@@ -62,6 +63,7 @@ export component DrawerDemo inherits Rectangle {
                 Button {
                     y: (parent.height - self.height) / 2;
                     icon: IconPaths.plus;
+                    accessible-label: "Subir el objetivo";
                     size: ButtonSize.icon-sm;
                     variant: ButtonVariant.outline;
                     border-radius: 16px;

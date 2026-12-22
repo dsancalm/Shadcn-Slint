@@ -132,7 +132,7 @@ export component PickerList inherits Rectangle {
         } else if event.text == Key.UpArrow {
             move(root.previous-found);
         } else if event.text == Key.Return || (event.text == Key.Space && !typing) {
-            activate();
+            if !event.repeat { activate(); }
         } else if event.text == Key.Home && !typing {
             move(root.first-found);
         } else if event.text == Key.End && !typing {
