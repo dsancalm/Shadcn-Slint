@@ -1,0 +1,12 @@
+//! title: Error
+//! size: 500x130
+import { Alert, AlertVariant } from "components/alert.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Alert {
+    width: 440px;
+    variant: AlertVariant.destructive;
+    icon: IconPaths.octagon-x;
+    title: "La sincronización ha fallado";
+    description: "No hay conexión con el servidor. Volveremos a intentarlo en un minuto.";
+}

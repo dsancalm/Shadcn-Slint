@@ -1,0 +1,30 @@
+//! title: Solo título con botones
+//! size: 600x110
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Alert } from "components/alert.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Alert {
+    in-out property <string> status: "Hay una versión nueva de la aplicación";
+
+    width: 540px;
+    icon: IconPaths.download;
+    title: status;
+    actions-beside: true;
+
+    HorizontalLayout {
+        spacing: 8px;
+
+        Button {
+            text: "Más tarde";
+            size: ButtonSize.sm;
+            variant: ButtonVariant.ghost;
+            clicked => { root.status = "Te lo recordaremos mañana"; }
+        }
+        Button {
+            text: "Instalar";
+            size: ButtonSize.sm;
+            clicked => { root.status = "Instalando la versión 3.2…"; }
+        }
+    }
+}

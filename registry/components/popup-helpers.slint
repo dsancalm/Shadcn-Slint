@@ -119,6 +119,8 @@ export component Modal inherits Rectangle {
 export component CloseButton inherits Rectangle {
     /// Nombre accesible del botón.
     in property <string> label: "Close";
+    /// Color del aspa; cámbialo sobre fondos invertidos.
+    in property <color> icon-color: Theme.foreground;
     callback clicked();
 
     property <bool> keyboard-focus;
@@ -157,7 +159,7 @@ export component CloseButton inherits Rectangle {
 
     Icon {
         source: IconPaths.x;
-        color: Theme.foreground;
+        color: root.icon-color;
     }
 
     FocusRing {

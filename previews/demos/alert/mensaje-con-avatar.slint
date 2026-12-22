@@ -1,0 +1,56 @@
+//! title: Mensaje con avatar y botones
+//! size: 600x150
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Alert } from "components/alert.slint";
+import { Avatar } from "components/avatar.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Alert {
+    in-out property <string> message: "¿Puedes revisar el presupuesto antes del viernes?";
+
+    width: 540px;
+    accessible-label: "Mensaje de Diego Ramos";
+
+    HorizontalLayout {
+        spacing: 12px;
+
+        VerticalLayout {
+            alignment: center;
+            Avatar { fallback: "DR"; alt: "Diego Ramos"; }
+        }
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 1;
+            spacing: 2px;
+
+            Text {
+                text: "Diego Ramos";
+                color: Theme.foreground;
+                font-size: Theme.text-sm;
+                font-weight: Theme.font-medium;
+            }
+            Text {
+                text: root.message;
+                color: Theme.muted-foreground;
+                font-size: Theme.text-sm;
+                wrap: word-wrap;
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: 6px;
+
+            Button {
+                text: "Responder";
+                size: ButtonSize.xs;
+                clicked => { root.message = "Has respondido a Diego."; }
+            }
+            Button {
+                text: "Archivar";
+                size: ButtonSize.xs;
+                variant: ButtonVariant.outline;
+                clicked => { root.message = "Conversación archivada."; }
+            }
+        }
+    }
+}

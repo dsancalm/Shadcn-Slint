@@ -1,0 +1,31 @@
+//! title: Dos botones al lado
+//! size: 600x140
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Alert } from "components/alert.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Alert {
+    in-out property <string> status: "El equipo de soporte pide permiso para ver tu cuenta.";
+
+    width: 540px;
+    icon: IconPaths.shield;
+    title: "Solicitud de acceso";
+    description: status;
+    actions-beside: true;
+
+    HorizontalLayout {
+        spacing: 8px;
+
+        Button {
+            text: "Rechazar";
+            size: ButtonSize.sm;
+            variant: ButtonVariant.outline;
+            clicked => { root.status = "Has rechazado la solicitud."; }
+        }
+        Button {
+            text: "Permitir";
+            size: ButtonSize.sm;
+            clicked => { root.status = "Soporte puede ver tu cuenta durante 24 horas."; }
+        }
+    }
+}

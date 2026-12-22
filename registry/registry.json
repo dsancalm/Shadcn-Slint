@@ -490,16 +490,18 @@
     "alert": {
       "type": "registry:ui",
       "title": "Alert",
-      "description": "Aviso en línea con borde: icono, título y descripción, en variante default o destructive; el contenido extra que añadas va debajo de la descripción. Se anuncia como región viva.",
+      "description": "Aviso en línea con borde: icono, título y descripción, en variantes default, destructive, success, warning, info e invert (fondo invertido); el contenido extra va debajo de la descripción o al lado, y puede llevar aspa y enlace. Se anuncia como región viva.",
       "category": "feedback",
       "files": [
         "components/alert.slint"
       ],
       "requires": [
         "theme",
-        "icon"
+        "icon",
+        "popup-helpers",
+        "tooltip"
       ],
-      "a11y": { "focusable": false, "keyboard": [], "focusTrap": false, "escapeDismiss": false }
+      "a11y": { "focusable": true, "keyboard": ["Tab", "Enter", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
     "textarea": {
       "type": "registry:ui",

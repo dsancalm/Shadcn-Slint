@@ -151,6 +151,8 @@ export component TooltipContent inherits Rectangle {
 /// Enlace subrayado para dentro de TooltipContent: usa el color del fondo invertido.
 export component TooltipLink inherits Rectangle {
     in property <string> text;
+    /// Color del texto y del subrayado.
+    in property <color> link-color: Theme.background;
     callback clicked();
 
     property <bool> keyboard-focus;
@@ -181,7 +183,7 @@ export component TooltipLink inherits Rectangle {
     label := Text {
         x: 0;
         text: root.text;
-        color: Theme.background;
+        color: root.link-color;
         font-size: Theme.text-xs;
         font-weight: Theme.font-semibold;
         accessible-role: none;
@@ -191,7 +193,7 @@ export component TooltipLink inherits Rectangle {
         y: parent.height - 1px;
         width: label.preferred-width;
         height: 1px;
-        background: Theme.background;
+        background: root.link-color;
     }
     FocusRing {
         active: focus.has-focus && root.keyboard-focus;

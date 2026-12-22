@@ -1,0 +1,31 @@
+//! title: Dos avisos apilados en un marco
+//! size: 500x220
+import { Alert, AlertVariant } from "components/alert.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    width: 440px;
+    border-width: 1px;
+    border-color: Theme.border;
+    border-radius: Theme.radius-xl;
+    background: Theme.muted;
+
+    VerticalLayout {
+        padding: 8px;
+        spacing: 8px;
+
+        Alert {
+            variant: AlertVariant.success;
+            icon: IconPaths.check-circle;
+            title: "Copia terminada";
+            description: "1.204 archivos guardados sin errores.";
+        }
+        Alert {
+            variant: AlertVariant.info;
+            icon: IconPaths.info;
+            title: "Próxima copia";
+            description: "Mañana a las 2:00 con el equipo encendido.";
+        }
+    }
+}
