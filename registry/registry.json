@@ -432,18 +432,35 @@
       ],
       "a11y": { "focusable": true, "keyboard": ["Arrow keys", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
+    "picker": {
+      "type": "registry:lib",
+      "title": "Picker",
+      "description": "Piezas internas de Select y Combobox: la opción (PickerOption), la lista desplegable (PickerList) y el valor que se ve en el campo (PickerValue).",
+      "category": "internal",
+      "files": [
+        "components/picker.slint"
+      ],
+      "requires": [
+        "theme",
+        "icon",
+        "avatar",
+        "badge"
+      ],
+      "a11y": { "focusable": false, "keyboard": ["Enter", "Space", "Arrow keys", "Home", "End"], "focusTrap": false, "escapeDismiss": false }
+    },
     "select": {
       "type": "registry:ui",
       "title": "Select",
-      "description": "Selector de una opción: disparador con placeholder y lista desplegable (PopupWindow) con check en la opción elegida, desplazamiento y teclado; se cierra al elegir, al pulsar fuera o con Escape.",
+      "description": "Selector de una o varias opciones: lista desplegable con grupos, icono, avatar, punto de color o descripción en cada opción, resumen o fichas cuando hay varias, botón de limpiar y teclado. Se cierra al pulsar fuera o con Escape.",
       "category": "form",
       "files": [
         "components/select.slint"
       ],
       "requires": [
-        "theme",
         "icon",
-        "popup-helpers"
+        "popup-helpers",
+        "picker",
+        "badge"
       ],
       "a11y": { "focusable": true, "keyboard": ["Enter", "Space", "Arrow keys", "Home", "End", "Escape", "Tab"], "focusTrap": false, "escapeDismiss": true }
     },
@@ -883,16 +900,17 @@
     "combobox": {
       "type": "registry:ui",
       "title": "Combobox",
-      "description": "Selector con búsqueda: el disparador abre una lista con un Input que la filtra mientras escribes (sin distinguir mayúsculas), mensaje si no hay resultados, check en la opción elegida, flechas para recorrer y Enter para elegir.",
+      "description": "Selector con búsqueda: el disparador abre una lista que se filtra al escribir, con las mismas opciones que Select (grupos, icono, avatar, punto, descripción, varias a la vez, limpiar) y una acción opcional al final.",
       "category": "form",
       "files": [
         "components/combobox.slint"
       ],
       "requires": [
-        "theme",
         "icon",
         "input",
-        "popup-helpers"
+        "popup-helpers",
+        "picker",
+        "badge"
       ],
       "a11y": { "focusable": true, "keyboard": ["Enter", "Space", "Arrow keys", "text entry", "Escape", "Tab"], "focusTrap": false, "escapeDismiss": true }
     },
