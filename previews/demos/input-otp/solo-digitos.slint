@@ -1,0 +1,22 @@
+//! title: Solo dígitos
+//! size: 340x140
+import { InputOTP } from "components/input-otp.slint";
+import { FieldDescription } from "components/field.slint";
+
+export component Example inherits VerticalLayout {
+    width: 280px;
+    alignment: center;
+    spacing: 8px;
+
+    HorizontalLayout {
+        alignment: center;
+        code := InputOTP {
+            label: "Código recibido por SMS";
+            digits-only: true;
+        }
+    }
+    FieldDescription {
+        text: code.value.character-count == 6 ? "Código completo." : "Te faltan " + (6 - code.value.character-count) + " cifras.";
+        horizontal-alignment: center;
+    }
+}

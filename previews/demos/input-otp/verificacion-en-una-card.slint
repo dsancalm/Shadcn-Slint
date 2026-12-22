@@ -1,0 +1,46 @@
+//! title: Verificación en una Card
+//! size: 420x290
+import { InputOTP } from "components/input-otp.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "components/card.slint";
+
+export component Example inherits Card {
+    property <bool> verified;
+
+    width: 360px;
+
+    CardHeader {
+        CardTitle { text: "Verifica tu correo"; }
+        CardDescription { text: "Hemos enviado seis cifras a r.soler@correo.es."; }
+    }
+    CardContent {
+        HorizontalLayout {
+            alignment: center;
+            code := InputOTP {
+                label: "Código de verificación";
+                group-size: 3;
+                digits-only: true;
+                changed(value) => { root.verified = false; }
+            }
+        }
+    }
+    CardFooter {
+        spacing: 8px;
+        alignment: stretch;
+
+        Button {
+            text: "Reenviar";
+            variant: ButtonVariant.ghost;
+            clicked => {
+                code.clear();
+                root.verified = false;
+            }
+        }
+        Button {
+            horizontal-stretch: 1;
+            text: root.verified ? "Verificado" : "Verificar";
+            enabled: code.value.character-count == 6;
+            clicked => { root.verified = true; }
+        }
+    }
+}
