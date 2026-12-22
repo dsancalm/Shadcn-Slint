@@ -1,0 +1,22 @@
+//! title: Panel con iconos
+//! size: 540x300
+//! top
+//! click: 215,42
+import { NavigationMenu } from "components/navigation-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits NavigationMenu {
+    content-width: 300px;
+    items: [
+        {
+            text: "Plataforma",
+            links: [
+                { title: "Seguridad", description: "Accesos y permisos.", icon: IconPaths.shield },
+                { title: "Datos", description: "Copias y exportación.", icon: IconPaths.database },
+                { title: "Integraciones", description: "Conecta tus herramientas.", icon: IconPaths.zap },
+            ],
+        },
+        { text: "Empresa" },
+    ];
+    navigate(item, link) => { root.current-index = item; }
+}

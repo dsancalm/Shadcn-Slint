@@ -1,0 +1,26 @@
+//! title: Rejilla con botón al pie
+//! size: 720x290
+//! top
+//! click: 260,42
+import { NavigationMenu } from "components/navigation-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits NavigationMenu {
+    content-width: 440px;
+    items: [
+        {
+            text: "Aprender",
+            columns: 2,
+            action: "Ver todas las guías",
+            links: [
+                { title: "Primeros pasos", description: "En diez minutos.", icon: IconPaths.play },
+                { title: "Vídeos", description: "Casos reales.", icon: IconPaths.video },
+                { title: "Plantillas", description: "Para copiar.", icon: IconPaths.copy },
+                { title: "Preguntas", description: "Lo que más dudáis.", icon: IconPaths.help-circle },
+            ],
+        },
+        { text: "Comunidad" },
+    ];
+    navigate(item, link) => { root.current-index = item; }
+    action-clicked(item) => { root.current-index = item; }
+}
