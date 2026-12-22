@@ -1,0 +1,46 @@
+//! title: Resumen de pedido
+//! size: 420x290
+//! top
+//! set: open=true
+import { Collapsible } from "components/collapsible.slint";
+import { Badge, BadgeVariant, BadgeAppearance } from "components/badge.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Line inherits Rectangle {
+    in property <string> label;
+    in property <string> value;
+
+    height: 40px;
+    border-radius: Theme.radius-md;
+    border-width: 1px;
+    border-color: Theme.border;
+
+    HorizontalLayout {
+        padding-left: 16px;
+        padding-right: 12px;
+        Text { text: root.label; color: Theme.muted-foreground; font-size: Theme.text-sm; vertical-alignment: center; horizontal-stretch: 1; }
+        Text { text: root.value; color: Theme.foreground; font-size: Theme.text-sm; vertical-alignment: center; }
+    }
+}
+
+export component Example inherits VerticalLayout {
+    in-out property <bool> open;
+
+    width: 360px;
+    spacing: 8px;
+
+    // Fila que se ve siempre, encima de lo plegable.
+    HorizontalLayout {
+        padding-left: 16px;
+        alignment: space-between;
+        Text { text: "Estado del envío"; color: Theme.foreground; font-size: Theme.text-sm; vertical-alignment: center; }
+        Badge { text: "En reparto"; variant: BadgeVariant.info; appearance: BadgeAppearance.soft; }
+    }
+    Collapsible {
+        title: "Pedido n.º 4189";
+        open <=> root.open;
+        Line { label: "Cafetera de émbolo"; value: "34,90 €"; }
+        Line { label: "Molinillo manual"; value: "49,00 €"; }
+        Line { label: "Gastos de envío"; value: "4,95 €"; }
+    }
+}

@@ -1,0 +1,52 @@
+//! title: Usuario con avatar
+//! size: 360x200
+//! top
+//! set: open=true
+import { CollapsibleContent } from "components/collapsible.slint";
+import { ContentButton, ButtonVariant } from "components/button.slint";
+import { Avatar } from "components/avatar.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    in-out property <bool> open;
+
+    width: 300px;
+
+    user := ContentButton {
+        variant: ButtonVariant.outline;
+        accessible-label: "Cuenta de Iker Zubiaur";
+        accessible-expandable: true;
+        accessible-expanded: root.open;
+        clicked => { root.open = !root.open; }
+
+        HorizontalLayout {
+            width: user.width - 24px;
+            padding-top: 4px;
+            padding-bottom: 4px;
+            spacing: 12px;
+            Avatar { fallback: "IZ"; }
+            VerticalLayout {
+                alignment: center;
+                horizontal-stretch: 1;
+                Text { text: "Iker Zubiaur"; color: user.content-color; font-size: Theme.text-sm; font-weight: Theme.font-medium; }
+                Text { text: "iker@ejemplo.es"; color: Theme.muted-foreground; font-size: Theme.text-xs; }
+            }
+            Icon { y: (parent.height - self.height) / 2; source: IconPaths.chevrons-up-down; color: Theme.muted-foreground; }
+        }
+    }
+    CollapsibleContent {
+        open: root.open;
+        for row in [
+            { label: "Rol", value: "Desarrollador" },
+            { label: "Equipo", value: "Plataforma" },
+            { label: "Alta", value: "Marzo de 2025" },
+        ]: HorizontalLayout {
+            padding-left: 12px;
+            padding-right: 12px;
+            alignment: space-between;
+            Text { text: row.label; color: Theme.muted-foreground; font-size: Theme.text-sm; }
+            Text { text: row.value; color: Theme.foreground; font-size: Theme.text-sm; }
+        }
+    }
+}

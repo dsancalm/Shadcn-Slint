@@ -1059,7 +1059,7 @@
     "collapsible": {
       "type": "registry:ui",
       "title": "Collapsible",
-      "description": "Sección plegable: fila con título y botón disparador que muestra u oculta el contenido con altura animada; open controlable y aviso toggled.",
+      "description": "Sección plegable: fila con título y botón disparador que muestra u oculta el contenido con altura animada; open controlable y aviso toggled. CollapsibleContent despliega el contenido bajo tu propia cabecera.",
       "category": "display",
       "files": [
         "components/collapsible.slint"
