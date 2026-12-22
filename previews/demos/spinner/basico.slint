@@ -1,0 +1,12 @@
+//! title: Indicador básico
+//! size: 200x90
+import { Spinner } from "components/spinner.slint";
+
+export component Example inherits VerticalLayout {
+    alignment: center;
+
+    HorizontalLayout {
+        alignment: center;
+        Spinner { size: 24px; label: "Cargando"; }
+    }
+}

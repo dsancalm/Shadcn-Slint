@@ -1,0 +1,16 @@
+//! title: De varios colores
+//! size: 340x90
+import { Spinner } from "components/spinner.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    alignment: center;
+    cross-axis-alignment: center;
+    spacing: 24px;
+
+    Spinner { size: 24px; color: Theme.info; label: "Cargando información"; }
+    Spinner { size: 24px; color: Theme.success; label: "Guardando"; }
+    Spinner { size: 24px; color: Theme.warning; label: "Reintentando"; }
+    Spinner { size: 24px; color: Theme.destructive; label: "Eliminando"; }
+    Spinner { size: 24px; color: Theme.muted-foreground; label: "En espera"; }
+}

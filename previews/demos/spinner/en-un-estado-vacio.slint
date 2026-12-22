@@ -1,0 +1,22 @@
+//! title: En un estado vacío
+//! size: 420x300
+import { Spinner } from "components/spinner.slint";
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "components/empty.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+
+export component Example inherits Empty {
+    width: 360px;
+
+    EmptyHeader {
+        HorizontalLayout {
+            alignment: center;
+            padding-bottom: 8px;
+            Spinner { size: 32px; label: "Preparando la copia"; }
+        }
+        EmptyTitle { text: "Preparando tu copia"; }
+        EmptyDescription { text: "Estamos reuniendo tus fotos. Puede tardar unos minutos."; }
+    }
+    EmptyContent {
+        Button { text: "Cancelar"; variant: ButtonVariant.outline; }
+    }
+}

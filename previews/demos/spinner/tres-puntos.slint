@@ -1,0 +1,27 @@
+//! title: Tres puntos que botan
+//! size: 200x90
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    alignment: center;
+    cross-axis-alignment: center;
+    spacing: 6px;
+    accessible-role: progress-indicator;
+    accessible-label: "Escribiendo";
+
+    for i in 3: Rectangle {
+        // Cada punto sube un poco después que el anterior.
+        property <angle> phase: 360deg * (mod(animation-tick(), 1s) / 1s - i * 0.15);
+
+        width: 8px;
+        height: 24px;
+
+        Rectangle {
+            y: 12px - max(0, sin(parent.phase)) * 8px;
+            width: 8px;
+            height: 8px;
+            border-radius: 4px;
+            background: Theme.muted-foreground;
+        }
+    }
+}

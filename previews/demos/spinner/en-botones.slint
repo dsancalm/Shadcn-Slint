@@ -1,0 +1,14 @@
+//! title: En botones
+//! size: 540x100
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+
+export component Example inherits HorizontalLayout {
+    alignment: center;
+    cross-axis-alignment: center;
+    spacing: 8px;
+
+    Button { text: "Publicando"; loading: true; }
+    Button { text: "Importando"; loading: true; variant: ButtonVariant.outline; }
+    Button { text: "Sincronizando"; loading: true; variant: ButtonVariant.secondary; }
+    Button { loading: true; size: ButtonSize.icon; variant: ButtonVariant.ghost; accessible-label: "Actualizando"; }
+}
