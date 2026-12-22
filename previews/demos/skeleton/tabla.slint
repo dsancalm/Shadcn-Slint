@@ -1,0 +1,27 @@
+//! title: Tabla cargando
+//! size: 520x260
+import { Skeleton } from "components/skeleton.slint";
+import { Separator } from "components/separator.slint";
+
+component Row inherits HorizontalLayout {
+    in property <length> cell: 16px;
+    spacing: 24px;
+
+    Skeleton { width: 160px; height: root.cell; }
+    Skeleton { width: 100px; height: root.cell; }
+    Skeleton { width: 80px; height: root.cell; }
+    Skeleton { width: 48px; height: root.cell; }
+}
+
+export component Example inherits VerticalLayout {
+    width: 460px;
+    alignment: center;
+    spacing: 14px;
+
+    Row { cell: 12px; }
+    for row in 4: VerticalLayout {
+        spacing: 14px;
+        Separator { }
+        Row { }
+    }
+}

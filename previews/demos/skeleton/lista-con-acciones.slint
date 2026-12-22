@@ -1,0 +1,25 @@
+//! title: Lista con acciones
+//! size: 420x220
+import { Skeleton } from "components/skeleton.slint";
+
+export component Example inherits VerticalLayout {
+    width: 360px;
+    alignment: center;
+    spacing: 16px;
+
+    for row in 3: HorizontalLayout {
+        spacing: 12px;
+        cross-axis-alignment: center;
+
+        Skeleton { width: 40px; height: 40px; }
+        VerticalLayout {
+            spacing: 8px;
+            alignment: center;
+            Skeleton { width: 160px; height: 14px; }
+            Skeleton { width: 110px; height: 10px; }
+        }
+        Rectangle { horizontal-stretch: 1; }
+        Skeleton { width: 72px; height: 32px; }
+        Skeleton { width: 32px; height: 32px; }
+    }
+}
