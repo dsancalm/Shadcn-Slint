@@ -1,0 +1,48 @@
+//! title: Plegada con nombres emergentes
+//! size: 360x380
+//! hover: 56,148
+import { Sidebar, SidebarTrigger } from "components/sidebar.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    width: 300px;
+    height: 320px;
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: Theme.border;
+
+    HorizontalLayout {
+        padding: 1px;
+
+        // Al pasar el ratón o llegar con el teclado aparece el nombre.
+        sidebar := Sidebar {
+            border-top-left-radius: Theme.radius-lg;
+            border-bottom-left-radius: Theme.radius-lg;
+            open: false;
+            current-item: 1;
+            groups: [
+                {
+                    items: [
+                        { text: "Resumen", icon: IconPaths.home },
+                        { text: "Reservas", icon: IconPaths.calendar },
+                        { text: "Huéspedes", icon: IconPaths.users },
+                        { text: "Cobros", icon: IconPaths.credit-card },
+                        { text: "Ajustes", icon: IconPaths.settings },
+                    ],
+                },
+            ];
+        }
+        VerticalLayout {
+            padding: 8px;
+            alignment: start;
+            HorizontalLayout {
+                alignment: start;
+                SidebarTrigger {
+                    label: "Desplegar la barra";
+                    clicked => { sidebar.open = !sidebar.open; }
+                }
+            }
+        }
+    }
+}

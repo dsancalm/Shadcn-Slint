@@ -1010,7 +1010,7 @@
     "sidebar": {
       "type": "registry:ui",
       "title": "Sidebar",
-      "description": "Barra lateral con cabecera, grupos de elementos con icono y contador, elemento activo y modo plegado solo iconos (256 px / 48 px); SidebarTrigger la abre y cierra y tus hijos van al pie. Usa los tokens sidebar-* del tema.",
+      "description": "Barra lateral con cabecera, grupos de elementos con icono y contador, elemento activo y modo plegado solo iconos (256 px / 48 px) con nombres emergentes. Admite buscador, grupos plegables, subelementos, menú por fila, carga y estado vacío. SidebarTrigger la abre y cierra y tus hijos van al pie. Usa los tokens sidebar-* del tema.",
       "category": "navigation",
       "files": [
         "components/sidebar.slint"
@@ -1019,14 +1019,20 @@
         "theme",
         "focus-ring",
         "icon",
-        "button"
+        "button",
+        "dropdown-menu",
+        "tooltip",
+        "input",
+        "skeleton"
       ],
       "a11y": {
         "focusable": true,
         "keyboard": [
           "Tab",
           "Enter",
-          "Space"
+          "Space",
+          "Arrow keys",
+          "Escape"
         ],
         "focusTrap": false,
         "escapeDismiss": false
