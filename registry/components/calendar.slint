@@ -624,7 +624,7 @@ export component Calendar inherits Rectangle {
                 root.move-focus({ year: target.year, month: target.month, day: Math.min(day.day, CalendarMath.days-in-month(target.year, target.month)) });
                 return accept;
             }
-            if event.text == Key.Return || event.text == Key.Space { root.choose(day); return accept; }
+            if event.text == Key.Return || event.text == Key.Space { if !event.repeat { root.choose(day); } return accept; }
             reject
         }
     }

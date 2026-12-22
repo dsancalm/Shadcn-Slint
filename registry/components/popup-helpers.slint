@@ -294,7 +294,7 @@ export component PickerTrigger inherits Rectangle {
             clear-touch := TouchArea {
                 enabled: root.enabled;
                 mouse-cursor: pointer;
-                clicked => { clear.run(); }
+                clicked => { clear.keyboard-focus = false; clear.run(); }
             }
             Icon {
                 source: IconPaths.x;

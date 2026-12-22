@@ -81,8 +81,8 @@ export component FieldLabel inherits Rectangle {
 
     border-radius: card ? Theme.radius-md : 0;
     border-width: card ? 1px : 0;
-    border-color: checked ? Theme.primary : Theme.border;
-    background: card && checked ? Theme.primary.transparentize(Theme.is-dark ? 90% : 95%) : transparent;
+    border-color: checked ? Theme.primary-text : Theme.border;
+    background: card && checked ? Theme.primary-text.transparentize(Theme.is-dark ? 90% : 95%) : transparent;
     accessible-role: AccessibleRole.text;
     accessible-label: text;
 

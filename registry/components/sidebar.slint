@@ -308,6 +308,8 @@ export component Sidebar inherits Rectangle {
     in property <bool> loading;
     /// Nombre accesible de las filas de carga.
     in property <string> loading-label: "Loading";
+    /// Descripción accesible de la entrada activa.
+    in property <string> current-label: "page";
     /// Texto de un grupo sin elementos (o de una barra sin grupos).
     in property <string> empty-text;
     /// Nombre accesible del botón «…», seguido del texto de la fila.
@@ -494,6 +496,7 @@ export component Sidebar inherits Rectangle {
                                     expanded: entry.unfolded && root.open;
                                     actions: item.actions;
                                     actions-label: root.actions-label;
+                                    current-label: root.current-label;
                                     active: g == root.current-group && i == root.current-item
                                         && (root.current-sub-item < 0 || !self.expanded);
                                     clicked => {
@@ -525,6 +528,7 @@ export component Sidebar inherits Rectangle {
                                             small: true;
                                             text: sub.text;
                                             badge: sub.badge;
+                                            current-label: root.current-label;
                                             enabled: root.enabled;
                                             active: g == root.current-group && i == root.current-item && s == root.current-sub-item;
                                             clicked => {

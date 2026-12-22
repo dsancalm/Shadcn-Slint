@@ -45,10 +45,11 @@ export component Badge inherits HorizontalLayout {
         : Theme.primary;
     // Tono para el texto de los aspectos suave y contorno: tiene que leerse sobre el fondo.
     property <color> tone-text: variant == BadgeVariant.destructive && !Theme.is-dark ? Theme.destructive.darker(20%)
-        : variant != BadgeVariant.default || !Theme.has-theme-color ? tone
+        : variant != BadgeVariant.default ? tone
+        : !Theme.has-theme-color ? Theme.primary-text
         : Theme.is-dark ? Theme.theme-scale.c300
         : Theme.light-theme-color ? Theme.theme-scale.c800
-        : tone;
+        : Theme.primary-text;
     property <color> fg: !solid ? tone-text
         : variant == BadgeVariant.default ? Theme.primary-foreground
         : variant == BadgeVariant.secondary ? Theme.secondary-foreground
