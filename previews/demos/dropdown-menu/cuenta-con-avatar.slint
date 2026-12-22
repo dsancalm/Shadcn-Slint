@@ -1,0 +1,37 @@
+//! title: Cuenta con avatar y correo
+//! size: 320x270
+//! top
+//! click: 160,40
+import { ContentButton, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Avatar } from "components/avatar.slint";
+import { DropdownMenu } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Rectangle {
+    height: btn.height;
+
+    btn := ContentButton {
+        accessible-label: "Cuenta de Nerea Salas";
+        variant: ButtonVariant.ghost;
+        size: ButtonSize.icon;
+        border-radius: self.height / 2;
+        clicked => { menu.open = true; }
+
+        Avatar {
+            fallback: "NS";
+            accessible-role: none;
+        }
+    }
+
+    menu := DropdownMenu {
+        min-menu-width: 224px;
+        items: [
+            { label: "Nerea Salas", description: "nerea@estudio.es", avatar: "NS", heading: true },
+            { separator: true },
+            { label: "Perfil", icon: IconPaths.user },
+            { label: "Facturación", icon: IconPaths.credit-card },
+            { separator: true },
+            { label: "Cerrar sesión", icon: IconPaths.log-out },
+        ];
+    }
+}

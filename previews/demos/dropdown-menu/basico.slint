@@ -1,0 +1,20 @@
+//! title: Menú básico
+//! size: 260x210
+//! top
+//! click: 130,42
+import { Button, ButtonVariant } from "components/button.slint";
+import { DropdownMenu } from "components/dropdown-menu.slint";
+
+export component Example inherits Button {
+    text: "Opciones";
+    variant: ButtonVariant.outline;
+    clicked => { menu.open = true; }
+
+    menu := DropdownMenu {
+        items: [
+            { label: "Nuevo documento" },
+            { label: "Duplicar" },
+            { label: "Cambiar nombre" },
+        ];
+    }
+}
