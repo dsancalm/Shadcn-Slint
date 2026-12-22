@@ -36,7 +36,7 @@
     "button": {
       "type": "registry:ui",
       "title": "Button",
-      "description": "Botón con las variantes de shadcn (default, secondary, destructive, outline, ghost, link), tamaños xs/sm/lg e icono, icono delante o detrás del texto, anillo de foco y Enter/Espacio.",
+      "description": "Botón con las variantes de shadcn (default, secondary, destructive, outline, ghost, link), tamaños xs/sm/lg e icono, icono delante o detrás del texto, estado de carga, anillo de foco y Enter/Espacio. ContentButton añade contenido propio: avatar, punto, recuento, atajo o dos líneas.",
       "category": "actions",
       "files": [
         "components/button.slint"
@@ -44,7 +44,8 @@
       "requires": [
         "theme",
         "focus-ring",
-        "icon"
+        "icon",
+        "spinner"
       ],
       "a11y": {
         "focusable": true,
