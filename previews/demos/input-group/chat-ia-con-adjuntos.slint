@@ -1,0 +1,66 @@
+//! title: Chat de IA con adjuntos
+//! size: 500x260
+import { IconPaths } from "components/icon-paths.slint";
+import { Attachment, AttachmentAction, AttachmentGroup, AttachmentSize } from "components/attachment.slint";
+import { ButtonVariant, InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupButton, InputGroupButtonSize, InputGroupTextarea } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    property <[{ name: string, size: string }]> files: [
+        { name: "nómina-marzo.pdf", size: "PDF · 180 KB" },
+        { name: "gastos.xlsx", size: "Hoja · 42 KB" },
+    ];
+
+    function detach(index: int) { files.remove(index); }
+
+    width: 440px;
+    alignment: center;
+
+    InputGroup {
+        focused: prompt.has-focus;
+
+        InputGroupAddon {
+            align: InputGroupAddonAlign.block-start;
+            AttachmentGroup {
+                horizontal-stretch: 1;
+
+                for file[i] in root.files: Attachment {
+                    title: file.name;
+                    description: file.size;
+                    size: AttachmentSize.xs;
+                // Ancho fijo: dentro del complemento el adjunto no puede medirse por su contenido.
+                width: 190px;
+
+                    AttachmentAction {
+                        icon: IconPaths.x;
+                        label: "Quitar " + file.name;
+                        clicked => { root.detach(i); }
+                    }
+                }
+            }
+        }
+        prompt := InputGroupTextarea {
+            placeholder: "Pregunta sobre estos archivos";
+            label: "Mensaje para el asistente";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.block-end;
+            InputGroupButton {
+                icon: IconPaths.plus;
+                label: "Adjuntar archivo";
+                variant: ButtonVariant.outline;
+                size: InputGroupButtonSize.icon-sm;
+                radius: self.height / 2;
+                clicked => { root.files.push({ name: "recibo.png", size: "Imagen · 96 KB" }); }
+            }
+            Rectangle { horizontal-stretch: 1; }
+            InputGroupButton {
+                icon: IconPaths.arrow-up;
+                label: "Enviar";
+                variant: ButtonVariant.default;
+                size: InputGroupButtonSize.icon-sm;
+                radius: self.height / 2;
+                enabled: prompt.text != "" || root.files.length > 0;
+            }
+        }
+    }
+}

@@ -1,0 +1,22 @@
+//! title: Texto a los dos lados
+//! size: 380x100
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupInput, InputGroupText } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    alignment: center;
+
+    InputGroup {
+        focused: field.has-focus;
+
+        InputGroupAddon { InputGroupText { text: "desde"; } }
+        field := InputGroupInput {
+            placeholder: "0,00";
+            label: "Cuota mensual en euros";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            InputGroupText { text: "€ al mes"; }
+        }
+    }
+}

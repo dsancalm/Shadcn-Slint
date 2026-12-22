@@ -1,0 +1,23 @@
+//! title: Dos botones al final
+//! size: 380x100
+import { IconPaths } from "components/icon-paths.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupButton, InputGroupButtonSize, InputGroupInput } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    alignment: center;
+
+    InputGroup {
+        focused: message.has-focus;
+
+        message := InputGroupInput {
+            placeholder: "Escribe un mensaje";
+            label: "Mensaje";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            InputGroupButton { icon: IconPaths.camera; label: "Hacer una foto"; size: InputGroupButtonSize.icon-xs; }
+            InputGroupButton { icon: IconPaths.mic; label: "Grabar un audio"; size: InputGroupButtonSize.icon-xs; }
+        }
+    }
+}

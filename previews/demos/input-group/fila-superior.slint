@@ -1,0 +1,29 @@
+//! title: Con fila superior
+//! size: 440x210
+import { IconPaths } from "components/icon-paths.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupButton, InputGroupButtonSize, InputGroupText, InputGroupTextarea } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    width: 380px;
+    alignment: center;
+
+    InputGroup {
+        focused: notes.has-focus;
+
+        InputGroupAddon {
+            align: InputGroupAddonAlign.block-start;
+            InputGroupText { icon: IconPaths.file; text: "acta-junta.md"; }
+            Rectangle { horizontal-stretch: 1; }
+            InputGroupButton {
+                icon: IconPaths.trash;
+                label: "Vaciar el acta";
+                size: InputGroupButtonSize.icon-xs;
+                clicked => { notes.text = ""; }
+            }
+        }
+        notes := InputGroupTextarea {
+            text: "1. Aprobación de las cuentas.\n2. Renovación del local.";
+            label: "Contenido del acta";
+        }
+    }
+}

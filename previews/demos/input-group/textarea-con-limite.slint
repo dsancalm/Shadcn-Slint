@@ -1,0 +1,24 @@
+//! title: Textarea con límite
+//! size: 440x200
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupText, InputGroupTextarea } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    property <int> left: 160 - review.text.character-count;
+
+    width: 380px;
+    alignment: center;
+
+    InputGroup {
+        invalid: root.left < 0;
+        focused: review.has-focus;
+
+        review := InputGroupTextarea {
+            placeholder: "Cuenta qué te ha parecido el taller";
+            label: "Opinión sobre el taller";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.block-end;
+            InputGroupText { text: root.left >= 0 ? "Quedan " + root.left + " caracteres" : "Sobran " + -root.left; }
+        }
+    }
+}

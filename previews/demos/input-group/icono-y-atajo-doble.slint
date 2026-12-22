@@ -1,0 +1,28 @@
+//! title: Icono y atajo de dos teclas
+//! size: 380x100
+import { IconPaths } from "components/icon-paths.slint";
+import { Kbd, KbdGroup } from "components/kbd.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupInput, InputGroupText } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    alignment: center;
+
+    InputGroup {
+        focused: query.has-focus;
+
+        InputGroupAddon { InputGroupText { icon: IconPaths.search; } }
+        query := InputGroupInput {
+            placeholder: "Buscar en la ayuda";
+            label: "Buscar en la ayuda";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            KbdGroup {
+                y: (parent.height - self.height) / 2;
+                Kbd { text: "⌘"; }
+                Kbd { text: "K"; }
+            }
+        }
+    }
+}

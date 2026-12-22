@@ -1,0 +1,42 @@
+//! title: Crear un proyecto
+//! size: 380x170
+import { IconPaths } from "components/icon-paths.slint";
+import { Field, FieldDescription, FieldLabel } from "components/field.slint";
+import { ButtonVariant, InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupButton, InputGroupInput, InputGroupText } from "components/input-group.slint";
+
+export component Example inherits Field {
+    property <string> created;
+
+    function create() {
+        if name.text != "" {
+            created = name.text;
+            name.text = "";
+        }
+    }
+
+    width: 320px;
+    alignment: center;
+    spacing: 8px;
+
+    FieldLabel { text: "Proyecto nuevo"; }
+    InputGroup {
+        focused: name.has-focus;
+
+        InputGroupAddon { InputGroupText { icon: IconPaths.folder; } }
+        name := InputGroupInput {
+            placeholder: "Reforma de la cocina";
+            label: "Nombre del proyecto nuevo";
+            accepted => { root.create(); }
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            InputGroupButton {
+                text: "Crear";
+                variant: ButtonVariant.default;
+                enabled: name.text != "";
+                clicked => { root.create(); }
+            }
+        }
+    }
+    FieldDescription { text: root.created == "" ? "Podrás cambiar el nombre después." : "Creado: " + root.created; }
+}
