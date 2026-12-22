@@ -1,5 +1,6 @@
 //! title: Pensando, escribiendo y terminado
-//! size: 528x168
+//! size: 528x117
+//! top
 import { Message, MessageContent, MessageHeader, MessageFooter } from "components/message.slint";
 import { Bubble, BubbleVariant } from "components/bubble.slint";
 import { Marker, MarkerContent } from "components/marker.slint";
@@ -20,7 +21,6 @@ export component Example inherits Message {
     property <bool> terminado: paso > trozos.length;
 
     width: 464px;
-    height: 120px;
     avatar: "IA";
 
     Timer {
@@ -35,7 +35,6 @@ export component Example inherits Message {
     }
 
     MessageContent {
-        alignment: end;
         spacing: 4px;
         MessageHeader {
             text: root.paso > 0 && !root.terminado ? "Asistente · escribiendo…" : "Asistente";

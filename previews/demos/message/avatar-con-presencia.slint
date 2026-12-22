@@ -1,7 +1,7 @@
 //! title: Avatar con presencia
-//! size: 528x288
-import { Message, MessageContent, MessageHeader } from "components/message.slint";
-import { Bubble, BubbleVariant } from "components/bubble.slint";
+//! size: 528x258
+import { Message, MessageAlign, MessageContent, MessageHeader } from "components/message.slint";
+import { Bubble, BubbleAlign, BubbleVariant } from "components/bubble.slint";
 import { Avatar } from "components/avatar.slint";
 import { Theme } from "theme/tokens.slint";
 
@@ -10,12 +10,14 @@ export component Example inherits VerticalLayout {
     spacing: 20px;
 
     for mensaje in [
-        { nombre: "Ainhoa", iniciales: "AI", estado: "En línea", color: Theme.success, texto: "Ya estoy revisando el contrato." },
-        { nombre: "Bruno", iniciales: "BR", estado: "Ausente", color: Theme.warning, texto: "Vuelvo a las cuatro y lo vemos." },
-        { nombre: "Carmen", iniciales: "CA", estado: "No molestar", color: Theme.destructive, texto: "En reunión. Escribidme solo si es urgente." },
+        { mio: false, nombre: "Ainhoa", iniciales: "AI", estado: "En línea", color: Theme.success, texto: "Ya estoy revisando el contrato." },
+        { mio: true, nombre: "Tú", iniciales: "TÚ", estado: "Ausente", color: Theme.warning, texto: "Vuelvo a las cuatro y lo vemos." },
+        { mio: false, nombre: "Carmen", iniciales: "CA", estado: "No molestar", color: Theme.destructive, texto: "En reunión. Escribidme solo si es urgente." },
     ]: Message {
+        align: mensaje.mio ? MessageAlign.end : MessageAlign.start;
+
         // El avatar va como hijo, sin `avatar`, para poder ponerle el punto de estado.
-        VerticalLayout {
+        if !mensaje.mio: VerticalLayout {
             alignment: end;
             Avatar {
                 fallback: mensaje.iniciales;
@@ -26,8 +28,24 @@ export component Example inherits VerticalLayout {
         }
         MessageContent {
             spacing: 4px;
-            MessageHeader { text: mensaje.nombre + " · " + mensaje.estado; }
-            Bubble { text: mensaje.texto; variant: BubbleVariant.muted; }
+            MessageHeader {
+                text: mensaje.nombre + " · " + mensaje.estado;
+                align: mensaje.mio ? MessageAlign.end : MessageAlign.start;
+            }
+            Bubble {
+                text: mensaje.texto;
+                align: mensaje.mio ? BubbleAlign.end : BubbleAlign.start;
+                variant: mensaje.mio ? BubbleVariant.default : BubbleVariant.muted;
+            }
+        }
+        if mensaje.mio: VerticalLayout {
+            alignment: end;
+            Avatar {
+                fallback: mensaje.iniciales;
+                alt: mensaje.nombre;
+                status-color: mensaje.color;
+                status-label: mensaje.estado;
+            }
         }
     }
 }

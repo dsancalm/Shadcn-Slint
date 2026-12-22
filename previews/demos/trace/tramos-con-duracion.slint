@@ -1,10 +1,11 @@
 //! title: Tramos anidados con duración
-//! size: 448x328
+//! size: 326x240
+//! top
 import { Trace, TraceLine, TraceCollapsible } from "components/trace.slint";
 import { IconPaths } from "components/icon-paths.slint";
 
 export component Example inherits Trace {
-    width: 384px;
+    width: 272px;
 
     TraceCollapsible {
         icon: IconPaths.globe;
@@ -27,7 +28,7 @@ export component Example inherits Trace {
                 open: true;
 
                 TraceLine { title: "conexión TLS"; description: "118 ms"; }
-                TraceLine { title: "respuesta del transportista"; description: "104 ms"; }
+                TraceLine { title: "respuesta de la API"; description: "104 ms"; }
             }
         }
         TraceLine { icon: IconPaths.code; title: "serializar JSON"; description: "7 ms"; }

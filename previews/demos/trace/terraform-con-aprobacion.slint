@@ -1,5 +1,6 @@
 //! title: Terraform con aprobación
-//! size: 528x456
+//! size: 528x341
+//! top
 import { Trace, TraceLine, TraceCollapsible, TraceStatus } from "components/trace.slint";
 import { CodeBlock, CodeBlockContent, CodeBlockSize, CodeBlockLineVariant } from "components/code-block.slint";
 import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
@@ -10,8 +11,6 @@ export component Example inherits VerticalLayout {
     property <int> decision;
 
     width: 464px;
-    height: 392px;
-    alignment: start;
     spacing: 12px;
 
     Trace {

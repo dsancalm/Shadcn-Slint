@@ -1,5 +1,6 @@
 //! title: Revisión de una PR
-//! size: 528x392
+//! size: 528x292
+//! top
 import { Trace, TraceLine, TraceCollapsible } from "components/trace.slint";
 import { CodeBlock, CodeBlockContent, CodeBlockSize, CodeBlockLineVariant } from "components/code-block.slint";
 import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
@@ -10,8 +11,6 @@ export component Example inherits VerticalLayout {
     property <bool> resuelto;
 
     width: 464px;
-    height: 328px;
-    alignment: start;
 
     Trace {
         TraceLine { icon: IconPaths.git-branch; title: "Leyó los cambios de «cupones-por-cliente»"; description: "4 ficheros"; }

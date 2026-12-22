@@ -1,5 +1,6 @@
 //! title: Pregunta condicional
-//! size: 448x328
+//! size: 448x301
+//! top
 import { Questionnaire, QuestionnaireItem, QuestionnaireChoices, QuestionnaireInput } from "components/questionnaire.slint";
 
 export component Example inherits Questionnaire {
@@ -7,29 +8,24 @@ export component Example inherits Questionnaire {
     property <string> detalle;
 
     width: 384px;
-    height: 268px;
+    spacing: 24px;
 
-    VerticalLayout {
-        alignment: start;
-        spacing: 24px;
-
-        QuestionnaireItem {
-            title: "¿Alguien del grupo tiene alergias?";
-            QuestionnaireChoices {
-                selected-index <=> root.alergias;
-                choices: [{ label: "Sí" }, { label: "No" }];
-            }
+    QuestionnaireItem {
+        title: "¿Alguien del grupo tiene alergias?";
+        QuestionnaireChoices {
+            selected-index <=> root.alergias;
+            choices: [{ label: "Sí" }, { label: "No" }];
         }
+    }
 
-        // Solo se pregunta a quien ha contestado que sí.
-        if root.alergias == 0: QuestionnaireItem {
-            title: "¿A qué alimentos?";
-            description: "Lo pasaremos a cocina.";
-            QuestionnaireInput {
-                text <=> root.detalle;
-                placeholder: "Frutos secos, marisco…";
-                accessible-label: "Alimentos";
-            }
+    // Solo se pregunta a quien ha contestado que sí.
+    if root.alergias == 0: QuestionnaireItem {
+        title: "¿A qué alimentos?";
+        description: "Lo pasaremos a cocina.";
+        QuestionnaireInput {
+            text <=> root.detalle;
+            placeholder: "Frutos secos, marisco…";
+            accessible-label: "Alimentos";
         }
     }
 }
