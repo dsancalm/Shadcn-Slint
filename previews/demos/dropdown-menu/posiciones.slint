@@ -1,0 +1,30 @@
+//! title: Posiciones
+//! size: 520x230
+//! click: 219,115
+import { Button, ButtonVariant } from "components/button.slint";
+import { DropdownMenu, MenuOption, OverlaySide } from "components/dropdown-menu.slint";
+
+export component Example inherits HorizontalLayout {
+    property <[MenuOption]> options: [
+        { label: "Perfil" },
+        { label: "Ajustes" },
+    ];
+
+    spacing: 8px;
+
+    for position in [
+        { text: "Izquierda", side: OverlaySide.left },
+        { text: "Arriba", side: OverlaySide.top },
+        { text: "Abajo", side: OverlaySide.bottom },
+        { text: "Derecha", side: OverlaySide.right },
+    ]: Button {
+        text: position.text;
+        variant: ButtonVariant.outline;
+        clicked => { menu.open = true; }
+
+        menu := DropdownMenu {
+            side: position.side;
+            items: root.options;
+        }
+    }
+}

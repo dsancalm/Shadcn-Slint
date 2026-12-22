@@ -1,0 +1,36 @@
+//! title: Con casillas y opciones
+//! size: 420x300
+//! top
+//! click: 178,42
+import { Menubar } from "components/menubar.slint";
+
+export component Example inherits Menubar {
+    property <bool> ruler: true;
+    property <bool> grid;
+    property <int> zoom: 1;
+
+    menus: [
+        {
+            title: "Ver",
+            items: [
+                { label: "Regla", checkable: true, checked: root.ruler },
+                { label: "Cuadrícula", checkable: true, checked: root.grid },
+                { separator: true },
+                { label: "Zoom", heading: true, inset: true },
+                { label: "50 %", checkable: true, checked: root.zoom == 0 },
+                { label: "100 %", checkable: true, checked: root.zoom == 1 },
+                { label: "200 %", checkable: true, checked: root.zoom == 2 },
+            ],
+        },
+        { title: "Ventana", items: [ { label: "Minimizar" }, { label: "Cerrar" } ] },
+    ];
+    selected(menu, index) => {
+        if menu == 0 && index == 0 {
+            root.ruler = !root.ruler;
+        } else if menu == 0 && index == 1 {
+            root.grid = !root.grid;
+        } else if menu == 0 {
+            root.zoom = index - 4;
+        }
+    }
+}

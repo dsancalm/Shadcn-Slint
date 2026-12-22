@@ -1,0 +1,47 @@
+//! title: Espacios de trabajo con plan
+//! size: 340x320
+//! top
+//! click: 170,42
+import { ContentButton, ButtonVariant } from "components/button.slint";
+import { DropdownMenu, MenuOption } from "components/dropdown-menu.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+
+export component Example inherits Rectangle {
+    property <[MenuOption]> spaces: [
+        { label: "Taller Norte", description: "Plan Equipo", logo: "T" },
+        { label: "Huerta Viva", description: "Plan Gratis", logo: "H" },
+        { label: "Academia Faro", description: "Plan Empresa", logo: "A" },
+    ];
+    property <int> current;
+
+    height: btn.height;
+
+    btn := ContentButton {
+        text: root.spaces[root.current].label;
+        variant: ButtonVariant.outline;
+        children-after: true;
+        clicked => { menu.open = true; }
+
+        Icon {
+            source: IconPaths.chevrons-up-down;
+            color: btn.content-color;
+        }
+    }
+
+    menu := DropdownMenu {
+        min-menu-width: 224px;
+        items: [
+            { label: "Espacios de trabajo", heading: true },
+            root.spaces[0],
+            root.spaces[1],
+            root.spaces[2],
+            { separator: true },
+            { label: "Crear espacio", icon: IconPaths.plus },
+        ];
+        selected(index) => {
+            if index <= 3 {
+                root.current = index - 1;
+            }
+        }
+    }
+}

@@ -1,0 +1,26 @@
+//! title: Con submenús
+//! size: 640x260
+//! top
+//! click: 288,42
+//! hover: 300,117
+import { Menubar } from "components/menubar.slint";
+
+export component Example inherits Menubar {
+    menus: [
+        {
+            title: "Archivo",
+            items: [
+                { label: "Nuevo proyecto" },
+                { label: "Abrir reciente", submenu: 1 },
+                { label: "Exportar", submenu: 2 },
+                { separator: true },
+                { label: "Cerrar" },
+            ],
+            submenus: [
+                [ { label: "reforma-cocina" }, { label: "nave-industrial" }, { label: "piso-centro" } ],
+                [ { label: "Planos en PDF" }, { label: "Mediciones en CSV" } ],
+            ],
+        },
+        { title: "Editar", items: [ { label: "Deshacer" }, { label: "Rehacer" } ] },
+    ];
+}

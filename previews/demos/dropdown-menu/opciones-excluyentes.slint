@@ -1,0 +1,30 @@
+//! title: Con opciones excluyentes
+//! size: 300x230
+//! top
+//! click: 150,42
+import { Button, ButtonVariant } from "components/button.slint";
+import { DropdownMenu } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    property <[string]> positions: ["Arriba", "Abajo", "A la derecha"];
+    property <int> position: 1;
+
+    text: "Panel: " + positions[position];
+    icon: IconPaths.chevron-down;
+    icon-after: true;
+    variant: ButtonVariant.outline;
+    clicked => { menu.open = true; }
+
+    menu := DropdownMenu {
+        min-menu-width: 192px;
+        items: [
+            { label: "Posición del panel", heading: true, inset: true },
+            { separator: true },
+            { label: root.positions[0], checkable: true, checked: root.position == 0 },
+            { label: root.positions[1], checkable: true, checked: root.position == 1 },
+            { label: root.positions[2], checkable: true, checked: root.position == 2 },
+        ];
+        selected(index) => { root.position = index - 2; }
+    }
+}

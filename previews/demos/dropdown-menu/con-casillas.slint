@@ -1,0 +1,38 @@
+//! title: Con casillas
+//! size: 300x230
+//! top
+//! click: 150,42
+import { Button, ButtonVariant } from "components/button.slint";
+import { DropdownMenu } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    property <bool> email: true;
+    property <bool> push;
+    property <bool> digest: true;
+
+    text: "Notificaciones";
+    icon: IconPaths.bell;
+    variant: ButtonVariant.outline;
+    clicked => { menu.open = true; }
+
+    menu := DropdownMenu {
+        min-menu-width: 208px;
+        items: [
+            { label: "Avisarme", heading: true, inset: true },
+            { separator: true },
+            { label: "Por correo", checkable: true, checked: root.email },
+            { label: "En el móvil", checkable: true, checked: root.push },
+            { label: "Resumen semanal", checkable: true, checked: root.digest },
+        ];
+        selected(index) => {
+            if index == 2 {
+                root.email = !root.email;
+            } else if index == 3 {
+                root.push = !root.push;
+            } else {
+                root.digest = !root.digest;
+            }
+        }
+    }
+}

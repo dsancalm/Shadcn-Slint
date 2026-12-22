@@ -1,0 +1,25 @@
+//! title: Panel en rejilla
+//! size: 720x300
+//! top
+//! click: 306,42
+import { NavigationMenu } from "components/navigation-menu.slint";
+
+export component Example inherits NavigationMenu {
+    content-width: 440px;
+    items: [
+        {
+            text: "Productos",
+            columns: 2,
+            links: [
+                { title: "Facturas", description: "Crea, envía y cobra." },
+                { title: "Gastos", description: "Guarda cada recibo." },
+                { title: "Nóminas", description: "Paga a tu equipo." },
+                { title: "Impuestos", description: "Prepara el trimestre." },
+                { title: "Banco", description: "Concilia movimientos." },
+                { title: "Informes", description: "Mira cómo va el año." },
+            ],
+        },
+        { text: "Clientes" },
+    ];
+    navigate(item, link) => { root.current-index = item; }
+}

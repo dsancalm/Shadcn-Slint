@@ -1,0 +1,22 @@
+//! title: Tres avisos de una línea
+//! size: 380x210
+//! top
+//! click: 190,42
+import { Button, ButtonVariant } from "components/button.slint";
+import { DropdownMenu } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    text: "3 avisos";
+    icon: IconPaths.bell;
+    variant: ButtonVariant.ghost;
+    clicked => { menu.open = true; }
+
+    menu := DropdownMenu {
+        items: [
+            { label: "La copia de seguridad ha terminado", icon: IconPaths.check-circle },
+            { label: "Te quedan 3 días de prueba", icon: IconPaths.clock },
+            { label: "Hay una versión nueva disponible", icon: IconPaths.download },
+        ];
+    }
+}

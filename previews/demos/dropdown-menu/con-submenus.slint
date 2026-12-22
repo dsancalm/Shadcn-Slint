@@ -1,0 +1,40 @@
+//! title: Con submenús
+//! size: 480x240
+//! top
+//! click: 200,42
+//! hover: 200,116
+import { Button, ButtonVariant } from "components/button.slint";
+import { DropdownMenu } from "components/dropdown-menu.slint";
+
+export component Example inherits VerticalLayout {
+    property <string> last: "Informe de ventas";
+
+    width: 352px;
+
+    HorizontalLayout {
+        alignment: start;
+        padding-left: 40px;
+
+        Button {
+            text: "Documento";
+            variant: ButtonVariant.outline;
+            clicked => { menu.open = true; }
+
+            menu := DropdownMenu {
+                min-menu-width: 176px;
+                items: [
+                    { label: "Abrir" },
+                    { label: "Compartir", submenu: 1 },
+                    { label: "Descargar como", submenu: 2 },
+                ];
+                submenus: [
+                    [ { label: "Copiar enlace" }, { label: "Por correo" }, { label: "Por mensaje" } ],
+                    [ { label: "PDF" }, { label: "Texto plano" } ],
+                ];
+                sub-selected(parent, index) => {
+                    root.last = self.submenus[self.items[parent].submenu - 1][index].label;
+                }
+            }
+        }
+    }
+}

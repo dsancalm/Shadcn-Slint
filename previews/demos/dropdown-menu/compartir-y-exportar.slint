@@ -1,0 +1,27 @@
+//! title: Compartir y exportar
+//! size: 300x350
+//! top
+//! click: 150,42
+import { Button } from "components/button.slint";
+import { DropdownMenu } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    text: "Compartir";
+    icon: IconPaths.share;
+    clicked => { menu.open = true; }
+
+    menu := DropdownMenu {
+        min-menu-width: 208px;
+        items: [
+            { label: "Compartir", heading: true },
+            { label: "Copiar enlace", icon: IconPaths.link },
+            { label: "Enviar por correo", icon: IconPaths.mail },
+            { separator: true },
+            { label: "Exportar", heading: true },
+            { label: "Documento PDF", icon: IconPaths.file },
+            { label: "Hoja de cálculo CSV", icon: IconPaths.table },
+            { label: "Imagen PNG", icon: IconPaths.image },
+        ];
+    }
+}
