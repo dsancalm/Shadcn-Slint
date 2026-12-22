@@ -1,7 +1,7 @@
 //! title: Botón con menú largo
-//! size: 360x500
+//! size: 274x474
 //! top
-//! click: 243,41
+//! click: 203,42
 import { ButtonGroup } from "components/button-group.slint";
 import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
 import { IconPaths } from "components/icon-paths.slint";
@@ -19,7 +19,7 @@ export component Example inherits Rectangle {
         }
     }
     menu := DropdownMenu {
-        align: OverlayAlign.end;
+        align: OverlayAlign.center;
         min-menu-width: 210px;
         items: [
                 { label: "Mensaje", heading: true },

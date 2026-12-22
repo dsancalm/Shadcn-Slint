@@ -6,7 +6,7 @@ import { ToggleVariant, ToggleSize, ToggleItem } from "toggle.slint";
 import { BadgeVariant } from "badge.slint";
 import { Tooltip, OverlaySide } from "tooltip.slint";
 
-export { ToggleVariant, ToggleSize, BadgeVariant }
+export { ToggleVariant, ToggleSize, BadgeVariant, OverlaySide }
 
 export enum ToggleGroupType { single, multiple }
 
@@ -41,6 +41,8 @@ export component ToggleGroup inherits Rectangle {
     /// Separación entre items; con 0 (por defecto) se unen y solo los extremos llevan esquinas redondeadas.
     in property <length> spacing: 0;
     in property <ToggleGroupOrientation> orientation: ToggleGroupOrientation.horizontal;
+    /// Lado en el que sale la ayuda de cada opción.
+    in property <OverlaySide> tooltip-side: orientation == ToggleGroupOrientation.vertical ? OverlaySide.right : OverlaySide.top;
     in property <bool> enabled: true;
     /// El usuario alternó el item `index`; `checked` es su nuevo estado.
     callback toggled(index: int, checked: bool);
@@ -114,7 +116,7 @@ export component ToggleGroup inherits Rectangle {
                 row: root.vertical ? i : 0;
                 col: root.vertical ? 0 : i;
                 text: item.tooltip;
-                side: root.vertical ? OverlaySide.right : OverlaySide.top;
+                side: root.tooltip-side;
 
                 ToggleItem {
                     property <bool> joined: root.spacing == 0;
