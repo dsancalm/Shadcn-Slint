@@ -30,6 +30,7 @@ export component Example inherits Rectangle {
                 text: "Exportar informe";
                 variant: ButtonVariant.outline;
                 loading: root.exporting;
+                loading-label: "Cargando";
                 clicked => {
                     root.exporting = true;
                     root.toasts = [{ type: SonnerType.loading, title: "Exportando el informe…" }];

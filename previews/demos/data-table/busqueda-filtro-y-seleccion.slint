@@ -18,8 +18,13 @@ export component Example inherits VerticalLayout {
     property <int> estado: 0;
     property <[string]> estados: ["Todos", "Activo", "Invitado", "Bloqueado"];
 
+    // Slint no tiene `contains`: si al quitar lo buscado cambia el texto, es que estaba.
+    pure function contiene(texto: string, parte: string) -> bool {
+        return parte == "" || texto.replace-all(parte, "") != texto;
+    }
+
     function probar(fila: [TableCellData]) {
-        if fila[0].text.to-lowercase().starts-with(busqueda.to-lowercase()) && (estado == 0 || fila[2].text == estados[estado]) {
+        if contiene(fila[0].text.to-lowercase(), busqueda.to-lowercase()) && (estado == 0 || fila[2].text == estados[estado]) {
             visibles.push(fila);
         }
     }
@@ -38,6 +43,8 @@ export component Example inherits VerticalLayout {
     tabla := DataTable {
         page-size: 0;
         multi-select: true;
+        select-label: "Seleccionar";
+        select-all-label: "Seleccionar todo";
         empty-text: "Nadie coincide con la búsqueda.";
         summary: "\{self.selected-count} de \{self.total-rows} seleccionados";
         columns: [

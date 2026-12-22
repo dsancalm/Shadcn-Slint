@@ -287,11 +287,11 @@ export component Table inherits VerticalLayout {
     /// Todas las filas están marcadas, salvo las de `toggled-rows`.
     in-out property <bool> all-selected;
     /// Índices de las filas marcadas; con `all-selected`, los de las desmarcadas. Si cambian las filas, vacíalo.
-    in-out property <[int]> toggled-rows;
+    in-out property <[int]> toggled-rows: [];
     out property <int> selected-count: all-selected ? Math.max(0, total-rows - toggled-rows.length) : toggled-rows.length;
     /// Nombre accesible de las casillas; la de fila añade el texto de su primera celda.
-    in property <string> select-label: "Seleccionar";
-    in property <string> select-all-label: "Seleccionar todo";
+    in property <string> select-label: "Select";
+    in property <string> select-all-label: "Select all";
     /// Alto de 28px por fila en lugar de 36px.
     in property <bool> dense;
     /// Alto de cada fila de datos.
@@ -304,7 +304,7 @@ export component Table inherits VerticalLayout {
     in property <bool> row-lines: true;
     /// Deja cambiar el ancho de las columnas arrastrando el borde de la cabecera o con las flechas.
     in property <bool> resizable;
-    in property <string> resize-label: "Ancho de";
+    in property <string> resize-label: "Width of";
     /// Alto del cuerpo (0 = todas las filas). Con un valor, se desplazan bajo la cabecera y solo se crean las visibles.
     in property <length> body-height;
     /// Muestra Skeleton en lugar de las filas.
@@ -312,7 +312,7 @@ export component Table inherits VerticalLayout {
     in property <int> loading-rows: 5;
     /// Menú de cada fila, en una columna al final.
     in property <[MenuOption]> row-actions;
-    in property <string> actions-label: "Acciones de";
+    in property <string> actions-label: "Actions for";
     out property <int> total-rows: row-count >= 0 ? row-count : cells.length > 0 ? cells.length : rows.length;
     /// Se pulsa la cabecera de una columna `sortable`.
     callback header-clicked(column: int);
@@ -332,6 +332,9 @@ export component Table inherits VerticalLayout {
     property <bool> keyboard-focus;
 
     function choose(row: int) {
+        if total-rows == 0 {
+            return;
+        }
         current-row = Math.max(first-row, Math.min(row, last-row));
         if body-height > 0 {
             let top = (current-row - first-row) * row-height;
@@ -398,11 +401,11 @@ export component Table inherits VerticalLayout {
                 if event.text == Key.UpArrow { root.keyboard-focus = true; root.choose(root.current-row - 1); return accept; }
                 if event.text == Key.Home { root.keyboard-focus = true; root.choose(root.first-row); return accept; }
                 if event.text == Key.End { root.keyboard-focus = true; root.choose(root.last-row); return accept; }
-                if event.text == Key.Space && root.multi-select && root.current-row >= 0 {
+                if event.text == Key.Space && root.multi-select && root.current-row >= 0 && root.current-row < root.total-rows {
                     root.toggle-row(root.current-row);
                     return accept;
                 }
-                if (event.text == Key.Return || event.text == Key.Space) && root.current-row >= 0 {
+                if (event.text == Key.Return || event.text == Key.Space) && root.current-row >= 0 && root.current-row < root.total-rows {
                     root.row-clicked(root.current-row);
                     return accept;
                 }

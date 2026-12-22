@@ -50,6 +50,7 @@ export component Example inherits Rectangle {
             searchable: true;
             search-placeholder: "Filtrar por nombre…";
             loading: root.loading;
+            loading-label: "Cargando";
             empty-text: "Ningún cliente empieza así.";
             groups: [{ label: "Activos", items: root.results }];
             search-edited(query) => { root.filter(query); }

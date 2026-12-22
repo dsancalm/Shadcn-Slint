@@ -304,13 +304,15 @@ export component Sidebar inherits Rectangle {
     /// Muestra un buscador bajo la cabecera. La barra no filtra: cambia `groups` en `search-edited`.
     in property <bool> searchable;
     in-out property <string> search-text;
-    in property <string> search-placeholder: "Buscar…";
+    in property <string> search-placeholder: "Search…";
     /// Filas de carga en lugar de los grupos.
     in property <bool> loading;
+    /// Nombre accesible de las filas de carga.
+    in property <string> loading-label: "Loading";
     /// Texto de un grupo sin elementos (o de una barra sin grupos).
     in property <string> empty-text;
     /// Nombre accesible del botón «…», seguido del texto de la fila.
-    in property <string> actions-label: "Acciones de";
+    in property <string> actions-label: "Actions for";
     /// Se pulsa un elemento; ya es el activo cuando se emite.
     callback selected(group-index: int, item-index: int);
     callback sub-selected(group-index: int, item-index: int, sub-index: int);
@@ -397,6 +399,7 @@ export component Sidebar inherits Rectangle {
             padding-bottom: 0;
             if root.open: Input {
                 height: 32px;
+                enabled: root.enabled;
                 text <=> root.search-text;
                 placeholder: root.search-placeholder;
                 edited(text) => { root.search-edited(text); }
@@ -435,7 +438,7 @@ export component Sidebar inherits Rectangle {
                         padding: 8px;
                         spacing: 4px;
                         accessible-role: AccessibleRole.text;
-                        accessible-label: "Cargando";
+                        accessible-label: root.loading-label;
                         for part in [0.7, 0.5, 0.8, 0.6, 0.45]: HorizontalLayout {
                             height: 32px;
                             padding: 8px;

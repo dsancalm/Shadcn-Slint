@@ -8,6 +8,8 @@ export component Example inherits VerticalLayout {
     table := DataTable {
         page-size: 0;
         multi-select: true;
+        select-label: "Seleccionar";
+        select-all-label: "Seleccionar todo";
         toggled-rows: [0, 2];
         summary: "\{self.selected-count} de \{self.total-rows} invitados marcados";
         columns: [

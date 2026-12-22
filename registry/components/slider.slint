@@ -30,7 +30,7 @@ export component Slider inherits Rectangle {
     property <length> thumb-size: 16px;
     property <bool> vertical: orientation == SliderOrientation.vertical;
     property <int> count: values.length > 0 ? values.length : 1;
-    property <int> decimals: step >= 1 ? 0 : step >= 0.1 ? 1 : 2;
+    property <int> decimals: step == Math.round(step) ? 0 : Math.abs(step * 10 - Math.round(step * 10)) < 0.001 ? 1 : 2;
     // Sitio para la etiqueta del valor (encima, o a la derecha en vertical) y para las marcas.
     property <length> value-room: !show-value ? 0 : vertical ? 56px : 28px;
     property <length> tick-room: tick-step > 0 ? 8px : 0;

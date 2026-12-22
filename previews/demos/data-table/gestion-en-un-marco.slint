@@ -33,6 +33,8 @@ export component Example inherits Card {
         table := DataTable {
             page-size: 0;
             multi-select: true;
+            select-label: "Seleccionar";
+            select-all-label: "Seleccionar todo";
             toggled-rows: [1];
             columns: [
                 { title: "Equipo" },
@@ -40,6 +42,7 @@ export component Example inherits Card {
                 { title: "Estado", width: 110px },
             ];
             cells: root.equipos;
+            actions-label: "Acciones de";
             row-actions: [
                 { label: "Dejar libre", icon: IconPaths.user-check },
                 { label: "Dar de baja", icon: IconPaths.trash, destructive: true },

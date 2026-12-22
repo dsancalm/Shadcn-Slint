@@ -36,10 +36,10 @@ export component DataTable inherits VerticalLayout {
     /// Todas las filas están marcadas, salvo las de `toggled-rows`.
     in-out property <bool> all-selected;
     /// Índices de las filas marcadas; con `all-selected`, los de las desmarcadas. Se vacía al cambiar el orden; si quitas o filtras filas, vacíalo tú.
-    in-out property <[int]> toggled-rows;
+    in-out property <[int]> toggled-rows: [];
     out property <int> selected-count: table.selected-count;
-    in property <string> select-label: "Seleccionar";
-    in property <string> select-all-label: "Seleccionar todo";
+    in property <string> select-label: "Select";
+    in property <string> select-all-label: "Select all";
     /// Alto de 28px por fila en lugar de 36px.
     in property <bool> dense;
     /// Alto de cada fila de datos.
@@ -54,7 +54,7 @@ export component DataTable inherits VerticalLayout {
     in property <bool> framed: true;
     /// Deja cambiar el ancho de las columnas arrastrando el borde de la cabecera o con las flechas.
     in property <bool> resizable;
-    in property <string> resize-label: "Ancho de";
+    in property <string> resize-label: "Width of";
     /// Alto del cuerpo (0 = todas las filas). Con un valor, se desplazan bajo la cabecera y solo se crean las visibles.
     in property <length> body-height;
     /// Muestra Skeleton en lugar de las filas.
@@ -62,7 +62,7 @@ export component DataTable inherits VerticalLayout {
     in property <int> loading-rows: 5;
     /// Menú de cada fila, en una columna al final.
     in property <[MenuOption]> row-actions;
-    in property <string> actions-label: "Acciones de";
+    in property <string> actions-label: "Actions for";
     /// Texto a la izquierda de la paginación, p. ej. «3 de 20 filas».
     in property <string> summary;
     /// Mensaje cuando no hay filas.

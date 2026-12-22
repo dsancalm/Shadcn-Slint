@@ -97,7 +97,7 @@ export struct RadioGroupState {
 }
 
 // Opción suelta: enlaza `group` en todas las del grupo con la misma propiedad.
-// Solo la marcada entra en el orden de Tab; las flechas mueven la marca y el foco.
+// Solo la marcada entra en el orden de Tab (si no hay ninguna, entran todas); las flechas mueven la marca y el foco.
 export component RadioGroupItem inherits Rectangle {
     in-out property <RadioGroupState> group;
     /// Posición de la opción en el grupo, desde 0.
@@ -171,7 +171,7 @@ export component RadioGroupItem inherits Rectangle {
 
     focus := FocusScope {
         enabled: root.enabled;
-        focus-on-tab-navigation: root.checked || (root.group.current < 0 && root.value == 0);
+        focus-on-tab-navigation: root.checked || root.group.current < 0;
         focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
         focus-lost => {
             root.keyboard-focus = false;

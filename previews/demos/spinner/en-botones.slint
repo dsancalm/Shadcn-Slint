@@ -7,8 +7,8 @@ export component Example inherits HorizontalLayout {
     cross-axis-alignment: center;
     spacing: 8px;
 
-    Button { text: "Publicando"; loading: true; }
-    Button { text: "Importando"; loading: true; variant: ButtonVariant.outline; }
-    Button { text: "Sincronizando"; loading: true; variant: ButtonVariant.secondary; }
-    Button { loading: true; size: ButtonSize.icon; variant: ButtonVariant.ghost; accessible-label: "Actualizando"; }
+    Button { text: "Publicando"; loading: true; loading-label: "Cargando"; }
+    Button { text: "Importando"; loading: true; loading-label: "Cargando"; variant: ButtonVariant.outline; }
+    Button { text: "Sincronizando"; loading: true; loading-label: "Cargando"; variant: ButtonVariant.secondary; }
+    Button { loading: true; loading-label: "Cargando"; size: ButtonSize.icon; variant: ButtonVariant.ghost; accessible-label: "Actualizando"; }
 }

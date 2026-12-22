@@ -126,6 +126,9 @@ export component Calendar inherits Rectangle {
     in property <[string]> weekday-names: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
     in property <string> previous-month-label: "Previous month";
     in property <string> next-month-label: "Next month";
+    /// Nombres accesibles de los selectores de `caption: dropdown`.
+    in property <string> month-label: "Month";
+    in property <string> year-label: "Year";
     in property <string> previous-year-label: "Previous year";
     in property <string> next-year-label: "Next year";
     /// Muestra los días de los meses vecinos para completar las semanas (nunca con varios meses).
@@ -358,7 +361,7 @@ export component Calendar inherits Rectangle {
                     size: sm;
                     options: root.month-names;
                     current-index: root.month - 1;
-                    accessible-label: root.month-names[root.month - 1];
+                    accessible-label: root.month-label;
                     changed shown => { self.current-index = self.shown; }
                     selected(i) => { root.go-month(i + 1 - root.month); }
                 }
@@ -368,6 +371,7 @@ export component Calendar inherits Rectangle {
                     width: 88px;
                     size: sm;
                     options: root.year-options;
+                    accessible-label: root.year-label;
                     current-index: self.shown;
                     changed shown => { self.current-index = self.shown; }
                     selected(i) => { root.go-month((root.year-options[i].to-float() - root.year) * 12); }

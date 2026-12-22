@@ -4,11 +4,12 @@ import CodeBlock from "../components/CodeBlock.astro";
 import Thumb from "../components/Thumb.astro";
 import { url } from "../lib/url.mjs";
 import { curlInstall } from "../lib/install.mjs";
-import { byName, componentGroups, uiComponents, blocks, itemPath, installedPath, installPaths, theme } from "../lib/registry.mjs";
+import { byName, componentGroups, uiComponents, blocks, withExamples, itemPath, installedPath, installPaths, theme } from "../lib/registry.mjs";
 
 const pick = (names: string[]) => names.map((n) => byName[n]).filter(Boolean);
 const featured = pick(["card", "data-table", "command", "calendar", "select", "dialog", "tabs", "accordion"]);
 const featuredBlocks = pick(["dashboard", "login", "pricing", "settings"]);
+const examples = withExamples.reduce((n, i) => n + i.examples.length, 0);
 const themeCmd = curlInstall(theme.files.map((f) => f.path));
 ---
 <Base title="shadcn-slint">
@@ -54,7 +55,10 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
         <h2>Los {uiComponents.length} componentes</h2>
         <p>Cada página tiene la captura hecha con el motor de Slint, el código y la API.</p>
       </div>
-      <a class="btn" href={url("docs/components/")}>Ver con capturas</a>
+      <div class="btn-row">
+        <a class="btn" href={url("docs/components/")}>Ver con capturas</a>
+        <a class="btn" href={url("docs/examples/")}>Ver los {examples} ejemplos</a>
+      </div>
     </div>
     <div class="catalog">
       {componentGroups.filter((g) => g.category !== "internal").map((g) => (

@@ -30,7 +30,7 @@ export component Badge inherits HorizontalLayout {
     /// Añade un aspa que llama a `removed`. La etiqueta no se borra sola: quítala de tu modelo.
     in property <bool> removable;
     /// Nombre del aspa para lectores de pantalla.
-    in property <string> remove-label: "Quitar " + text;
+    in property <string> remove-label: "Remove " + text;
     /// Color del texto y los iconos, para lo que pongas dentro.
     out property <color> content-color: fg;
     callback removed();

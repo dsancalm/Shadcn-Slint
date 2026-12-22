@@ -49,6 +49,7 @@ export component Example inherits Rectangle {
             subtitle: "Cocina";
             logo: IconPaths.star;
             empty-text: "No quedan tableros.";
+            actions-label: "Acciones de";
             groups: [{ label: "Tableros", items: root.boards }];
             action-selected(group, item, action) => { root.apply(item, action); }
         }

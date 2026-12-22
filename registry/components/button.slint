@@ -76,7 +76,7 @@ export component Button inherits Rectangle {
     /// Muestra un Spinner en el sitio del icono y no deja pulsar.
     in property <bool> loading;
     /// Lo que anuncia el lector de pantalla mientras carga.
-    in property <string> loading-label: "Cargando";
+    in property <string> loading-label: "Loading";
     /// Marca el botón como no válido (`aria-invalid`): borde y anillo de foco destructivos. Explica el fallo en `accessible-description`.
     in property <bool> invalid;
     out property <bool> pressed: touch.pressed;
