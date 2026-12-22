@@ -1,0 +1,56 @@
+//! title: Recibo con un solo botón
+//! size: 600x460
+//! fill
+//! click: 300,230
+import { AlertDialog, ButtonVariant } from "components/alert-dialog.slint";
+import { Button } from "components/button.slint";
+import { Separator } from "components/separator.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+        HorizontalLayout {
+            alignment: center;
+            Button {
+                text: "Pagar 48,10 €";
+                variant: ButtonVariant.outline;
+                clicked => { confirm.open = true; }
+            }
+        }
+    }
+
+    confirm := AlertDialog {
+        title: "Pago completado";
+        description: "Guarda este recibo para tu contabilidad.";
+        cancel-text: "";
+        action-text: "Cerrar";
+
+        VerticalLayout {
+            spacing: 8px;
+
+            Separator { }
+            for row in [
+                { label: "Referencia", value: "FAC-2026-0381" },
+                { label: "Fecha", value: "22/12/2026" },
+                { label: "Método", value: "Visa ··4821" },
+                { label: "IVA", value: "8,35 €" },
+                { label: "Total", value: "48,10 €" },
+            ]: HorizontalLayout {
+                Text {
+                    text: row.label;
+                    color: Theme.muted-foreground;
+                    font-size: Theme.text-sm;
+                    horizontal-stretch: 1;
+                }
+                Text {
+                    text: row.value;
+                    color: Theme.foreground;
+                    font-size: Theme.text-sm;
+                    font-weight: Theme.font-medium;
+                }
+            }
+            Separator { }
+        }
+    }
+}

@@ -209,7 +209,7 @@
     "alert-dialog-panel": {
       "type": "registry:ui",
       "title": "Alert Dialog Panel",
-      "description": "Tarjeta de confirmación sin capa: título, descripción, icono opcional y botones Cancelar + Acción (variante configurable), en tamaño normal o sm centrado.",
+      "description": "Tarjeta de confirmación sin capa: título, descripción, icono opcional con color, contenido propio y botones Cancelar + Acción (variante configurable) o tu propio pie, en tamaño normal o sm centrado.",
       "category": "overlay",
       "files": [
         "components/alert-dialog-panel.slint"
@@ -232,12 +232,13 @@
     "alert-dialog": {
       "type": "registry:ui",
       "title": "Alert Dialog",
-      "description": "Modal de confirmación que exige respuesta: pulsar el fondo no lo cierra y Escape equivale a Cancelar; foco atrapado.",
+      "description": "Modal de confirmación que exige respuesta: pulsar el fondo no lo cierra y Escape equivale a Cancelar; foco atrapado. Admite icono de color, contenido propio y tu propio pie.",
       "category": "overlay",
       "files": [
         "components/alert-dialog.slint"
       ],
       "requires": [
+        "theme",
         "popup-helpers",
         "alert-dialog-panel"
       ],

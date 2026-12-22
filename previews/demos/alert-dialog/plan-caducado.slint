@@ -1,0 +1,42 @@
+//! title: Plan caducado
+//! size: 600x340
+//! fill
+//! click: 300,170
+import { AlertDialog, ButtonVariant } from "components/alert-dialog.slint";
+import { Badge, BadgeAppearance, BadgeVariant } from "components/badge.slint";
+import { Button } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+        HorizontalLayout {
+            alignment: center;
+            Button {
+                text: "Editar proyecto";
+                variant: ButtonVariant.outline;
+                clicked => { confirm.open = true; }
+            }
+        }
+    }
+
+    confirm := AlertDialog {
+        icon: IconPaths.clock;
+        icon-color: Theme.warning;
+        title: "Tu plan Equipo ha caducado";
+        description: "Tus proyectos siguen guardados, pero no puedes editarlos hasta que renueves.";
+        cancel-text: "Ahora no";
+        action-text: "Renovar plan";
+
+        HorizontalLayout {
+            alignment: start;
+
+            Badge {
+                text: "Caducado hace 5 días";
+                variant: BadgeVariant.warning;
+                appearance: BadgeAppearance.soft;
+            }
+        }
+    }
+}

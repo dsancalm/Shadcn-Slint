@@ -1,0 +1,28 @@
+//! title: Tamaño pequeño
+//! size: 400x300
+//! fill
+//! click: 200,150
+import { AlertDialog, AlertDialogSize, ButtonVariant } from "components/alert-dialog.slint";
+import { Button } from "components/button.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+        HorizontalLayout {
+            alignment: center;
+            Button {
+                text: "Cerrar sesión";
+                variant: ButtonVariant.outline;
+                clicked => { confirm.open = true; }
+            }
+        }
+    }
+
+    confirm := AlertDialog {
+        size: AlertDialogSize.sm;
+        title: "¿Cerrar la sesión?";
+        description: "Tendrás que volver a identificarte.";
+        cancel-text: "Cancelar";
+        action-text: "Salir";
+    }
+}

@@ -1,0 +1,27 @@
+//! title: Confirmación básica
+//! size: 600x320
+//! fill
+//! click: 300,160
+import { AlertDialog, ButtonVariant } from "components/alert-dialog.slint";
+import { Button } from "components/button.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+        HorizontalLayout {
+            alignment: center;
+            Button {
+                text: "Publicar";
+                variant: ButtonVariant.outline;
+                clicked => { confirm.open = true; }
+            }
+        }
+    }
+
+    confirm := AlertDialog {
+        title: "¿Publicar los cambios?";
+        description: "Todo el equipo verá la nueva versión de la página.";
+        cancel-text: "Cancelar";
+        action-text: "Publicar";
+    }
+}
