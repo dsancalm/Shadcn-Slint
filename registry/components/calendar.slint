@@ -494,7 +494,7 @@ export component Calendar inherits Rectangle {
 
                                 if cell.shown: VerticalLayout {
                                     alignment: center;
-                                    opacity: cell.blocked || (cell.outside && !cell.chosen) ? 0.5 : 1;
+                                    opacity: cell.blocked ? 0.5 : 1;
                                     Text {
                                         text: cell.day.day;
                                         color: cell.fg;

@@ -13,6 +13,8 @@ export component Example inherits AspectRatio {
     Rectangle {
         background: @linear-gradient(200deg, Theme.chart-4, Theme.chart-5);
 
+        // Sombra para que el nombre se lea sobre cualquier foto.
+        Rectangle { y: 0; height: 80px; background: @linear-gradient(180deg, #000000a0, transparent); }
         Icon { source: IconPaths.camera; size: 40px; color: white; }
         HorizontalLayout {
             y: 12px;
