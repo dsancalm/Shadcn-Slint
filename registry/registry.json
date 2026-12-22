@@ -599,7 +599,7 @@
     "pagination": {
       "type": "registry:ui",
       "title": "Pagination",
-      "description": "Paginación con anterior, números de página con elipsis según sibling-count y siguiente; la página activa va con borde y los textos de anterior/siguiente se pueden cambiar u ocultar.",
+      "description": "Paginación con anterior, números de página con elipsis según sibling-count y siguiente; la página activa va con borde y los textos de anterior/siguiente se pueden cambiar u ocultar. Las casillas pueden ser redondas, con la activa rellena o unidas en un bloque.",
       "category": "navigation",
       "files": [
         "components/pagination.slint"
