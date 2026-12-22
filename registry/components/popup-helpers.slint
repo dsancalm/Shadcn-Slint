@@ -183,7 +183,16 @@ export component PickerTrigger inherits Rectangle {
     /// Aspecto de botón outline (fondo accent al pasar el ratón), como el Combobox y el DatePicker de shadcn;
     /// si no, el de Input, como su Select.
     in property <bool> outline;
+    /// Sin borde ni fondo.
+    in property <bool> borderless;
+    /// Lo de dentro (@children) sustituye al texto; `text` solo decide el color.
+    in property <bool> custom-content;
+    /// Cambia el chevron por un aspa que llama a `cleared`.
+    in property <bool> clearable;
+    in property <string> clear-label: "Limpiar";
+    in property <length> padding-start: 12px;
     callback open-requested();
+    callback cleared();
     /// Recibe antes las teclas; devuelve `accept` para que no abran la lista.
     callback key-pressed(event: KeyEvent) -> EventResult;
 
@@ -191,13 +200,14 @@ export component PickerTrigger inherits Rectangle {
     property <bool> keyboard-focus;
     // La lista se abrió con el teclado: al cerrarse, el foco vuelve con el anillo visible.
     property <bool> opened-by-keyboard;
-    property <color> content-color: text == "" ? Theme.muted-foreground : outline && hovered ? Theme.accent-foreground : Theme.foreground;
+    out property <color> content-color: text == "" ? Theme.muted-foreground : outline && hovered ? Theme.accent-foreground : Theme.foreground;
 
     forward-focus: focus;
     border-radius: Theme.radius-md;
-    border-width: 1px;
+    border-width: borderless && !invalid && !(focus.has-focus && keyboard-focus) ? 0 : 1px;
     border-color: invalid ? Theme.destructive : focus.has-focus && keyboard-focus ? Theme.ring : Theme.input;
-    background: outline ? (hovered ? Theme.accent : Theme.is-dark ? Theme.input.transparentize(70%) : Theme.background)
+    background: borderless ? (hovered ? Theme.accent : transparent)
+        : outline ? (hovered ? Theme.accent : Theme.is-dark ? Theme.input.transparentize(70%) : Theme.background)
         : hovered && Theme.is-dark ? Theme.input.transparentize(50%) : Theme.input-background;
     opacity: enabled ? 1 : 0.5;
 
@@ -231,7 +241,7 @@ export component PickerTrigger inherits Rectangle {
     }
 
     HorizontalLayout {
-        padding-left: 12px;
+        padding-left: root.padding-start;
         padding-right: 12px;
         spacing: 8px;
 
@@ -241,7 +251,8 @@ export component PickerTrigger inherits Rectangle {
             color: root.content-color;
             accessible-role: none;
         }
-        Text {
+        @children
+        if !root.custom-content: Text {
             horizontal-stretch: 1;
             text: root.text != "" ? root.text : root.placeholder;
             color: root.content-color;
@@ -250,7 +261,47 @@ export component PickerTrigger inherits Rectangle {
             overflow: elide;
             accessible-role: none;
         }
-        if root.indicator != "": Icon {
+        if root.clearable: clear := Rectangle {
+            property <bool> keyboard-focus;
+            function run() {
+                focus.focus();
+                root.cleared();
+            }
+            y: (parent.height - self.height) / 2;
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            accessible-role: button;
+            accessible-label: root.clear-label;
+            accessible-action-default => { run(); }
+
+            clear-focus := FocusScope {
+                enabled: root.enabled;
+                focus-gained(reason) => { clear.keyboard-focus = reason == FocusReason.tab-navigation; }
+                focus-lost => { clear.keyboard-focus = false; }
+                key-pressed(event) => {
+                    if event.text == Key.Return || event.text == Key.Space {
+                        clear.run();
+                        return accept;
+                    }
+                    reject
+                }
+            }
+            clear-touch := TouchArea {
+                enabled: root.enabled;
+                mouse-cursor: pointer;
+                clicked => { clear.run(); }
+            }
+            Icon {
+                source: IconPaths.x;
+                color: clear-touch.has-hover ? Theme.foreground : Theme.muted-foreground;
+            }
+            FocusRing {
+                active: clear-focus.has-focus && clear.keyboard-focus;
+                radius: clear.border-radius;
+            }
+        }
+        if root.indicator != "" && !root.clearable: Icon {
             y: (parent.height - self.height) / 2;
             source: root.indicator;
             color: Theme.muted-foreground;

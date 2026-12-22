@@ -1,0 +1,18 @@
+//! title: Grupos con separador
+//! size: 280x300
+//! top
+//! click: 140,42
+import { Select } from "components/select.slint";
+
+export component Example inherits Select {
+    width: 220px;
+    placeholder: "Elige una bebida";
+    group-separators: true;
+    items: [
+        { label: "Café solo", group: "Caliente" },
+        { label: "Té verde", group: "Caliente" },
+        { label: "Chocolate", group: "Caliente" },
+        { label: "Limonada", group: "Fría" },
+        { label: "Horchata", group: "Fría" },
+    ];
+}

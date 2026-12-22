@@ -1,0 +1,21 @@
+//! title: Icono propio que pasa a limpiar
+//! size: 580x100
+import { Combobox } from "components/combobox.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+// Sin elección se ve el globo; al elegir, el mismo sitio limpia el campo.
+export component Example inherits HorizontalLayout {
+    spacing: 16px;
+    property <[string]> countries: ["Argentina", "Chile", "Colombia", "España", "Uruguay"];
+
+    for index in [-1, 1]: Combobox {
+        width: 240px;
+        indicator: IconPaths.globe;
+        clearable: true;
+        current-index: index;
+        placeholder: "País de envío";
+        search-placeholder: "Buscar país…";
+        empty-text: "Sin resultados.";
+        options: root.countries;
+    }
+}

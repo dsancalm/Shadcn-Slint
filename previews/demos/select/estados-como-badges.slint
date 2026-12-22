@@ -1,0 +1,18 @@
+//! title: Estados como badges
+//! size: 260x260
+//! top
+//! click: 130,42
+import { Select } from "components/select.slint";
+import { BadgeVariant } from "components/badge.slint";
+
+export component Example inherits Select {
+    width: 180px;
+    current-index: 0;
+    accessible-label: "Estado de la factura";
+    items: [
+        { label: "Pagada", badge: true, tone: BadgeVariant.success },
+        { label: "Pendiente", badge: true, tone: BadgeVariant.warning },
+        { label: "Vencida", badge: true, tone: BadgeVariant.destructive },
+        { label: "Borrador", badge: true, tone: BadgeVariant.info },
+    ];
+}

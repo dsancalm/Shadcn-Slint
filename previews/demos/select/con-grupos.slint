@@ -1,0 +1,18 @@
+//! title: Con grupos
+//! size: 280x340
+//! top
+//! click: 140,42
+import { Select } from "components/select.slint";
+
+export component Example inherits Select {
+    width: 220px;
+    placeholder: "Elige un plato";
+    items: [
+        { label: "Ensalada de tomate", group: "Primeros" },
+        { label: "Crema de calabaza", group: "Primeros" },
+        { label: "Lentejas estofadas", group: "Primeros" },
+        { label: "Merluza a la plancha", group: "Segundos" },
+        { label: "Pollo asado", group: "Segundos" },
+        { label: "Tortilla de patatas", group: "Segundos" },
+    ];
+}

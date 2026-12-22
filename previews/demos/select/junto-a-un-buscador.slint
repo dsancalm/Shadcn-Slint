@@ -1,0 +1,30 @@
+//! title: Junto a un buscador
+//! size: 480x140
+import { Select } from "components/select.slint";
+import { Input } from "components/input.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    width: 420px;
+    spacing: 12px;
+
+    HorizontalLayout {
+        spacing: 8px;
+        search := Input {
+            placeholder: "Buscar documentos…";
+            accessible-label: "Buscar documentos";
+        }
+        scope := Select {
+            width: 150px;
+            current-index: 0;
+            options: ["Todo", "Facturas", "Contratos"];
+            accessible-label: "Dónde buscar";
+        }
+    }
+    Text {
+        text: search.text == "" ? "Buscando en: " + scope.current-value
+            : "Buscando «" + search.text + "» en: " + scope.current-value;
+        color: Theme.muted-foreground;
+        font-size: Theme.text-sm;
+    }
+}

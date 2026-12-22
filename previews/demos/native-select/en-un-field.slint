@@ -1,0 +1,20 @@
+//! title: En un Field
+//! size: 340x150
+import { NativeSelect } from "components/native-select.slint";
+import { Field, FieldDescription, FieldLabel } from "components/field.slint";
+
+export component Example inherits Field {
+    width: 280px;
+
+    FieldLabel { text: "Idioma de las facturas"; }
+    NativeSelect {
+        label: "Idioma de las facturas";
+        options: [
+            { value: "es", label: "Castellano" },
+            { value: "ca", label: "Catalán" },
+            { value: "eu", label: "Euskera" },
+            { value: "gl", label: "Gallego" },
+        ];
+    }
+    FieldDescription { text: "Se usa en las próximas facturas."; }
+}

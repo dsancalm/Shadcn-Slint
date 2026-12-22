@@ -1,0 +1,31 @@
+//! title: Junto a un botón
+//! size: 420x140
+import { Select } from "components/select.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    width: 340px;
+    spacing: 12px;
+    property <string> result;
+
+    HorizontalLayout {
+        spacing: 8px;
+        month := Select {
+            horizontal-stretch: 1;
+            current-index: 2;
+            options: ["Septiembre", "Octubre", "Noviembre"];
+            accessible-label: "Mes";
+            selected => { root.result = ""; }
+        }
+        Button {
+            text: "Descargar nómina";
+            clicked => { root.result = "Nómina de " + month.current-value + " descargada."; }
+        }
+    }
+    Text {
+        text: root.result;
+        color: Theme.muted-foreground;
+        font-size: Theme.text-sm;
+    }
+}

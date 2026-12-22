@@ -1,0 +1,33 @@
+//! title: Siempre abierto en una Card
+//! size: 440x360
+import { Command } from "components/command.slint";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "components/card.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Card {
+    width: 380px;
+
+    CardHeader {
+        CardTitle { text: "Ir a una sección"; }
+        CardDescription { text: "Escribe y pulsa Enter."; }
+    }
+    CardContent {
+        spacing: 12px;
+        property <string> current: "Panel";
+
+        Command {
+            border-width: 1px;
+            border-color: Theme.border;
+            placeholder: "Buscar sección…";
+            empty-text: "No hay ninguna sección así.";
+            max-list-height: 120px;
+            groups: [{ items: [{ label: "Panel" }, { label: "Pedidos" }, { label: "Clientes" }] }];
+            selected(group, index) => { parent.current = self.groups[group].items[index].label; }
+        }
+        Text {
+            text: "Estás en " + parent.current + ".";
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+        }
+    }
+}

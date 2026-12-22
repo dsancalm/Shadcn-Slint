@@ -1,0 +1,18 @@
+//! title: Personas con avatar y cargo
+//! size: 320x330
+//! top
+//! click: 160,42
+import { Combobox } from "components/combobox.slint";
+
+export component Example inherits Combobox {
+    width: 260px;
+    placeholder: "Elige a una persona…";
+    search-placeholder: "Buscar por nombre…";
+    empty-text: "Nadie con ese nombre.";
+    items: [
+        { label: "Nerea Ibáñez", description: "Diseñadora de producto", avatar: "NI" },
+        { label: "Hugo Ferrer", description: "Jefe de obra", avatar: "HF" },
+        { label: "Salma Bennani", description: "Contable", avatar: "SB" },
+        { label: "Teo Lozano", description: "Atención al cliente", avatar: "TL" },
+    ];
+}

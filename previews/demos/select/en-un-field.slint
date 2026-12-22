@@ -1,0 +1,16 @@
+//! title: En un Field
+//! size: 340x150
+import { Select } from "components/select.slint";
+import { Field, FieldDescription, FieldLabel } from "components/field.slint";
+
+export component Example inherits Field {
+    width: 280px;
+
+    FieldLabel { text: "Departamento"; }
+    Select {
+        placeholder: "Elige tu departamento";
+        options: ["Administración", "Almacén", "Comercial", "Taller"];
+        accessible-label: "Departamento";
+    }
+    FieldDescription { text: "Decide quién aprueba tus vacaciones."; }
+}

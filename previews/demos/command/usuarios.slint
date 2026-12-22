@@ -1,0 +1,21 @@
+//! title: Usuarios con avatar y rol
+//! size: 460x320
+import { Command, BadgeVariant } from "components/command.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Command {
+    width: 400px;
+    border-width: 1px;
+    border-color: Theme.border;
+    placeholder: "Buscar por nombre o correo…";
+    empty-text: "Nadie coincide.";
+    groups: [{
+        heading: "Equipo",
+        items: [
+            { label: "Carlota Méndez", detail: "carlota@ejemplo.es", avatar: "CM", badge: "Propietaria" },
+            { label: "Ismael Ortiz", detail: "ismael@ejemplo.es", avatar: "IO", badge: "Editor", badge-tone: BadgeVariant.secondary },
+            { label: "Julia Herrero", detail: "julia@ejemplo.es", avatar: "JH", badge: "Editora", badge-tone: BadgeVariant.secondary },
+            { label: "Marcos Peña", detail: "marcos@ejemplo.es", avatar: "MP", badge: "Lector", badge-tone: BadgeVariant.outline },
+        ],
+    }];
+}

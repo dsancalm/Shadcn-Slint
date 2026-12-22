@@ -1,0 +1,32 @@
+//! title: Prioridad como badge
+//! size: 420x260
+//! top
+//! click: 340,42
+import { Select } from "components/select.slint";
+import { BadgeVariant } from "components/badge.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    width: 360px;
+    spacing: 12px;
+
+    Text {
+        horizontal-stretch: 1;
+        text: "Revisar la caldera";
+        color: Theme.foreground;
+        font-size: Theme.text-sm;
+        vertical-alignment: center;
+    }
+    Select {
+        width: 140px;
+        borderless: true;
+        current-index: 0;
+        accessible-label: "Prioridad";
+        items: [
+            { label: "Urgente", badge: true, tone: BadgeVariant.destructive },
+            { label: "Alta", badge: true, tone: BadgeVariant.warning },
+            { label: "Normal", badge: true, tone: BadgeVariant.info },
+            { label: "Baja", badge: true, tone: BadgeVariant.default },
+        ];
+    }
+}

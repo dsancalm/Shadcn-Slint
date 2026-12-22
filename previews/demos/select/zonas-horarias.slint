@@ -1,0 +1,18 @@
+//! title: Zonas horarias con desfase
+//! size: 340x330
+//! top
+//! click: 170,42
+import { Select } from "components/select.slint";
+
+export component Example inherits Select {
+    width: 280px;
+    current-index: 1;
+    accessible-label: "Zona horaria";
+    items: [
+        { label: "Canarias", detail: "UTC+0", group: "España" },
+        { label: "Península y Baleares", detail: "UTC+1", group: "España" },
+        { label: "Ciudad de México", detail: "UTC−6", group: "América" },
+        { label: "Bogotá", detail: "UTC−5", group: "América" },
+        { label: "Buenos Aires", detail: "UTC−3", group: "América" },
+    ];
+}

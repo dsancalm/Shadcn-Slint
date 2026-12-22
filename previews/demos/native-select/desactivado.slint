@@ -1,0 +1,9 @@
+//! title: Desactivado
+//! size: 280x100
+import { NativeSelect } from "components/native-select.slint";
+
+export component Example inherits NativeSelect {
+    label: "Zona de reparto";
+    enabled: false;
+    options: [{ value: "centro", label: "Solo centro" }];
+}

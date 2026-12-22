@@ -1,19 +1,51 @@
-// Selector de una opción: disparador con la opción elegida y lista desplegable con check.
+// Selector: disparador con la opción elegida y lista desplegable con check. Admite varias opciones.
 // Teclado: Enter, Espacio o flechas abren; flechas, Inicio y Fin recorren; Enter o Espacio eligen; Escape o Tab cierran.
 
-import { Theme } from "../theme/tokens.slint";
-import { Icon, IconPaths } from "icon.slint";
+import { IconPaths } from "icon.slint";
 import { PickerTrigger } from "popup-helpers.slint";
+import { PickerList, PickerOption, PickerValue } from "picker.slint";
+
+export { BadgeVariant } from "badge.slint";
+export { PickerOption } from "picker.slint";
 
 export enum SelectSize { default, sm }
 
 export component Select inherits Rectangle {
     /// Texto de cada opción, en orden.
     in property <[string]> options;
+    /// Opciones con icono, avatar, punto, descripción o grupo. Si hay alguna, se usan en lugar de `options`.
+    in property <[PickerOption]> items;
     /// Opción elegida; -1 si no hay ninguna.
     in-out property <int> current-index: -1;
     /// Texto de la opción elegida (vacío si no hay ninguna).
-    out property <string> current-value: current-index >= 0 && current-index < options.length ? options[current-index] : "";
+    out property <string> current-value: current-index < 0 ? "" : items.length > 0 ? items[current-index].label : options[current-index];
+    /// Deja elegir varias opciones: la lista sigue abierta y lo elegido está en `selected-indices`.
+    in property <bool> multiple;
+    /// Índices elegidos con `multiple`, en el orden en que se eligieron.
+    in-out property <[int]> selected-indices: [];
+    /// Con `multiple`, muestra una ficha por opción en lugar del resumen.
+    in property <bool> chips;
+    /// Las fichas llevan un aspa para quitarlas.
+    in property <bool> chips-removable: true;
+    /// Lo que sigue al número cuando hay varias elegidas («3 seleccionadas»).
+    in property <string> count-label: "seleccionadas";
+    /// Muestra un aspa para vaciar el campo cuando hay algo elegido. Retroceso y Supr hacen lo mismo.
+    in property <bool> clearable;
+    /// Nombre accesible del aspa.
+    in property <string> clear-label: "Limpiar";
+    /// Icono delante del valor (un trazo de IconPaths).
+    in property <string> icon;
+    /// Icono del final (un trazo de IconPaths); vacío, ninguno.
+    in property <string> indicator: IconPaths.chevron-down;
+    /// Enseña también en el campo la descripción de la opción elegida.
+    in property <bool> trigger-description;
+    /// Campo sin borde ni fondo.
+    in property <bool> borderless;
+    /// Línea entre un grupo y el siguiente.
+    in property <bool> group-separators;
+    /// Acción fija al final de la lista («Invitar a alguien»); vacía, ninguna.
+    in property <string> action-text;
+    in property <string> action-icon;
     /// Texto atenuado que se ve mientras no hay nada elegido.
     in property <string> placeholder;
     in property <SelectSize> size: SelectSize.default;
@@ -22,20 +54,20 @@ export component Select inherits Rectangle {
     in property <bool> invalid;
     /// true mientras la lista está abierta.
     out property <bool> open: popup.is-open;
-    /// El usuario eligió otra opción.
+    /// El usuario eligió otra opción o, con `multiple`, marcó o desmarcó una.
     callback selected(index: int);
+    /// El usuario vació el campo.
+    callback cleared();
+    /// Se pulsó la acción del final de la lista, que ya está cerrada.
+    callback action-clicked();
 
-    property <length> row-height: 32px;
-    property <length> list-padding: 4px;
-    property <length> max-list-height: 8 * row-height + 2 * list-padding;
-    // Opción resaltada en la lista abierta (ratón o flechas).
-    property <int> highlight;
+    property <bool> has-value: multiple ? selected-indices.length > 0 : current-index >= 0;
 
     function show-list() {
-        if !root.enabled || root.options.length == 0 {
+        if !root.enabled {
             return;
         }
-        root.highlight = root.current-index >= 0 ? root.current-index : 0;
+        root.highlight = root.multiple ? -1 : root.current-index;
         popup.show();
     }
 
@@ -44,7 +76,16 @@ export component Select inherits Rectangle {
         trigger.focus();
     }
 
-    function choose(index: int) {
+    function choose(index: int, position: int) {
+        if root.multiple {
+            if position >= 0 {
+                root.selected-indices.remove(position);
+            } else {
+                root.selected-indices.push(index);
+            }
+            root.selected(index);
+            return;
+        }
         close-list();
         if index != root.current-index {
             root.current-index = index;
@@ -52,11 +93,28 @@ export component Select inherits Rectangle {
         }
     }
 
+    function remove-chip(position: int) {
+        let index = root.selected-indices[position];
+        root.selected-indices.remove(position);
+        root.selected(index);
+    }
+
+    function clear() {
+        if !root.clearable || !root.enabled || !root.has-value {
+            return;
+        }
+        root.current-index = -1;
+        root.selected-indices = [];
+        root.cleared();
+    }
+
+    property <int> highlight: -1;
+
     min-width: 128px;
-    height: size == SelectSize.sm ? 32px : 36px;
+    height: max(size == SelectSize.sm ? 32px : 36px, value.preferred-height + 12px);
 
     accessible-role: combobox;
-    accessible-value: current-value;
+    accessible-value: value.text;
     accessible-placeholder-text: placeholder;
     accessible-enabled: enabled;
     accessible-expandable: true;
@@ -67,9 +125,43 @@ export component Select inherits Rectangle {
     trigger := PickerTrigger {
         enabled: root.enabled;
         invalid: root.invalid;
-        text: root.current-value;
-        placeholder: root.placeholder;
+        borderless: root.borderless;
+        icon: root.icon;
+        indicator: root.indicator;
+        custom-content: true;
+        text: value.text;
+        padding-start: root.chips && root.multiple && root.has-value ? 6px : 12px;
+        clearable: root.clearable && root.has-value;
+        clear-label: root.clear-label;
+        cleared => { root.clear(); }
         open-requested => { root.show-list(); }
+        // Retroceso y Supr vacían el campo; con fichas, Retroceso quita la última.
+        key-pressed(event) => {
+            if event.text == Key.Backspace && root.multiple && root.chips && root.chips-removable && root.has-value {
+                root.remove-chip(root.selected-indices.length - 1);
+                return accept;
+            }
+            if (event.text == Key.Backspace || event.text == Key.Delete) && root.clearable {
+                root.clear();
+                return accept;
+            }
+            reject
+        }
+
+        value := PickerValue {
+            options: root.options;
+            items: root.items;
+            current-index: root.current-index;
+            multiple: root.multiple;
+            selected-indices: root.selected-indices;
+            placeholder: root.placeholder;
+            chips: root.chips;
+            chips-removable: root.chips-removable && root.enabled;
+            count-label: root.count-label;
+            show-description: root.trigger-description;
+            content-color: trigger.content-color;
+            removed(position) => { root.remove-chip(position); }
+        }
     }
 
     popup := PopupWindow {
@@ -79,92 +171,33 @@ export component Select inherits Rectangle {
         height: list.height;
         close-policy: PopupClosePolicy.close-on-click-outside;
 
-        list := Rectangle {
-            property <int> highlight: root.highlight;
-
+        list := PickerList {
             width: parent.width;
-            height: min(rows.preferred-height, root.max-list-height);
-            border-radius: Theme.radius-md;
-            border-width: 1px;
-            border-color: Theme.border;
-            background: Theme.popover;
-            clip: true;
-
-            // Mantiene a la vista la opción resaltada.
-            changed highlight => {
-                let top = root.list-padding + self.highlight * root.row-height;
-                if top + flick.content-y < root.list-padding {
-                    flick.content-y = root.list-padding - top;
-                } else if top + root.row-height + flick.content-y > flick.height - root.list-padding {
-                    flick.content-y = flick.height - root.list-padding - root.row-height - top;
-                }
+            highlight: root.highlight;
+            options: root.options;
+            items: root.items;
+            current-index: root.current-index;
+            multiple: root.multiple;
+            selected-indices: root.selected-indices;
+            group-separators: root.group-separators;
+            action-text: root.action-text;
+            action-icon: root.action-icon;
+            chosen(index, position) => { root.choose(index, position); }
+            action-clicked => {
+                root.close-list();
+                root.action-clicked();
             }
 
-            keys := FocusScope {
+            // Recibe las teclas mientras la lista está abierta.
+            FocusScope {
+                height: 0;
                 init => { self.focus(); }
                 key-pressed(event) => {
-                    if event.text == Key.DownArrow {
-                        root.highlight = min(root.highlight + 1, root.options.length - 1);
-                    } else if event.text == Key.UpArrow {
-                        root.highlight = max(root.highlight - 1, 0);
-                    } else if event.text == Key.Home {
-                        root.highlight = 0;
-                    } else if event.text == Key.End {
-                        root.highlight = root.options.length - 1;
-                    } else if event.text == Key.Return || event.text == Key.Space {
-                        root.choose(root.highlight);
-                    } else if event.text == Key.Tab || event.text == Key.Backtab {
+                    if event.text == Key.Tab || event.text == Key.Backtab {
                         root.close-list();
-                    } else {
-                        return reject;
+                        return accept;
                     }
-                    accept
-                }
-            }
-
-            flick := Flickable {
-                rows := VerticalLayout {
-                    padding: root.list-padding;
-
-                    for option[i] in root.options: Rectangle {
-                        height: root.row-height;
-                        border-radius: Theme.radius-sm;
-                        background: i == root.highlight ? Theme.accent : transparent;
-                        accessible-role: list-item;
-                        accessible-label: option;
-                        accessible-item-selectable: true;
-                        accessible-item-selected: i == root.current-index;
-                        accessible-item-index: i;
-                        accessible-item-count: root.options.length;
-                        accessible-action-default => { root.choose(i); }
-
-                        TouchArea {
-                            mouse-cursor: pointer;
-                            changed has-hover => {
-                                if self.has-hover {
-                                    root.highlight = i;
-                                }
-                            }
-                            clicked => { root.choose(i); }
-                        }
-
-                        Text {
-                            x: 8px;
-                            width: parent.width - 40px;
-                            text: option;
-                            color: i == root.highlight ? Theme.accent-foreground : Theme.popover-foreground;
-                            font-size: Theme.text-sm;
-                            vertical-alignment: center;
-                            overflow: elide;
-                            accessible-role: none;
-                        }
-
-                        if i == root.current-index: Icon {
-                            x: parent.width - 8px - self.width;
-                            source: IconPaths.check;
-                            color: i == root.highlight ? Theme.accent-foreground : Theme.popover-foreground;
-                        }
-                    }
+                    list.handle-key(event, false)
                 }
             }
         }

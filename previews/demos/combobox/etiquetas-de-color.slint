@@ -1,0 +1,23 @@
+//! title: Varias etiquetas de color
+//! size: 380x330
+//! top
+//! click: 190,42
+import { Combobox } from "components/combobox.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Combobox {
+    width: 320px;
+    multiple: true;
+    chips: true;
+    selected-indices: [0, 2];
+    placeholder: "Añadir etiquetas…";
+    search-placeholder: "Buscar etiqueta…";
+    empty-text: "Sin resultados.";
+    items: [
+        { label: "Error", dot: Theme.destructive },
+        { label: "Mejora", dot: Theme.info },
+        { label: "Diseño", dot: Theme.chart-4 },
+        { label: "Documentación", dot: Theme.warning },
+        { label: "Fácil", dot: Theme.success },
+    ];
+}
