@@ -1,0 +1,25 @@
+//! title: Con contador
+//! size: 380x160
+import { Theme } from "theme/tokens.slint";
+import { Label } from "components/label.slint";
+import { Textarea } from "components/textarea.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    spacing: 8px;
+
+    HorizontalLayout {
+        Label { text: "Biografía"; }
+        Text {
+            text: bio.text.character-count + "/160";
+            color: bio.text.character-count > 160 ? Theme.destructive : Theme.muted-foreground;
+            font-size: Theme.text-sm;
+            horizontal-alignment: right;
+        }
+    }
+    bio := Textarea {
+        accessible-label: "Biografía";
+        text: "Ceramista. Doy clases los sábados.";
+        invalid: self.text.character-count > 160;
+    }
+}

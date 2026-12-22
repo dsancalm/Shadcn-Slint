@@ -1,0 +1,14 @@
+//! title: Con casilla
+//! size: 320x90
+import { Checkbox } from "components/checkbox.slint";
+import { FieldLabel } from "components/field.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 8px;
+
+    box := Checkbox { accessible-label: "Recordar mi sesión"; }
+    FieldLabel {
+        text: "Recordar mi sesión";
+        clicked => { box.checked = !box.checked; }
+    }
+}
