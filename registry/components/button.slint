@@ -170,7 +170,7 @@ export component Button inherits Rectangle {
 /// Lo que pongas dentro va delante del texto (detrás con `children-after`):
 /// `ContentButton { text: "Lucía"; Avatar { fallback: "LM"; size: AvatarSize.sm; } }`.
 /// Usa `content-color` en tus textos e iconos. Si no pones `text`, pon `accessible-label`.
-/// Un Popover o DropdownMenu va fuera: envuelve el botón y el menú en un `Rectangle`.
+/// Un Popover o DropdownMenu va fuera: mete el botón y el menú en un `Rectangle { height: boton.height; }`.
 export component ContentButton inherits Button {
     /// Pone lo de dentro detrás del texto.
     in property <bool> children-after;

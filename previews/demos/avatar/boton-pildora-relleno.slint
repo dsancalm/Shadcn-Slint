@@ -1,0 +1,17 @@
+//! title: Botón píldora relleno
+//! size: 260x110
+import { ContentButton } from "components/button.slint";
+import { Avatar, AvatarSize } from "components/avatar.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits ContentButton {
+    text: "Escribir a Diego";
+    border-radius: self.height / 2;
+
+    Avatar {
+        fallback: "DF";
+        size: AvatarSize.sm;
+        fallback-background: Theme.primary-foreground;
+        fallback-color: Theme.primary;
+    }
+}

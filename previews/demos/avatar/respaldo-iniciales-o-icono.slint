@@ -1,0 +1,11 @@
+//! title: Iniciales o icono
+//! size: 260x110
+import { Avatar, AvatarSize } from "components/avatar.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 16px;
+    Avatar { fallback: "HB"; alt: "Hugo Blanco"; size: AvatarSize.lg; }
+    Avatar { fallback-icon: IconPaths.user; alt: "Invitado sin nombre"; size: AvatarSize.lg; }
+    Avatar { fallback-icon: IconPaths.building; alt: "Organización"; size: AvatarSize.lg; }
+}

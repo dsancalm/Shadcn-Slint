@@ -1,0 +1,11 @@
+//! title: Píldora en tres tamaños
+//! size: 360x90
+import { Badge, BadgeVariant, BadgeAppearance, BadgeSize } from "components/badge.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 8px;
+    cross-axis-alignment: center;
+    Badge { text: "En plazo"; size: BadgeSize.sm; variant: BadgeVariant.success; appearance: BadgeAppearance.soft; }
+    Badge { text: "Con retraso"; variant: BadgeVariant.warning; appearance: BadgeAppearance.soft; }
+    Badge { text: "Cancelado"; size: BadgeSize.lg; variant: BadgeVariant.destructive; appearance: BadgeAppearance.soft; }
+}

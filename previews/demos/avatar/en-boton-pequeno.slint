@@ -1,0 +1,18 @@
+//! title: En un botón pequeño
+//! size: 280x100
+import { ContentButton, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Avatar } from "components/avatar.slint";
+
+export component Example inherits ContentButton {
+    in-out property <bool> assigned;
+
+    text: assigned ? "Asignada a Raquel" : "Asignar a Raquel";
+    variant: assigned ? ButtonVariant.secondary : ButtonVariant.outline;
+    size: ButtonSize.sm;
+    clicked => { assigned = !assigned; }
+
+    Avatar {
+        fallback: "RP";
+        box-size: 20px;
+    }
+}

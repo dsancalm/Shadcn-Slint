@@ -1,0 +1,11 @@
+//! title: Con icono
+//! size: 420x90
+import { Badge, BadgeVariant } from "components/badge.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 8px;
+    Badge { text: "Cifrado"; icon: IconPaths.lock; variant: BadgeVariant.secondary; }
+    Badge { text: "Envío gratis"; icon: IconPaths.package; variant: BadgeVariant.outline; }
+    Badge { text: "Cuenta verificada"; icon: IconPaths.check-circle; }
+}

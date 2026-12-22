@@ -1,0 +1,21 @@
+//! title: Filtros con aspa
+//! size: 380x90
+import { Badge, BadgeVariant } from "components/badge.slint";
+
+export component Example inherits HorizontalLayout {
+    in-out property <[string]> filters: ["Madrid", "Jornada completa", "Remoto"];
+
+    function remove(index: int) {
+        root.filters.remove(index);
+    }
+
+    min-height: 22px;
+    spacing: 8px;
+    alignment: center;
+    for filter[index] in root.filters: Badge {
+        text: filter;
+        variant: BadgeVariant.secondary;
+        removable: true;
+        removed => { root.remove(index); }
+    }
+}

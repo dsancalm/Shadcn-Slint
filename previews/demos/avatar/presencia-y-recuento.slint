@@ -1,0 +1,23 @@
+//! title: Presencia y mensajes pendientes
+//! size: 160x120
+import { Avatar } from "components/avatar.slint";
+import { Badge, BadgeVariant, BadgeSize } from "components/badge.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Avatar {
+    fallback: "PG";
+    alt: "Pau Giner, 5 mensajes sin leer";
+    box-size: 48px;
+    status-color: Theme.success;
+    status-label: "En línea";
+
+    Badge {
+        x: parent.width - 14px;
+        y: -6px;
+        width: self.preferred-width;
+        height: self.preferred-height;
+        text: "5";
+        size: BadgeSize.sm;
+        variant: BadgeVariant.destructive;
+    }
+}

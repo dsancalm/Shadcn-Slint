@@ -1,0 +1,25 @@
+//! title: Sello de cuenta verificada
+//! size: 300x110
+import { Avatar, AvatarSize } from "components/avatar.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 12px;
+    cross-axis-alignment: center;
+    Avatar {
+        fallback: "CV";
+        alt: "Cooperativa del Valle";
+        size: AvatarSize.lg;
+        status-color: Theme.info;
+        status-icon: IconPaths.check;
+        status-label: "Cuenta verificada";
+    }
+    Text {
+        text: "Cooperativa del Valle";
+        color: Theme.foreground;
+        font-size: Theme.text-sm;
+        font-weight: Theme.font-medium;
+        vertical-alignment: center;
+    }
+}

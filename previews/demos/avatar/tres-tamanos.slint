@@ -1,0 +1,11 @@
+//! title: Los tres tamaños
+//! size: 220x110
+import { Avatar, AvatarSize } from "components/avatar.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 16px;
+    cross-axis-alignment: center;
+    Avatar { fallback: "PO"; size: AvatarSize.sm; }
+    Avatar { fallback: "PO"; }
+    Avatar { fallback: "PO"; size: AvatarSize.lg; }
+}

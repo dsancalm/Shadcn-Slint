@@ -1,0 +1,41 @@
+//! title: Con bandera
+//! size: 360x90
+import { Badge, BadgeVariant } from "components/badge.slint";
+
+// Bandera de tres franjas: verticales por defecto, horizontales con `rows`.
+component Flag inherits Rectangle {
+    in property <[color]> stripes;
+    in property <bool> rows;
+
+    width: 16px;
+    height: 12px;
+    border-radius: 2px;
+    clip: true;
+
+    for stripe[index] in root.stripes: Rectangle {
+        x: root.rows ? 0 : index * root.width / 3;
+        y: root.rows ? index * root.height / 3 : 0;
+        width: root.rows ? root.width : root.width / 3;
+        height: root.rows ? root.height / 3 : root.height;
+        background: stripe;
+    }
+}
+
+export component Example inherits HorizontalLayout {
+    spacing: 8px;
+    Badge {
+        text: "Francia";
+        variant: BadgeVariant.outline;
+        Flag { stripes: [#0055a4, #ffffff, #ef4135]; }
+    }
+    Badge {
+        text: "Italia";
+        variant: BadgeVariant.outline;
+        Flag { stripes: [#009246, #ffffff, #ce2b37]; }
+    }
+    Badge {
+        text: "Alemania";
+        variant: BadgeVariant.outline;
+        Flag { rows: true; stripes: [#000000, #dd0000, #ffce00]; }
+    }
+}

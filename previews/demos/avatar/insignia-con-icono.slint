@@ -1,0 +1,12 @@
+//! title: Insignia con icono
+//! size: 260x120
+import { Avatar } from "components/avatar.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 24px;
+    Avatar { fallback: "EV"; box-size: 48px; status-icon: IconPaths.camera; status-label: "Cambiar foto"; }
+    Avatar { fallback: "JA"; box-size: 48px; status-icon: IconPaths.star; status-color: Theme.warning; status-label: "Destacado"; }
+    Avatar { fallback: "BF"; box-size: 48px; status-icon: IconPaths.mic; status-color: Theme.destructive; status-label: "Hablando"; }
+}
