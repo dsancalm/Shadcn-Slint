@@ -3,6 +3,7 @@
 // Para meter otra cosa que un texto, usa TooltipContent.
 
 import { Theme } from "../theme/tokens.slint";
+import { FocusRing } from "focus-ring.slint";
 import { OverlayAlign, OverlayPlacement, OverlaySide } from "popup-helpers.slint";
 
 export { OverlayAlign, OverlaySide }
@@ -144,5 +145,56 @@ export component TooltipContent inherits Rectangle {
             anchor-y: root.height / 2 - area.y;
             @children
         }
+    }
+}
+
+/// Enlace subrayado para dentro de TooltipContent: usa el color del fondo invertido.
+export component TooltipLink inherits Rectangle {
+    in property <string> text;
+    callback clicked();
+
+    property <bool> keyboard-focus;
+
+    horizontal-stretch: 0;
+    preferred-width: label.preferred-width;
+    height: label.preferred-height;
+    accessible-role: button;
+    accessible-label: text;
+    accessible-action-default => { clicked(); }
+
+    focus := FocusScope {
+        focus-gained(reason) => { root.keyboard-focus = reason == FocusReason.tab-navigation; }
+        focus-lost => { root.keyboard-focus = false; }
+        key-pressed(event) => {
+            if event.text == Key.Return || event.text == Key.Space {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+    }
+    TouchArea {
+        mouse-cursor: pointer;
+        clicked => { root.clicked(); }
+    }
+
+    label := Text {
+        x: 0;
+        text: root.text;
+        color: Theme.background;
+        font-size: Theme.text-xs;
+        font-weight: Theme.font-semibold;
+        accessible-role: none;
+    }
+    Rectangle {
+        x: 0;
+        y: parent.height - 1px;
+        width: label.preferred-width;
+        height: 1px;
+        background: Theme.background;
+    }
+    FocusRing {
+        active: focus.has-focus && root.keyboard-focus;
+        radius: Theme.radius-sm;
     }
 }

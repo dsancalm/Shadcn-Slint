@@ -1,0 +1,34 @@
+//! title: Aviso con icono
+//! size: 320x160
+//! hover: 160,80
+import { Button, ButtonVariant } from "components/button.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Tooltip, TooltipContent } from "components/tooltip.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Tooltip {
+    Button {
+        text: "Publicar ahora";
+        variant: ButtonVariant.outline;
+    }
+
+    TooltipContent {
+        trigger-hover: root.has-hover;
+
+        HorizontalLayout {
+            spacing: 8px;
+
+            Icon {
+                source: IconPaths.alert-triangle;
+                color: Theme.background;
+            }
+            Text {
+                text: "Se enviará a 2.400 suscriptores";
+                color: Theme.background;
+                font-size: Theme.text-xs;
+                vertical-alignment: center;
+            }
+        }
+    }
+}

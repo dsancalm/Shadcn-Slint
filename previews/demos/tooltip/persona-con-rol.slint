@@ -1,0 +1,42 @@
+//! title: Persona con foto y rol
+//! size: 300x180
+//! hover: 150,90
+import { Avatar, AvatarSize } from "components/avatar.slint";
+import { Tooltip, TooltipContent } from "components/tooltip.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Tooltip {
+    Avatar {
+        fallback: "NV";
+        alt: "Nerea Vidal";
+        size: AvatarSize.lg;
+    }
+
+    TooltipContent {
+        trigger-hover: root.has-hover;
+
+        HorizontalLayout {
+            spacing: 10px;
+            padding-top: 2px;
+            padding-bottom: 2px;
+
+            Avatar { fallback: "NV"; }
+
+            VerticalLayout {
+                alignment: center;
+
+                Text {
+                    text: "Nerea Vidal";
+                    color: Theme.background;
+                    font-size: Theme.text-xs;
+                    font-weight: Theme.font-semibold;
+                }
+                Text {
+                    text: "Responsable de diseño";
+                    color: Theme.background.transparentize(30%);
+                    font-size: Theme.text-xs;
+                }
+            }
+        }
+    }
+}

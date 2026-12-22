@@ -1,0 +1,14 @@
+//! title: Sobre un botón desactivado
+//! size: 340x130
+//! hover: 170,65
+import { Button } from "components/button.slint";
+import { Tooltip } from "components/tooltip.slint";
+
+export component Example inherits Tooltip {
+    text: "Acepta las condiciones para continuar";
+
+    Button {
+        text: "Continuar";
+        enabled: false;
+    }
+}
