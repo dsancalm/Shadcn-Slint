@@ -1,0 +1,36 @@
+//! title: Cada pregunta en su caja
+//! size: 500x300
+//! top
+import { AccordionItem } from "components/accordion.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    in-out property <int> current: 0;
+
+    width: 440px;
+    spacing: 8px;
+
+    for question[i] in [
+        { title: "¿La reserva tiene coste?", answer: "No. Solo pagas cuando llegas al alojamiento." },
+        { title: "¿Hasta cuándo puedo cancelar?", answer: "Hasta 48 horas antes de la entrada, con devolución íntegra." },
+        { title: "¿Admitís mascotas?", answer: "Perros y gatos de menos de 10 kg, avisando al reservar." },
+        { title: "¿Hay aparcamiento?", answer: "Tenemos 12 plazas cubiertas, por orden de llegada." },
+    ]: Rectangle {
+        border-radius: Theme.radius-lg;
+        border-width: 1px;
+        border-color: Theme.border;
+
+        VerticalLayout {
+            padding-left: 16px;
+            padding-right: 16px;
+
+            AccordionItem {
+                title: question.title;
+                divider: false;
+                open: root.current == i;
+                toggle => { root.current = root.current == i ? -1 : i; }
+                Text { text: question.answer; color: Theme.muted-foreground; font-size: Theme.text-sm; wrap: word-wrap; }
+            }
+        }
+    }
+}

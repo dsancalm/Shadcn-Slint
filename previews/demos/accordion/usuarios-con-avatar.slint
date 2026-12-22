@@ -1,0 +1,25 @@
+//! title: Usuarios con avatar y rol
+//! size: 480x340
+//! top
+import { AccordionItem } from "components/accordion.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    in-out property <int> current: 0;
+
+    width: 420px;
+
+    for user[i] in [
+        { name: "Nerea Ibáñez", initials: "NI", role: "Administradora", detail: "Gestiona la facturación y los permisos. Entró por última vez hoy a las 9:12." },
+        { name: "Óscar Valls", initials: "ÓV", role: "Editor", detail: "Publica en el blog y en la tienda. Entró por última vez ayer." },
+        { name: "Amaia Etxeberria", initials: "AE", role: "Lectora", detail: "Solo consulta los informes. Entró por última vez el 3 de diciembre." },
+    ]: AccordionItem {
+        title: user.name;
+        description: user.role;
+        avatar: user.initials;
+        divider: i < 2;
+        open: root.current == i;
+        toggle => { root.current = root.current == i ? -1 : i; }
+        Text { text: user.detail; color: Theme.muted-foreground; font-size: Theme.text-sm; wrap: word-wrap; }
+    }
+}

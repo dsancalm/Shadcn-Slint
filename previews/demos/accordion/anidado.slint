@@ -1,0 +1,39 @@
+//! title: Un acordeón dentro de otro
+//! size: 500x380
+//! top
+import { AccordionItem, Accordion } from "components/accordion.slint";
+
+export component Example inherits VerticalLayout {
+    in-out property <int> current: 0;
+
+    width: 440px;
+
+    AccordionItem {
+        title: "Manual de la lavadora";
+        open: root.current == 0;
+        toggle => { root.current = root.current == 0 ? -1 : 0; }
+        VerticalLayout {
+            padding-left: 16px;
+            Accordion {
+                current-index: 0;
+                items: [
+                    { title: "Primer lavado", content: "Haz un ciclo en vacío a 60 °C antes de meter ropa." },
+                    { title: "Programas", content: "Algodón, sintéticos, delicados, lana y rápido de 30 minutos." },
+                    { title: "Limpieza del filtro", content: "Cada dos meses, con la máquina apagada." },
+                ];
+            }
+        }
+    }
+    AccordionItem {
+        title: "Garantía y reparaciones";
+        divider: false;
+        open: root.current == 1;
+        toggle => { root.current = root.current == 1 ? -1 : 1; }
+        Accordion {
+            items: [
+                { title: "Qué cubre", content: "Piezas y mano de obra durante tres años." },
+                { title: "Pedir un técnico", content: "Llama con el número de serie a mano." },
+            ];
+        }
+    }
+}

@@ -547,7 +547,7 @@
     "accordion": {
       "type": "registry:ui",
       "title": "Accordion",
-      "description": "Secciones plegables desde un modelo, con una (single) o varias (multiple) abiertas, altura animada y chevron que gira; AccordionItem suelto admite contenido propio.",
+      "description": "Secciones plegables desde un modelo, con una (single) o varias (multiple) abiertas, altura animada y chevron o más/menos; AccordionItem suelto admite contenido propio e icono, avatar, segunda línea y etiqueta en la cabecera.",
       "category": "display",
       "files": [
         "components/accordion.slint"
@@ -555,7 +555,9 @@
       "requires": [
         "theme",
         "focus-ring",
-        "icon"
+        "icon",
+        "avatar",
+        "badge"
       ],
       "a11y": { "focusable": true, "keyboard": ["Enter", "Space", "Tab"], "focusTrap": false, "escapeDismiss": false }
     },

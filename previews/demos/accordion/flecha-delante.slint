@@ -1,0 +1,15 @@
+//! title: Flecha delante de la pregunta
+//! size: 500x250
+//! top
+import { Accordion } from "components/accordion.slint";
+
+export component Example inherits Accordion {
+    width: 440px;
+    indicator-first: true;
+    current-index: 1;
+    items: [
+        { title: "¿Funciona sin conexión?", content: "Puedes leer y editar. Los cambios suben cuando vuelve la red." },
+        { title: "¿En qué sistemas se instala?", content: "Windows, macOS y Linux. La versión móvil está en pruebas." },
+        { title: "¿Puedo importar mis notas?", content: "Sí, desde ficheros de texto, Markdown o HTML." },
+    ];
+}
