@@ -3,6 +3,9 @@
 import { Theme } from "../theme/tokens.slint";
 import { FocusRing } from "focus-ring.slint";
 import { Icon } from "icon.slint";
+import { Badge, BadgeVariant, BadgeAppearance, BadgeSize } from "badge.slint";
+
+export { BadgeVariant }
 
 export enum ToggleVariant { default, outline }
 
@@ -16,6 +19,13 @@ export component ToggleItem inherits Rectangle {
     in property <string> text;
     /// Icono opcional delante del texto (un trazo de IconPaths).
     in property <string> icon;
+    /// Rellena el icono mientras está pulsado (estrella, corazón, marcador).
+    in property <bool> fill-when-checked;
+    /// Etiqueta pequeña detrás del texto, en el tono `badge-variant`.
+    in property <string> badge;
+    in property <BadgeVariant> badge-variant;
+    /// Punto de color detrás del texto; di qué significa en `accessible-label` o `accessible-description`.
+    in property <color> dot-color: transparent;
     in property <ToggleVariant> variant: ToggleVariant.default;
     in property <ToggleSize> size: ToggleSize.default;
     in property <bool> enabled: true;
@@ -45,7 +55,7 @@ export component ToggleItem inherits Rectangle {
     accessible-role: button;
     accessible-checkable: true;
     accessible-checked: checked;
-    accessible-label: text;
+    accessible-label: badge == "" ? text : text + ", " + badge;
     accessible-enabled: enabled;
     accessible-action-default => { clicked(); }
 
@@ -60,11 +70,12 @@ export component ToggleItem inherits Rectangle {
         padding-right: root.pad-x;
         spacing: 8px;
         alignment: center;
+        cross-axis-alignment: center;
 
         if root.icon != "": Icon {
-            y: (parent.height - self.height) / 2;
             source: root.icon;
             color: root.fg;
+            fill: root.checked && root.fill-when-checked ? root.fg : transparent;
         }
         if root.text != "": Text {
             text: root.text;
@@ -72,6 +83,18 @@ export component ToggleItem inherits Rectangle {
             font-size: Theme.text-sm;
             font-weight: Theme.font-medium;
             vertical-alignment: center;
+        }
+        if root.badge != "": Badge {
+            text: root.badge;
+            variant: root.badge-variant;
+            appearance: BadgeAppearance.soft;
+            size: BadgeSize.sm;
+        }
+        if root.dot-color.alpha > 0: Rectangle {
+            width: 8px;
+            height: 8px;
+            border-radius: 4px;
+            background: root.dot-color;
         }
     }
 
