@@ -1,0 +1,65 @@
+//! title: Inventario con existencias
+//! size: 640x270
+import { Badge, BadgeAppearance, BadgeVariant } from "components/badge.slint";
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Table, TableCell, TableColumn, TableRow } from "components/table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 580px;
+
+    property <[TableColumn]> columnas: [
+        { title: "Artículo" },
+        { title: "Existencias", width: 100px, align: TextHorizontalAlignment.right },
+        { title: "Situación", width: 140px },
+        { title: "", width: 48px },
+    ];
+    property <[{ nombre: string, ref: string, uds: int }]> articulos: [
+        { nombre: "Cafetera italiana", ref: "COC-014", uds: 42 },
+        { nombre: "Sartén de 28 cm", ref: "COC-027", uds: 4 },
+        { nombre: "Juego de cuchillos", ref: "COC-031", uds: 0 },
+    ];
+
+    Table {
+        columns: root.columnas;
+        for a[i] in root.articulos: TableRow {
+            label: a.nombre;
+            divider: i < root.articulos.length - 1;
+            row-height: 48px;
+            TableCell { column: root.columnas[0]; text: a.nombre; description: a.ref; font-weight: 500; }
+            TableCell { column: root.columnas[1]; text: a.uds; }
+            TableCell {
+                column: root.columnas[2];
+                Badge {
+                    text: a.uds == 0 ? "Agotado" : a.uds < 10 ? "Quedan pocas" : "En almacén";
+                    variant: a.uds == 0 ? BadgeVariant.destructive : a.uds < 10 ? BadgeVariant.warning : BadgeVariant.success;
+                    appearance: BadgeAppearance.soft;
+                }
+            }
+            TableCell {
+                column: root.columnas[3];
+                Rectangle {
+                    width: 32px;
+                    height: 32px;
+                    Button {
+                        width: parent.width;
+                        size: ButtonSize.icon-sm;
+                        variant: ButtonVariant.ghost;
+                        icon: IconPaths.more-vertical;
+                        accessible-label: "Acciones de " + a.nombre;
+                        clicked => { menu.open = true; }
+                    }
+                    menu := DropdownMenu {
+                        align: OverlayAlign.end;
+                        items: [
+                            { label: "Reponer 24 unidades", icon: IconPaths.package },
+                            { label: "Marcar como agotado", icon: IconPaths.circle-x },
+                        ];
+                        selected(opcion) => { root.articulos[i].uds = opcion == 0 ? a.uds + 24 : 0; }
+                    }
+                }
+            }
+        }
+    }
+}

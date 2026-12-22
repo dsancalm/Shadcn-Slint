@@ -642,7 +642,7 @@
     "table": {
       "type": "registry:ui",
       "title": "Table",
-      "description": "Tabla de texto con cabecera, filas, pie y leyenda; columnas de ancho fijo o repartido con su alineación, cabeceras ordenables, filas seleccionables y ventana de filas para paginar.",
+      "description": "Tabla con cabecera, filas, pie y leyenda. Las filas son texto, datos con avatar, badge, icono o segunda línea, o las compones con TableRow y TableCell. Tiene selección simple o múltiple, menú por fila, densidad, rayado, bordes, columnas ocultables y de ancho ajustable, filas virtualizadas con cabecera fija y estado de carga.",
       "category": "data",
       "files": [
         "components/table.slint"
@@ -650,7 +650,14 @@
       "requires": [
         "theme",
         "focus-ring",
-        "icon"
+        "icon",
+        "avatar",
+        "badge",
+        "button",
+        "checkbox",
+        "dropdown-menu",
+        "scroll-area",
+        "skeleton"
       ],
       "a11y": {
         "focusable": true,
@@ -660,10 +667,11 @@
           "Home",
           "End",
           "Enter",
-          "Space"
+          "Space",
+          "Escape"
         ],
         "focusTrap": false,
-        "escapeDismiss": false
+        "escapeDismiss": true
       }
     },
     "text": {
@@ -945,7 +953,7 @@
     "data-table": {
       "type": "registry:ui",
       "title": "Data Table",
-      "description": "Tabla de datos con borde, paginación en el cliente y filas seleccionables: pulsa una cabecera para cambiar el orden (tú reordenas el modelo en sort-changed) y una fila para actuar.",
+      "description": "Table con borde, orden por cabecera y paginación en el cliente o en el servidor. Tú reordenas los datos en sort-changed. Admite selección de varias filas, menú por fila, pie de totales, filas virtualizadas con carga al llegar al final y estado de carga.",
       "category": "data",
       "files": [
         "components/data-table.slint"
@@ -963,10 +971,11 @@
           "Home",
           "End",
           "Enter",
-          "Space"
+          "Space",
+          "Escape"
         ],
         "focusTrap": false,
-        "escapeDismiss": false
+        "escapeDismiss": true
       }
     },
     "calendar": {

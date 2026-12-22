@@ -1,0 +1,24 @@
+//! title: Estadísticas al pie
+//! size: 580x300
+import { DataTable } from "components/data-table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 520px;
+
+    DataTable {
+        page-size: 0;
+        columns: [
+            { title: "Comercial" },
+            { title: "Llamadas", width: 110px, align: TextHorizontalAlignment.right },
+            { title: "Visitas", width: 100px, align: TextHorizontalAlignment.right },
+            { title: "Ventas", width: 100px, align: TextHorizontalAlignment.right },
+        ];
+        rows: [
+            ["Lorena Gallego", "64", "12", "7"],
+            ["Samuel Ortega", "51", "9", "4"],
+            ["Ainhoa Cruz", "78", "15", "10"],
+            ["Joel Navarro", "43", "8", "3"],
+        ];
+        footer: ["Total\nMedia\nMejor", "236\n59\n78", "44\n11\n15", "24\n6\n10"];
+    }
+}

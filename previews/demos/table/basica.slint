@@ -1,0 +1,21 @@
+//! title: Básica
+//! size: 500x230
+import { Table } from "components/table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 440px;
+
+    Table {
+        columns: [
+            { title: "Libro" },
+            { title: "Autora", width: 160px },
+            { title: "Año", width: 70px, align: TextHorizontalAlignment.right },
+        ];
+        rows: [
+            ["Nada", "Carmen Laforet", "1945"],
+            ["Entre visillos", "Carmen Martín Gaite", "1957"],
+            ["La plaza del Diamante", "Mercè Rodoreda", "1962"],
+            ["Primera memoria", "Ana María Matute", "1960"],
+        ];
+    }
+}

@@ -1,0 +1,72 @@
+//! title: Búsqueda, filtro y selección
+//! size: 680x440
+import { DataTable, TableCellData, BadgeVariant } from "components/data-table.slint";
+import { Input } from "components/input.slint";
+import { Select } from "components/select.slint";
+
+export component Example inherits VerticalLayout {
+    width: 620px;
+
+    property <[TableCellData]> adrian: [{ text: "Adrián Coll", avatar: "AC" }, { text: "Ventas" }, { text: "Activo", badge: true, tone: BadgeVariant.success }];
+    property <[TableCellData]> berta: [{ text: "Berta Lozano", avatar: "BL" }, { text: "Soporte" }, { text: "Invitado", badge: true, tone: BadgeVariant.info }];
+    property <[TableCellData]> claudia: [{ text: "Claudia Rey", avatar: "CR" }, { text: "Diseño" }, { text: "Activo", badge: true, tone: BadgeVariant.success }];
+    property <[TableCellData]> diego: [{ text: "Diego Arias", avatar: "DA" }, { text: "Ventas" }, { text: "Bloqueado", badge: true, tone: BadgeVariant.destructive }];
+    property <[TableCellData]> emma: [{ text: "Emma Castaño", avatar: "EC" }, { text: "Soporte" }, { text: "Activo", badge: true, tone: BadgeVariant.success }];
+
+    property <[[TableCellData]]> visibles: [adrian, berta, claudia, diego, emma];
+    property <string> busqueda;
+    property <int> estado: 0;
+    property <[string]> estados: ["Todos", "Activo", "Invitado", "Bloqueado"];
+
+    function probar(fila: [TableCellData]) {
+        if fila[0].text.to-lowercase().starts-with(busqueda.to-lowercase()) && (estado == 0 || fila[2].text == estados[estado]) {
+            visibles.push(fila);
+        }
+    }
+
+    function filtrar() {
+        tabla.all-selected = false;
+        tabla.toggled-rows = [];
+        visibles = [];
+        probar(adrian);
+        probar(berta);
+        probar(claudia);
+        probar(diego);
+        probar(emma);
+    }
+
+    tabla := DataTable {
+        page-size: 0;
+        multi-select: true;
+        empty-text: "Nadie coincide con la búsqueda.";
+        summary: "\{self.selected-count} de \{self.total-rows} seleccionados";
+        columns: [
+            { title: "Persona" },
+            { title: "Equipo", width: 120px },
+            { title: "Estado", width: 120px },
+        ];
+        cells: root.visibles;
+
+        HorizontalLayout {
+            spacing: 8px;
+            Input {
+                placeholder: "Buscar por nombre…";
+                accessible-label: "Buscar por nombre";
+                edited(text) => {
+                    root.busqueda = text;
+                    root.filtrar();
+                }
+            }
+            Select {
+                width: 160px;
+                options: root.estados;
+                current-index: 0;
+                accessible-label: "Estado";
+                selected(i) => {
+                    root.estado = i;
+                    root.filtrar();
+                }
+            }
+        }
+    }
+}

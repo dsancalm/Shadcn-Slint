@@ -1,0 +1,31 @@
+//! title: Cabecera fija
+//! size: 500x290
+import { DataTable } from "components/data-table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 440px;
+
+    DataTable {
+        page-size: 0;
+        body-height: 180px;
+        columns: [
+            { title: "Provincia" },
+            { title: "Pedidos", width: 100px, align: TextHorizontalAlignment.right },
+            { title: "Devoluciones", width: 120px, align: TextHorizontalAlignment.right },
+        ];
+        rows: [
+            ["A Coruña", "418", "12"],
+            ["Albacete", "97", "3"],
+            ["Alicante", "655", "31"],
+            ["Almería", "204", "9"],
+            ["Asturias", "289", "7"],
+            ["Ávila", "41", "1"],
+            ["Badajoz", "133", "4"],
+            ["Barcelona", "2.310", "88"],
+            ["Burgos", "120", "2"],
+            ["Cáceres", "86", "5"],
+            ["Cádiz", "377", "14"],
+            ["Cantabria", "190", "6"],
+        ];
+    }
+}

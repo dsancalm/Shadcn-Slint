@@ -1,0 +1,39 @@
+//! title: Carga con Skeleton
+//! size: 560x340
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { DataTable } from "components/data-table.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    width: 500px;
+
+    property <bool> cargando: true;
+
+    DataTable {
+        page-size: 0;
+        loading: root.cargando;
+        loading-rows: 4;
+        columns: [
+            { title: "Factura", width: 120px },
+            { title: "Proveedor" },
+            { title: "Importe", width: 110px, align: TextHorizontalAlignment.right },
+        ];
+        rows: [
+            ["2026-0114", "Maderas Ortiz", "1.240,00 €"],
+            ["2026-0115", "Suministros Vega", "386,20 €"],
+            ["2026-0116", "Gráficas Lumen", "92,75 €"],
+            ["2026-0117", "Transportes Ríos", "540,00 €"],
+        ];
+
+        HorizontalLayout {
+            alignment: end;
+            Button {
+                text: root.cargando ? "Terminar la carga" : "Volver a cargar";
+                icon: IconPaths.refresh;
+                variant: ButtonVariant.outline;
+                size: ButtonSize.sm;
+                clicked => { root.cargando = !root.cargando; }
+            }
+        }
+    }
+}
