@@ -1,0 +1,31 @@
+//! title: Secciones separadas por líneas
+//! size: 420x440
+import { Card, CardHeader, CardTitle, CardContent } from "components/card.slint";
+import { Separator } from "components/separator.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Section inherits VerticalLayout {
+    in property <string> label;
+    in property <string> value;
+    in property <string> note;
+    padding-left: 24px;
+    padding-right: 24px;
+    spacing: 2px;
+    Text { text: root.label; color: Theme.muted-foreground; font-size: Theme.text-xs; }
+    Text { text: root.value; color: Theme.card-foreground; font-size: Theme.text-base; font-weight: Theme.font-medium; }
+    Text { text: root.note; color: Theme.muted-foreground; font-size: Theme.text-sm; }
+}
+
+export component Example inherits Card {
+    width: 340px;
+
+    CardHeader {
+        CardTitle { text: "Reserva confirmada"; }
+    }
+    Separator { }
+    Section { label: "Alojamiento"; value: "Casa rural La Era"; note: "Albarracín, Teruel"; }
+    Separator { }
+    Section { label: "Fechas"; value: "Del 12 al 14 de febrero"; note: "Dos noches"; }
+    Separator { }
+    Section { label: "Total"; value: "186,00 €"; note: "Se paga al llegar"; }
+}

@@ -1,0 +1,54 @@
+//! title: Indicador con tendencia y menú
+//! size: 380x300
+//! top
+//! click: 307,67
+import { Card, CardHeader, CardDescription, CardAction, CardContent } from "components/card.slint";
+import { Badge, BadgeVariant, BadgeAppearance } from "components/badge.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Card {
+    in-out property <int> range: 1;
+
+    width: 300px;
+
+    CardHeader {
+        CardDescription { text: "Ingresos recurrentes"; }
+        CardAction {
+            Button {
+                width: self.height;
+                icon: IconPaths.more-vertical;
+                variant: ButtonVariant.ghost;
+                size: ButtonSize.icon-sm;
+                accessible-label: "Cambiar el periodo";
+                clicked => { menu.open = true; }
+
+                menu := DropdownMenu {
+                    align: OverlayAlign.end;
+                    items: [
+                        { label: "Última semana", checkable: true, checked: root.range == 0 },
+                        { label: "Último mes", checkable: true, checked: root.range == 1 },
+                        { label: "Último año", checkable: true, checked: root.range == 2 },
+                    ];
+                    selected(index) => { root.range = index; }
+                }
+            }
+        }
+    }
+    CardContent {
+        spacing: 8px;
+        Text {
+            text: ["3.910 €", "16.480 €", "184.200 €"][root.range];
+            color: Theme.card-foreground;
+            font-size: Theme.text-3xl;
+            font-weight: Theme.font-semibold;
+        }
+        HorizontalLayout {
+            spacing: 8px;
+            Badge { text: ["+2,1 %", "+8,4 %", "+31 %"][root.range]; icon: IconPaths.trending-up; variant: BadgeVariant.success; appearance: BadgeAppearance.soft; }
+            Text { text: "sobre el periodo anterior"; color: Theme.muted-foreground; font-size: Theme.text-sm; vertical-alignment: center; }
+        }
+    }
+}

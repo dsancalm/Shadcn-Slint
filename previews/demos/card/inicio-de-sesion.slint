@@ -1,0 +1,37 @@
+//! title: Inicio de sesión
+//! size: 440x460
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "components/card.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+import { Input } from "components/input.slint";
+import { Label } from "components/label.slint";
+
+export component Example inherits Card {
+    callback sign-in(email: string, password: string);
+    callback reset-password();
+
+    width: 360px;
+
+    CardHeader {
+        CardTitle { text: "Entra en tu cuenta"; }
+        CardDescription { text: "Usa el correo con el que te registraste."; }
+    }
+    CardContent {
+        spacing: 8px;
+        Label { text: "Correo"; }
+        email := Input { placeholder: "nombre@ejemplo.es"; input-type: InputType.text; accessible-label: "Correo"; }
+        Label { text: "Contraseña"; }
+        password := Input {
+            input-type: InputType.password;
+            accessible-label: "Contraseña";
+            accepted => { root.sign-in(email.text, self.text); }
+        }
+    }
+    CardFooter {
+        alignment: stretch;
+        VerticalLayout {
+            spacing: 8px;
+            Button { text: "Entrar"; clicked => { root.sign-in(email.text, password.text); } }
+            Button { text: "He olvidado la contraseña"; variant: ButtonVariant.link; clicked => { root.reset-password(); } }
+        }
+    }
+}

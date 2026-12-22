@@ -1,0 +1,54 @@
+//! title: Integración con etiqueta y acciones
+//! size: 440x300
+import { Card, CardHeader, CardContent, CardFooter } from "components/card.slint";
+import { Badge, BadgeVariant, BadgeAppearance } from "components/badge.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Card {
+    in-out property <bool> connected: true;
+    callback configure();
+
+    width: 360px;
+
+    CardHeader {
+        HorizontalLayout {
+            spacing: 12px;
+            Rectangle {
+                width: 40px;
+                height: 40px;
+                border-radius: Theme.radius-md;
+                border-width: 1px;
+                border-color: Theme.border;
+                Icon { source: IconPaths.calendar; size: 20px; }
+            }
+            Text { text: "Calendario del equipo"; color: Theme.card-foreground; font-size: Theme.text-base; font-weight: Theme.font-semibold; vertical-alignment: center; horizontal-stretch: 1; overflow: elide; }
+            VerticalLayout {
+                alignment: center;
+                Badge {
+                    text: root.connected ? "Conectado" : "Sin conectar";
+                    variant: root.connected ? BadgeVariant.success : BadgeVariant.secondary;
+                    appearance: BadgeAppearance.soft;
+                }
+            }
+        }
+    }
+    CardContent {
+        Text {
+            text: "Las guardias y las vacaciones aparecen solas en la agenda de cada persona.";
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+            wrap: word-wrap;
+        }
+    }
+    CardFooter {
+        Button {
+            text: root.connected ? "Desconectar" : "Conectar";
+            variant: root.connected ? ButtonVariant.outline : ButtonVariant.default;
+            size: ButtonSize.sm;
+            clicked => { root.connected = !root.connected; }
+        }
+        Button { text: "Configurar"; variant: ButtonVariant.ghost; size: ButtonSize.sm; enabled: root.connected; clicked => { root.configure(); } }
+    }
+}

@@ -1,0 +1,60 @@
+//! title: Consumo desplegable
+//! size: 420x400
+//! top
+//! set: open=true
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "components/card.slint";
+import { CollapsibleContent } from "components/collapsible.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Progress } from "components/progress.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Meter inherits VerticalLayout {
+    in property <string> label;
+    in property <string> amount;
+    in property <float> percent;
+    spacing: 8px;
+    HorizontalLayout {
+        alignment: space-between;
+        Text { text: root.label; color: Theme.card-foreground; font-size: Theme.text-sm; }
+        Text { text: root.amount; color: Theme.muted-foreground; font-size: Theme.text-sm; }
+    }
+    Progress { value: root.percent; accessible-label: root.label; }
+}
+
+export component Example inherits Card {
+    in-out property <bool> open;
+
+    width: 360px;
+
+    CardHeader {
+        CardTitle { text: "Consumo de diciembre"; }
+        CardDescription { text: "Se renueva el 1 de enero."; }
+    }
+    CardContent {
+        Meter { label: "Datos móviles"; amount: "31 de 50 GB"; percent: 62; }
+        CollapsibleContent {
+            open: root.open;
+            VerticalLayout {
+                padding-top: 8px;
+                spacing: 16px;
+                Meter { label: "Minutos"; amount: "240 de 1.000"; percent: 24; }
+                Meter { label: "SMS"; amount: "9 de 100"; percent: 9; }
+                Meter { label: "Itinerancia"; amount: "4 de 10 GB"; percent: 40; }
+            }
+        }
+        VerticalLayout {
+            padding-top: 16px;
+            Button {
+                text: root.open ? "Ver menos" : "Ver todo el consumo";
+                icon: root.open ? IconPaths.chevron-up : IconPaths.chevron-down;
+                icon-after: true;
+                variant: ButtonVariant.outline;
+                size: ButtonSize.sm;
+                accessible-expandable: true;
+                accessible-expanded: root.open;
+                clicked => { root.open = !root.open; }
+            }
+        }
+    }
+}

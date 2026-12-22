@@ -1,0 +1,37 @@
+//! title: Cabecera y pie separados
+//! size: 440x300
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "components/card.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Input } from "components/input.slint";
+import { Separator } from "components/separator.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Card {
+    callback save(name: string);
+
+    width: 380px;
+    bottom-space: 0;
+    clip: true;
+
+    CardHeader {
+        CardTitle { text: "Nombre del proyecto"; }
+        CardDescription { text: "Aparece en la barra lateral y en las invitaciones."; }
+    }
+    CardContent {
+        name := Input { text: "Archivo fotográfico"; }
+    }
+    // Pie con fondo propio, pegado al borde inferior.
+    Rectangle {
+        background: Theme.muted.transparentize(50%);
+        VerticalLayout {
+            Separator { }
+            CardFooter {
+                padding-top: 12px;
+                padding-bottom: 12px;
+                alignment: end;
+                Button { text: "Descartar"; variant: ButtonVariant.ghost; size: ButtonSize.sm; clicked => { name.text = "Archivo fotográfico"; } }
+                Button { text: "Guardar"; size: ButtonSize.sm; clicked => { root.save(name.text); } }
+            }
+        }
+    }
+}

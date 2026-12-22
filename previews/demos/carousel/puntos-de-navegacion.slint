@@ -1,0 +1,58 @@
+//! title: Puntos de navegación
+//! size: 440x300
+import { Carousel, CarouselItem } from "components/carousel.slint";
+import { ContentButton, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Slide inherits Rectangle {
+    in property <string> text;
+
+    border-radius: Theme.radius-xl;
+    border-width: 1px;
+    border-color: Theme.border;
+    background: Theme.card;
+
+    Text {
+        text: root.text;
+        color: Theme.card-foreground;
+        font-size: Theme.text-3xl;
+        font-weight: Theme.font-semibold;
+    }
+}
+
+export component Example inherits VerticalLayout {
+    width: 280px;
+    spacing: 12px;
+
+    steps := Carousel {
+        height: 160px;
+        count: 5;
+        current-index: 2;
+        show-controls: false;
+        label: "Pasos de la receta";
+
+        for step[i] in ["Pesar", "Mezclar", "Amasar", "Reposar", "Hornear"]: CarouselItem {
+            accessible-label: step;
+            Slide { text: step; }
+        }
+    }
+    HorizontalLayout {
+        alignment: center;
+        for i in 5: ContentButton {
+            width: 24px;
+            size: ButtonSize.icon-xs;
+            variant: ButtonVariant.ghost;
+            accessible-label: "Ir al paso " + (i + 1);
+            accessible-description: steps.current-index == i ? "actual" : "";
+            clicked => { steps.current-index = i; }
+
+            Rectangle {
+                width: steps.current-index == i ? 16px : 8px;
+                height: 8px;
+                border-radius: 4px;
+                background: steps.current-index == i ? Theme.primary : Theme.muted-foreground.transparentize(60%);
+                animate width { duration: Theme.duration-fast; easing: ease-out; }
+            }
+        }
+    }
+}
