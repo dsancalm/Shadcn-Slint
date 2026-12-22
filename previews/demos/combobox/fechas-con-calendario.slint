@@ -1,0 +1,62 @@
+//! title: Fechas con opción de calendario
+//! size: 340x300
+//! top
+//! click: 170,42
+import { Combobox, PickerOption } from "components/combobox.slint";
+import { Calendar, CalendarDate, CalendarMath } from "components/calendar.slint";
+import { OverlayAlign, Popover } from "components/popover.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Rectangle {
+    property <CalendarDate> today: { year: 2026, month: 12, day: 22 };
+
+    pure function short(d: CalendarDate) -> string {
+        return d.day + "/" + d.month + "/" + d.year;
+    }
+
+    function pick(d: CalendarDate) {
+        // La fecha del calendario queda como una opción más, la quinta.
+        if picker.items.length > 4 {
+            picker.items.remove(4);
+        }
+        picker.items.push({ label: short(d) });
+        picker.current-index = 4;
+        calendar.open = false;
+    }
+
+    width: 260px;
+    height: 36px;
+
+    picker := Combobox {
+        width: parent.width;
+        icon: IconPaths.calendar;
+        placeholder: "Fecha de entrega";
+        search-placeholder: "Buscar plazo…";
+        empty-text: "Ningún plazo coincide.";
+        action-text: "Elegir en el calendario…";
+        action-icon: IconPaths.calendar;
+        items: [
+            { label: "Hoy", detail: short(root.today) },
+            { label: "Mañana", detail: short(CalendarMath.add-days(root.today, 1)) },
+            { label: "En una semana", detail: short(CalendarMath.add-days(root.today, 7)) },
+            { label: "Dentro de un mes", detail: short(CalendarMath.add-days(root.today, 30)) },
+        ];
+        action-clicked => { calendar.open = true; }
+    }
+    calendar := Popover {
+        align: OverlayAlign.start;
+        content-width: 256px;
+
+        Calendar {
+            inset: 0;
+            background: transparent;
+            today: root.today;
+            week-start: 1;
+            month-names: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+            weekday-names: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
+            previous-month-label: "Mes anterior";
+            next-month-label: "Mes siguiente";
+            selected(d) => { root.pick(d); }
+        }
+    }
+}

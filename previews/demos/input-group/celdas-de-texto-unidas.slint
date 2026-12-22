@@ -1,0 +1,34 @@
+//! title: Celdas de texto unidas por fuera
+//! size: 420x100
+import { ButtonGroupText } from "components/button-group.slint";
+import { InputGroup, InputGroupInput } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    width: 360px;
+    alignment: center;
+
+    HorizontalLayout {
+        // Las celdas se solapan 1px para no doblar el borde.
+        spacing: -1px;
+
+        ButtonGroupText {
+            text: "https://";
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+        InputGroup {
+            border-radius: 0;
+            focused: shop.has-focus;
+
+            shop := InputGroupInput {
+                placeholder: "mitienda";
+                label: "Subdominio de la tienda";
+            }
+        }
+        ButtonGroupText {
+            text: ".ejemplo.es";
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+    }
+}
