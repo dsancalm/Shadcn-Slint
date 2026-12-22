@@ -1,0 +1,38 @@
+//! title: Citas con días completos
+//! size: 300x400
+import { Calendar } from "components/calendar.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Calendario inherits Calendar {
+    week-start: 1;
+    month-names: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+    weekday-names: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
+    previous-month-label: "Mes anterior";
+    next-month-label: "Mes siguiente";
+    border-width: 1px;
+    border-color: Theme.border;
+}
+
+export component Example inherits VerticalLayout {
+    spacing: 8px;
+
+    Calendario {
+        today: { year: 2026, month: 3, day: 4 };
+        min-date: self.today;
+        date: { year: 2026, month: 3, day: 11 };
+        disabled-dates: [
+            { year: 2026, month: 3, day: 5 },
+            { year: 2026, month: 3, day: 9 },
+            { year: 2026, month: 3, day: 10 },
+            { year: 2026, month: 3, day: 18 },
+            { year: 2026, month: 3, day: 20 },
+            { year: 2026, month: 3, day: 27 },
+        ];
+    }
+    Text {
+        text: "Los días atenuados ya no tienen huecos.";
+        color: Theme.muted-foreground;
+        font-size: Theme.text-xs;
+        horizontal-alignment: center;
+    }
+}

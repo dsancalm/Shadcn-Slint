@@ -1,0 +1,15 @@
+//! title: Barras con puntos
+//! size: 496x268
+import { Theme } from "theme/tokens.slint";
+import { ChartContainer, ChartFill } from "components/chart.slint";
+
+export component Example inherits ChartContainer {
+    width: 440px;
+    height: 220px;
+    labels: ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+    series: [
+        { label: "Cafés servidos", color: Theme.chart-3, values: [132, 148, 121, 165, 190, 224, 176], fill: ChartFill.dots },
+    ];
+    max-value: 240;
+    label: "Cafés servidos por día";
+}

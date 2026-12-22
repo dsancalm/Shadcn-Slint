@@ -1,0 +1,17 @@
+//! title: Barras horizontales
+//! size: 496x268
+import { Theme } from "theme/tokens.slint";
+import { ChartContainer } from "components/chart.slint";
+
+export component Example inherits ChartContainer {
+    width: 440px;
+    height: 220px;
+    horizontal: true;
+    show-y-axis: true;
+    labels: ["Madrid", "Valencia", "Sevilla", "Bilbao", "Zaragoza"];
+    series: [
+        { label: "Envíos", color: Theme.chart-1, values: [860, 640, 510, 395, 270] },
+    ];
+    max-value: 1000;
+    label: "Envíos por ciudad";
+}

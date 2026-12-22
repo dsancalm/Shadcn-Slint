@@ -1,0 +1,39 @@
+//! title: Dónut con porcentaje
+//! size: 380x320
+import { Theme } from "theme/tokens.slint";
+import { PieChart, ChartLegend, ChartSeries } from "components/chart.slint";
+
+export component Example inherits VerticalLayout {
+    property <[ChartSeries]> data: [
+        { label: "Móvil", color: Theme.chart-1, values: [58] },
+        { label: "Ordenador", color: Theme.chart-2, values: [31] },
+        { label: "Tableta", color: Theme.chart-3, values: [11] },
+    ];
+
+    width: 320px;
+    spacing: 12px;
+
+    chart := PieChart {
+        property <int> shown: max(0, self.active-index);
+
+        height: 240px;
+        inner-radius: 0.68;
+        series: root.data;
+        label: "Visitas por tipo de dispositivo";
+
+        Text {
+            text: round(root.data[chart.shown].values[0] / chart.total * 100) + " %";
+            color: Theme.foreground;
+            font-size: Theme.text-2xl;
+            font-weight: Theme.font-bold;
+            horizontal-alignment: center;
+        }
+        Text {
+            text: root.data[chart.shown].label;
+            color: Theme.muted-foreground;
+            font-size: Theme.text-xs;
+            horizontal-alignment: center;
+        }
+    }
+    ChartLegend { series: root.data; }
+}

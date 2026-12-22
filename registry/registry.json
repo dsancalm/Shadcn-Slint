@@ -981,7 +981,7 @@
     "calendar": {
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "Calendario mensual para elegir una fecha: calcula los días de cada mes y el día de la semana, marca hoy y la fecha elegida, navega de mes y admite semana desde lunes y nombres traducidos.",
+      "description": "Calendario para elegir un día, un rango o varios días: bloquea fechas, enseña uno o dos meses, números de semana y un texto bajo cada día, y cambia de mes y año con botones, selectores o vistas. Admite semana desde lunes y nombres traducidos.",
       "category": "form",
       "files": [
         "components/calendar.slint"
@@ -990,7 +990,8 @@
         "theme",
         "focus-ring",
         "icon",
-        "button"
+        "button",
+        "select"
       ],
       "a11y": {
         "focusable": true,
@@ -1002,7 +1003,8 @@
           "PageUp",
           "PageDown",
           "Enter",
-          "Space"
+          "Space",
+          "Escape"
         ],
         "focusTrap": false,
         "escapeDismiss": false
@@ -1486,7 +1488,7 @@
     "chart": {
       "type": "registry:ui",
       "title": "Chart",
-      "description": "Gráficos de barras, líneas y áreas dibujados con Path a partir de series de datos (ChartSeries), con rejilla, ejes, tooltip al pasar el ratón o con las flechas (ChartTooltip) y leyenda (ChartLegend) en los colores Theme.chart-1…5.",
+      "description": "Gráficos de barras (agrupadas, apiladas u horizontales), líneas, áreas, tarta y dónut, radar y barras radiales dibujados con Path a partir de series de datos (ChartSeries), con degradados y tramas, tooltip con el ratón o las flechas (ChartTooltip) y leyenda (ChartLegend) en los colores Theme.chart-1…5.",
       "category": "data",
       "files": [
         "components/chart.slint"
@@ -1495,7 +1497,7 @@
         "theme",
         "focus-ring"
       ],
-      "a11y": { "focusable": true, "keyboard": ["Arrow keys", "Home", "End"], "focusTrap": false, "escapeDismiss": false }
+      "a11y": { "focusable": true, "keyboard": ["Arrow keys", "Home", "End", "Enter", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
     "sonner": {
       "type": "registry:ui",
