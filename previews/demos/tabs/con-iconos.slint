@@ -1,0 +1,12 @@
+//! title: Con iconos
+//! size: 440x100
+import { TabsList } from "components/tabs.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits TabsList {
+    tabs: [
+        { text: "Vista previa", icon: IconPaths.eye },
+        { text: "Código", icon: IconPaths.code },
+        { text: "Terminal", icon: IconPaths.terminal },
+    ];
+}

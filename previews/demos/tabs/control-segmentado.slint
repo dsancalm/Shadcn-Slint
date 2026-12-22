@@ -1,0 +1,31 @@
+//! title: Control segmentado
+//! size: 360x220
+//! top
+import { TabsList } from "components/tabs.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    width: 280px;
+    spacing: 16px;
+
+    period := TabsList {
+        current-index: 1;
+        tabs: [{ text: "Día" }, { text: "Semana" }, { text: "Mes" }, { text: "Año" }];
+    }
+    VerticalLayout {
+        spacing: 4px;
+        Text {
+            text: ["342", "2.118", "9.406", "101.530"][period.current-index];
+            color: Theme.foreground;
+            font-size: Theme.text-4xl;
+            font-weight: Theme.font-semibold;
+            horizontal-alignment: center;
+        }
+        Text {
+            text: ["visitas hoy", "visitas esta semana", "visitas este mes", "visitas este año"][period.current-index];
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+            horizontal-alignment: center;
+        }
+    }
+}

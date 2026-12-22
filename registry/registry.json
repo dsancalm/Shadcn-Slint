@@ -333,7 +333,7 @@
     "tabs": {
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "Pestañas con lista segmentada o variante de línea, iconos y pestañas desactivadas; flechas, Inicio y Fin cambian de pestaña y TabsContent agrupa el panel.",
+      "description": "Pestañas con lista segmentada o variante de línea, iconos, contador y pestañas desactivadas, en horizontal o en vertical; flechas, Inicio y Fin cambian de pestaña y TabsContent agrupa el panel.",
       "category": "navigation",
       "files": [
         "components/tabs.slint"
@@ -341,7 +341,8 @@
       "requires": [
         "theme",
         "focus-ring",
-        "icon"
+        "icon",
+        "badge"
       ],
       "a11y": {
         "focusable": true,

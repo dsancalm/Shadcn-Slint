@@ -1,0 +1,61 @@
+//! title: Verticales con icono y contador
+//! size: 500x220
+//! top
+import { TabsList, TabsContent } from "components/tabs.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Heading inherits Text {
+    color: Theme.foreground;
+    font-size: Theme.text-sm;
+    font-weight: Theme.font-medium;
+}
+
+component Note inherits Text {
+    color: Theme.muted-foreground;
+    font-size: Theme.text-sm;
+    wrap: word-wrap;
+}
+
+export component Example inherits HorizontalLayout {
+    spacing: 24px;
+    alignment: start;
+
+    list := TabsList {
+        orientation: Orientation.vertical;
+        tabs: [
+            { text: "Recibidos", icon: IconPaths.inbox, badge: "8" },
+            { text: "Enviados", icon: IconPaths.send },
+            { text: "Archivados", icon: IconPaths.archive, badge: "142" },
+            { text: "Papelera", icon: IconPaths.trash, badge: "3" },
+        ];
+    }
+    if list.current-index == 0: TabsContent {
+        width: 280px;
+        alignment: start;
+        spacing: 4px;
+        Heading { text: "Recibidos"; }
+        Note { text: "Ocho conversaciones sin leer."; }
+    }
+    if list.current-index == 1: TabsContent {
+        width: 280px;
+        alignment: start;
+        spacing: 4px;
+        Heading { text: "Enviados"; }
+        Note { text: "El último salió hoy a las 11:20."; }
+    }
+    if list.current-index == 2: TabsContent {
+        width: 280px;
+        alignment: start;
+        spacing: 4px;
+        Heading { text: "Archivados"; }
+        Note { text: "Conversaciones que has apartado."; }
+    }
+    if list.current-index == 3: TabsContent {
+        width: 280px;
+        alignment: start;
+        spacing: 4px;
+        Heading { text: "Papelera"; }
+        Note { text: "Se vacía sola a los 30 días."; }
+    }
+}

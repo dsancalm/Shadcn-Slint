@@ -1,0 +1,27 @@
+//! title: Con iconos a todo el ancho
+//! size: 560x220
+//! top
+import { Tabs, TabsList, TabsContent } from "components/tabs.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    width: 500px;
+    spacing: 16px;
+
+    list := TabsList {
+        tabs: [
+            { text: "Móvil", icon: IconPaths.smartphone },
+            { text: "Portátil", icon: IconPaths.laptop },
+            { text: "Escritorio", icon: IconPaths.monitor },
+        ];
+    }
+    TabsContent {
+        Text {
+            text: ["Sesión iniciada en un teléfono desde Sevilla.", "Sesión iniciada en un portátil desde Madrid.", "Ningún ordenador de sobremesa conectado."][list.current-index];
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+            horizontal-alignment: center;
+        }
+    }
+}
