@@ -1,0 +1,15 @@
+//! title: Con texto en medio
+//! size: 380x200
+import { FieldSeparator } from "components/field.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    width: 300px;
+    alignment: center;
+    spacing: 16px;
+
+    Button { text: "Entrar con tu correo"; icon: IconPaths.mail; }
+    FieldSeparator { text: "o bien"; }
+    Button { text: "Usar una llave de acceso"; icon: IconPaths.fingerprint; variant: ButtonVariant.outline; }
+}
