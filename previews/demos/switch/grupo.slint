@@ -1,0 +1,21 @@
+//! title: Grupo
+//! size: 360x230
+import { Switch } from "components/switch.slint";
+import { FieldSet, FieldLegend, Field } from "components/field.slint";
+
+export component Example inherits FieldSet {
+    width: 300px;
+    spacing: 16px;
+
+    FieldLegend {
+        text: "Avisos sonoros";
+        description: "Cuándo debe sonar la aplicación.";
+    }
+    Field {
+        spacing: 14px;
+        Switch { text: "Al recibir un mensaje"; checked: true; }
+        Switch { text: "Al terminar una exportación"; checked: true; }
+        Switch { text: "Al perder la conexión"; }
+        Switch { text: "Al empezar una reunión"; }
+    }
+}

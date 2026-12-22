@@ -1,0 +1,44 @@
+//! title: Lista en una Card
+//! size: 440x440
+import { Theme } from "theme/tokens.slint";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "components/card.slint";
+import { Switch } from "components/switch.slint";
+import { Separator } from "components/separator.slint";
+
+component Row inherits HorizontalLayout {
+    in property <string> title;
+    in property <string> detail;
+    in-out property <bool> checked <=> toggle.checked;
+
+    spacing: 16px;
+
+    VerticalLayout {
+        horizontal-stretch: 1;
+        spacing: 4px;
+        Text { text: root.title; color: Theme.foreground; font-size: Theme.text-sm; font-weight: Theme.font-medium; }
+        Text { text: root.detail; color: Theme.muted-foreground; font-size: Theme.text-sm; }
+    }
+    toggle := Switch {
+        y: (parent.height - self.height) / 2;
+        accessible-label: root.title;
+    }
+}
+
+export component Example inherits Card {
+    width: 380px;
+
+    CardHeader {
+        CardTitle { text: "Cookies"; }
+        CardDescription { text: "Decide qué guardamos en tu navegador."; }
+    }
+    CardContent {
+        spacing: 16px;
+        Row { title: "Necesarias"; detail: "Inicio de sesión y carrito"; checked: true; }
+        Separator { }
+        Row { title: "Estadísticas"; detail: "Páginas más visitadas"; checked: true; }
+        Separator { }
+        Row { title: "Personalización"; detail: "Idioma y recomendaciones"; }
+        Separator { }
+        Row { title: "Publicidad"; detail: "Anuncios según tus visitas"; }
+    }
+}

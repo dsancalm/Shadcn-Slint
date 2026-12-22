@@ -1,0 +1,43 @@
+//! title: Lista con iconos
+//! size: 360x210
+import { Theme } from "theme/tokens.slint";
+import { Switch } from "components/switch.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+component Row inherits HorizontalLayout {
+    in property <string> icon;
+    in property <string> text;
+    in-out property <bool> checked <=> toggle.checked;
+
+    spacing: 12px;
+
+    Rectangle {
+        width: 32px;
+        height: 32px;
+        border-radius: Theme.radius-md;
+        background: Theme.muted;
+        Icon { source: root.icon; size: 16px; color: Theme.foreground; }
+    }
+    Text {
+        text: root.text;
+        color: Theme.foreground;
+        font-size: Theme.text-sm;
+        vertical-alignment: center;
+        horizontal-stretch: 1;
+    }
+    toggle := Switch {
+        y: (parent.height - self.height) / 2;
+        accessible-label: root.text;
+    }
+}
+
+export component Example inherits VerticalLayout {
+    width: 300px;
+    spacing: 12px;
+
+    Row { icon: IconPaths.wifi; text: "Wi-Fi"; checked: true; }
+    Row { icon: IconPaths.plane; text: "Modo avión"; }
+    Row { icon: IconPaths.moon; text: "Modo noche"; checked: true; }
+    Row { icon: IconPaths.battery; text: "Ahorro de batería"; }
+}

@@ -372,7 +372,7 @@
     "switch": {
       "type": "registry:ui",
       "title": "Switch",
-      "description": "Interruptor on/off con pulgar animado, tamaños default y sm, y etiqueta opcional que también responde al clic.",
+      "description": "Interruptor on/off con pulgar animado, tamaños default y sm, color propio y etiqueta opcional que también responde al clic.",
       "category": "form",
       "files": [
         "components/switch.slint"

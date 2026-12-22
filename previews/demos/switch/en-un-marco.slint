@@ -1,0 +1,27 @@
+//! title: En un marco
+//! size: 420x140
+import { Theme } from "theme/tokens.slint";
+import { Switch } from "components/switch.slint";
+
+export component Example inherits Rectangle {
+    width: 360px;
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: Theme.border;
+
+    HorizontalLayout {
+        padding: 16px;
+        spacing: 16px;
+
+        VerticalLayout {
+            horizontal-stretch: 1;
+            spacing: 4px;
+            Text { text: "Verificación en dos pasos"; color: Theme.foreground; font-size: Theme.text-sm; font-weight: Theme.font-medium; }
+            Text { text: "Pediremos un código al entrar."; color: Theme.muted-foreground; font-size: Theme.text-sm; }
+        }
+        Switch {
+            y: (parent.height - self.height) / 2;
+            accessible-label: "Verificación en dos pasos";
+        }
+    }
+}

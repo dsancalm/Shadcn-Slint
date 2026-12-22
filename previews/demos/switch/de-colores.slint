@@ -1,0 +1,13 @@
+//! title: De colores
+//! size: 280x200
+import { Theme } from "theme/tokens.slint";
+import { Switch } from "components/switch.slint";
+
+export component Example inherits VerticalLayout {
+    spacing: 14px;
+
+    Switch { text: "Disponible"; checked: true; accent-color: Theme.success; }
+    Switch { text: "Compartiendo pantalla"; checked: true; accent-color: Theme.info; }
+    Switch { text: "Solo lo urgente"; checked: true; accent-color: Theme.warning; }
+    Switch { text: "Grabando"; checked: true; accent-color: Theme.destructive; }
+}
