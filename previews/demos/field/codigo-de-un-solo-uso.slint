@@ -1,0 +1,31 @@
+//! title: Código de un solo uso
+//! size: 420x200
+import { Field, FieldLabel, FieldDescription } from "components/field.slint";
+import { InputOTP } from "components/input-otp.slint";
+import { Button } from "components/button.slint";
+
+export component Example inherits Field {
+    width: 340px;
+
+    property <bool> verified;
+
+    FieldLabel { text: "Código de verificación"; }
+    code := InputOTP {
+        label: "Código de verificación";
+        maxlength: 6;
+        group-size: 3;
+        digits-only: true;
+        changed => { root.verified = false; }
+    }
+    FieldDescription {
+        text: root.verified ? "Código correcto. Ya puedes continuar." : "Te hemos enviado seis cifras por SMS.";
+    }
+    HorizontalLayout {
+        alignment: start;
+        Button {
+            text: "Verificar";
+            enabled: code.value.character-count == 6;
+            clicked => { root.verified = true; }
+        }
+    }
+}

@@ -1,0 +1,57 @@
+//! title: Preferencias de avisos
+//! size: 440x330
+import { Theme } from "theme/tokens.slint";
+import { FieldGroup, FieldSet, FieldLegend, FieldContent, FieldTitle, FieldDescription, FieldSeparator, HorizontalField } from "components/field.slint";
+import { Checkbox } from "components/checkbox.slint";
+
+component Channel inherits HorizontalField {
+    in property <string> title;
+    in property <bool> push-on;
+    in property <bool> mail-on;
+
+    alignment: stretch;
+
+    FieldContent {
+        FieldTitle { text: root.title; }
+    }
+    HorizontalLayout {
+        width: 56px;
+        alignment: center;
+        Checkbox { checked: root.push-on; accessible-label: root.title + " en el móvil"; }
+    }
+    HorizontalLayout {
+        width: 56px;
+        alignment: center;
+        Checkbox { checked: root.mail-on; accessible-label: root.title + " por correo"; }
+    }
+}
+
+component Heading inherits Text {
+    width: 56px;
+    color: Theme.muted-foreground;
+    font-size: Theme.text-xs;
+    horizontal-alignment: center;
+}
+
+export component Example inherits FieldSet {
+    width: 360px;
+    spacing: 16px;
+
+    FieldLegend {
+        text: "Avisos";
+        description: "Elige cómo quieres enterarte de cada cosa.";
+    }
+    HorizontalLayout {
+        spacing: 12px;
+        alignment: end;
+        Heading { text: "Móvil"; }
+        Heading { text: "Correo"; }
+    }
+    Channel { title: "Te asignan una tarea"; push-on: true; mail-on: true; }
+    FieldSeparator { height: 1px; }
+    Channel { title: "Responden a tu comentario"; push-on: true; }
+    FieldSeparator { height: 1px; }
+    Channel { title: "Resumen del viernes"; mail-on: true; }
+    FieldSeparator { height: 1px; }
+    Channel { title: "Cambios en el plan"; }
+}

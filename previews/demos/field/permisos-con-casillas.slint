@@ -1,0 +1,23 @@
+//! title: Permisos con casillas
+//! size: 420x290
+import { Field, FieldSet, FieldLegend, FieldDescription } from "components/field.slint";
+import { Checkbox } from "components/checkbox.slint";
+
+export component Example inherits FieldSet {
+    width: 340px;
+    spacing: 16px;
+
+    FieldLegend {
+        text: "Permisos de Lucía";
+        description: "Se aplican solo a este proyecto.";
+    }
+    Field {
+        spacing: 14px;
+        Checkbox { text: "Ver documentos"; checked: true; }
+        Checkbox { text: "Comentar"; checked: true; }
+        Checkbox { text: "Editar documentos"; }
+        Checkbox { text: "Invitar a otras personas"; }
+        Checkbox { text: "Borrar el proyecto"; enabled: false; }
+    }
+    FieldDescription { text: "Solo quien creó el proyecto puede borrarlo."; }
+}
