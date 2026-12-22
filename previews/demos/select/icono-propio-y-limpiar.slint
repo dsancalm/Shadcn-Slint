@@ -1,0 +1,24 @@
+//! title: Icono propio y limpiar
+//! size: 300x130
+import { Select } from "components/select.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    width: 240px;
+    spacing: 8px;
+
+    reminder := Select {
+        icon: IconPaths.clock;
+        current-index: 2;
+        clearable: true;
+        clear-label: "Quitar el recordatorio";
+        placeholder: "Sin recordatorio";
+        options: ["10 minutos antes", "1 hora antes", "El día anterior"];
+    }
+    Text {
+        text: reminder.current-index < 0 ? "No te avisaremos." : "Te avisaremos " + (reminder.current-index == 2 ? "el día anterior." : reminder.current-index == 1 ? "1 hora antes." : "10 minutos antes.");
+        color: Theme.muted-foreground;
+        font-size: Theme.text-sm;
+    }
+}

@@ -1,0 +1,16 @@
+//! title: Personas con avatar
+//! size: 300x260
+//! top
+//! click: 150,42
+import { Select } from "components/select.slint";
+
+export component Example inherits Select {
+    width: 240px;
+    placeholder: "¿Quién conduce?";
+    items: [
+        { label: "Gorka Ruiz", avatar: "GR" },
+        { label: "Lidia Ramos", avatar: "LR" },
+        { label: "Omar Said", avatar: "OS" },
+        { label: "Paula Crespo", avatar: "PC" },
+    ];
+}

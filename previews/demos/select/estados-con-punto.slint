@@ -1,0 +1,18 @@
+//! title: Estados con punto de color
+//! size: 280x260
+//! top
+//! click: 140,42
+import { Select } from "components/select.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Select {
+    width: 220px;
+    current-index: 0;
+    accessible-label: "Estado del pedido";
+    items: [
+        { label: "Preparando", dot: Theme.info },
+        { label: "En reparto", dot: Theme.warning },
+        { label: "Entregado", dot: Theme.success },
+        { label: "Devuelto", dot: Theme.destructive },
+    ];
+}

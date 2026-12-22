@@ -1,0 +1,12 @@
+//! title: Pequeño
+//! size: 260x220
+//! top
+//! click: 130,40
+import { Select, SelectSize } from "components/select.slint";
+
+export component Example inherits Select {
+    width: 190px;
+    size: SelectSize.sm;
+    current-index: 0;
+    options: ["Más recientes", "Más antiguos", "Por nombre"];
+}

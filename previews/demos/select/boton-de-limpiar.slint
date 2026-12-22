@@ -1,0 +1,12 @@
+//! title: Con botón de limpiar
+//! size: 300x100
+import { Select } from "components/select.slint";
+
+export component Example inherits Select {
+    width: 240px;
+    current-index: 1;
+    placeholder: "Cualquier talla";
+    options: ["Pequeña", "Mediana", "Grande"];
+    clearable: true;
+    clear-label: "Quitar la talla";
+}

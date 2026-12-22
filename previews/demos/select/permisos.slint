@@ -1,0 +1,17 @@
+//! title: Permisos con descripción
+//! size: 360x260
+//! top
+//! click: 180,42
+import { Select } from "components/select.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Select {
+    width: 300px;
+    current-index: 0;
+    accessible-label: "Permiso del enlace";
+    items: [
+        { label: "Puede ver", description: "Abre el documento sin cambiarlo", icon: IconPaths.eye },
+        { label: "Puede editar", description: "Cambia el texto y las imágenes", icon: IconPaths.edit },
+        { label: "Administra", description: "Invita y quita a otras personas", icon: IconPaths.shield },
+    ];
+}
