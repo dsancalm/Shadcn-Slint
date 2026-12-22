@@ -1,0 +1,57 @@
+//! title: Desde la derecha
+//! size: 720x420
+//! fill
+//! click: 360,210
+import { Button, ButtonVariant } from "components/button.slint";
+import { Drawer, DrawerContent, DrawerDirection, DrawerHeader, DrawerTitle, DrawerDescription, DrawerFooter } from "components/drawer.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+
+            Button {
+                text: "Ver el pedido";
+                variant: ButtonVariant.outline;
+                clicked => { drawer.open = true; }
+            }
+        }
+    }
+
+    drawer := Drawer {
+        title: "Pedido 4821";
+        direction: DrawerDirection.right;
+
+        DrawerHeader {
+            DrawerTitle { text: "Pedido 4821"; }
+            DrawerDescription { text: "Sale mañana desde el almacén de Getafe."; }
+        }
+        for line in [
+            { product: "Lámpara de mesa", price: "34,00 €" },
+            { product: "Bombilla cálida (x2)", price: "7,80 €" },
+            { product: "Envío", price: "4,95 €" },
+        ]: HorizontalLayout {
+            padding-left: 16px;
+            padding-right: 16px;
+            padding-bottom: 8px;
+
+            Text {
+                text: line.product;
+                color: Theme.foreground;
+                font-size: Theme.text-sm;
+                horizontal-stretch: 1;
+            }
+            Text {
+                text: line.price;
+                color: Theme.muted-foreground;
+                font-size: Theme.text-sm;
+            }
+        }
+        DrawerFooter {
+            Button { text: "Seguir el envío"; clicked => { drawer.open = false; } }
+        }
+    }
+}

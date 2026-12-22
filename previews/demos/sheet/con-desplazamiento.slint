@@ -1,0 +1,70 @@
+//! title: Contenido con desplazamiento
+//! size: 720x420
+//! fill
+//! click: 360,210
+import { Button, ButtonVariant } from "components/button.slint";
+import { ScrollArea } from "components/scroll-area.slint";
+import { Separator } from "components/separator.slint";
+import { Sheet, SheetFooter } from "components/sheet.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+
+            Button {
+                text: "Ver actividad";
+                variant: ButtonVariant.outline;
+                clicked => { sheet.open = true; }
+            }
+        }
+    }
+
+    sheet := Sheet {
+        title: "Actividad reciente";
+        close-label: "Cerrar";
+
+        ScrollArea {
+            vertical-stretch: 1;
+
+            for entry in [
+                { what: "Nerea ha subido «planta-baja.pdf»", when: "Hace 5 minutos" },
+                { what: "Has cerrado la tarea «Presupuesto»", when: "Hace 1 hora" },
+                { what: "Marcos ha comentado en «Fachada»", when: "Hace 3 horas" },
+                { what: "Aitana ha cambiado la fecha de entrega", when: "Ayer, 17:40" },
+                { what: "Bruno se ha unido al proyecto", when: "Ayer, 09:05" },
+                { what: "Irene ha archivado «Borradores»", when: "Lunes, 12:30" },
+                { what: "Hugo ha creado 4 tareas", when: "Lunes, 08:15" },
+            ]: VerticalLayout {
+                padding-top: 8px;
+                padding-bottom: 8px;
+                padding-right: 12px;
+                spacing: 2px;
+
+                Text {
+                    text: entry.what;
+                    color: Theme.foreground;
+                    font-size: Theme.text-sm;
+                    wrap: word-wrap;
+                }
+                Text {
+                    text: entry.when;
+                    color: Theme.muted-foreground;
+                    font-size: Theme.text-xs;
+                }
+            }
+        }
+        SheetFooter {
+            vertical-stretch: 0;
+
+            Button {
+                text: "Marcar todo como leído";
+                variant: ButtonVariant.secondary;
+                clicked => { sheet.open = false; }
+            }
+        }
+    }
+}

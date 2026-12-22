@@ -1,0 +1,59 @@
+//! title: Contenido con desplazamiento
+//! size: 600x500
+//! fill
+//! click: 300,250
+import { Button, ButtonVariant } from "components/button.slint";
+import { Dialog } from "components/dialog.slint";
+import { ScrollArea } from "components/scroll-area.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+
+            Button {
+                text: "Ver condiciones";
+                variant: ButtonVariant.outline;
+                clicked => { dialog.open = true; }
+            }
+        }
+    }
+
+    dialog := Dialog {
+        title: "Condiciones del servicio";
+        max-panel-width: 440px;
+        close-label: "Cerrar";
+
+        ScrollArea {
+            height: 300px;
+
+            for section in [
+                { heading: "1. Tu cuenta", body: "Eres responsable de la contraseña y de lo que se haga con tu usuario. Avísanos si crees que alguien ha entrado sin permiso." },
+                { heading: "2. Tus documentos", body: "Siguen siendo tuyos. Solo los guardamos y los mostramos a las personas con las que los compartas." },
+                { heading: "3. Pagos", body: "La suscripción se renueva cada mes. Puedes cancelarla cuando quieras y conservas el acceso hasta el final del periodo." },
+                { heading: "4. Uso correcto", body: "No subas contenido ilegal ni uses el servicio para enviar correo no deseado." },
+                { heading: "5. Cambios", body: "Te avisaremos con 30 días de antelación si modificamos estas condiciones." },
+            ]: VerticalLayout {
+                padding-right: 12px;
+                padding-bottom: 12px;
+                spacing: 4px;
+
+                Text {
+                    text: section.heading;
+                    color: Theme.foreground;
+                    font-size: Theme.text-sm;
+                    font-weight: Theme.font-medium;
+                }
+                Text {
+                    text: section.body;
+                    color: Theme.muted-foreground;
+                    font-size: Theme.text-sm;
+                    wrap: word-wrap;
+                }
+            }
+        }
+    }
+}

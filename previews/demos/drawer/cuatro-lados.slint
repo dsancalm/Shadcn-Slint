@@ -1,0 +1,48 @@
+//! title: Los cuatro lados
+//! size: 720x420
+//! fill
+//! click: 487,210
+import { Button, ButtonVariant } from "components/button.slint";
+import { Drawer, DrawerContent, DrawerDirection, DrawerHeader, DrawerTitle, DrawerDescription, DrawerFooter } from "components/drawer.slint";
+
+export component Example inherits Rectangle {
+    property <DrawerDirection> direction;
+
+    VerticalLayout {
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+            spacing: 8px;
+
+            for option in [
+                { label: "Arriba", direction: DrawerDirection.top },
+                { label: "Derecha", direction: DrawerDirection.right },
+                { label: "Abajo", direction: DrawerDirection.bottom },
+                { label: "Izquierda", direction: DrawerDirection.left },
+            ]: Button {
+                text: option.label;
+                variant: ButtonVariant.outline;
+                clicked => {
+                    root.direction = option.direction;
+                    drawer.open = true;
+                }
+            }
+        }
+    }
+
+    drawer := Drawer {
+        title: "Ayuda";
+        direction: root.direction;
+
+        DrawerContent {
+            DrawerHeader {
+                DrawerTitle { text: "¿Necesitas ayuda?"; }
+                DrawerDescription { text: "Arrastra el panel hacia su borde o pulsa fuera para cerrarlo."; }
+            }
+            DrawerFooter {
+                Button { text: "Entendido"; clicked => { drawer.open = false; } }
+            }
+        }
+    }
+}
