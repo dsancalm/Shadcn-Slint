@@ -35,7 +35,8 @@ export component ToggleItem inherits Rectangle {
     callback clicked();
 
     property <length> box: size == ToggleSize.sm ? 32px : size == ToggleSize.lg ? 40px : 36px;
-    property <length> pad-x: size == ToggleSize.sm ? 6px : size == ToggleSize.lg ? 10px : 8px;
+    /// Relleno a los lados.
+    in property <length> pad-x: size == ToggleSize.sm ? 6px : size == ToggleSize.lg ? 10px : 8px;
     property <bool> hovered: touch.has-hover && enabled;
     property <color> fg: checked ? Theme.accent-foreground
         : hovered ? (variant == ToggleVariant.outline ? Theme.accent-foreground : Theme.muted-foreground)
