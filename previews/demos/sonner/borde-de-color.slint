@@ -1,0 +1,42 @@
+//! title: Borde de color
+//! size: 720x320
+//! fill
+//! click: 100,42
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+import { Toaster, SonnerToast } from "components/sonner.slint";
+
+export component Example inherits Rectangle {
+    property <[SonnerToast]> toasts: [];
+
+    function notify() {
+        root.toasts = [
+            { colored-border: true, color: Theme.success, icon: IconPaths.check-circle, title: "Factura pagada" },
+            { colored-border: true, color: Theme.warning, icon: IconPaths.clock, title: "Factura pendiente" },
+            { colored-border: true, color: Theme.destructive, icon: IconPaths.alert-circle, title: "Factura devuelta" },
+        ];
+    }
+
+    VerticalLayout {
+        padding: 24px;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+            spacing: 8px;
+
+            Button {
+                text: "Revisar facturas";
+                variant: ButtonVariant.outline;
+                clicked => { root.notify(); }
+            }
+        }
+    }
+
+    Toaster {
+        toasts: root.toasts;
+        expand: true;
+        dismissed(index) => { root.toasts.remove(index); }
+    }
+}

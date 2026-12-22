@@ -1469,7 +1469,7 @@
     "sonner": {
       "type": "registry:ui",
       "title": "Sonner",
-      "description": "Pila de notificaciones al estilo sonner (default, success, info, warning, error, loading) con título, descripción, acción y posición, que salen de un modelo. La pila se despliega al pasar el ratón; cada aviso entra deslizándose, se cierra solo, con su botón o con Escape, y se desvanece. Los lectores de pantalla los anuncian.",
+      "description": "Pila de notificaciones al estilo sonner (default, success, info, warning, error, loading) con título, descripción, botones de acción y cancelar, icono, color, duración y fondo invertido por aviso, que salen de un modelo. Con SonnerCard apilas avisos con contenido propio. La pila se despliega al pasar el ratón; cada aviso entra deslizándose, se cierra solo, con su botón o con Escape, y se desvanece. Los lectores de pantalla los anuncian.",
       "category": "feedback",
       "files": [
         "components/sonner.slint"

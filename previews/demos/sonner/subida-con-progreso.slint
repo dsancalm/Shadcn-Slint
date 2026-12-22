@@ -1,0 +1,81 @@
+//! title: Subida con progreso
+//! size: 720x300
+//! fill
+//! click: 70,42
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Progress } from "components/progress.slint";
+import { Theme } from "theme/tokens.slint";
+import { Toaster, SonnerCard } from "components/sonner.slint";
+
+export component Example inherits Rectangle {
+    property <float> progress;
+
+    // Sustituye el Timer por el avance real de la subida.
+    Timer {
+        interval: 500ms;
+        running: card.open && root.progress < 100;
+        triggered => { root.progress = min(root.progress + 7, 100); }
+    }
+
+    VerticalLayout {
+        padding: 24px;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+            spacing: 8px;
+
+            Button {
+                text: "Subir vídeo";
+                variant: ButtonVariant.outline;
+                clicked => {
+                    root.progress = 0;
+                    card.open = true;
+                }
+            }
+        }
+    }
+
+    Toaster {
+        card := SonnerCard {
+            accessible-label: "Subida de recorrido.mp4";
+
+            HorizontalLayout {
+                spacing: 12px;
+
+                Icon {
+                    source: IconPaths.upload;
+                    color: card.content-color;
+                }
+                Text {
+                    text: root.progress < 100 ? "Subiendo recorrido.mp4" : "recorrido.mp4 subido";
+                    color: card.content-color;
+                    font-size: Theme.text-sm;
+                    font-weight: Theme.font-medium;
+                    horizontal-stretch: 1;
+                }
+                Text {
+                    text: root.progress + " %";
+                    color: card.muted-color;
+                    font-size: Theme.text-sm;
+                }
+            }
+            Progress {
+                value: root.progress;
+                accessible-label: "Progreso de la subida";
+            }
+            HorizontalLayout {
+                alignment: end;
+
+                Button {
+                    text: root.progress < 100 ? "Cancelar" : "Hecho";
+                    size: ButtonSize.xs;
+                    variant: ButtonVariant.secondary;
+                    clicked => { card.close(); }
+                }
+            }
+        }
+    }
+}

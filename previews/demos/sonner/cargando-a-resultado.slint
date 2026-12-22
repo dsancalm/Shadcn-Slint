@@ -1,0 +1,45 @@
+//! title: De cargando a resultado
+//! size: 720x260
+//! fill
+//! click: 360,130
+import { Button, ButtonVariant } from "components/button.slint";
+import { Toaster, SonnerToast, SonnerType } from "components/sonner.slint";
+
+export component Example inherits Rectangle {
+    property <bool> exporting;
+    property <[SonnerToast]> toasts: [];
+
+    // Sustituye el Timer por el final de tu tarea.
+    Timer {
+        interval: 4s;
+        running: root.exporting;
+        triggered => {
+            root.exporting = false;
+            root.toasts = [{ type: SonnerType.success, title: "Informe exportado", description: "ventas-2026.pdf" }];
+        }
+    }
+
+    VerticalLayout {
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+            spacing: 8px;
+
+            Button {
+                text: "Exportar informe";
+                variant: ButtonVariant.outline;
+                loading: root.exporting;
+                clicked => {
+                    root.exporting = true;
+                    root.toasts = [{ type: SonnerType.loading, title: "Exportando el informe…" }];
+                }
+            }
+        }
+    }
+
+    Toaster {
+        toasts: root.toasts;
+        dismissed(index) => { root.toasts.remove(index); }
+    }
+}
