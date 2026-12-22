@@ -1393,7 +1393,7 @@
     "input-otp": {
       "type": "registry:ui",
       "title": "Input OTP",
-      "description": "Campo para códigos de un solo uso con una casilla por carácter, grupos con separador, modo solo dígitos y casilla activa con anillo y cursor.",
+      "description": "Campo para códigos de un solo uso con una casilla por carácter, grupos con separador, valor inicial, modo solo dígitos o solo letras y números, y casilla activa con anillo y cursor.",
       "category": "form",
       "files": [
         "components/input-otp.slint"
