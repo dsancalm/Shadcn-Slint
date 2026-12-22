@@ -1,0 +1,26 @@
+//! title: Densa
+//! size: 520x300
+import { DataTable } from "components/data-table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 460px;
+
+    DataTable {
+        page-size: 0;
+        dense: true;
+        columns: [
+            { title: "Sensor" },
+            { title: "Zona", width: 110px },
+            { title: "Lectura", width: 100px, align: TextHorizontalAlignment.right },
+        ];
+        rows: [
+            ["TMP-01", "Almacén", "18,4 °C"],
+            ["TMP-02", "Almacén", "18,9 °C"],
+            ["TMP-03", "Cámara fría", "3,1 °C"],
+            ["TMP-04", "Cámara fría", "2,8 °C"],
+            ["HUM-01", "Muelle", "61 %"],
+            ["HUM-02", "Oficina", "44 %"],
+            ["CO2-01", "Oficina", "612 ppm"],
+        ];
+    }
+}

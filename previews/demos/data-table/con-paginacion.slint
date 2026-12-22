@@ -1,0 +1,32 @@
+//! title: Con paginación
+//! size: 600x340
+import { DataTable } from "components/data-table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 540px;
+
+    DataTable {
+        page-size: 4;
+        summary: "10 reservas";
+        previous-text: "Anterior";
+        next-text: "Siguiente";
+        columns: [
+            { title: "Huésped" },
+            { title: "Habitación", width: 110px },
+            { title: "Entrada", width: 100px },
+            { title: "Noches", width: 80px, align: TextHorizontalAlignment.right },
+        ];
+        rows: [
+            ["Nerea Ibáñez", "204", "3 mar", "2"],
+            ["Óscar Villalba", "117", "3 mar", "5"],
+            ["Candela Rius", "310", "4 mar", "1"],
+            ["Hugo Ferrer", "208", "4 mar", "3"],
+            ["Aitana Soler", "112", "5 mar", "4"],
+            ["Bruno Cano", "301", "6 mar", "2"],
+            ["Leire Otero", "215", "6 mar", "7"],
+            ["Iván Pastor", "103", "7 mar", "1"],
+            ["Noa Benítez", "312", "8 mar", "2"],
+            ["Saúl Heredia", "220", "9 mar", "3"],
+        ];
+    }
+}

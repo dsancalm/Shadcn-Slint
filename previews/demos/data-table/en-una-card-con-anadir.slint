@@ -1,0 +1,44 @@
+//! title: En una Card, con añadir
+//! size: 600x420
+import { Button, ButtonSize } from "components/button.slint";
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "components/card.slint";
+import { DataTable } from "components/data-table.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Card {
+    width: 540px;
+
+    property <[[string]]> gastos: [
+        ["Taxi al aeropuerto", "Transporte", "32,50 €"],
+        ["Comida con cliente", "Dietas", "48,90 €"],
+        ["Hotel en Bilbao", "Alojamiento", "112,00 €"],
+    ];
+
+    function anadir() {
+        gastos.push(["Gasto sin clasificar", "Pendiente", "0,00 €"]);
+    }
+
+    CardHeader {
+        CardTitle { text: "Gastos del viaje"; }
+        CardDescription { text: "Se envían a administración el viernes."; }
+        CardAction {
+            Button {
+                text: "Añadir gasto";
+                icon: IconPaths.plus;
+                size: ButtonSize.sm;
+                clicked => { root.anadir(); }
+            }
+        }
+    }
+    CardContent {
+        DataTable {
+            page-size: 0;
+            columns: [
+                { title: "Concepto" },
+                { title: "Categoría", width: 120px },
+                { title: "Importe", width: 100px, align: TextHorizontalAlignment.right },
+            ];
+            rows: root.gastos;
+        }
+    }
+}

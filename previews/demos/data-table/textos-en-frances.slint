@@ -1,0 +1,42 @@
+//! title: Textos en otro idioma
+//! size: 600x340
+import { DataTable } from "components/data-table.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    width: 540px;
+
+    property <[[string]]> clientes: [
+        ["Camille Girard", "Lyon", "128,00 €"],
+        ["Louis Perrin", "Nantes", "54,90 €"],
+        ["Manon Roux", "Lille", "212,50 €"],
+        ["Hugo Lambert", "Dijon", "39,00 €"],
+    ];
+
+    function retirer(ligne: int) {
+        clientes.remove(ligne);
+        table.toggled-rows = [];
+    }
+
+    table := DataTable {
+        page-size: 3;
+        multi-select: true;
+        select-label: "Sélectionner";
+        select-all-label: "Tout sélectionner";
+        actions-label: "Actions pour";
+        previous-text: "Précédent";
+        next-text: "Suivant";
+        empty-text: "Aucun résultat.";
+        summary: "\{self.selected-count} ligne(s) sur \{self.total-rows}";
+        columns: [
+            { title: "Client" },
+            { title: "Ville", width: 110px },
+            { title: "Montant", width: 100px, align: TextHorizontalAlignment.right },
+        ];
+        rows: root.clientes;
+        row-actions: [
+            { label: "Supprimer", icon: IconPaths.trash, destructive: true },
+        ];
+        row-action(ligne) => { root.retirer(ligne); }
+    }
+}

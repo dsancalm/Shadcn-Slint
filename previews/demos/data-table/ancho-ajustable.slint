@@ -1,0 +1,23 @@
+//! title: Ancho de columna ajustable
+//! size: 620x240
+import { DataTable } from "components/data-table.slint";
+
+export component Example inherits VerticalLayout {
+    width: 560px;
+
+    DataTable {
+        page-size: 0;
+        resizable: true;
+        bordered: true;
+        columns: [
+            { title: "Archivo", width: 200px },
+            { title: "Carpeta", width: 200px },
+            { title: "Tamaño", align: TextHorizontalAlignment.right },
+        ];
+        rows: [
+            ["presupuesto-obra-calle-mayor.pdf", "Obras/2026/Presupuestos", "1,8 MB"],
+            ["planos-planta-baja.dwg", "Obras/2026/Planos", "12,4 MB"],
+            ["acta-reunion-vecinos.docx", "Comunidad/Actas", "64 KB"],
+        ];
+    }
+}
