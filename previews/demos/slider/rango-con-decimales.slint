@@ -1,0 +1,27 @@
+//! title: Rango con decimales
+//! size: 380x120
+import { Theme } from "theme/tokens.slint";
+import { Slider } from "components/slider.slint";
+import { Label } from "components/label.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    spacing: 12px;
+
+    HorizontalLayout {
+        Label { text: "Tolerancia"; }
+        Text {
+            text: "de " + range.values[0].to-fixed(1) + " a " + range.values[1].to-fixed(1) + " mm";
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+            horizontal-alignment: right;
+        }
+    }
+    range := Slider {
+        accessible-label: "Tolerancia en milímetros";
+        minimum: 0;
+        maximum: 5;
+        step: 0.1;
+        values: [1.2, 3.4];
+    }
+}

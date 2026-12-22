@@ -1,0 +1,25 @@
+//! title: Etiquetas debajo
+//! size: 380x110
+import { Theme } from "theme/tokens.slint";
+import { Slider } from "components/slider.slint";
+
+component Caption inherits Text {
+    color: Theme.muted-foreground;
+    font-size: Theme.text-xs;
+}
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    spacing: 8px;
+
+    Slider {
+        accessible-label: "Calidad de exportación";
+        value: 50;
+        step: 50;
+    }
+    HorizontalLayout {
+        Caption { text: "Borrador"; }
+        Caption { text: "Normal"; horizontal-alignment: center; }
+        Caption { text: "Alta"; horizontal-alignment: right; }
+    }
+}

@@ -563,7 +563,7 @@
     "slider": {
       "type": "registry:ui",
       "title": "Slider",
-      "description": "Deslizador horizontal de un valor con mínimo, máximo y paso: pista, tramo relleno y pulgar que se arrastra o se mueve con el teclado.",
+      "description": "Deslizador de un valor, un rango o varios tiradores, horizontal o vertical, con mínimo, máximo, paso, marcas y valor sobre el tirador. Se arrastra o se mueve con el teclado.",
       "category": "form",
       "files": [
         "components/slider.slint"
@@ -572,7 +572,7 @@
         "theme",
         "focus-ring"
       ],
-      "a11y": { "focusable": true, "keyboard": ["Arrow keys", "Home", "End", "PageUp", "PageDown"], "focusTrap": false, "escapeDismiss": false }
+      "a11y": { "focusable": true, "keyboard": ["Arrow keys", "Home", "End", "PageUp", "PageDown", "Tab"], "focusTrap": false, "escapeDismiss": false }
     },
     "breadcrumb": {
       "type": "registry:ui",

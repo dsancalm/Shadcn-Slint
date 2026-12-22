@@ -1,0 +1,28 @@
+//! title: Unido a un campo
+//! size: 420x100
+import { Slider } from "components/slider.slint";
+import { Input } from "components/input.slint";
+
+export component Example inherits HorizontalLayout {
+    width: 360px;
+    spacing: 16px;
+
+    zoom := Slider {
+        accessible-label: "Zoom";
+        minimum: 25;
+        maximum: 200;
+        value: 100;
+        changed(v) => { field.text = v; }
+    }
+    field := Input {
+        width: 72px;
+        accessible-label: "Zoom en porcentaje";
+        input-type: InputType.number;
+        text: "100";
+        edited(t) => {
+            if t.is-float() {
+                zoom.value = clamp(t.to-float(), zoom.minimum, zoom.maximum);
+            }
+        }
+    }
+}
