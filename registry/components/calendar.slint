@@ -120,6 +120,8 @@ export component Calendar inherits Rectangle {
     pure callback day-detail(date: CalendarDate) -> string;
     /// Nombres de los meses, de enero a diciembre.
     in property <[string]> month-names: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    /// Nombres en la vista de meses de `caption: views`; abrévialos si los largos no caben.
+    in property <[string]> month-short-names: month-names;
     /// Abreviaturas de los días, empezando en domingo (el orden visible sale de `week-start`).
     in property <[string]> weekday-names: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
     in property <string> previous-month-label: "Previous month";
@@ -552,7 +554,7 @@ export component Calendar inherits Rectangle {
                         spacing-vertical: 4px;
                         for i in 12: option := Rectangle {
                             property <bool> chosen: i == picker.current;
-                            property <string> name: root.view == 1 ? root.month-names[i] : root.view-year-start + i;
+                            property <string> name: root.view == 1 ? root.month-short-names[i] : root.view-year-start + i;
 
                             row: Math.floor(i / 3);
                             col: Math.mod(i, 3);
@@ -561,7 +563,7 @@ export component Calendar inherits Rectangle {
                             border-radius: Theme.radius-md;
                             background: chosen ? Theme.primary : option-touch.has-hover ? Theme.accent : transparent;
                             accessible-role: button;
-                            accessible-label: name;
+                            accessible-label: root.view == 1 ? root.month-names[i] : name;
                             accessible-item-selectable: true;
                             accessible-item-selected: chosen;
                             accessible-action-default => { picker.pick(i); }

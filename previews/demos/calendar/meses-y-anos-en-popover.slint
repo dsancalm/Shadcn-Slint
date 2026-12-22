@@ -1,9 +1,9 @@
 //! title: Vista de años en popover
-//! size: 320x420
+//! size: 324x434
 //! top
-//! click: 160,42
-//! click: 160,98
-//! click: 160,98
+//! click: 162,42
+//! click: 162,98
+//! click: 162,98
 import { Calendar, CalendarDate, CalendarCaption } from "components/calendar.slint";
 import { Popover } from "components/popover.slint";
 import { IconPaths } from "components/icon-paths.slint";
@@ -12,6 +12,7 @@ import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
 component Calendario inherits Calendar {
     week-start: 1;
     month-names: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+    month-short-names: ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
     weekday-names: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
     previous-month-label: "Mes anterior";
     next-month-label: "Mes siguiente";

@@ -1,12 +1,12 @@
 //! title: Serie de puntos y serie lisa
-//! size: 496x292
+//! size: 504x308
 import { Theme } from "theme/tokens.slint";
 import { ChartContainer, ChartFill, ChartLegend, ChartSeries } from "components/chart.slint";
 
 export component Example inherits VerticalLayout {
     property <[ChartSeries]> data: [
-        { label: "Socios nuevos", color: Theme.chart-4, values: [210, 260, 245, 330, 385] },
-        { label: "Bajas", color: Theme.chart-5, values: [90, 120, 105, 140, 130], fill: ChartFill.dots },
+        { label: "Socios nuevos", color: Theme.chart-1, values: [210, 260, 245, 330, 385] },
+        { label: "Bajas", color: Theme.chart-2, values: [90, 120, 105, 140, 130], fill: ChartFill.dots },
     ];
 
     width: 440px;
