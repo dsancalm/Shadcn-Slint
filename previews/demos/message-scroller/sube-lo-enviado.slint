@@ -1,0 +1,74 @@
+//! title: Sube el mensaje enviado
+//! size: 432x448
+//! click: 367,381
+import { MessageScroller, MessageScrollerItem } from "components/message-scroller.slint";
+import { Bubble, BubbleAlign, BubbleVariant } from "components/bubble.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupInput, InputGroupButton, InputGroupButtonSize } from "components/input-group.slint";
+import { ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Card } from "components/card.slint";
+
+export component Example inherits Card {
+    property <[{ text: string, mine: bool }]> mensajes: [
+        { text: "¿Qué me falta para renovar el pasaporte?", mine: true },
+        { text: "El DNI en vigor, una foto reciente, el pasaporte anterior y la tasa pagada.", mine: false },
+        { text: "¿La foto puede ser con gafas?", mine: true },
+        { text: "Sí, si se ven bien los ojos y los cristales no reflejan.", mine: false },
+    ];
+    property <int> enviado: -1;
+    property <string> borrador: "¿Cuánto tarda en estar listo?";
+
+    function enviar() {
+        if root.borrador == "" {
+            return;
+        }
+        root.enviado = root.mensajes.length;
+        root.mensajes.push({ text: root.borrador, mine: true });
+        root.mensajes.push({ text: "Suele entregarse en el momento, en la misma cita.", mine: false });
+        root.borrador = "";
+    }
+
+    width: 384px;
+    height: 400px;
+
+    scroller := MessageScroller {
+        content-padding: 16px;
+        // Deja asomar el final de la respuesta anterior.
+        scroll-margin: 56px;
+        scroll-button-label: "Ir al final";
+
+        for message[i] in root.mensajes: MessageScrollerItem {
+            scroll-request: i == root.enviado ? 1 : 0;
+            scroll-requested(y) => { scroller.anchor-item(y); }
+
+            Bubble {
+                text: message.text;
+                align: message.mine ? BubbleAlign.end : BubbleAlign.start;
+                variant: message.mine ? BubbleVariant.default : BubbleVariant.muted;
+            }
+        }
+    }
+
+    HorizontalLayout {
+        padding-left: 16px;
+        padding-right: 16px;
+        InputGroup {
+            InputGroupInput {
+                text <=> root.borrador;
+                label: "Mensaje";
+                placeholder: "Escribe un mensaje";
+                accepted => { root.enviar(); }
+            }
+            InputGroupAddon {
+                align: InputGroupAddonAlign.inline-end;
+                InputGroupButton {
+                    icon: IconPaths.arrow-up;
+                    label: "Enviar";
+                    size: InputGroupButtonSize.icon-xs;
+                    variant: ButtonVariant.default;
+                    clicked => { root.enviar(); }
+                }
+            }
+        }
+    }
+}

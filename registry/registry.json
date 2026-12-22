@@ -1552,7 +1552,7 @@
     "message-scroller": {
       "type": "registry:ui",
       "title": "Message Scroller",
-      "description": "Vista de conversación que se queda pegada al final cuando llegan mensajes y muestra un botón flotante «ir al final» cuando el usuario sube; MessageScrollerItem envuelve cada mensaje.",
+      "description": "Vista de conversación que se queda pegada al final cuando llegan mensajes y muestra un botón flotante «ir al final» cuando el usuario sube. Puede abrirse por el principio, ir a un mensaje, subir arriba el que se acaba de enviar y mantener la posición al cargar anteriores.",
       "category": "layout",
       "files": [
         "components/message-scroller.slint"

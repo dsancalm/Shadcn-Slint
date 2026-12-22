@@ -1,0 +1,66 @@
+//! title: Sigue la respuesta en directo
+//! size: 432x408
+import { MessageScroller, MessageScrollerItem } from "components/message-scroller.slint";
+import { Bubble, BubbleAlign, BubbleVariant } from "components/bubble.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Card } from "components/card.slint";
+
+export component Example inherits Card {
+    property <[string]> trozos: [
+        "Para preparar la mudanza, empieza por lo que no usas a diario. ",
+        "Los libros van en cajas pequeñas: llenas pesan mucho. ",
+        "Marca cada caja con la habitación de destino y un número. ",
+        "Apunta en una lista qué hay dentro de cada número. ",
+        "Deja para el último día la cafetera, los cargadores y las sábanas. ",
+        "La víspera, descongela la nevera y revisa los armarios altos.",
+    ];
+    property <string> respuesta;
+    property <int> siguiente;
+    property <bool> escribiendo: true;
+
+    width: 384px;
+    height: 360px;
+
+    Timer {
+        interval: 700ms;
+        running: root.escribiendo;
+        triggered => {
+            root.respuesta += root.trozos[root.siguiente];
+            root.siguiente += 1;
+            root.escribiendo = root.siguiente < root.trozos.length;
+        }
+    }
+
+    MessageScroller {
+        content-padding: 16px;
+        scroll-button-label: "Ir al final";
+
+        MessageScrollerItem {
+            Bubble { text: "¿Cuántas cajas necesito para un piso de dos habitaciones?"; align: BubbleAlign.end; }
+        }
+        MessageScrollerItem {
+            Bubble { text: "Entre 30 y 40, contando la cocina."; variant: BubbleVariant.ghost; }
+        }
+        MessageScrollerItem {
+            Bubble { text: "Me mudo el sábado. ¿Cómo lo organizo?"; align: BubbleAlign.end; }
+        }
+        MessageScrollerItem {
+            Bubble { text: root.respuesta; variant: BubbleVariant.ghost; }
+        }
+    }
+
+    HorizontalLayout {
+        alignment: center;
+        Button {
+            text: root.escribiendo ? "Escribiendo…" : "Repetir respuesta";
+            variant: ButtonVariant.outline;
+            size: ButtonSize.sm;
+            enabled: !root.escribiendo;
+            clicked => {
+                root.respuesta = "";
+                root.siguiente = 0;
+                root.escribiendo = true;
+            }
+        }
+    }
+}
