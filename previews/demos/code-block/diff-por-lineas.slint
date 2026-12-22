@@ -1,0 +1,26 @@
+//! title: Diff por líneas
+//! size: 528x272
+import { CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockContent, CodeBlockLineVariant } from "components/code-block.slint";
+import { Badge, BadgeVariant, BadgeAppearance, BadgeSize } from "components/badge.slint";
+
+export component Example inherits CodeBlock {
+    width: 464px;
+
+    CodeBlockHeader {
+        CodeBlockTitle { text: "ui/ajustes.slint"; }
+        Badge { text: "+5"; variant: BadgeVariant.success; appearance: BadgeAppearance.soft; size: BadgeSize.sm; }
+        Badge { text: "−1"; variant: BadgeVariant.destructive; appearance: BadgeAppearance.soft; size: BadgeSize.sm; }
+    }
+    CodeBlockContent {
+        lines: [
+            { text: "  CardFooter {" },
+            { text: "    Button { text: \"Guardar\"; }", variant: CodeBlockLineVariant.removed },
+            { text: "    Button {", variant: CodeBlockLineVariant.added },
+            { text: "      text: \"Guardar\";", variant: CodeBlockLineVariant.added },
+            { text: "      loading: root.guardando;", variant: CodeBlockLineVariant.added },
+            { text: "      clicked => { root.guardar(); }", variant: CodeBlockLineVariant.added },
+            { text: "    }", variant: CodeBlockLineVariant.added },
+            { text: "  }" },
+        ];
+    }
+}

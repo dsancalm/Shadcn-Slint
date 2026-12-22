@@ -1,0 +1,46 @@
+//! title: Código que se escribe solo
+//! size: 528x320
+import { CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockContent, CodeBlockLineData } from "components/code-block.slint";
+import { Spinner } from "components/spinner.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits CodeBlock {
+    property <[string]> fuente: [
+        "export function debounce<T extends unknown[]>(",
+        "  fn: (...args: T) => void, ms: number",
+        ") {",
+        "  let id: ReturnType<typeof setTimeout>;",
+        "  return (...args: T) => {",
+        "    clearTimeout(id);",
+        "    id = setTimeout(() => fn(...args), ms);",
+        "  };",
+        "}",
+    ];
+    property <[CodeBlockLineData]> escritas: [];
+
+    function escribir() {
+        root.escritas.push({ text: root.fuente[root.escritas.length] });
+    }
+
+    width: 464px;
+    height: 256px;
+
+    Timer {
+        interval: 450ms;
+        running: root.escritas.length < root.fuente.length;
+        triggered => { root.escribir(); }
+    }
+
+    CodeBlockHeader {
+        CodeBlockTitle { text: "debounce.ts"; }
+        if root.escritas.length < root.fuente.length: Spinner {
+            size: 16px;
+            color: Theme.muted-foreground;
+            label: "Escribiendo";
+        }
+    }
+    CodeBlockContent {
+        line-numbers: true;
+        lines: root.escritas;
+    }
+}

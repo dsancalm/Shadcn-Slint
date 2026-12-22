@@ -1,0 +1,23 @@
+//! title: Sin cabecera, copiar flotante
+//! size: 528x136
+import { CodeBlock, CodeBlockContent, CodeBlockCopyButton } from "components/code-block.slint";
+
+export component Example inherits CodeBlock {
+    property <string> orden: "docker run -d --name pg \\\n  -e POSTGRES_PASSWORD=secreta \\\n  -p 5432:5432 postgres:17";
+
+    width: 464px;
+
+    CodeBlockContent { code: root.orden; }
+
+    // El botón va en una fila de alto 0 para colocarlo encima de la esquina sin ocupar sitio.
+    Rectangle {
+        height: 0;
+        CodeBlockCopyButton {
+            x: parent.width - self.width - 8px;
+            y: -parent.y + 8px;
+            value: root.orden;
+            label: "Copiar";
+            copied-label: "Copiado";
+        }
+    }
+}

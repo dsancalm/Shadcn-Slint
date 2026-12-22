@@ -1,0 +1,27 @@
+//! title: Varios ficheros, un desplazamiento
+//! size: 528x368
+import { CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockContent, CodeBlockSize } from "components/code-block.slint";
+import { ScrollArea } from "components/scroll-area.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits ScrollArea {
+    width: 464px;
+    height: 320px;
+
+    VerticalLayout {
+        spacing: 12px;
+        padding-right: 14px;
+
+        for fichero in [
+            { ruta: "package.json", codigo: "{\n  \"name\": \"reservas\",\n  \"type\": \"module\",\n  \"scripts\": { \"dev\": \"node --watch src/server.js\" }\n}" },
+            { ruta: "src/server.js", codigo: "import { createServer } from \"node:http\";\nimport { rutas } from \"./rutas.js\";\n\ncreateServer(rutas).listen(3000);" },
+            { ruta: "src/rutas.js", codigo: "export function rutas(req, res) {\n  if (req.url === \"/salud\") {\n    res.end(\"ok\");\n    return;\n  }\n  res.writeHead(404).end();\n}" },
+        ]: CodeBlock {
+            CodeBlockHeader {
+                size: CodeBlockSize.sm;
+                CodeBlockTitle { text: fichero.ruta; icon: IconPaths.file; size: CodeBlockSize.sm; }
+            }
+            CodeBlockContent { size: CodeBlockSize.sm; code: fichero.codigo; }
+        }
+    }
+}

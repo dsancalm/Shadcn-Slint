@@ -1,0 +1,30 @@
+//! title: Antes y después
+//! size: 720x208
+import { CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockContent, CodeBlockSize } from "components/code-block.slint";
+
+component Version inherits CodeBlock {
+    in property <string> titulo;
+    in property <string> codigo;
+
+    CodeBlockHeader {
+        size: CodeBlockSize.sm;
+        CodeBlockTitle { text: root.titulo; size: CodeBlockSize.sm; }
+    }
+    CodeBlockContent { size: CodeBlockSize.sm; code: root.codigo; }
+}
+
+export component Example inherits HorizontalLayout {
+    width: 672px;
+    spacing: 12px;
+
+    Version {
+        width: 272px;
+        titulo: "Antes";
+        codigo: "activos = []\nfor u in usuarios:\n    if u.activo:\n        activos.append(u.email)";
+    }
+    Version {
+        width: 388px;
+        titulo: "Después";
+        codigo: "activos = [u.email for u in usuarios if u.activo]";
+    }
+}

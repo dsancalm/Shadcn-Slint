@@ -1,0 +1,32 @@
+//! title: Una pestaña por fichero
+//! size: 528x272
+import { CodeBlock, CodeBlockHeader, CodeBlockActions, CodeBlockCopyButton, CodeBlockContent } from "components/code-block.slint";
+import { TabsList, TabsVariant } from "components/tabs.slint";
+
+export component Example inherits CodeBlock {
+    property <int> pestana;
+    property <[string]> codigo: [
+        "slint::include_modules!();\n\nfn main() -> Result<(), slint::PlatformError> {\n    let ventana = AppWindow::new()?;\n    ventana.run()\n}",
+        "fn main() {\n    slint_build::compile(\"ui/app.slint\").unwrap();\n}",
+        "[dependencies]\nslint = \"1.19\"\n\n[build-dependencies]\nslint-build = \"1.19\"",
+    ];
+
+    width: 464px;
+    height: 208px;
+
+    CodeBlockHeader {
+        TabsList {
+            tabs: [{ text: "main.rs" }, { text: "build.rs" }, { text: "Cargo.toml" }];
+            variant: TabsVariant.line;
+            current-index <=> root.pestana;
+        }
+        Rectangle { horizontal-stretch: 1; }
+        VerticalLayout {
+            alignment: center;
+            CodeBlockActions {
+                CodeBlockCopyButton { value: root.codigo[root.pestana]; label: "Copiar"; copied-label: "Copiado"; }
+            }
+        }
+    }
+    CodeBlockContent { code: root.codigo[root.pestana]; }
+}
