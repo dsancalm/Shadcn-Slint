@@ -1,0 +1,19 @@
+//! title: Con mensaje de error
+//! size: 340x160
+import { Input } from "components/input.slint";
+import { Field, FieldError, FieldLabel } from "components/field.slint";
+
+export component Example inherits Field {
+    property <bool> valid: email.text.replace-all("@", "") != email.text;
+
+    width: 280px;
+    alignment: center;
+
+    FieldLabel { text: "Correo de facturación"; invalid: !root.valid; }
+    email := Input {
+        text: "cuentas.taller";
+        invalid: !root.valid;
+        accessible-label: "Correo de facturación";
+    }
+    if !root.valid: FieldError { text: "Falta la arroba en la dirección."; }
+}

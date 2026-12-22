@@ -1,0 +1,44 @@
+//! title: Fuerza de contraseña con barra
+//! size: 360x160
+import { Input } from "components/input.slint";
+import { Field, FieldLabel } from "components/field.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Field {
+    property <string> value: password.text;
+    // Un punto por cada condición: largo, muy largo, mayúsculas y símbolos.
+    property <int> score: (value.character-count >= 8 ? 1 : 0)
+        + (value.character-count >= 12 ? 1 : 0)
+        + (value.to-lowercase() != value ? 1 : 0)
+        + (value.replace-all("-", "").replace-all("_", "").replace-all(".", "").replace-all("!", "") != value ? 1 : 0);
+    property <color> tone: score <= 1 ? Theme.destructive : score <= 3 ? Theme.warning : Theme.success;
+    property <string> verdict: value == "" ? "Escribe una contraseña" : score <= 1 ? "Débil" : score <= 3 ? "Aceptable" : "Fuerte";
+
+    width: 300px;
+    alignment: center;
+    spacing: 8px;
+
+    FieldLabel { text: "Contraseña"; }
+    password := Input {
+        input-type: InputType.password;
+        text: "Ribera-2041";
+        accessible-label: "Contraseña";
+    }
+    HorizontalLayout {
+        spacing: 4px;
+        accessible-role: AccessibleRole.progress-indicator;
+        accessible-label: "Fuerza de la contraseña";
+        accessible-value: root.verdict;
+
+        for step in 4: Rectangle {
+            height: 4px;
+            border-radius: 2px;
+            background: step < root.score ? root.tone : Theme.muted;
+        }
+    }
+    Text {
+        text: root.verdict;
+        color: Theme.muted-foreground;
+        font-size: Theme.text-xs;
+    }
+}

@@ -1,0 +1,13 @@
+//! title: Campo básico
+//! size: 340x100
+import { Input } from "components/input.slint";
+
+export component Example inherits VerticalLayout {
+    width: 280px;
+    alignment: center;
+
+    Input {
+        placeholder: "Nombre del proyecto";
+        accessible-label: "Nombre del proyecto";
+    }
+}

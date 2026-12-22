@@ -1,0 +1,17 @@
+//! title: Teléfono sin formato
+//! size: 340x160
+import { Input } from "components/input.slint";
+import { Field, FieldDescription, FieldLabel } from "components/field.slint";
+
+export component Example inherits Field {
+    width: 280px;
+    alignment: center;
+
+    FieldLabel { text: "Teléfono móvil"; }
+    Input {
+        input-type: InputType.number;
+        placeholder: "612345678";
+        accessible-label: "Teléfono móvil";
+    }
+    FieldDescription { text: "Solo cifras, sin espacios ni prefijo."; }
+}

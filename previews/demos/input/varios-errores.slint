@@ -1,0 +1,25 @@
+//! title: Varios errores a la vez
+//! size: 360x200
+import { Input } from "components/input.slint";
+import { Field, FieldError, FieldLabel } from "components/field.slint";
+
+export component Example inherits Field {
+    property <bool> short: user.text.character-count < 6;
+    property <bool> has-space: user.text.replace-all(" ", "") != user.text;
+    property <bool> has-capital: user.text.to-lowercase() != user.text;
+    property <bool> wrong: short || has-space || has-capital;
+
+    width: 300px;
+    alignment: center;
+    spacing: 8px;
+
+    FieldLabel { text: "Alias público"; invalid: root.wrong; }
+    user := Input {
+        text: "La Ne";
+        invalid: root.wrong;
+        accessible-label: "Alias público";
+    }
+    if root.short: FieldError { text: "Usa al menos 6 caracteres."; }
+    if root.has-space: FieldError { text: "No puede llevar espacios."; }
+    if root.has-capital: FieldError { text: "Escríbelo en minúsculas."; }
+}

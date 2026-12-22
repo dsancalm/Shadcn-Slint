@@ -1,0 +1,16 @@
+//! title: Dirección web
+//! size: 360x130
+import { Input } from "components/input.slint";
+import { Field, FieldLabel } from "components/field.slint";
+
+export component Example inherits Field {
+    width: 300px;
+    alignment: center;
+
+    FieldLabel { text: "Sitio web"; }
+    Input {
+        text: "https://panaderiaelhorno.es";
+        placeholder: "https://";
+        accessible-label: "Sitio web";
+    }
+}
