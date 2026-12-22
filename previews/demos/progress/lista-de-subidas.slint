@@ -1,0 +1,40 @@
+//! title: Lista de subidas
+//! size: 420x240
+import { Theme } from "theme/tokens.slint";
+import { Progress } from "components/progress.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+component Upload inherits HorizontalLayout {
+    in property <string> name;
+    in property <string> size;
+    in property <float> value;
+
+    spacing: 12px;
+
+    Icon {
+        y: (parent.height - self.height) / 2;
+        source: root.value < 100 ? IconPaths.file : IconPaths.check-circle;
+        size: 20px;
+        color: root.value < 100 ? Theme.muted-foreground : Theme.success;
+    }
+    VerticalLayout {
+        spacing: 6px;
+        HorizontalLayout {
+            spacing: 8px;
+            Text { text: root.name; color: Theme.foreground; font-size: Theme.text-sm; horizontal-stretch: 1; overflow: elide; }
+            Text { text: root.value < 100 ? root.value + " %" : root.size; color: Theme.muted-foreground; font-size: Theme.text-sm; }
+        }
+        Progress { value: root.value; height: 6px; accessible-label: root.name; }
+    }
+}
+
+export component Example inherits VerticalLayout {
+    width: 340px;
+    spacing: 18px;
+
+    Upload { name: "contrato-firmado.pdf"; size: "1,2 MB"; value: 100; }
+    Upload { name: "planos-planta-baja.dwg"; size: "8,4 MB"; value: 64; }
+    Upload { name: "visita-de-obra.mp4"; size: "212 MB"; value: 23; }
+    Upload { name: "presupuesto.xlsx"; size: "340 kB"; value: 0; }
+}

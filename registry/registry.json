@@ -357,7 +357,7 @@
     "checkbox": {
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "Casilla de verificación con check dibujado, estado indeterminado, estado inválido y etiqueta opcional que también responde al clic; Espacio la alterna.",
+      "description": "Casilla de verificación con estado indeterminado, estado inválido, color y redondeo propios, y etiqueta opcional que responde al clic y se puede tachar; Espacio la alterna.",
       "category": "form",
       "files": [
         "components/checkbox.slint"
@@ -451,7 +451,7 @@
     "progress": {
       "type": "registry:ui",
       "title": "Progress",
-      "description": "Barra horizontal de progreso: value entre 0 y max (100 por defecto), relleno animado y valor expuesto a lectores de pantalla.",
+      "description": "Barra horizontal de progreso: value entre 0 y max (100 por defecto), color propio, relleno animado y valor expuesto a lectores de pantalla.",
       "category": "feedback",
       "files": [
         "components/progress.slint"

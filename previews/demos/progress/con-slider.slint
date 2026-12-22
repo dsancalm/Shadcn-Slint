@@ -1,0 +1,15 @@
+//! title: Con slider
+//! size: 380x130
+import { Progress } from "components/progress.slint";
+import { Slider } from "components/slider.slint";
+
+export component Example inherits VerticalLayout {
+    width: 300px;
+    spacing: 24px;
+
+    Progress { value: level.value; }
+    level := Slider {
+        accessible-label: "Avance de la tarea";
+        value: 60;
+    }
+}
