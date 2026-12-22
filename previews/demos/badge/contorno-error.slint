@@ -1,0 +1,9 @@
+//! title: Contorno de error
+//! size: 190x80
+import { Badge, BadgeVariant, BadgeAppearance } from "components/badge.slint";
+
+export component Example inherits Badge {
+    text: "Pago fallido";
+    variant: BadgeVariant.destructive;
+    appearance: BadgeAppearance.outline;
+}

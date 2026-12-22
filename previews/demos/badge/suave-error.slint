@@ -1,0 +1,9 @@
+//! title: Suave de error
+//! size: 200x80
+import { Badge, BadgeVariant, BadgeAppearance } from "components/badge.slint";
+
+export component Example inherits Badge {
+    text: "Sin conexión";
+    variant: BadgeVariant.destructive;
+    appearance: BadgeAppearance.soft;
+}

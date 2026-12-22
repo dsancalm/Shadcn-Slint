@@ -1,0 +1,12 @@
+//! title: Con punto de estado
+//! size: 420x90
+import { Badge, BadgeVariant } from "components/badge.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 8px;
+    Badge { text: "Operativo"; variant: BadgeVariant.outline; dot: true; dot-color: Theme.success; }
+    Badge { text: "Degradado"; variant: BadgeVariant.outline; dot: true; dot-color: Theme.warning; }
+    Badge { text: "Caído"; variant: BadgeVariant.outline; dot: true; dot-color: Theme.destructive; }
+    Badge { text: "En pausa"; variant: BadgeVariant.outline; dot: true; dot-color: Theme.muted-foreground; }
+}
