@@ -1454,7 +1454,7 @@
     "chart": {
       "type": "registry:ui",
       "title": "Chart",
-      "description": "Gráficos de barras, líneas y áreas dibujados con Path a partir de series de datos (ChartSeries), con rejilla, ejes, tooltip al pasar el ratón o con las flechas (ChartTooltip) y leyenda (ChartLegend) en los colores Theme.chart-1…5.",
+      "description": "Gráficos de barras (agrupadas, apiladas u horizontales), líneas, áreas, tarta y dónut, radar y barras radiales dibujados con Path a partir de series de datos (ChartSeries), con degradados y tramas, tooltip con el ratón o las flechas (ChartTooltip) y leyenda (ChartLegend) en los colores Theme.chart-1…5.",
       "category": "data",
       "files": [
         "components/chart.slint"
@@ -1463,7 +1463,7 @@
         "theme",
         "focus-ring"
       ],
-      "a11y": { "focusable": true, "keyboard": ["Arrow keys", "Home", "End"], "focusTrap": false, "escapeDismiss": false }
+      "a11y": { "focusable": true, "keyboard": ["Arrow keys", "Home", "End", "Enter", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
     "sonner": {
       "type": "registry:ui",

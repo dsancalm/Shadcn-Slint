@@ -1,0 +1,23 @@
+//! title: Barras de dos series
+//! size: 496x292
+import { Theme } from "theme/tokens.slint";
+import { ChartContainer, ChartLegend, ChartSeries } from "components/chart.slint";
+
+export component Example inherits VerticalLayout {
+    property <[ChartSeries]> data: [
+        { label: "Ingresos", color: Theme.chart-1, values: [32, 41, 38, 52, 47, 58] },
+        { label: "Gastos", color: Theme.chart-2, values: [24, 28, 31, 30, 36, 33] },
+    ];
+
+    width: 440px;
+    spacing: 8px;
+
+    ChartContainer {
+        height: 220px;
+        labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"];
+        series: root.data;
+        max-value: 60;
+        label: "Ingresos y gastos por mes, en miles de euros";
+    }
+    ChartLegend { series: root.data; }
+}

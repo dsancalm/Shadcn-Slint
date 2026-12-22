@@ -1,0 +1,16 @@
+//! title: Barras con rayas diagonales
+//! size: 496x268
+import { Theme } from "theme/tokens.slint";
+import { ChartContainer, ChartFill } from "components/chart.slint";
+
+export component Example inherits ChartContainer {
+    width: 440px;
+    height: 220px;
+    show-y-axis: true;
+    labels: ["Norte", "Sur", "Este", "Oeste", "Centro"];
+    series: [
+        { label: "Altas", color: Theme.chart-2, values: [64, 82, 45, 71, 93], fill: ChartFill.stripes },
+    ];
+    max-value: 100;
+    label: "Altas por zona";
+}

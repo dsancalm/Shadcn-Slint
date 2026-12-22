@@ -1,0 +1,38 @@
+//! title: Dónut con total
+//! size: 380x320
+import { Theme } from "theme/tokens.slint";
+import { PieChart, ChartLegend, ChartSeries } from "components/chart.slint";
+
+export component Example inherits VerticalLayout {
+    property <[ChartSeries]> data: [
+        { label: "Alquiler", color: Theme.chart-1, values: [950] },
+        { label: "Comida", color: Theme.chart-2, values: [420] },
+        { label: "Transporte", color: Theme.chart-3, values: [180] },
+        { label: "Ocio", color: Theme.chart-4, values: [150] },
+    ];
+
+    width: 320px;
+    spacing: 12px;
+
+    chart := PieChart {
+        height: 240px;
+        inner-radius: 0.65;
+        series: root.data;
+        label: "Gastos del mes por categoría";
+
+        Text {
+            text: chart.total + " €";
+            color: Theme.foreground;
+            font-size: Theme.text-2xl;
+            font-weight: Theme.font-bold;
+            horizontal-alignment: center;
+        }
+        Text {
+            text: "gastados en marzo";
+            color: Theme.muted-foreground;
+            font-size: Theme.text-xs;
+            horizontal-alignment: center;
+        }
+    }
+    ChartLegend { series: root.data; }
+}

@@ -1,0 +1,16 @@
+//! title: Barras de dos tonos
+//! size: 496x268
+import { Theme } from "theme/tokens.slint";
+import { ChartContainer, ChartFill } from "components/chart.slint";
+
+export component Example inherits ChartContainer {
+    width: 440px;
+    height: 220px;
+    show-y-axis: true;
+    labels: ["Sala 1", "Sala 2", "Sala 3", "Sala 4", "Sala 5", "Sala 6"];
+    series: [
+        { label: "Ocupación", color: Theme.chart-2, values: [72, 58, 91, 46, 83, 64], fill: ChartFill.two-tone },
+    ];
+    max-value: 100;
+    label: "Ocupación por sala, en porcentaje";
+}
