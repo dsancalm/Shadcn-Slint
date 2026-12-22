@@ -1,0 +1,43 @@
+//! title: Codificación de vídeo
+//! size: 528x256
+import { Trace, TraceLine, TraceCollapsible, TraceStatus } from "components/trace.slint";
+import { Progress } from "components/progress.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Trace {
+    property <float> avance: 30;
+
+    width: 464px;
+
+    Timer {
+        interval: 500ms;
+        running: root.avance < 100;
+        triggered => { root.avance = min(100, root.avance + 6); }
+    }
+
+    TraceLine { icon: IconPaths.upload; title: "entrevista.mov subido"; description: "1,8 GB"; }
+    TraceCollapsible {
+        icon: IconPaths.video;
+        title: root.avance < 100 ? "Codificando 3 calidades" : "3 calidades listas";
+        status: root.avance < 100 ? TraceStatus.running : TraceStatus.default;
+        open: true;
+
+        // El de 1080p va más lento: tiene más píxeles que calcular.
+        for calidad in [{ nombre: "480p", ritmo: 2.0 }, { nombre: "720p", ritmo: 1.4 }, { nombre: "1080p", ritmo: 1.0 }]: HorizontalLayout {
+            spacing: 12px;
+            TraceLine {
+                width: 56px;
+                title: calidad.nombre;
+            }
+            VerticalLayout {
+                alignment: center;
+                Progress { value: min(100, root.avance * calidad.ritmo); }
+            }
+        }
+    }
+    TraceLine {
+        icon: IconPaths.image;
+        title: "Generar las miniaturas";
+        status: root.avance < 100 ? TraceStatus.pending : TraceStatus.running;
+    }
+}

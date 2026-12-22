@@ -1,0 +1,44 @@
+//! title: Plan de una consulta SQL
+//! size: 528x424
+import { Trace, TraceLine, TraceCollapsible, TraceStatus } from "components/trace.slint";
+import { CodeBlock, CodeBlockContent, CodeBlockSize } from "components/code-block.slint";
+import { Alert } from "components/alert.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    width: 464px;
+    spacing: 16px;
+
+    CodeBlock {
+        CodeBlockContent {
+            size: CodeBlockSize.sm;
+            code: "SELECT c.nombre, SUM(p.total)\nFROM clientes c JOIN pedidos p ON p.cliente_id = c.id\nWHERE p.creado >= '2026-01-01'\nGROUP BY c.nombre ORDER BY 2 DESC LIMIT 10;";
+        }
+    }
+    Trace {
+        TraceCollapsible {
+            title: "Limit → Sort → HashAggregate";
+            description: "2 140 ms";
+            open: true;
+
+            TraceCollapsible {
+                title: "Hash Join (p.cliente_id = c.id)";
+                description: "1 930 ms";
+                open: true;
+
+                TraceLine {
+                    icon: IconPaths.alert-triangle;
+                    title: "Seq Scan en pedidos: 4,8 M de filas";
+                    description: "1 780 ms";
+                    status: TraceStatus.error;
+                }
+                TraceLine { title: "Seq Scan en clientes: 12 000 filas"; description: "6 ms"; }
+            }
+        }
+    }
+    Alert {
+        icon: IconPaths.zap;
+        title: "Falta un índice";
+        description: "CREATE INDEX ON pedidos (creado, cliente_id);";
+    }
+}

@@ -1,0 +1,42 @@
+//! title: Evaluación de un modelo
+//! size: 528x256
+import { Trace, TraceLine, TraceStatus } from "components/trace.slint";
+import { Progress } from "components/progress.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Trace {
+    width: 464px;
+    spacing: 12px;
+
+    TraceLine { icon: IconPaths.sparkle; title: "Evaluó 400 facturas etiquetadas a mano"; description: "6 min"; }
+
+    for prueba in [
+        { campo: "Importe total", aciertos: 397 },
+        { campo: "Fecha de emisión", aciertos: 388 },
+        { campo: "NIF del emisor", aciertos: 371 },
+        { campo: "Tipo de IVA", aciertos: 312 },
+    ]: HorizontalLayout {
+        spacing: 12px;
+        TraceLine {
+            width: 168px;
+            title: prueba.campo;
+            icon: prueba.aciertos < 360 ? IconPaths.alert-triangle : IconPaths.check;
+            status: prueba.aciertos < 360 ? TraceStatus.error : TraceStatus.default;
+        }
+        VerticalLayout {
+            alignment: center;
+            Progress {
+                value: prueba.aciertos;
+                max: 400;
+            }
+        }
+        Text {
+            width: 44px;
+            text: round(prueba.aciertos / 4) + " %";
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+            horizontal-alignment: right;
+        }
+    }
+}

@@ -1,0 +1,55 @@
+//! title: Revisión de una PR
+//! size: 528x392
+import { Trace, TraceLine, TraceCollapsible } from "components/trace.slint";
+import { CodeBlock, CodeBlockContent, CodeBlockSize, CodeBlockLineVariant } from "components/code-block.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    property <bool> resuelto;
+
+    width: 464px;
+    height: 328px;
+    alignment: start;
+
+    Trace {
+        TraceLine { icon: IconPaths.git-branch; title: "Leyó los cambios de «cupones-por-cliente»"; description: "4 ficheros"; }
+        TraceCollapsible {
+            icon: root.resuelto ? IconPaths.check-circle : IconPaths.alert-circle;
+            title: "Comentario en api/cupones.py";
+            description: root.resuelto ? "resuelto" : "línea 27";
+            open: true;
+
+            CodeBlock {
+                CodeBlockContent {
+                    size: CodeBlockSize.sm;
+                    line-numbers: true;
+                    start-line: 26;
+                    lines: [
+                        { text: "def canjear(codigo, cliente):" },
+                        { text: "    cupon = Cupon.objects.get(codigo=codigo)", variant: CodeBlockLineVariant.highlighted },
+                        { text: "    cupon.usos += 1" },
+                    ];
+                }
+            }
+            Text {
+                text: "Dos canjes a la vez cuentan como uno. Bloquea la fila con select_for_update().";
+                color: Theme.foreground;
+                font-size: Theme.text-sm;
+                wrap: word-wrap;
+            }
+            HorizontalLayout {
+                alignment: start;
+                padding-top: 4px;
+                Button {
+                    text: root.resuelto ? "Reabrir" : "Marcar como resuelto";
+                    variant: ButtonVariant.outline;
+                    size: ButtonSize.sm;
+                    clicked => { root.resuelto = !root.resuelto; }
+                }
+            }
+        }
+        TraceLine { icon: IconPaths.check; title: "El resto de la PR está bien"; }
+    }
+}
