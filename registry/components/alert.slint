@@ -54,6 +54,7 @@ export component Alert inherits Rectangle {
 
         if root.icon != "": VerticalLayout {
             padding-top: root.compact ? 0 : 2px;
+            padding-bottom: root.actions-beside ? 0 : 2px;
             alignment: root.compact ? center : start;
             Icon {
                 source: root.icon;
