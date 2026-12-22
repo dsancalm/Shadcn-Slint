@@ -41,6 +41,8 @@ export component Command inherits Rectangle {
     in property <length> max-list-height: 300px;
     /// Texto de búsqueda. Filtra los elementos cuyo texto o `detail` lo contienen, sin distinguir mayúsculas.
     in-out property <string> query;
+    /// El buscador toma el foco al crearse (paleta dentro de un Dialog).
+    in property <bool> autofocus;
     /// Se eligió el elemento `index` del grupo `group`.
     callback selected(group: int, index: int);
 
@@ -89,6 +91,15 @@ export component Command inherits Rectangle {
     }
 
     changed query => { highlighted = -1; }
+
+    // El Modal enfoca su propio ámbito al mostrarse, después de `init`: un `changed` llega más tarde y gana.
+    property <bool> created;
+    init => { created = true; }
+    changed created => {
+        if autofocus {
+            search.focus();
+        }
+    }
 
     background: Theme.popover;
     border-radius: Theme.radius-md;
