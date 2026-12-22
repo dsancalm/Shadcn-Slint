@@ -65,7 +65,7 @@ export component Hotbar inherits Rectangle {
             if event.text == Key.Home { root.select(0); return accept; }
             if event.text == Key.End { root.select(root.items.length - 1); return accept; }
             if event.text == Key.Return || event.text == Key.Space {
-                root.activated(root.current-index);
+                if !event.repeat { root.activated(root.current-index); }
                 return accept;
             }
             // 1…9 eligen las casillas 0…8 y 0 la décima.

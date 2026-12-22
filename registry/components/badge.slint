@@ -15,7 +15,7 @@ export component Badge inherits HorizontalLayout {
     property <color> fg: variant == BadgeVariant.default ? Theme.primary-foreground
         : variant == BadgeVariant.secondary ? Theme.secondary-foreground
         : variant == BadgeVariant.destructive ? Theme.destructive-foreground
-        : variant == BadgeVariant.link ? Theme.primary
+        : variant == BadgeVariant.link ? Theme.primary-text
         : Theme.foreground;
 
     alignment: start;

@@ -10,6 +10,8 @@ export component PaginationDemo inherits VerticalLayout {
         current-page: 5;
         previous-text: "Anterior";
         next-text: "Siguiente";
+        previous-label: "Página anterior";
+        next-label: "Página siguiente";
         page-changed(page) => { debug("Página", page); }
     }
     Pagination {
@@ -17,5 +19,7 @@ export component PaginationDemo inherits VerticalLayout {
         current-page: 1;
         previous-text: "";
         next-text: "";
+        previous-label: "Página anterior";
+        next-label: "Página siguiente";
     }
 }

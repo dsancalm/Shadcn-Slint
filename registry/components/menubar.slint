@@ -60,7 +60,7 @@ export component Menubar inherits Rectangle {
                 return accept;
             }
             if event.text == Key.Return || event.text == Key.Space || event.text == Key.DownArrow {
-                root.open-index = root.focused-index;
+                if !event.repeat { root.open-index = root.focused-index; }
                 return accept;
             }
             reject

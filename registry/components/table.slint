@@ -92,7 +92,7 @@ export component Table inherits VerticalLayout {
                 if event.text == Key.Home { root.keyboard-focus = true; root.choose(root.first-row); return accept; }
                 if event.text == Key.End { root.keyboard-focus = true; root.choose(root.last-row); return accept; }
                 if (event.text == Key.Return || event.text == Key.Space) && root.current-row >= 0 {
-                    root.row-clicked(root.current-row);
+                    if !event.repeat { root.row-clicked(root.current-row); }
                     return accept;
                 }
                 reject
@@ -148,7 +148,7 @@ export component Table inherits VerticalLayout {
                                 focus-lost => { sort-button.keyboard-focus = false; }
                                 key-pressed(event) => {
                                     if event.text == Key.Return || event.text == Key.Space {
-                                        root.header-clicked(c);
+                                        if !event.repeat { root.header-clicked(c); }
                                         return accept;
                                     }
                                     reject

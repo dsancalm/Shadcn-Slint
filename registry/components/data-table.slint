@@ -27,6 +27,9 @@ export component DataTable inherits VerticalLayout {
     in property <string> empty-text: "No results.";
     in property <string> previous-text: "Previous";
     in property <string> next-text: "Next";
+    /// Nombres accesibles de los botones de página anterior y siguiente.
+    in property <string> previous-label: "Go to previous page";
+    in property <string> next-label: "Go to next page";
     out property <int> total-pages: page-size <= 0 ? 1 : Math.max(1, Math.ceil(rows.length / page-size));
     /// El usuario pide otro orden: reordena `rows` según `column` y `ascending`.
     callback sort-changed(column: int, ascending: bool);
@@ -90,6 +93,8 @@ export component DataTable inherits VerticalLayout {
             current-page <=> root.current-page;
             previous-text: root.previous-text;
             next-text: root.next-text;
+            previous-label: root.previous-label;
+            next-label: root.next-label;
             page-changed(page) => { root.page-changed(page); }
         }
     }

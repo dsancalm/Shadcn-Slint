@@ -16,6 +16,7 @@ export component BreadcrumbDemo inherits VerticalLayout {
     }
     Breadcrumb {
         max-items: 3;
+        ellipsis-label: "Más";
         items: [{ text: "Inicio" }, { text: "Proyectos" }, { text: "2026" }, { text: "Informes" }, { text: "Trimestre 4" }];
         ellipsis-clicked => { debug("Mostrar pasos ocultos"); }
     }

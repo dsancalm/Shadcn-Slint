@@ -137,7 +137,7 @@ export component Combobox inherits Rectangle {
                                 return accept;
                             }
                             if event.text == Key.Return {
-                                if panel.match-count > 0 {
+                                if !event.repeat && panel.match-count > 0 {
                                     root.choose(root.highlight-index);
                                 }
                                 return accept;

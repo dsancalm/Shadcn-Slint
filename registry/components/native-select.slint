@@ -92,6 +92,7 @@ export component NativeSelect inherits Rectangle {
     min-width: labels.min-width + 48px;
     height: size == NativeSelectSize.sm ? 32px : 36px;
 
+    forward-focus: trigger;
     accessible-role: combobox;
     accessible-label: label;
     accessible-value: options[current-index].label;
@@ -150,7 +151,7 @@ export component NativeSelect inherits Rectangle {
                     } else if event.text == Key.End {
                         if last-enabled.found >= 0 { root.highlight = last-enabled.found; }
                     } else if event.text == Key.Return || event.text == Key.Space {
-                        root.choose(root.highlight);
+                        if !event.repeat { root.choose(root.highlight); }
                     } else if event.text == Key.Escape || event.text == Key.Tab || event.text == Key.Backtab {
                         root.close-list();
                     } else {
@@ -174,6 +175,7 @@ export component NativeSelect inherits Rectangle {
                         font-weight: Theme.font-semibold;
                         vertical-alignment: center;
                         x: 8px;
+                        width: parent.width - 16px;
                     }
 
                     Rectangle {

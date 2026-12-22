@@ -67,7 +67,7 @@ export component NavigationMenu inherits HorizontalLayout {
             focus-lost => { trigger.keyboard-focus = false; }
             key-pressed(event) => {
                 if event.text == Key.Return || event.text == Key.Space || (event.text == Key.DownArrow && trigger.has-links) {
-                    trigger.activate();
+                    if !event.repeat { trigger.activate(); }
                     return accept;
                 }
                 reject
@@ -131,8 +131,10 @@ export component NavigationMenu inherits HorizontalLayout {
                             return accept;
                         }
                         if (event.text == Key.Return || event.text == Key.Space) && self.arrows-used {
-                            root.navigate(i, self.active-link);
-                            popup.close();
+                            if !event.repeat {
+                                root.navigate(i, self.active-link);
+                                popup.close();
+                            }
                             return accept;
                         }
                         if event.text == Key.Escape {

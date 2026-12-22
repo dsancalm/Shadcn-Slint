@@ -282,7 +282,7 @@ export component QuestionnaireChoices inherits Rectangle {
                 return accept;
             }
             if event.text == Key.Space || event.text == Key.Return {
-                root.choose(root.focus-index);
+                if !event.repeat { root.choose(root.focus-index); }
                 return accept;
             }
             root.typed = event.text.to-lowercase();
