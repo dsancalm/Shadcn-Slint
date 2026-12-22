@@ -5,6 +5,7 @@ import { Badge, BadgeSize, BadgeVariant } from "components/badge.slint";
 import { Button, ButtonVariant } from "components/button.slint";
 import { IconPaths } from "components/icon-paths.slint";
 import { Tooltip, TooltipContent } from "components/tooltip.slint";
+import { Theme } from "theme/tokens.slint";
 
 export component Example inherits Tooltip {
     Button {
@@ -24,7 +25,13 @@ export component Example inherits Tooltip {
             Badge { text: "Hecho"; variant: BadgeVariant.success; size: BadgeSize.sm; }
             Badge { text: "Revisar"; variant: BadgeVariant.warning; size: BadgeSize.sm; }
             Badge { text: "Diseño"; variant: BadgeVariant.info; size: BadgeSize.sm; }
-            Badge { text: "Urgente"; variant: BadgeVariant.destructive; size: BadgeSize.sm; }
+            // En oscuro el rojo destructivo es translúcido: necesita fondo oscuro debajo, no la burbuja clara.
+            Rectangle {
+                border-radius: 9px;
+                background: Theme.is-dark ? Theme.background : transparent;
+
+                Badge { text: "Urgente"; variant: BadgeVariant.destructive; size: BadgeSize.sm; }
+            }
         }
     }
 }

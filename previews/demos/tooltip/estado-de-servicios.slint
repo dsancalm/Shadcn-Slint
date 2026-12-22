@@ -32,10 +32,16 @@ export component Example inherits Tooltip {
                 vertical-alignment: center;
                 horizontal-stretch: 1;
             }
-            Badge {
-                text: service.state;
-                variant: service.tone;
-                size: BadgeSize.sm;
+            // En oscuro el rojo destructivo es translúcido: necesita fondo oscuro debajo, no la burbuja clara.
+            Rectangle {
+                border-radius: 9px;
+                background: Theme.is-dark ? Theme.background : transparent;
+
+                Badge {
+                    text: service.state;
+                    variant: service.tone;
+                    size: BadgeSize.sm;
+                }
             }
         }
     }
