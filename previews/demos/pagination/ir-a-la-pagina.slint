@@ -1,0 +1,41 @@
+//! title: Ir a una página
+//! size: 420x100
+import { Input } from "components/input.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    property <int> page: 3;
+    property <int> total: 24;
+
+    function go() {
+        if field.text.is-float() {
+            page = clamp(round(field.text.to-float()), 1, total);
+            field.text = "";
+        }
+    }
+
+    alignment: center;
+    cross-axis-alignment: center;
+    spacing: 8px;
+
+    Text {
+        text: "Página " + root.page + " de " + root.total;
+        color: Theme.muted-foreground;
+        font-size: Theme.text-sm;
+        vertical-alignment: center;
+    }
+    Rectangle { width: 8px; }
+    field := Input {
+        width: 88px;
+        input-type: InputType.number;
+        placeholder: "Ir a…";
+        accessible-label: "Número de página";
+        accepted => { root.go(); }
+    }
+    Button {
+        text: "Ir";
+        variant: ButtonVariant.outline;
+        clicked => { root.go(); }
+    }
+}

@@ -1,0 +1,21 @@
+//! title: Texto detrás
+//! size: 380x100
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupInput, InputGroupText } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    alignment: center;
+
+    InputGroup {
+        focused: field.has-focus;
+
+        field := InputGroupInput {
+            placeholder: "nombre.apellido";
+            label: "Usuario del correo";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            InputGroupText { text: "@cooperativa.es"; }
+        }
+    }
+}

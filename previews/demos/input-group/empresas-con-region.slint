@@ -1,0 +1,47 @@
+//! title: Empresas filtradas por región
+//! size: 440x220
+//! top
+//! click: 340,50
+import { IconPaths } from "components/icon-paths.slint";
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupInput } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    property <[string]> regions: ["Toda España", "Galicia", "Aragón", "Andalucía"];
+    property <int> region;
+
+    width: 380px;
+    alignment: start;
+
+    InputGroup {
+        focused: company.has-focus;
+
+        company := InputGroupInput {
+            placeholder: "Nombre o CIF de la empresa";
+            label: "Buscar empresas";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            Rectangle {
+                width: trigger.preferred-width;
+                height: 24px;
+
+                trigger := Button {
+                    height: parent.height;
+                    text: root.regions[root.region];
+                    icon: IconPaths.map-pin;
+                    variant: ButtonVariant.ghost;
+                    size: ButtonSize.xs;
+                    accessible-label: "Región: " + root.regions[root.region];
+                    clicked => { menu.open = true; }
+                }
+                menu := DropdownMenu {
+                    align: OverlayAlign.end;
+                    items: [{ label: "Toda España" }, { label: "Galicia" }, { label: "Aragón" }, { label: "Andalucía" }];
+                    selected(index) => { root.region = index; }
+                }
+            }
+        }
+    }
+}

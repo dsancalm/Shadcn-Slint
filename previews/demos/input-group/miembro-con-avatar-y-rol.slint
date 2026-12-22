@@ -1,0 +1,50 @@
+//! title: Miembro con avatar y rol
+//! size: 440x100
+import { IconPaths } from "components/icon-paths.slint";
+import { Avatar } from "components/avatar.slint";
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupInput } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    property <[string]> roles: ["Lectura", "Edición", "Administración"];
+    property <int> role: 1;
+
+    width: 380px;
+    alignment: center;
+
+    InputGroup {
+        focused: member.has-focus;
+
+        InputGroupAddon {
+            Avatar { y: (parent.height - self.height) / 2; box-size: 22px; fallback: "IB"; alt: "Iker Blanco"; }
+        }
+        member := InputGroupInput {
+            text: "iker.blanco@estudio.es";
+            label: "Correo del miembro";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            Rectangle {
+                width: trigger.preferred-width;
+                height: 24px;
+
+                trigger := Button {
+                    height: parent.height;
+                    text: root.roles[root.role];
+                    icon: IconPaths.chevron-down;
+                    icon-after: true;
+                    variant: ButtonVariant.ghost;
+                    size: ButtonSize.xs;
+                    accessible-label: "Rol: " + root.roles[root.role];
+                    clicked => { menu.open = true; }
+                }
+                menu := DropdownMenu {
+                    align: OverlayAlign.end;
+                    items: [{ label: "Lectura" }, { label: "Edición" }, { label: "Administración" }];
+                    selected(index) => { root.role = index; }
+                }
+            }
+        }
+    }
+}

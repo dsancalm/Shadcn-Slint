@@ -1,0 +1,17 @@
+//! title: Con icono
+//! size: 280x80
+import { Kbd, KbdGroup } from "components/kbd.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    alignment: center;
+
+    KbdGroup {
+        alignment: center;
+        spacing: 12px;
+
+        Kbd { icon: IconPaths.corner-down-left; text: "Intro"; }
+        Kbd { icon: IconPaths.arrow-up; accessible-label: "Flecha arriba"; }
+        Kbd { icon: IconPaths.arrow-down; accessible-label: "Flecha abajo"; }
+    }
+}

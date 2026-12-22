@@ -1,0 +1,53 @@
+//! title: Filas por página y rango
+//! size: 620x100
+//! top
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Select, SelectSize } from "components/select.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Caption inherits Text {
+    color: Theme.muted-foreground;
+    font-size: Theme.text-sm;
+    vertical-alignment: center;
+}
+
+export component Example inherits HorizontalLayout {
+    property <int> total: 97;
+    property <[int]> sizes: [10, 25, 50];
+    property <int> per-page: sizes[rows.current-index];
+    property <int> first: 1;
+
+    width: 560px;
+    spacing: 8px;
+
+    Caption { text: "Filas por página"; }
+    rows := Select {
+        width: 80px;
+        size: SelectSize.sm;
+        options: ["10", "25", "50"];
+        current-index: 0;
+        accessible-label: "Filas por página";
+        selected => { root.first = 1; }
+    }
+    Rectangle { horizontal-stretch: 1; }
+    Caption { text: root.first + "–" + min(root.total, root.first + root.per-page - 1) + " de " + root.total; }
+    Button {
+        icon: IconPaths.chevron-left;
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon-sm;
+        horizontal-stretch: 0;
+        accessible-label: "Filas anteriores";
+        enabled: root.first > 1;
+        clicked => { root.first = max(1, root.first - root.per-page); }
+    }
+    Button {
+        icon: IconPaths.chevron-right;
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon-sm;
+        horizontal-stretch: 0;
+        accessible-label: "Filas siguientes";
+        enabled: root.first + root.per-page <= root.total;
+        clicked => { root.first += root.per-page; }
+    }
+}

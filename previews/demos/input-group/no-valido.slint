@@ -1,0 +1,28 @@
+//! title: Grupo no válido
+//! size: 380x130
+import { IconPaths } from "components/icon-paths.slint";
+import { FieldError } from "components/field.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupInput, InputGroupText } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    property <bool> valid: iban.text.character-count >= 24;
+
+    width: 320px;
+    alignment: center;
+    spacing: 8px;
+
+    InputGroup {
+        invalid: !root.valid;
+        focused: iban.has-focus;
+
+        iban := InputGroupInput {
+            text: "ES12 3456 78";
+            label: "IBAN";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            InputGroupText { icon: root.valid ? IconPaths.check : IconPaths.alert-circle; }
+        }
+    }
+    if !root.valid: FieldError { text: "El IBAN está incompleto."; }
+}

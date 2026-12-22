@@ -1,0 +1,42 @@
+//! title: Elipsis que abre un menú
+//! size: 420x220
+//! top
+//! click: 150,40
+import { BreadcrumbLink } from "components/breadcrumb.slint";
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Chevron inherits Icon {
+    source: IconPaths.chevron-right;
+    size: 14px;
+    color: Theme.muted-foreground;
+}
+
+export component Example inherits HorizontalLayout {
+    alignment: center;
+    spacing: 8px;
+
+    BreadcrumbLink { text: "Inicio"; }
+    Chevron { y: (parent.height - self.height) / 2; }
+    Rectangle {
+        width: 32px;
+
+        Button {
+            icon: IconPaths.more-horizontal;
+            variant: ButtonVariant.ghost;
+            size: ButtonSize.icon-sm;
+            accessible-label: "Ver niveles intermedios";
+            clicked => { menu.open = true; }
+        }
+        menu := DropdownMenu {
+            align: OverlayAlign.start;
+            items: [{ label: "Documentos" }, { label: "Clientes" }, { label: "2026" }];
+        }
+    }
+    Chevron { y: (parent.height - self.height) / 2; }
+    BreadcrumbLink { text: "Contratos"; }
+    Chevron { y: (parent.height - self.height) / 2; }
+    BreadcrumbLink { text: "Anexo B"; current: true; }
+}

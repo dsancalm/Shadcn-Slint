@@ -1,0 +1,31 @@
+//! title: Contraseña con candado y ojo
+//! size: 380x100
+import { IconPaths } from "components/icon-paths.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupButton, InputGroupButtonSize, InputGroupInput, InputGroupText } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    property <bool> shown: true;
+
+    width: 320px;
+    alignment: center;
+
+    InputGroup {
+        focused: password.has-focus;
+
+        InputGroupAddon { InputGroupText { icon: IconPaths.key; } }
+        password := InputGroupInput {
+            text: "olivo-marino-58";
+            input-type: root.shown ? InputType.text : InputType.password;
+            label: "Clave de acceso";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            InputGroupButton {
+                icon: root.shown ? IconPaths.eye-off : IconPaths.eye;
+                label: root.shown ? "Ocultar la clave" : "Mostrar la clave";
+                size: InputGroupButtonSize.icon-xs;
+                clicked => { root.shown = !root.shown; }
+            }
+        }
+    }
+}

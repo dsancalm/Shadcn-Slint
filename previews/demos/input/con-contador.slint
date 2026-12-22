@@ -1,0 +1,27 @@
+//! title: Con contador de caracteres
+//! size: 360x150
+import { Input } from "components/input.slint";
+import { Field, FieldLabel } from "components/field.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Field {
+    property <int> limit: 40;
+    property <bool> too-long: title.text.character-count > limit;
+
+    width: 300px;
+    alignment: center;
+    spacing: 8px;
+
+    FieldLabel { text: "Asunto"; }
+    title := Input {
+        text: "Revisión del presupuesto";
+        invalid: root.too-long;
+        accessible-label: "Asunto";
+    }
+    Text {
+        text: title.text.character-count + " de " + root.limit + " caracteres";
+        color: root.too-long ? Theme.destructive : Theme.muted-foreground;
+        font-size: Theme.text-xs;
+        horizontal-alignment: right;
+    }
+}

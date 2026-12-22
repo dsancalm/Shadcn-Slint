@@ -1,0 +1,49 @@
+//! title: Menú de tres puntos
+//! size: 380x220
+//! top
+//! click: 331,50
+import { IconPaths } from "components/icon-paths.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupButton, InputGroupButtonSize, InputGroupInput } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    alignment: start;
+
+    InputGroup {
+        focused: list.has-focus;
+
+        list := InputGroupInput {
+            text: "Compra de la semana";
+            label: "Nombre de la lista";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            Rectangle {
+                width: 24px;
+                height: 24px;
+
+                InputGroupButton {
+                    icon: IconPaths.more-vertical;
+                    label: "Opciones de la lista";
+                    size: InputGroupButtonSize.icon-xs;
+                    clicked => { menu.open = true; }
+                }
+                menu := DropdownMenu {
+                    align: OverlayAlign.end;
+                    items: [
+                        { label: "Duplicar", icon: IconPaths.copy },
+                        { label: "Compartir", icon: IconPaths.share },
+                        { separator: true },
+                        { label: "Borrar", icon: IconPaths.trash, destructive: true },
+                    ];
+                    selected(index) => {
+                        if index == 3 {
+                            list.text = "";
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

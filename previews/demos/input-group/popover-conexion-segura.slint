@@ -1,0 +1,55 @@
+//! title: Popover de conexión segura
+//! size: 420x230
+//! top
+//! click: 48,50
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+import { Popover, OverlayAlign } from "components/popover.slint";
+import { ButtonVariant, InputGroup, InputGroupAddon, InputGroupButton, InputGroupButtonSize, InputGroupInput, InputGroupText } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    width: 360px;
+    alignment: start;
+
+    InputGroup {
+        focused: url.has-focus;
+
+        InputGroupAddon {
+            Rectangle {
+                width: 24px;
+                height: 24px;
+
+                InputGroupButton {
+                    icon: IconPaths.lock;
+                    label: "Información de la conexión";
+                    size: InputGroupButtonSize.icon-xs;
+                    variant: ButtonVariant.secondary;
+                    radius: self.height / 2;
+                    clicked => { info.open = true; }
+                }
+                info := Popover {
+                    align: OverlayAlign.start;
+                    content-width: 260px;
+
+                    Text {
+                        text: "Conexión segura";
+                        color: Theme.popover-foreground;
+                        font-size: Theme.text-sm;
+                        font-weight: Theme.font-medium;
+                    }
+                    Text {
+                        text: "Lo que envíes a este sitio viaja cifrado.";
+                        color: Theme.muted-foreground;
+                        font-size: Theme.text-sm;
+                        wrap: word-wrap;
+                    }
+                }
+            }
+            InputGroupText { text: "https://"; }
+        }
+        url := InputGroupInput {
+            text: "banco.ejemplo.es";
+            label: "Dirección del sitio";
+        }
+    }
+}

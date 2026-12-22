@@ -1,0 +1,25 @@
+//! title: Combinación de teclas
+//! size: 280x80
+import { Kbd, KbdGroup } from "components/kbd.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Plus inherits Text {
+    text: "+";
+    color: Theme.muted-foreground;
+    font-size: Theme.text-xs;
+    vertical-alignment: center;
+}
+
+export component Example inherits VerticalLayout {
+    alignment: center;
+
+    KbdGroup {
+        alignment: center;
+
+        Kbd { text: "Ctrl"; }
+        Plus { }
+        Kbd { text: "Mayús"; }
+        Plus { }
+        Kbd { text: "P"; }
+    }
+}

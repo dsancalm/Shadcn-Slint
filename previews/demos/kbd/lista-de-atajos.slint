@@ -1,0 +1,37 @@
+//! title: Lista de atajos
+//! size: 340x220
+import { Kbd, KbdGroup } from "components/kbd.slint";
+import { Separator } from "components/separator.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    property <[{ action: string, keys: [string] }]> shortcuts: [
+        { action: "Guardar cambios", keys: ["Ctrl", "S"] },
+        { action: "Deshacer", keys: ["Ctrl", "Z"] },
+        { action: "Buscar en todo", keys: ["Ctrl", "Mayús", "F"] },
+        { action: "Cerrar pestaña", keys: ["Ctrl", "W"] },
+    ];
+
+    width: 280px;
+    alignment: center;
+    spacing: 8px;
+
+    for shortcut[i] in root.shortcuts: VerticalLayout {
+        spacing: 8px;
+
+        if i > 0: Separator { }
+        HorizontalLayout {
+            alignment: space-between;
+
+            Text {
+                text: shortcut.action;
+                color: Theme.foreground;
+                font-size: Theme.text-sm;
+                vertical-alignment: center;
+            }
+            KbdGroup {
+                for key in shortcut.keys: Kbd { text: key; }
+            }
+        }
+    }
+}

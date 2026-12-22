@@ -1,0 +1,18 @@
+//! title: Celdas unidas
+//! size: 420x100
+import { Pagination } from "components/pagination.slint";
+
+export component Example inherits VerticalLayout {
+    alignment: center;
+
+    Pagination {
+        total-pages: 12;
+        current-page: 6;
+        attached: true;
+        previous-text: "";
+        next-text: "";
+        previous-label: "Página anterior";
+        next-label: "Página siguiente";
+        label: "Paginación";
+    }
+}

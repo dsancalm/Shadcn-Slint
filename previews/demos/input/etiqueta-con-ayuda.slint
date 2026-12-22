@@ -1,0 +1,34 @@
+//! title: Etiqueta con ayuda
+//! size: 340x180
+//! hover: 166,68
+import { Input } from "components/input.slint";
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Field, FieldLabel } from "components/field.slint";
+import { Tooltip } from "components/tooltip.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Field {
+    width: 280px;
+    alignment: center;
+    spacing: 8px;
+
+    HorizontalLayout {
+        alignment: start;
+        FieldLabel {
+            text: "Código de centro";
+            Tooltip {
+                text: "Está en la cabecera de tu nómina";
+                Button {
+                    icon: IconPaths.help-circle;
+                    variant: ButtonVariant.ghost;
+                    size: ButtonSize.icon-xs;
+                    accessible-label: "Dónde encontrar el código de centro";
+                }
+            }
+        }
+    }
+    Input {
+        placeholder: "MAD-014";
+        accessible-label: "Código de centro";
+    }
+}

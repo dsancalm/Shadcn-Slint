@@ -1,0 +1,28 @@
+//! title: Empieza con botón de inicio
+//! size: 380x80
+import { Breadcrumb } from "components/breadcrumb.slint";
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    alignment: center;
+    cross-axis-alignment: center;
+    spacing: 10px;
+
+    Button {
+        icon: IconPaths.home;
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon-sm;
+        accessible-label: "Inicio";
+    }
+    Icon {
+        source: IconPaths.chevron-right;
+        size: 14px;
+        color: Theme.muted-foreground;
+    }
+    Breadcrumb {
+        items: [{ text: "Recetas" }, { text: "Sopas y cremas" }];
+        label: "Ruta";
+    }
+}

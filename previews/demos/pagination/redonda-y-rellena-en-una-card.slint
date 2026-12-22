@@ -1,0 +1,41 @@
+//! title: Redonda y rellena en Card
+//! size: 440x330
+import { Pagination } from "components/pagination.slint";
+import { ButtonVariant } from "components/button.slint";
+import { Card, CardContent, CardHeader, CardTitle } from "components/card.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Card {
+    property <[[string]]> pages: [
+        ["Factura de enero", "Factura de febrero", "Factura de marzo"],
+        ["Factura de abril", "Factura de mayo", "Factura de junio"],
+        ["Factura de julio", "Factura de agosto", "Factura de septiembre"],
+    ];
+
+    width: 380px;
+
+    CardHeader {
+        CardTitle { text: "Facturas"; }
+    }
+    CardContent {
+        spacing: 12px;
+
+        for invoice in root.pages[pager.current-page - 1]: Text {
+            text: invoice;
+            color: Theme.card-foreground;
+            font-size: Theme.text-sm;
+        }
+    }
+    CardContent {
+        pager := Pagination {
+            total-pages: 3;
+            button-radius: 18px;
+            active-variant: ButtonVariant.default;
+            previous-text: "";
+            next-text: "";
+            previous-label: "Página anterior";
+            next-label: "Página siguiente";
+            label: "Paginación";
+        }
+    }
+}

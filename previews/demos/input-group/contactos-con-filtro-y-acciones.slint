@@ -1,0 +1,34 @@
+//! title: Contactos con filtro y acciones
+//! size: 440x100
+import { IconPaths } from "components/icon-paths.slint";
+import { Separator, SeparatorOrientation } from "components/separator.slint";
+import { ButtonVariant, InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupButton, InputGroupButtonSize, InputGroupInput, InputGroupText } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    property <bool> favorites;
+
+    width: 380px;
+    alignment: center;
+
+    InputGroup {
+        focused: query.has-focus;
+
+        InputGroupAddon { InputGroupText { icon: IconPaths.users; } }
+        query := InputGroupInput {
+            placeholder: root.favorites ? "Buscar en favoritos" : "Buscar contactos";
+            label: "Buscar contactos";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            InputGroupButton {
+                icon: IconPaths.star;
+                label: root.favorites ? "Ver todos" : "Ver solo favoritos";
+                variant: root.favorites ? ButtonVariant.secondary : ButtonVariant.ghost;
+                size: InputGroupButtonSize.icon-xs;
+                clicked => { root.favorites = !root.favorites; }
+            }
+            Separator { orientation: SeparatorOrientation.vertical; height: 16px; y: (parent.height - self.height) / 2; }
+            InputGroupButton { text: "Añadir"; icon: IconPaths.user-plus; variant: ButtonVariant.outline; }
+        }
+    }
+}

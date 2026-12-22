@@ -1,0 +1,23 @@
+//! title: Separador horizontal
+//! size: 360x150
+import { Separator } from "components/separator.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    width: 280px;
+    alignment: center;
+    spacing: 12px;
+
+    Text {
+        text: "Biblioteca municipal";
+        color: Theme.foreground;
+        font-size: Theme.text-sm;
+        font-weight: Theme.font-medium;
+    }
+    Separator { }
+    Text {
+        text: "Abierta de lunes a sábado.";
+        color: Theme.muted-foreground;
+        font-size: Theme.text-sm;
+    }
+}

@@ -1,0 +1,41 @@
+//! title: Contraseña con enlace y ojo
+//! size: 360x140
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Field, FieldLabel } from "components/field.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupButton, InputGroupButtonSize, InputGroupInput } from "components/input-group.slint";
+
+export component Example inherits Field {
+    property <bool> shown;
+
+    width: 300px;
+    alignment: center;
+    spacing: 4px;
+
+    HorizontalLayout {
+        alignment: space-between;
+        FieldLabel { text: "Contraseña"; }
+        Button {
+            text: "¿La has olvidado?";
+            variant: ButtonVariant.link;
+            size: ButtonSize.xs;
+        }
+    }
+    InputGroup {
+        focused: password.has-focus;
+        password := InputGroupInput {
+            text: "cielo-abierto-7";
+            input-type: root.shown ? InputType.text : InputType.password;
+            label: "Contraseña";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            InputGroupButton {
+                icon: root.shown ? IconPaths.eye-off : IconPaths.eye;
+                label: root.shown ? "Ocultar contraseña" : "Mostrar contraseña";
+                size: InputGroupButtonSize.icon-xs;
+                clicked => { root.shown = !root.shown; }
+            }
+        }
+    }
+}

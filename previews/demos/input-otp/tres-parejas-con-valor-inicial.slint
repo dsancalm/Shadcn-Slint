@@ -1,0 +1,17 @@
+//! title: Tres parejas con valor inicial
+//! size: 380x100
+import { InputOTP } from "components/input-otp.slint";
+
+export component Example inherits VerticalLayout {
+    alignment: center;
+
+    HorizontalLayout {
+        alignment: center;
+        InputOTP {
+            label: "Código de vinculación";
+            group-size: 2;
+            digits-only: true;
+            default-value: ["4", "8", "2", "7"];
+        }
+    }
+}

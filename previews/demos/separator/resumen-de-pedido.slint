@@ -1,0 +1,43 @@
+//! title: Resumen de pedido
+//! size: 380x300
+import { Separator } from "components/separator.slint";
+import { Card, CardContent, CardHeader, CardTitle } from "components/card.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Line inherits HorizontalLayout {
+    in property <string> concept;
+    in property <string> amount;
+    in property <bool> total;
+
+    Text {
+        horizontal-stretch: 1;
+        text: root.concept;
+        color: root.total ? Theme.card-foreground : Theme.muted-foreground;
+        font-size: Theme.text-sm;
+        font-weight: root.total ? Theme.font-semibold : Theme.font-normal;
+    }
+    Text {
+        text: root.amount;
+        color: Theme.card-foreground;
+        font-size: Theme.text-sm;
+        font-weight: root.total ? Theme.font-semibold : Theme.font-normal;
+    }
+}
+
+export component Example inherits Card {
+    width: 320px;
+
+    CardHeader {
+        CardTitle { text: "Tu pedido"; }
+    }
+    CardContent {
+        spacing: 12px;
+
+        Line { concept: "2 × Maceta de barro"; amount: "24,00 €"; }
+        Line { concept: "1 × Saco de sustrato"; amount: "8,50 €"; }
+        Separator { }
+        Line { concept: "Envío"; amount: "4,95 €"; }
+        Separator { }
+        Line { concept: "Total"; amount: "37,45 €"; total: true; }
+    }
+}

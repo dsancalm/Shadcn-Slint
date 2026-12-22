@@ -1,0 +1,28 @@
+//! title: Importe con dos separadores
+//! size: 380x100
+import { Separator, SeparatorOrientation } from "components/separator.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupInput, InputGroupText } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    alignment: center;
+
+    InputGroup {
+        focused: amount.has-focus;
+
+        InputGroupAddon {
+            InputGroupText { text: "Total"; }
+            Separator { orientation: SeparatorOrientation.vertical; height: 16px; y: (parent.height - self.height) / 2; }
+        }
+        amount := InputGroupInput {
+            input-type: InputType.decimal;
+            text: "1249,90";
+            label: "Importe total en euros";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            Separator { orientation: SeparatorOrientation.vertical; height: 16px; y: (parent.height - self.height) / 2; }
+            InputGroupText { text: "EUR"; }
+        }
+    }
+}

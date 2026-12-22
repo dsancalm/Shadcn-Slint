@@ -1,0 +1,24 @@
+//! title: Dentro de un campo
+//! size: 340x100
+import { Kbd } from "components/kbd.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupInput, InputGroupText } from "components/input-group.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    width: 280px;
+    alignment: center;
+
+    InputGroup {
+        focused: query.has-focus;
+
+        InputGroupAddon { InputGroupText { icon: IconPaths.search; } }
+        query := InputGroupInput {
+            placeholder: "Buscar clientes";
+            label: "Buscar clientes";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            Kbd { y: (parent.height - self.height) / 2; text: "/"; }
+        }
+    }
+}

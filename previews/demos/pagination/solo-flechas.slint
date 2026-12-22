@@ -1,0 +1,29 @@
+//! title: Solo flechas
+//! size: 240x100
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    property <int> page: 1;
+
+    alignment: center;
+    cross-axis-alignment: center;
+    spacing: 8px;
+
+    Button {
+        icon: IconPaths.chevron-left;
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon;
+        accessible-label: "Página anterior";
+        enabled: root.page > 1;
+        clicked => { root.page -= 1; }
+    }
+    Button {
+        icon: IconPaths.chevron-right;
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon;
+        accessible-label: "Página siguiente";
+        enabled: root.page < 5;
+        clicked => { root.page += 1; }
+    }
+}

@@ -1,0 +1,33 @@
+//! title: En badges
+//! size: 440x80
+import { Spinner } from "components/spinner.slint";
+import { Badge, BadgeAppearance, BadgeVariant } from "components/badge.slint";
+
+export component Example inherits HorizontalLayout {
+    alignment: center;
+    cross-axis-alignment: center;
+    spacing: 8px;
+
+    queued := Badge {
+        text: "En cola";
+        variant: BadgeVariant.secondary;
+        Spinner { size: 12px; color: queued.content-color; label: "En cola"; }
+    }
+    uploading := Badge {
+        text: "Subiendo";
+        variant: BadgeVariant.info;
+        appearance: BadgeAppearance.soft;
+        Spinner { size: 12px; color: uploading.content-color; label: "Subiendo"; }
+    }
+    reviewing := Badge {
+        text: "Revisando";
+        variant: BadgeVariant.warning;
+        appearance: BadgeAppearance.soft;
+        Spinner { size: 12px; color: reviewing.content-color; label: "Revisando"; }
+    }
+    deploying := Badge {
+        text: "Desplegando";
+        variant: BadgeVariant.outline;
+        Spinner { size: 12px; color: deploying.content-color; label: "Desplegando"; }
+    }
+}

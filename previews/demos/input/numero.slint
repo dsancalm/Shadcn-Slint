@@ -1,0 +1,17 @@
+//! title: Campo numérico
+//! size: 300x160
+import { Input } from "components/input.slint";
+import { Field, FieldDescription, FieldLabel } from "components/field.slint";
+
+export component Example inherits Field {
+    width: 240px;
+    alignment: center;
+
+    FieldLabel { text: "Comensales"; }
+    Input {
+        input-type: InputType.number;
+        text: "4";
+        accessible-label: "Comensales";
+    }
+    FieldDescription { text: "Máximo 12 por reserva."; }
+}

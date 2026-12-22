@@ -1,0 +1,17 @@
+//! title: Separador propio
+//! size: 380x80
+import { Breadcrumb } from "components/breadcrumb.slint";
+
+export component Example inherits VerticalLayout {
+    alignment: center;
+
+    HorizontalLayout {
+        alignment: center;
+        Breadcrumb {
+            // Cualquier trazo en una cuadrícula de 24×24: aquí, un rombo.
+            separator: "M 12 7 L 17 12 L 12 17 L 7 12 Z";
+            items: [{ text: "Museo" }, { text: "Sala 2" }, { text: "Cartografía" }];
+            label: "Ruta";
+        }
+    }
+}

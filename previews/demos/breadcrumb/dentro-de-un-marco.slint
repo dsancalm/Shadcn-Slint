@@ -1,0 +1,29 @@
+//! title: Dentro de un marco
+//! size: 380x100
+import { Breadcrumb } from "components/breadcrumb.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    alignment: center;
+
+    HorizontalLayout {
+        alignment: center;
+
+        Rectangle {
+            border-radius: Theme.radius-md;
+            border-width: 1px;
+            border-color: Theme.border;
+
+            HorizontalLayout {
+                padding: 10px;
+                padding-left: 14px;
+                padding-right: 14px;
+
+                Breadcrumb {
+                    items: [{ text: "Panel" }, { text: "Envíos" }, { text: "En reparto" }];
+                    label: "Ruta";
+                }
+            }
+        }
+    }
+}
