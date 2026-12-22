@@ -1,63 +1,42 @@
 //! title: Dos selectores unidos
-//! size: 360x220
-//! top
-import { Button, ButtonVariant } from "components/button.slint";
-import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
-import { IconPaths } from "components/icon-paths.slint";
+//! size: 380x120
+import { Select } from "components/select.slint";
+import { Theme } from "theme/tokens.slint";
+
+// Caja con borde para un Select sin borde: así puede unirse a lo que tenga al lado.
+component Marco inherits Rectangle {
+    height: 36px;
+    border-width: 1px;
+    border-color: Theme.input;
+    background: Theme.is-dark ? Theme.input.transparentize(70%) : Theme.background;
+}
 
 export component Example inherits HorizontalLayout {
-    property <int> divisa;
-    property <int> ciclo;
-
     spacing: -1px;
     alignment: center;
 
-    Rectangle {
-        height: moneda-boton.height;
+    Marco {
+        width: 130px;
+        border-top-left-radius: Theme.radius-md;
+        border-bottom-left-radius: Theme.radius-md;
 
-        moneda-boton := Button {
-            text: ["Euros", "Dólares", "Libras"][root.divisa];
-            icon: IconPaths.chevrons-up-down;
-            icon-after: true;
-            variant: ButtonVariant.outline;
-            accessible-label: "Moneda: " + self.text;
-            clicked => { moneda.open = true; }
-            border-top-right-radius: 0;
-            border-bottom-right-radius: 0;
-        }
-        moneda := DropdownMenu {
-            align: OverlayAlign.start;
-            min-menu-width: 160px;
-            items: [
-                { label: "Euros", checkable: true, checked: root.divisa == 0 },
-                { label: "Dólares", checkable: true, checked: root.divisa == 1 },
-                { label: "Libras", checkable: true, checked: root.divisa == 2 },
-            ];
-            selected(index) => { root.divisa = index; }
+        Select {
+            borderless: true;
+            accessible-label: "Moneda";
+            options: ["Euros", "Dólares", "Libras"];
+            current-index: 0;
         }
     }
-    Rectangle {
-        height: periodo-boton.height;
+    Marco {
+        width: 180px;
+        border-top-right-radius: Theme.radius-md;
+        border-bottom-right-radius: Theme.radius-md;
 
-        periodo-boton := Button {
-            text: ["Cada mes", "Cada trimestre", "Cada año"][root.ciclo];
-            icon: IconPaths.chevrons-up-down;
-            icon-after: true;
-            variant: ButtonVariant.outline;
-            accessible-label: "Periodo: " + self.text;
-            clicked => { periodo.open = true; }
-            border-top-left-radius: 0;
-            border-bottom-left-radius: 0;
-        }
-        periodo := DropdownMenu {
-            align: OverlayAlign.start;
-            min-menu-width: 160px;
-            items: [
-                { label: "Cada mes", checkable: true, checked: root.ciclo == 0 },
-                { label: "Cada trimestre", checkable: true, checked: root.ciclo == 1 },
-                { label: "Cada año", checkable: true, checked: root.ciclo == 2 },
-            ];
-            selected(index) => { root.ciclo = index; }
+        Select {
+            borderless: true;
+            accessible-label: "Periodo";
+            options: ["Cada mes", "Cada trimestre", "Cada año"];
+            current-index: 0;
         }
     }
 }
