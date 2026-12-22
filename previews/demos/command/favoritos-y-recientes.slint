@@ -1,0 +1,30 @@
+//! title: Favoritos y recientes
+//! size: 420x340
+import { Command } from "components/command.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Command {
+    width: 360px;
+    border-width: 1px;
+    border-color: Theme.border;
+    placeholder: "Buscar un informe…";
+    empty-text: "Sin resultados.";
+    groups: [
+        {
+            heading: "Favoritos",
+            items: [
+                { label: "Ventas por tienda", icon: IconPaths.star },
+                { label: "Horas extra", icon: IconPaths.star },
+            ],
+        },
+        {
+            heading: "Recientes",
+            items: [
+                { label: "Inventario de noviembre", icon: IconPaths.history },
+                { label: "Gasto en transporte", icon: IconPaths.history },
+                { label: "Altas y bajas", icon: IconPaths.history },
+            ],
+        },
+    ];
+}

@@ -914,7 +914,7 @@
     "command": {
       "type": "registry:ui",
       "title": "Command",
-      "description": "Paleta de comandos: campo de búsqueda y lista agrupada que se filtra al escribir, con estado vacío, atajos y elementos deshabilitados; flechas y Enter para elegir.",
+      "description": "Paleta de comandos: campo de búsqueda y lista agrupada que se filtra al escribir, con estado vacío, atajos, avatar, ruta o badge en cada fila y elementos deshabilitados; flechas y Enter para elegir.",
       "category": "overlay",
       "files": [
         "components/command.slint"
@@ -922,7 +922,9 @@
       "requires": [
         "theme",
         "input",
-        "icon"
+        "icon",
+        "avatar",
+        "badge"
       ],
       "a11y": {
         "focusable": true,

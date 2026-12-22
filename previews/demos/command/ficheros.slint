@@ -1,0 +1,22 @@
+//! title: Ficheros con ruta y tipo
+//! size: 500x320
+import { Command, BadgeVariant } from "components/command.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Command {
+    width: 440px;
+    border-width: 1px;
+    border-color: Theme.border;
+    placeholder: "Abrir fichero…";
+    empty-text: "No hay ficheros así.";
+    groups: [{
+        heading: "Recientes",
+        items: [
+            { label: "button.slint", icon: IconPaths.code, detail: "registry/components", badge: "Slint", badge-tone: BadgeVariant.info },
+            { label: "registry.json", icon: IconPaths.database, detail: "registry", badge: "JSON", badge-tone: BadgeVariant.warning },
+            { label: "README.md", icon: IconPaths.file, detail: "raíz del proyecto", badge: "Markdown", badge-tone: BadgeVariant.success },
+            { label: "logo.svg", icon: IconPaths.image, detail: "public/marca", badge: "Imagen", badge-tone: BadgeVariant.secondary },
+        ],
+    }];
+}
