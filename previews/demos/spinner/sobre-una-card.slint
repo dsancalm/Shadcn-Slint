@@ -1,0 +1,32 @@
+//! title: Sobre una Card
+//! size: 340x220
+import { Spinner } from "components/spinner.slint";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "components/card.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    width: 280px;
+    alignment: center;
+
+    Rectangle {
+        card := Card {
+            CardHeader {
+                CardDescription { text: "Visitas de hoy"; }
+                CardTitle { text: "1.284"; font-size: Theme.text-3xl; }
+            }
+            CardContent {
+                Text {
+                    text: "Un 12 % más que ayer a esta hora.";
+                    color: Theme.muted-foreground;
+                    font-size: Theme.text-sm;
+                }
+            }
+        }
+        Rectangle {
+            border-radius: card.border-radius;
+            background: Theme.card.transparentize(30%);
+
+            Spinner { size: 32px; label: "Actualizando las visitas"; }
+        }
+    }
+}

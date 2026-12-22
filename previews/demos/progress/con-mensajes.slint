@@ -1,0 +1,32 @@
+//! title: Con mensajes
+//! size: 380x160
+import { Theme } from "theme/tokens.slint";
+import { Progress } from "components/progress.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+
+export component Example inherits VerticalLayout {
+    width: 300px;
+    spacing: 12px;
+
+    property <int> value: 40;
+
+    Progress { value: root.value; }
+    Text {
+        text: root.value < 35 ? "Comprobando los archivos…"
+            : root.value < 70 ? "Copiando tus fotos…"
+            : root.value < 100 ? "Ya casi está…"
+            : "Copia terminada.";
+        color: Theme.muted-foreground;
+        font-size: Theme.text-sm;
+        horizontal-alignment: center;
+    }
+    HorizontalLayout {
+        alignment: center;
+        Button {
+            text: root.value < 100 ? "Avanzar" : "Empezar de nuevo";
+            variant: ButtonVariant.outline;
+            size: ButtonSize.sm;
+            clicked => { root.value = root.value < 100 ? min(100, root.value + 20) : 0; }
+        }
+    }
+}

@@ -1,0 +1,20 @@
+//! title: Grupo
+//! size: 360x230
+import { Checkbox } from "components/checkbox.slint";
+import { FieldSet, FieldLegend, Field } from "components/field.slint";
+
+export component Example inherits FieldSet {
+    width: 300px;
+    spacing: 16px;
+
+    FieldLegend {
+        text: "Mostrar en el escritorio";
+        description: "Elige lo que quieres ver al arrancar.";
+    }
+    Field {
+        Checkbox { text: "Discos externos"; checked: true; }
+        Checkbox { text: "Unidades de red"; }
+        Checkbox { text: "Papelera"; checked: true; }
+        Checkbox { text: "Descargas recientes"; }
+    }
+}

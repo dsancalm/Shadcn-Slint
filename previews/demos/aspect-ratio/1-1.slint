@@ -1,0 +1,16 @@
+//! title: Cuadrada 1:1
+//! size: 300x300
+import { AspectRatio } from "components/aspect-ratio.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits AspectRatio {
+    width: 220px;
+    ratio: 1;
+    border-radius: Theme.radius-lg;
+
+    Rectangle {
+        background: @linear-gradient(135deg, Theme.chart-2, Theme.chart-3);
+        Icon { source: IconPaths.shopping-bag; size: 64px; color: white; }
+    }
+}

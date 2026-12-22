@@ -1,0 +1,58 @@
+//! title: Lista de atajos
+//! size: 600x480
+//! fill
+//! click: 300,240
+import { Button, ButtonVariant } from "components/button.slint";
+import { Dialog } from "components/dialog.slint";
+import { Kbd, KbdGroup } from "components/kbd.slint";
+import { Separator } from "components/separator.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+
+            Button {
+                text: "Atajos de teclado";
+                variant: ButtonVariant.outline;
+                clicked => { dialog.open = true; }
+            }
+        }
+    }
+
+    dialog := Dialog {
+        title: "Atajos de teclado";
+        max-panel-width: 400px;
+        close-label: "Cerrar";
+
+        VerticalLayout {
+            spacing: 10px;
+
+            for shortcut in [
+                { action: "Buscar", first: "Ctrl", second: "K" },
+                { action: "Nueva tarea", first: "Ctrl", second: "N" },
+                { action: "Guardar", first: "Ctrl", second: "S" },
+                { action: "Deshacer", first: "Ctrl", second: "Z" },
+                { action: "Ir a la bandeja", first: "G", second: "B" },
+                { action: "Ayuda", first: "Mayús", second: "?" },
+            ]: HorizontalLayout {
+                Text {
+                    text: shortcut.action;
+                    color: Theme.foreground;
+                    font-size: Theme.text-sm;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                }
+                KbdGroup {
+                    horizontal-stretch: 0;
+
+                    Kbd { text: shortcut.first; }
+                    Kbd { text: shortcut.second; }
+                }
+            }
+        }
+    }
+}

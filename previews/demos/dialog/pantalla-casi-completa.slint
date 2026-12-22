@@ -1,0 +1,58 @@
+//! title: Casi a pantalla completa
+//! size: 720x480
+//! fill
+//! click: 360,240
+import { Button, ButtonVariant } from "components/button.slint";
+import { Dialog, DialogFooter } from "components/dialog.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+
+            Button {
+                text: "Abrir vista previa";
+                variant: ButtonVariant.outline;
+                clicked => { dialog.open = true; }
+            }
+        }
+    }
+
+    dialog := Dialog {
+        title: "Vista previa del cartel";
+        description: "cartel-feria-2027.pdf · A3 vertical";
+        max-panel-width: root.width - 48px;
+        close-label: "Cerrar";
+
+        Rectangle {
+            height: root.height - 240px;
+            border-radius: Theme.radius-md;
+            background: Theme.muted;
+
+            Icon {
+                source: IconPaths.image;
+                size: 48px;
+                color: Theme.muted-foreground;
+                accessible-role: image;
+                accessible-label: "Cartel de la feria";
+            }
+        }
+        DialogFooter {
+            Button {
+                text: "Cerrar";
+                variant: ButtonVariant.outline;
+                clicked => { dialog.open = false; }
+            }
+            Button {
+                text: "Descargar";
+                icon: IconPaths.download;
+                clicked => { dialog.open = false; }
+            }
+        }
+    }
+}

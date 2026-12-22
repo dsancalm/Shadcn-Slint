@@ -1,0 +1,28 @@
+//! title: Búsqueda sin resultados
+//! size: 440x320
+import { Empty, EmptyHeader, EmptyMedia, EmptyMediaVariant, EmptyContent, EmptyTitle, EmptyDescription } from "components/empty.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Input } from "components/input.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Empty {
+    in-out property <string> query: "bicicleta plegable";
+    callback search(text: string);
+
+    width: 400px;
+
+    EmptyHeader {
+        EmptyMedia { icon: IconPaths.search; variant: EmptyMediaVariant.icon; }
+        EmptyTitle { text: "Sin resultados"; }
+        EmptyDescription { text: root.query == "" ? "Escribe algo para buscar en el catálogo." : "No encontramos nada para «" + root.query + "». Prueba con menos palabras."; }
+    }
+    EmptyContent {
+        Input {
+            width: 280px;
+            text <=> root.query;
+            placeholder: "Buscar en el catálogo";
+            accepted(text) => { root.search(text); }
+        }
+        Button { text: "Borrar búsqueda"; variant: ButtonVariant.ghost; size: ButtonSize.sm; enabled: root.query != ""; clicked => { root.query = ""; } }
+    }
+}

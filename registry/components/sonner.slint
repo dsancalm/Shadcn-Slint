@@ -1,6 +1,7 @@
 // Pila de notificaciones al estilo de sonner: se apilan en una esquina y se despliegan al pasar el ratón.
 // Entran deslizándose, se cierran solas (o con su botón o Escape) y se desvanecen; los lectores de pantalla las anuncian.
 // Ponlo como último hijo de la ventana; los datos llegan como modelo `[SonnerToast]` y tú quitas cada toast en `dismissed`.
+// Para un aviso con contenido propio, mete SonnerCard dentro del Toaster.
 
 import { Theme } from "../theme/tokens.slint";
 import { Button, ButtonVariant, ButtonSize } from "button.slint";
@@ -16,6 +17,110 @@ export struct SonnerToast {
     description: string,
     /// Texto del botón de acción; vacío = sin botón.
     action: string,
+    /// Texto del botón de cancelar; vacío = sin botón.
+    cancel: string,
+    /// Icono propio (un trazo de IconPaths); vacío, el del tipo.
+    icon: string,
+    /// Color del icono y, con `colored-border`, del borde. Transparente: el del texto.
+    color: color,
+    colored-border: bool,
+    /// Fondo y texto intercambiados.
+    invert: bool,
+    /// Tiempo en pantalla de este aviso. 0s usa el `duration` del Toaster; negativo, no caduca.
+    duration: duration,
+}
+
+/// Aviso con contenido propio (como `toast.custom` de sonner): avatar, progreso, varios botones…
+/// Ponlo dentro del Toaster, que lo apila junto a los demás, y ábrelo con `open = true`.
+/// Escribe tus textos con `content-color` y `muted-color` para que se lean también con `invert`,
+/// y sobre fondo invertido usa botones `secondary`.
+export component SonnerCard inherits Rectangle {
+    in-out property <bool> open;
+    /// Fondo y texto intercambiados.
+    in property <bool> invert;
+    /// Color del borde; transparente, el del tema.
+    in property <color> accent-color: transparent;
+    /// Tiempo hasta cerrarse solo (pausa al pasar el ratón); 0s lo deja hasta que se cierra.
+    in property <duration> duration;
+    /// Muestra un botón de cierre en la esquina.
+    in property <bool> close-button;
+    in property <string> close-label: "Close";
+    out property <color> content-color: invert ? Theme.background : Theme.popover-foreground;
+    out property <color> muted-color: invert ? Theme.background.transparentize(25%) : Theme.muted-foreground;
+    /// Se cerró solo, con su botón o con Escape.
+    callback dismissed();
+
+    public function close() {
+        if root.open {
+            root.open = false;
+            root.dismissed();
+        }
+    }
+
+    preferred-width: 356px;
+    // Pon `accessible-label` con lo que dice el aviso.
+    accessible-role: groupbox;
+    accessible-live-region: polite;
+    height: open ? content.preferred-height : 0;
+    animate height { duration: Theme.duration-normal; easing: ease-out; }
+
+    Timer {
+        interval: root.duration;
+        running: root.open && root.duration > 0 && !hover.has-hover;
+        triggered => { root.close(); }
+    }
+
+    Rectangle {
+        y: root.open ? 0 : 16px;
+        height: content.preferred-height;
+        opacity: root.open ? 1 : 0;
+        // Invisible del todo, para que no reciba clics ni foco.
+        visible: self.opacity > 0;
+        background: root.invert ? Theme.foreground : Theme.popover;
+        border-width: 1px;
+        border-color: root.accent-color.alpha > 0 ? root.accent-color : root.invert ? Theme.foreground : Theme.border;
+        border-radius: Theme.radius-lg;
+        drop-shadow-offset-y: 4px;
+        drop-shadow-blur: 12px;
+        drop-shadow-color: Theme.overlay.transparentize(80%);
+        animate y, opacity { duration: Theme.duration-normal; easing: ease-out; }
+
+        FocusScope {
+            focus-on-click: false;
+            focus-on-tab-navigation: false;
+            key-pressed(event) => {
+                if event.text == Key.Escape {
+                    root.close();
+                    return accept;
+                }
+                reject
+            }
+
+            hover := TouchArea {
+                content := VerticalLayout {
+                    padding: 16px;
+                    spacing: 12px;
+                    @children
+                }
+
+                if root.close-button: Button {
+                    x: -7px;
+                    y: -7px;
+                    width: 20px;
+                    height: 20px;
+                    icon: IconPaths.x;
+                    variant: ButtonVariant.ghost;
+                    size: ButtonSize.icon-xs;
+                    accessible-label: root.close-label;
+                    border-radius: 10px;
+                    border-width: 1px;
+                    border-color: Theme.border;
+                    background: Theme.popover;
+                    clicked => { root.close(); }
+                }
+            }
+        }
+    }
 }
 
 export component Toaster inherits Rectangle {
@@ -35,6 +140,8 @@ export component Toaster inherits Rectangle {
     in property <string> close-label: "Close";
     /// Se pulsó el botón de acción del toast `index` (después se cierra solo, como en sonner).
     callback action-clicked(index: int);
+    /// Se pulsó el botón de cancelar del toast `index` (después se cierra solo).
+    callback cancel-clicked(index: int);
     /// El toast `index` terminó de desvanecerse (caducó o se cerró): quítalo del modelo.
     callback dismissed(index: int);
 
@@ -45,19 +152,21 @@ export component Toaster inherits Rectangle {
     property <bool> top: position == SonnerPosition.top-left || position == SonnerPosition.top-center || position == SonnerPosition.top-right;
     property <bool> expanded: expand || stack.has-hover;
 
+    property <length> between: toasts.length > 0 && custom.preferred-height > 0 ? gap : 0;
+
     stack := TouchArea {
         x: root.position == SonnerPosition.top-left || root.position == SonnerPosition.bottom-left ? root.offset
             : root.position == SonnerPosition.top-center || root.position == SonnerPosition.bottom-center ? (root.width - root.toast-width) / 2
             : root.width - root.offset - root.toast-width;
         y: root.top ? root.offset : root.height - root.offset - self.height;
         width: root.toast-width;
-        height: list.preferred-height;
+        height: list.preferred-height + custom.preferred-height + root.between;
 
         list := FlexboxLayout {
             x: 0;
-            y: 0;
+            y: root.top ? custom.preferred-height + root.between : 0;
             width: parent.width;
-            height: parent.height;
+            height: self.preferred-height;
             // Arriba, el más reciente va primero: se invierte el orden del modelo.
             flex-direction: root.top ? FlexboxLayoutDirection.column-reverse : FlexboxLayoutDirection.column;
             flex-wrap: FlexboxLayoutWrap.no-wrap;
@@ -72,6 +181,10 @@ export component Toaster inherits Rectangle {
                 property <bool> entered;
                 property <bool> leaving;
                 property <bool> done;
+                property <duration> lifetime: toast.duration != 0 ? toast.duration : root.duration;
+                property <color> fg: toast.invert ? Theme.background : Theme.popover-foreground;
+                property <color> tone: toast.color.alpha > 0 ? toast.color : fg;
+                property <bool> has-icon: toast.icon != "" || toast.type != SonnerType.default;
 
                 // Plegada, solo ocupa sitio el de delante; desplegada, cada uno más su hueco.
                 height: !shown || leaving ? 0 : root.expanded ? full-height + gap-after : is-front ? full-height : 0;
@@ -81,8 +194,8 @@ export component Toaster inherits Rectangle {
 
                 // Cierre automático; se detiene mientras el puntero está encima.
                 Timer {
-                    interval: root.duration;
-                    running: root.duration > 0 && toast.type != SonnerType.loading && !slot.leaving && !stack.has-hover;
+                    interval: slot.lifetime;
+                    running: slot.lifetime > 0 && toast.type != SonnerType.loading && !slot.leaving && !stack.has-hover;
                     triggered => { slot.leaving = true; }
                 }
                 // Avisa cuando termina el desvanecimiento.
@@ -110,9 +223,9 @@ export component Toaster inherits Rectangle {
                         + (slot.entered ? 0 : root.top ? -16px : 16px);
                     height: root.expanded || slot.is-front ? slot.full-height : self.peek + 32px;
                     opacity: slot.shown && slot.entered && !slot.leaving ? 1 : 0;
-                    background: Theme.popover;
+                    background: toast.invert ? Theme.foreground : Theme.popover;
                     border-width: 1px;
-                    border-color: Theme.border;
+                    border-color: toast.colored-border ? slot.tone : toast.invert ? Theme.foreground : Theme.border;
                     border-radius: Theme.radius-lg;
                     drop-shadow-offset-y: 4px;
                     drop-shadow-blur: 12px;
@@ -140,17 +253,18 @@ export component Toaster inherits Rectangle {
                             opacity: root.expanded || slot.is-front ? 1 : 0;
                             animate opacity { duration: Theme.duration-normal; }
                             padding: 16px;
-                            padding-left: toast.type == SonnerType.default ? 16px : 13px;
+                            padding-left: slot.has-icon ? 13px : 16px;
                             spacing: 10px;
 
-                            if toast.type != SonnerType.default: Icon {
+                            if slot.has-icon: Icon {
                                 y: (parent.height - self.height) / 2;
-                                source: toast.type == SonnerType.success ? IconPaths.check-circle
+                                source: toast.icon != "" ? toast.icon
+                                    : toast.type == SonnerType.success ? IconPaths.check-circle
                                     : toast.type == SonnerType.info ? IconPaths.info
                                     : toast.type == SonnerType.warning ? IconPaths.alert-triangle
                                     : toast.type == SonnerType.error ? IconPaths.octagon-x
                                     : IconPaths.loader;
-                                color: Theme.popover-foreground;
+                                color: slot.tone;
                                 transform-rotation: toast.type == SonnerType.loading ? mod(animation-tick() / 1ms, 1000) * 0.36deg : 0;
                             }
 
@@ -160,16 +274,30 @@ export component Toaster inherits Rectangle {
                                 horizontal-stretch: 1;
                                 Text {
                                     text: toast.title;
-                                    color: Theme.popover-foreground;
+                                    color: slot.fg;
                                     font-size: 13px;
                                     font-weight: Theme.font-medium;
                                     wrap: word-wrap;
                                 }
                                 if toast.description != "": Text {
                                     text: toast.description;
-                                    color: Theme.muted-foreground;
+                                    color: toast.invert ? Theme.background.transparentize(25%) : Theme.muted-foreground;
                                     font-size: 13px;
                                     wrap: word-wrap;
+                                }
+                            }
+
+                            if toast.cancel != "": VerticalLayout {
+                                alignment: center;
+                                horizontal-stretch: 0;
+                                Button {
+                                    text: toast.cancel;
+                                    size: ButtonSize.xs;
+                                    variant: ButtonVariant.secondary;
+                                    clicked => {
+                                        root.cancel-clicked(index);
+                                        slot.leaving = true;
+                                    }
                                 }
                             }
 
@@ -179,6 +307,8 @@ export component Toaster inherits Rectangle {
                                 Button {
                                     text: toast.action;
                                     size: ButtonSize.xs;
+                                    // Sobre fondo invertido, `primary` se confundiría con él.
+                                    variant: toast.invert ? ButtonVariant.secondary : ButtonVariant.default;
                                     clicked => {
                                         root.action-clicked(index);
                                         slot.leaving = true;
@@ -205,6 +335,16 @@ export component Toaster inherits Rectangle {
                     }
                 }
             }
+        }
+
+        // Los SonnerCard, en el lado de la esquina.
+        custom := VerticalLayout {
+            x: 0;
+            y: root.top ? 0 : list.preferred-height + root.between;
+            width: parent.width;
+            height: self.preferred-height;
+            spacing: root.gap;
+            @children
         }
     }
 }

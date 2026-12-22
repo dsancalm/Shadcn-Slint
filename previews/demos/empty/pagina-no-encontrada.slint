@@ -1,0 +1,27 @@
+//! title: Página no encontrada con buscador
+//! size: 480x340
+import { Empty, EmptyHeader, EmptyContent, EmptyTitle, EmptyDescription } from "components/empty.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+import { Input } from "components/input.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Empty {
+    callback search(text: string);
+    callback go-home();
+
+    width: 420px;
+
+    Text { text: "404"; color: Theme.foreground; font-size: Theme.text-4xl; font-weight: Theme.font-semibold; }
+    EmptyHeader {
+        EmptyTitle { text: "Esta página no existe"; }
+        EmptyDescription { text: "Puede que se haya movido. Búscala o vuelve al inicio."; }
+    }
+    EmptyContent {
+        Input {
+            width: 300px;
+            placeholder: "Buscar en la web";
+            accepted(text) => { root.search(text); }
+        }
+        Button { text: "Ir al inicio"; variant: ButtonVariant.link; clicked => { root.go-home(); } }
+    }
+}

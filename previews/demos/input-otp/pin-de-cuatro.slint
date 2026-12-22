@@ -1,0 +1,22 @@
+//! title: PIN de cuatro cifras
+//! size: 300x150
+import { InputOTP } from "components/input-otp.slint";
+import { FieldDescription, FieldLabel } from "components/field.slint";
+
+export component Example inherits VerticalLayout {
+    property <bool> ready;
+
+    width: 144px;
+    alignment: center;
+    spacing: 8px;
+
+    FieldLabel { text: "PIN de la caja"; }
+    InputOTP {
+        label: "PIN de la caja";
+        maxlength: 4;
+        digits-only: true;
+        completed => { root.ready = true; }
+        changed(value) => { root.ready = value.character-count == 4; }
+    }
+    FieldDescription { text: root.ready ? "PIN anotado." : "Cuatro cifras."; }
+}

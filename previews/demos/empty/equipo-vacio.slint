@@ -1,0 +1,28 @@
+//! title: Equipo vacío
+//! size: 460x320
+import { Empty, EmptyHeader, EmptyContent, EmptyTitle, EmptyDescription } from "components/empty.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+import { Avatar, AvatarGroup } from "components/avatar.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Empty {
+    callback invite();
+    callback copy-link();
+
+    width: 400px;
+
+    AvatarGroup {
+        for tone in 3: Avatar { fallback-icon: IconPaths.user; ring: true; size: lg; }
+    }
+    EmptyHeader {
+        EmptyTitle { text: "Trabajas en solitario"; }
+        EmptyDescription { text: "Invita a tu equipo para repartir las tareas."; }
+    }
+    EmptyContent {
+        HorizontalLayout {
+            spacing: 8px;
+            Button { text: "Invitar"; icon: IconPaths.mail; clicked => { root.invite(); } }
+            Button { text: "Copiar enlace"; variant: ButtonVariant.outline; clicked => { root.copy-link(); } }
+        }
+    }
+}

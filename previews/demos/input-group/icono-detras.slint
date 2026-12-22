@@ -1,0 +1,22 @@
+//! title: Icono detrás
+//! size: 380x100
+import { IconPaths } from "components/icon-paths.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupInput, InputGroupText } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    alignment: center;
+
+    InputGroup {
+        focused: field.has-focus;
+
+        field := InputGroupInput {
+            placeholder: "Número de tarjeta";
+            label: "Número de tarjeta";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            InputGroupText { icon: IconPaths.credit-card; }
+        }
+    }
+}

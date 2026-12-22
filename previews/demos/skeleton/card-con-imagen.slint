@@ -1,0 +1,26 @@
+//! title: Card con imagen
+//! size: 340x330
+import { Skeleton } from "components/skeleton.slint";
+import { Card } from "components/card.slint";
+
+export component Example inherits Card {
+    width: 280px;
+    clip: true;
+
+    VerticalLayout {
+        padding-left: 16px;
+        padding-right: 16px;
+        spacing: 12px;
+
+        Skeleton { height: 150px; }
+        Skeleton { width: 180px; height: 18px; }
+        VerticalLayout {
+            spacing: 8px;
+            Skeleton { height: 12px; }
+            HorizontalLayout {
+                alignment: start;
+                Skeleton { width: 160px; height: 12px; }
+            }
+        }
+    }
+}

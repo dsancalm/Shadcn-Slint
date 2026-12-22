@@ -1,0 +1,66 @@
+//! title: Selector que llena la bandeja
+//! size: 520x340
+//! click: 422,97
+import { Attachment, AttachmentAction, AttachmentGroup, AttachmentSize } from "components/attachment.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+struct File { name: string, size: string }
+
+export component Example inherits VerticalLayout {
+    // Los ficheros que ofrece la app; cámbialos por los tuyos.
+    in property <[File]> available: [
+        { name: "factura-luz.pdf", size: "96 KB" },
+        { name: "alquiler-enero.pdf", size: "120 KB" },
+        { name: "seguro-hogar.pdf", size: "1,4 MB" },
+    ];
+    in-out property <[File]> tray: [];
+
+    function attach(file: File) {
+        root.tray.push(file);
+    }
+
+    function detach(index: int) {
+        root.tray.remove(index);
+    }
+
+    width: 440px;
+    spacing: 8px;
+
+    for file in root.available: Rectangle {
+        height: 44px;
+        border-radius: Theme.radius-md;
+        border-width: 1px;
+        border-color: Theme.border;
+
+        HorizontalLayout {
+            padding: 6px;
+            padding-left: 12px;
+            spacing: 8px;
+            Text { text: file.name; color: Theme.foreground; font-size: Theme.text-sm; vertical-alignment: center; horizontal-stretch: 1; }
+            Button {
+                text: "Adjuntar";
+                icon: IconPaths.plus;
+                variant: ButtonVariant.ghost;
+                size: ButtonSize.sm;
+                horizontal-stretch: 0;
+                clicked => { root.attach(file); }
+            }
+        }
+    }
+    Text {
+        text: root.tray.length == 0 ? "La bandeja está vacía." : "En la bandeja: " + root.tray.length;
+        color: Theme.muted-foreground;
+        font-size: Theme.text-sm;
+    }
+    AttachmentGroup {
+        for file[i] in root.tray: Attachment {
+            title: file.name;
+            description: file.size;
+            icon: IconPaths.file;
+            size: AttachmentSize.sm;
+            AttachmentAction { icon: IconPaths.x; label: "Quitar " + file.name; clicked => { root.detach(i); } }
+        }
+    }
+}

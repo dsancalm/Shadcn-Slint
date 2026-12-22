@@ -1,0 +1,16 @@
+//! title: Avatar y texto
+//! size: 340x110
+import { Skeleton } from "components/skeleton.slint";
+
+export component Example inherits HorizontalLayout {
+    alignment: center;
+    cross-axis-alignment: center;
+    spacing: 12px;
+
+    Skeleton { width: 44px; height: 44px; border-radius: 22px; }
+    VerticalLayout {
+        spacing: 8px;
+        Skeleton { width: 180px; height: 14px; }
+        Skeleton { width: 120px; height: 14px; }
+    }
+}

@@ -1,0 +1,31 @@
+//! title: Personas con avatar
+//! size: 400x250
+import { RadioGroup, RadioGroupItem, RadioGroupState } from "components/radio-group.slint";
+import { Avatar } from "components/avatar.slint";
+
+export component Example inherits RadioGroup {
+    property <RadioGroupState> owner: { current: 1, count: 3 };
+
+    width: 340px;
+    spacing: 4px;
+    accessible-label: "Responsable";
+
+    RadioGroupItem {
+        group <=> root.owner; value: 0; content-padding: 10px; indicator-after: true;
+        text: "Aitana Bosch";
+        description: "Diseño de producto";
+        Avatar { box-size: 36px; fallback: "AB"; }
+    }
+    RadioGroupItem {
+        group <=> root.owner; value: 1; content-padding: 10px; indicator-after: true;
+        text: "Damián Oteo";
+        description: "Desarrollo móvil";
+        Avatar { box-size: 36px; fallback: "DO"; }
+    }
+    RadioGroupItem {
+        group <=> root.owner; value: 2; content-padding: 10px; indicator-after: true;
+        text: "Sara Quintela";
+        description: "Atención al cliente";
+        Avatar { box-size: 36px; fallback: "SQ"; }
+    }
+}

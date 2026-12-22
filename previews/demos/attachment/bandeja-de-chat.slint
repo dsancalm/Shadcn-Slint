@@ -1,0 +1,62 @@
+//! title: Bandeja sobre el chat
+//! size: 540x200
+import { Attachment, AttachmentAction, AttachmentGroup, AttachmentSize } from "components/attachment.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Input } from "components/input.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+struct File { name: string, size: string, icon: string }
+
+export component Example inherits Rectangle {
+    in-out property <[File]> files: [
+        { name: "fuga-bajo-el-fregadero.jpg", size: "1,8 MB", icon: IconPaths.image },
+        { name: "presupuesto.pdf", size: "210 KB", icon: IconPaths.file },
+    ];
+    callback send(text: string);
+
+    function remove-file(index: int) {
+        root.files.remove(index);
+    }
+
+    function submit() {
+        root.send(message.text);
+        message.text = "";
+        root.files = [];
+    }
+
+    width: 480px;
+    height: box.preferred-height;
+    border-radius: Theme.radius-xl;
+    border-width: 1px;
+    border-color: Theme.border;
+
+    box := VerticalLayout {
+        padding: 12px;
+        spacing: 8px;
+
+        if root.files.length > 0: AttachmentGroup {
+            for file[i] in root.files: Attachment {
+                title: file.name;
+                description: file.size;
+                icon: file.icon;
+                size: AttachmentSize.sm;
+                AttachmentAction { icon: IconPaths.x; label: "Quitar " + file.name; clicked => { root.remove-file(i); } }
+            }
+        }
+        HorizontalLayout {
+            spacing: 8px;
+            message := Input {
+                placeholder: "Escribe un mensaje";
+                accepted => { root.submit(); }
+            }
+            Button {
+                width: self.height;
+                icon: IconPaths.send;
+                size: ButtonSize.icon;
+                accessible-label: "Enviar";
+                clicked => { root.submit(); }
+            }
+        }
+    }
+}

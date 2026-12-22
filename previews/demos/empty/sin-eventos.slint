@@ -1,0 +1,40 @@
+//! title: Sin eventos
+//! size: 440x380
+import { Empty, EmptyHeader, EmptyContent, EmptyTitle, EmptyDescription } from "components/empty.slint";
+import { Button } from "components/button.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Empty {
+    callback schedule();
+
+    width: 380px;
+
+    // Una hoja de calendario sin nada marcado salvo hoy.
+    Rectangle {
+        width: 152px;
+        height: 120px;
+        border-radius: Theme.radius-xl;
+        border-width: 1px;
+        border-color: Theme.input;
+        background: Theme.card;
+
+        Rectangle { y: 32px; height: 1px; background: Theme.input; }
+        Text { y: 9px; text: "Enero"; color: Theme.card-foreground; font-size: Theme.text-xs; font-weight: Theme.font-medium; horizontal-alignment: center; width: parent.width; }
+        for day in 21: Rectangle {
+            x: 14px + Math.mod(day, 7) * 18px;
+            y: 46px + floor(day / 7) * 22px;
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            background: day == 9 ? Theme.primary : Theme.muted;
+        }
+    }
+    EmptyHeader {
+        EmptyTitle { text: "Sin eventos este mes"; }
+        EmptyDescription { text: "Programa una reunión o importa tu calendario."; }
+    }
+    EmptyContent {
+        Button { text: "Programar evento"; icon: IconPaths.calendar; clicked => { root.schedule(); } }
+    }
+}

@@ -1,0 +1,35 @@
+//! title: Botón ancho que abre casillas
+//! size: 360x212
+//! top
+//! set: open=true
+import { CollapsibleContent } from "components/collapsible.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+import { Checkbox } from "components/checkbox.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    in-out property <bool> open;
+
+    width: 300px;
+
+    Button {
+        text: "Filtros avanzados";
+        icon: root.open ? IconPaths.chevron-up : IconPaths.chevron-down;
+        icon-after: true;
+        variant: ButtonVariant.outline;
+        accessible-expandable: true;
+        accessible-expanded: root.open;
+        clicked => { root.open = !root.open; }
+    }
+    CollapsibleContent {
+        open: root.open;
+        VerticalLayout {
+            padding: 4px;
+            spacing: 12px;
+            Checkbox { text: "Solo con existencias"; checked: true; }
+            Checkbox { text: "Envío en 24 horas"; }
+            Checkbox { text: "Con descuento"; }
+            Checkbox { text: "Valoración de 4 o más"; }
+        }
+    }
+}

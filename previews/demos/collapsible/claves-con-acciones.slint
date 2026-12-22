@@ -1,0 +1,100 @@
+//! title: Lista de claves con acciones
+//! size: 500x290
+//! top
+//! set: open=true
+import { CollapsibleContent } from "components/collapsible.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Badge, BadgeVariant } from "components/badge.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+struct ApiKey { name: string, value: string, visible: bool }
+
+export component Example inherits VerticalLayout {
+    in-out property <bool> open;
+    in-out property <[ApiKey]> keys: [
+        { name: "Producción", value: "clave_prod_7Qm2xR9f" },
+        { name: "Pruebas", value: "clave_test_L4vn8TzK" },
+        { name: "Integración continua", value: "clave_ci_p0W3bNcE" },
+    ];
+
+    function remove-key(index: int) {
+        root.keys.remove(index);
+    }
+
+    width: 440px;
+
+    // Cabecera propia: título, recuento y dos botones.
+    HorizontalLayout {
+        spacing: 8px;
+        Text { text: "Claves de API"; color: Theme.foreground; font-size: Theme.text-sm; font-weight: Theme.font-semibold; vertical-alignment: center; }
+        VerticalLayout {
+            alignment: center;
+            Badge { text: root.keys.length; variant: BadgeVariant.secondary; }
+        }
+        Rectangle { horizontal-stretch: 1; }
+        Button {
+            text: "Nueva";
+            icon: IconPaths.plus;
+            variant: ButtonVariant.outline;
+            size: ButtonSize.sm;
+            horizontal-stretch: 0;
+            clicked => {
+                root.keys.push({ name: "Clave nueva", value: "clave_nueva_X2kd91Ha" });
+                root.open = true;
+            }
+        }
+        Button {
+            icon: IconPaths.chevrons-up-down;
+            variant: ButtonVariant.ghost;
+            size: ButtonSize.icon-sm;
+            width: self.height;
+            accessible-label: "Ver las claves";
+            accessible-expandable: true;
+            accessible-expanded: root.open;
+            clicked => { root.open = !root.open; }
+        }
+    }
+    CollapsibleContent {
+        open: root.open;
+        for key[i] in root.keys: Rectangle {
+            border-radius: Theme.radius-md;
+            border-width: 1px;
+            border-color: Theme.border;
+
+            HorizontalLayout {
+                padding: 8px;
+                padding-left: 16px;
+                spacing: 4px;
+                VerticalLayout {
+                    alignment: center;
+                    spacing: 2px;
+                    horizontal-stretch: 1;
+                    Text { text: key.name; color: Theme.foreground; font-size: Theme.text-sm; }
+                    Text {
+                        text: key.visible ? key.value : "••••••••••••••••";
+                        color: Theme.muted-foreground;
+                        font-size: Theme.text-xs;
+                        font-family: Theme.font-mono;
+                    }
+                }
+                Button {
+                    icon: key.visible ? IconPaths.eye-off : IconPaths.eye;
+                    variant: ButtonVariant.ghost;
+                    size: ButtonSize.icon-sm;
+                    width: self.height;
+                    accessible-label: (key.visible ? "Ocultar " : "Mostrar ") + key.name;
+                    clicked => { key.visible = !key.visible; }
+                }
+                Button {
+                    icon: IconPaths.trash;
+                    variant: ButtonVariant.ghost;
+                    size: ButtonSize.icon-sm;
+                    width: self.height;
+                    accessible-label: "Revocar " + key.name;
+                    clicked => { root.remove-key(i); }
+                }
+            }
+        }
+    }
+}

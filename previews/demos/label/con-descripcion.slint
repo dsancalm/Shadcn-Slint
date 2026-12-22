@@ -1,0 +1,14 @@
+//! title: Con descripción
+//! size: 380x150
+import { Label } from "components/label.slint";
+import { Input } from "components/input.slint";
+import { FieldDescription } from "components/field.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    spacing: 8px;
+
+    Label { text: "Nombre visible"; }
+    FieldDescription { text: "Es el que ven los clientes en las facturas."; }
+    Input { accessible-label: "Nombre visible"; text: "Estudio Marea"; }
+}

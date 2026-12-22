@@ -1,0 +1,23 @@
+//! title: Con imagen
+//! size: 400x400
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "components/card.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Card {
+    width: 320px;
+
+    // En tu app, cambia este rectángulo por un `Image` con tu foto e `image-fit: cover`.
+    CardContent {
+        Rectangle {
+            height: 160px;
+            border-radius: Theme.radius-md;
+            background: Theme.muted;
+            Icon { source: IconPaths.image; size: 32px; color: Theme.muted-foreground; }
+        }
+    }
+    CardHeader {
+        CardTitle { text: "Taller de cerámica"; }
+        CardDescription { text: "Martes de 18:00 a 20:00. Quedan cuatro plazas y el material está incluido."; }
+    }
+}

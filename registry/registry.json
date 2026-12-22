@@ -73,7 +73,7 @@
     "input": {
       "type": "registry:ui",
       "title": "Input",
-      "description": "Campo de texto de una línea con placeholder, tipo contraseña, estados desactivado, solo lectura e inválido, y anillo de foco; desplaza el texto para seguir al cursor.",
+      "description": "Campo de texto de una línea con placeholder, tipo contraseña, estados desactivado, solo lectura e inválido, y anillo de foco, con color propio si quieres; también solo con línea inferior o sin borde. Desplaza el texto para seguir al cursor.",
       "category": "form",
       "files": [
         "components/input.slint"
@@ -211,7 +211,7 @@
     "alert-dialog-panel": {
       "type": "registry:ui",
       "title": "Alert Dialog Panel",
-      "description": "Tarjeta de confirmación sin capa: título, descripción, icono opcional y botones Cancelar + Acción (variante configurable), en tamaño normal o sm centrado.",
+      "description": "Tarjeta de confirmación sin capa: título, descripción, icono opcional con color, contenido propio y botones Cancelar + Acción (variante configurable) o tu propio pie, en tamaño normal o sm centrado.",
       "category": "overlay",
       "files": [
         "components/alert-dialog-panel.slint"
@@ -234,12 +234,13 @@
     "alert-dialog": {
       "type": "registry:ui",
       "title": "Alert Dialog",
-      "description": "Modal de confirmación que exige respuesta: pulsar el fondo no lo cierra y Escape equivale a Cancelar; foco atrapado.",
+      "description": "Modal de confirmación que exige respuesta: pulsar el fondo no lo cierra y Escape equivale a Cancelar; foco atrapado. Admite icono de color, contenido propio y tu propio pie.",
       "category": "overlay",
       "files": [
         "components/alert-dialog.slint"
       ],
       "requires": [
+        "theme",
         "popup-helpers",
         "alert-dialog-panel"
       ],
@@ -310,11 +311,12 @@
       ],
       "requires": [
         "theme",
+        "focus-ring",
         "popup-helpers"
       ],
       "a11y": {
-        "focusable": false,
-        "keyboard": [],
+        "focusable": true,
+        "keyboard": ["Tab", "Enter", "Space"],
         "focusTrap": false,
         "escapeDismiss": false
       }
@@ -335,7 +337,7 @@
     "tabs": {
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "Pestañas con lista segmentada o variante de línea, iconos y pestañas desactivadas; flechas, Inicio y Fin cambian de pestaña y TabsContent agrupa el panel.",
+      "description": "Pestañas con lista segmentada o variante de línea, iconos, contador y pestañas desactivadas, en horizontal o en vertical; flechas, Inicio y Fin cambian de pestaña y TabsContent agrupa el panel.",
       "category": "navigation",
       "files": [
         "components/tabs.slint"
@@ -343,7 +345,8 @@
       "requires": [
         "theme",
         "focus-ring",
-        "icon"
+        "icon",
+        "badge"
       ],
       "a11y": {
         "focusable": true,
@@ -359,7 +362,7 @@
     "checkbox": {
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "Casilla de verificación con check dibujado, estado indeterminado, estado inválido y etiqueta opcional que también responde al clic; Espacio la alterna.",
+      "description": "Casilla de verificación con estado indeterminado, estado inválido, color y redondeo propios, y etiqueta opcional que responde al clic y se puede tachar; Espacio la alterna.",
       "category": "form",
       "files": [
         "components/checkbox.slint"
@@ -374,7 +377,7 @@
     "switch": {
       "type": "registry:ui",
       "title": "Switch",
-      "description": "Interruptor on/off con pulgar animado, tamaños default y sm, y etiqueta opcional que también responde al clic.",
+      "description": "Interruptor on/off con pulgar animado, tamaños default y sm, color propio y etiqueta opcional que también responde al clic.",
       "category": "form",
       "files": [
         "components/switch.slint"
@@ -423,14 +426,15 @@
     "radio-group": {
       "type": "registry:ui",
       "title": "Radio Group",
-      "description": "Grupo de selección única a partir de una lista de textos, vertical u horizontal; una sola parada de Tab en la que las flechas mueven la selección.",
+      "description": "Grupo de selección única: una lista de textos, o piezas RadioGroupItem con descripción, icono, tarjeta y contenido propio. Una sola parada de Tab en la que las flechas mueven la selección.",
       "category": "form",
       "files": [
         "components/radio-group.slint"
       ],
       "requires": [
         "theme",
-        "focus-ring"
+        "focus-ring",
+        "icon"
       ],
       "a11y": { "focusable": true, "keyboard": ["Arrow keys", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
@@ -469,7 +473,7 @@
     "progress": {
       "type": "registry:ui",
       "title": "Progress",
-      "description": "Barra horizontal de progreso: value entre 0 y max (100 por defecto), relleno animado y valor expuesto a lectores de pantalla.",
+      "description": "Barra horizontal de progreso: value entre 0 y max (100 por defecto), color propio, relleno animado y valor expuesto a lectores de pantalla.",
       "category": "feedback",
       "files": [
         "components/progress.slint"
@@ -509,16 +513,18 @@
     "alert": {
       "type": "registry:ui",
       "title": "Alert",
-      "description": "Aviso en línea con borde: icono, título y descripción, en variante default o destructive; el contenido extra que añadas va debajo de la descripción. Se anuncia como región viva.",
+      "description": "Aviso en línea con borde: icono, título y descripción, en variantes default, destructive, success, warning, info e invert (fondo invertido); el contenido extra va debajo de la descripción o al lado, y puede llevar aspa y enlace. Se anuncia como región viva.",
       "category": "feedback",
       "files": [
         "components/alert.slint"
       ],
       "requires": [
         "theme",
-        "icon"
+        "icon",
+        "popup-helpers",
+        "tooltip"
       ],
-      "a11y": { "focusable": false, "keyboard": [], "focusTrap": false, "escapeDismiss": false }
+      "a11y": { "focusable": true, "keyboard": ["Tab", "Enter", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
     "textarea": {
       "type": "registry:ui",
@@ -569,7 +575,7 @@
     "accordion": {
       "type": "registry:ui",
       "title": "Accordion",
-      "description": "Secciones plegables desde un modelo, con una (single) o varias (multiple) abiertas, altura animada y chevron que gira; AccordionItem suelto admite contenido propio.",
+      "description": "Secciones plegables desde un modelo, con una (single) o varias (multiple) abiertas, altura animada y chevron o más/menos; AccordionItem suelto admite contenido propio e icono, avatar, segunda línea y etiqueta en la cabecera.",
       "category": "display",
       "files": [
         "components/accordion.slint"
@@ -577,14 +583,16 @@
       "requires": [
         "theme",
         "focus-ring",
-        "icon"
+        "icon",
+        "avatar",
+        "badge"
       ],
       "a11y": { "focusable": true, "keyboard": ["Enter", "Space", "Tab"], "focusTrap": false, "escapeDismiss": false }
     },
     "slider": {
       "type": "registry:ui",
       "title": "Slider",
-      "description": "Deslizador horizontal de un valor con mínimo, máximo y paso: pista, tramo relleno y pulgar que se arrastra o se mueve con el teclado.",
+      "description": "Deslizador de un valor, un rango o varios tiradores, horizontal o vertical, con mínimo, máximo, paso, marcas y valor sobre el tirador. Se arrastra o se mueve con el teclado.",
       "category": "form",
       "files": [
         "components/slider.slint"
@@ -593,7 +601,7 @@
         "theme",
         "focus-ring"
       ],
-      "a11y": { "focusable": true, "keyboard": ["Arrow keys", "Home", "End", "PageUp", "PageDown"], "focusTrap": false, "escapeDismiss": false }
+      "a11y": { "focusable": true, "keyboard": ["Arrow keys", "Home", "End", "PageUp", "PageDown", "Tab"], "focusTrap": false, "escapeDismiss": false }
     },
     "breadcrumb": {
       "type": "registry:ui",
@@ -621,7 +629,7 @@
     "pagination": {
       "type": "registry:ui",
       "title": "Pagination",
-      "description": "Paginación con anterior, números de página con elipsis según sibling-count y siguiente; la página activa va con borde y los textos de anterior/siguiente se pueden cambiar u ocultar.",
+      "description": "Paginación con anterior, números de página con elipsis según sibling-count y siguiente; la página activa va con borde y los textos de anterior/siguiente se pueden cambiar u ocultar. Las casillas pueden ser redondas, con la activa rellena o unidas en un bloque.",
       "category": "navigation",
       "files": [
         "components/pagination.slint"
@@ -750,7 +758,7 @@
     "scroll-area": {
       "type": "registry:ui",
       "title": "Scroll Area",
-      "description": "Zona desplazable recortada (vertical, horizontal o ambas) con barras finas propias que se arrastran o se pulsan para saltar, rueda del ratón y desplazamiento con teclado.",
+      "description": "Zona desplazable recortada (vertical, horizontal o ambas) con barras finas propias que se arrastran o se pulsan para saltar, rueda del ratón y desplazamiento con teclado. Puede difuminar los bordes donde queda contenido.",
       "category": "layout",
       "files": [
         "components/scroll-area.slint"
@@ -835,7 +843,7 @@
     "hover-card": {
       "type": "registry:ui",
       "title": "Hover Card",
-      "description": "Tarjeta flotante con contenido libre que aparece al dejar el ratón sobre un enlace, con retardos de apertura y cierre, y sigue abierta mientras el ratón está encima.",
+      "description": "Tarjeta flotante con contenido libre que aparece al dejar el ratón sobre un enlace o, con HoverCardTrigger y HoverCardContent, sobre cualquier elemento. Tiene retardos de apertura y cierre y sigue abierta mientras el ratón está encima.",
       "category": "overlay",
       "files": [
         "components/hover-card.slint"
@@ -1046,7 +1054,7 @@
     "sidebar": {
       "type": "registry:ui",
       "title": "Sidebar",
-      "description": "Barra lateral con cabecera, grupos de elementos con icono y contador, elemento activo y modo plegado solo iconos (256 px / 48 px); SidebarTrigger la abre y cierra y tus hijos van al pie. Usa los tokens sidebar-* del tema.",
+      "description": "Barra lateral con cabecera, grupos de elementos con icono y contador, elemento activo y modo plegado solo iconos (256 px / 48 px) con nombres emergentes. Admite buscador, grupos plegables, subelementos, menú por fila, carga y estado vacío. SidebarTrigger la abre y cierra y tus hijos van al pie. Usa los tokens sidebar-* del tema.",
       "category": "navigation",
       "files": [
         "components/sidebar.slint"
@@ -1055,14 +1063,20 @@
         "theme",
         "focus-ring",
         "icon",
-        "button"
+        "button",
+        "dropdown-menu",
+        "tooltip",
+        "input",
+        "skeleton"
       ],
       "a11y": {
         "focusable": true,
         "keyboard": [
           "Tab",
           "Enter",
-          "Space"
+          "Space",
+          "Arrow keys",
+          "Escape"
         ],
         "focusTrap": false,
         "escapeDismiss": false
@@ -1096,7 +1110,7 @@
     "collapsible": {
       "type": "registry:ui",
       "title": "Collapsible",
-      "description": "Sección plegable: fila con título y botón disparador que muestra u oculta el contenido con altura animada; open controlable y aviso toggled.",
+      "description": "Sección plegable: fila con título y botón disparador que muestra u oculta el contenido con altura animada; open controlable y aviso toggled. CollapsibleContent despliega el contenido bajo tu propia cabecera.",
       "category": "display",
       "files": [
         "components/collapsible.slint"
@@ -1433,7 +1447,7 @@
     "input-otp": {
       "type": "registry:ui",
       "title": "Input OTP",
-      "description": "Campo para códigos de un solo uso con una casilla por carácter, grupos con separador, modo solo dígitos y casilla activa con anillo y cursor.",
+      "description": "Campo para códigos de un solo uso con una casilla por carácter, grupos con separador, valor inicial, modo solo dígitos o solo letras y números, y casilla activa con anillo y cursor.",
       "category": "form",
       "files": [
         "components/input-otp.slint"
@@ -1461,7 +1475,7 @@
     "resizable": {
       "type": "registry:ui",
       "title": "Resizable",
-      "description": "Grupo de paneles redimensionables en horizontal o vertical, con tamaños por defecto, mínimos y máximos, y asas que se arrastran o se mueven con el teclado.",
+      "description": "Grupo de paneles redimensionables en horizontal o vertical, con tamaños por defecto, mínimos y máximos, y asas que se arrastran o se mueven con el teclado. Asidero con puntos o en forma de píldora que crece.",
       "category": "layout",
       "files": [
         "components/resizable.slint"
@@ -1476,7 +1490,7 @@
     "carousel": {
       "type": "registry:ui",
       "title": "Carousel",
-      "description": "Carrusel de diapositivas horizontal o vertical con botones anterior/siguiente, flechas del teclado, arrastre y desplazamiento animado.",
+      "description": "Carrusel de diapositivas horizontal o vertical con botones anterior/siguiente, flechas del teclado, arrastre y desplazamiento animado; puede dejar asomar las diapositivas vecinas y dar la vuelta en bucle.",
       "category": "display",
       "files": [
         "components/carousel.slint"
@@ -1506,7 +1520,7 @@
     "sonner": {
       "type": "registry:ui",
       "title": "Sonner",
-      "description": "Pila de notificaciones al estilo sonner (default, success, info, warning, error, loading) con título, descripción, acción y posición, que salen de un modelo. La pila se despliega al pasar el ratón; cada aviso entra deslizándose, se cierra solo, con su botón o con Escape, y se desvanece. Los lectores de pantalla los anuncian.",
+      "description": "Pila de notificaciones al estilo sonner (default, success, info, warning, error, loading) con título, descripción, botones de acción y cancelar, icono, color, duración y fondo invertido por aviso, que salen de un modelo. Con SonnerCard apilas avisos con contenido propio. La pila se despliega al pasar el ratón; cada aviso entra deslizándose, se cierra solo, con su botón o con Escape, y se desvanece. Los lectores de pantalla los anuncian.",
       "category": "feedback",
       "files": [
         "components/sonner.slint"

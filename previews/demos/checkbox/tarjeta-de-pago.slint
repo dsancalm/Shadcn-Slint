@@ -1,0 +1,47 @@
+//! title: Tarjeta de pago
+//! size: 400x190
+import { Theme } from "theme/tokens.slint";
+import { Checkbox } from "components/checkbox.slint";
+
+component PaymentCard inherits Rectangle {
+    in property <string> network;
+    in property <string> number;
+    in property <string> expiry;
+    in-out property <bool> checked <=> box.checked;
+
+    border-radius: Theme.radius-md;
+    border-width: 1px;
+    border-color: box.checked ? Theme.primary : Theme.border;
+
+    TouchArea {
+        mouse-cursor: pointer;
+        clicked => { box.checked = !box.checked; }
+    }
+    HorizontalLayout {
+        padding: 14px;
+        spacing: 12px;
+        Rectangle {
+            width: 40px;
+            height: 28px;
+            y: (parent.height - self.height) / 2;
+            border-radius: Theme.radius-sm;
+            background: Theme.muted;
+            Text { text: root.network; color: Theme.foreground; font-size: Theme.text-sm; font-weight: Theme.font-bold; }
+        }
+        VerticalLayout {
+            horizontal-stretch: 1;
+            spacing: 2px;
+            Text { text: root.number; color: Theme.foreground; font-size: Theme.text-sm; font-weight: Theme.font-medium; }
+            Text { text: root.expiry; color: Theme.muted-foreground; font-size: Theme.text-sm; }
+        }
+        box := Checkbox { box-radius: 8px; accessible-label: "Usar la tarjeta " + root.number; }
+    }
+}
+
+export component Example inherits VerticalLayout {
+    width: 340px;
+    spacing: 10px;
+
+    PaymentCard { network: "V"; number: "•••• 4821"; expiry: "Caduca 09/28"; checked: true; }
+    PaymentCard { network: "M"; number: "•••• 1137"; expiry: "Caduca 02/27"; }
+}

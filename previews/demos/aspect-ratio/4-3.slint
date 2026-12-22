@@ -1,0 +1,24 @@
+//! title: Foto en 4:3 con pie
+//! size: 360x300
+import { AspectRatio } from "components/aspect-ratio.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits AspectRatio {
+    width: 300px;
+    ratio: 4 / 3;
+    border-radius: Theme.radius-lg;
+
+    Rectangle {
+        background: Theme.muted;
+        VerticalLayout {
+            alignment: center;
+            spacing: 8px;
+            HorizontalLayout {
+                alignment: center;
+                Icon { source: IconPaths.image; size: 32px; color: Theme.muted-foreground; }
+            }
+            Text { text: "Cocina reformada, 4:3"; color: Theme.muted-foreground; font-size: Theme.text-sm; horizontal-alignment: center; }
+        }
+    }
+}

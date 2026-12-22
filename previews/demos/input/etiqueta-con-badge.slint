@@ -1,0 +1,27 @@
+//! title: Etiqueta con badge verde
+//! size: 340x140
+import { Input } from "components/input.slint";
+import { Badge, BadgeAppearance, BadgeVariant } from "components/badge.slint";
+import { Field, FieldLabel } from "components/field.slint";
+
+export component Example inherits Field {
+    width: 280px;
+    alignment: center;
+    spacing: 8px;
+
+    HorizontalLayout {
+        alignment: start;
+        FieldLabel {
+            text: "Cupón de descuento";
+            Badge {
+                text: "-15 % activo";
+                variant: BadgeVariant.success;
+                appearance: BadgeAppearance.soft;
+            }
+        }
+    }
+    Input {
+        text: "PRIMAVERA15";
+        accessible-label: "Cupón de descuento";
+    }
+}

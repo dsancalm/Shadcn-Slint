@@ -1,0 +1,17 @@
+//! title: Desactivado
+//! size: 360x130
+import { Switch } from "components/switch.slint";
+
+export component Example inherits VerticalLayout {
+    spacing: 14px;
+
+    Switch {
+        text: "Datos móviles (sin tarjeta SIM)";
+        enabled: false;
+    }
+    Switch {
+        text: "Cifrado del disco (obligatorio)";
+        checked: true;
+        enabled: false;
+    }
+}

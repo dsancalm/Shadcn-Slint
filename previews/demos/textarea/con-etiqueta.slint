@@ -1,0 +1,16 @@
+//! title: Con etiqueta
+//! size: 380x160
+import { Textarea } from "components/textarea.slint";
+import { Field, FieldLabel } from "components/field.slint";
+
+export component Example inherits Field {
+    width: 320px;
+    alignment: center;
+    spacing: 8px;
+
+    FieldLabel { text: "Observaciones del técnico"; }
+    Textarea {
+        text: "Se ha cambiado la junta del grifo. Revisar en un mes.";
+        accessible-label: "Observaciones del técnico";
+    }
+}

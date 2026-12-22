@@ -1,0 +1,62 @@
+//! title: Panel flotante con acciones
+//! size: 600x440
+//! click: 404,164
+import { Sidebar, SidebarItem, MenuOption } from "components/sidebar.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    property <[MenuOption]> menu: [
+        { label: "Subir al principio", icon: IconPaths.arrow-up },
+        { label: "Duplicar", icon: IconPaths.copy },
+        { separator: true },
+        { label: "Eliminar", icon: IconPaths.trash, destructive: true },
+    ];
+    in-out property <[SidebarItem]> boards: [
+        { text: "Menú de invierno", icon: IconPaths.columns, actions: menu },
+        { text: "Proveedores", icon: IconPaths.shopping-cart, actions: menu },
+        { text: "Turnos de sala", icon: IconPaths.clock, actions: menu },
+        { text: "Reformas", icon: IconPaths.brush, actions: menu },
+    ];
+
+    function apply(item: int, action: int) {
+        let board = root.boards[item];
+        if action == 1 {
+            root.boards.push(board);
+        } else {
+            root.boards.remove(item);
+            if action == 0 {
+                root.boards.insert(0, board);
+            }
+        }
+    }
+
+    width: 258px;
+    height: 360px;
+    border-radius: Theme.radius-xl;
+    background: Theme.sidebar;
+    drop-shadow-blur: 16px;
+    drop-shadow-offset-y: 4px;
+    drop-shadow-color: Theme.overlay.transparentize(70%);
+
+    // Recorta la barra a las esquinas redondeadas.
+    Rectangle {
+        border-radius: parent.border-radius;
+        clip: true;
+
+        Sidebar {
+            title: "La Parra";
+            subtitle: "Cocina";
+            logo: IconPaths.star;
+            empty-text: "No quedan tableros.";
+            groups: [{ label: "Tableros", items: root.boards }];
+            action-selected(group, item, action) => { root.apply(item, action); }
+        }
+    }
+    // El borde va encima de la barra.
+    Rectangle {
+        border-radius: parent.border-radius;
+        border-width: 1px;
+        border-color: Theme.sidebar-border;
+    }
+}

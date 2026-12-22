@@ -1,0 +1,61 @@
+//! title: Verticales de línea
+//! size: 480x192
+//! top
+import { TabsList, TabsContent, TabsVariant } from "components/tabs.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Heading inherits Text {
+    color: Theme.foreground;
+    font-size: Theme.text-sm;
+    font-weight: Theme.font-medium;
+}
+
+component Note inherits Text {
+    color: Theme.muted-foreground;
+    font-size: Theme.text-sm;
+    wrap: word-wrap;
+}
+
+export component Example inherits HorizontalLayout {
+    spacing: 24px;
+    alignment: start;
+
+    list := TabsList {
+        orientation: Orientation.vertical;
+        variant: TabsVariant.line;
+        tabs: [
+            { text: "Introducción" },
+            { text: "Instalación" },
+            { text: "Temas" },
+            { text: "Componentes" },
+        ];
+    }
+    if list.current-index == 0: TabsContent {
+        width: 280px;
+        alignment: start;
+        spacing: 4px;
+        Heading { text: "Introducción"; }
+        Note { text: "Qué incluye la biblioteca y cómo está organizada."; }
+    }
+    if list.current-index == 1: TabsContent {
+        width: 280px;
+        alignment: start;
+        spacing: 4px;
+        Heading { text: "Instalación"; }
+        Note { text: "Copia las carpetas en tu proyecto e importa lo que necesites."; }
+    }
+    if list.current-index == 2: TabsContent {
+        width: 280px;
+        alignment: start;
+        spacing: 4px;
+        Heading { text: "Temas"; }
+        Note { text: "Cambia el modo y el color desde el global Theme."; }
+    }
+    if list.current-index == 3: TabsContent {
+        width: 280px;
+        alignment: start;
+        spacing: 4px;
+        Heading { text: "Componentes"; }
+        Note { text: "Cada uno vive en su propio fichero."; }
+    }
+}

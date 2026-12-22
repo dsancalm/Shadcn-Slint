@@ -1,0 +1,49 @@
+//! title: Tres paneles con tiradores animados
+//! size: 600x240
+import { Theme } from "theme/tokens.slint";
+import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "components/resizable.slint";
+
+component Label inherits Text {
+    color: Theme.foreground;
+    font-size: Theme.text-sm;
+    horizontal-alignment: center;
+    vertical-alignment: center;
+}
+
+export component Example inherits Rectangle {
+    width: 540px;
+    height: 180px;
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: Theme.border;
+
+    group := ResizablePanelGroup {
+        one := ResizablePanel {
+            default-size: 25;
+            min-size: 15;
+            Label { text: "Canales"; }
+        }
+        ResizableHandle {
+            pill: true;
+            group-length: group.width;
+            previous <=> one.size;
+            next <=> two.size;
+        }
+        two := ResizablePanel {
+            default-size: 50;
+            min-size: 25;
+            Label { text: "Conversación"; }
+        }
+        ResizableHandle {
+            pill: true;
+            group-length: group.width;
+            previous <=> two.size;
+            next <=> three.size;
+        }
+        three := ResizablePanel {
+            default-size: 25;
+            min-size: 15;
+            Label { text: "Miembros"; }
+        }
+    }
+}

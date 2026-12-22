@@ -1,0 +1,29 @@
+//! title: Con punto de estado
+//! size: 320x150
+import { Theme } from "theme/tokens.slint";
+import { Label } from "components/label.slint";
+
+component Status inherits HorizontalLayout {
+    in property <string> text;
+    in property <color> color;
+
+    spacing: 8px;
+    alignment: start;
+
+    Rectangle {
+        width: 8px;
+        height: 8px;
+        y: (parent.height - self.height) / 2;
+        border-radius: 4px;
+        background: root.color;
+    }
+    Label { text: root.text; }
+}
+
+export component Example inherits VerticalLayout {
+    spacing: 12px;
+
+    Status { text: "Servidor web en marcha"; color: Theme.success; }
+    Status { text: "Base de datos saturada"; color: Theme.warning; }
+    Status { text: "Envío de correo caído"; color: Theme.destructive; }
+}

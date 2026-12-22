@@ -1,0 +1,41 @@
+//! title: Cartas apiladas
+//! size: 400x260
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "components/card.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    width: 320px;
+    height: 180px;
+
+    // Las de detrás asoman más al pasar el ratón.
+    property <length> spread: hover.has-hover ? 16px : 10px;
+    animate spread { duration: Theme.duration-normal; easing: ease-out; }
+
+    hover := TouchArea { }
+
+    Card {
+        x: 24px;
+        y: 2 * root.spread;
+        width: parent.width - 48px;
+        height: 144px;
+    }
+    Card {
+        x: 12px;
+        y: root.spread;
+        width: parent.width - 24px;
+        height: 144px;
+    }
+    Card {
+        y: 0;
+        width: parent.width;
+        height: 144px;
+
+        CardHeader {
+            CardTitle { text: "Vocabulario de alemán"; }
+            CardDescription { text: "Mazo de repaso diario"; }
+        }
+        CardContent {
+            Text { text: "3 montones, 48 tarjetas pendientes"; color: Theme.card-foreground; font-size: Theme.text-sm; }
+        }
+    }
+}

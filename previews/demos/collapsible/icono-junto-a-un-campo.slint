@@ -1,0 +1,34 @@
+//! title: Icono junto a un campo
+//! size: 400x200
+//! top
+//! set: open=true
+import { CollapsibleContent } from "components/collapsible.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Input } from "components/input.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    in-out property <bool> open;
+
+    width: 340px;
+
+    HorizontalLayout {
+        spacing: 8px;
+        Input { placeholder: "Buscar en tus recetas"; }
+        Button {
+            icon: IconPaths.filter;
+            variant: ButtonVariant.outline;
+            size: ButtonSize.icon;
+            width: self.height;
+            accessible-label: "Más criterios de búsqueda";
+            accessible-expandable: true;
+            accessible-expanded: root.open;
+            clicked => { root.open = !root.open; }
+        }
+    }
+    CollapsibleContent {
+        open: root.open;
+        Input { placeholder: "Ingrediente principal"; }
+        Input { placeholder: "Tiempo máximo en minutos"; }
+    }
+}

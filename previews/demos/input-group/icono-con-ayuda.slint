@@ -1,0 +1,31 @@
+//! title: Icono con ayuda
+//! size: 440x150
+//! hover: 360,75
+import { IconPaths } from "components/icon-paths.slint";
+import { Tooltip } from "components/tooltip.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupButton, InputGroupButtonSize, InputGroupInput } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    alignment: center;
+
+    InputGroup {
+        focused: alias.has-focus;
+
+        alias := InputGroupInput {
+            placeholder: "Alias de la cuenta";
+            label: "Alias de la cuenta";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            Tooltip {
+                text: "Solo lo ves tú";
+                InputGroupButton {
+                    icon: IconPaths.info;
+                    label: "Quién ve el alias";
+                    size: InputGroupButtonSize.icon-xs;
+                }
+            }
+        }
+    }
+}

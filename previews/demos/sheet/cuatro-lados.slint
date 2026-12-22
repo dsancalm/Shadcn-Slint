@@ -1,0 +1,48 @@
+//! title: Los cuatro lados
+//! size: 720x420
+//! fill
+//! click: 487,210
+import { Button, ButtonVariant } from "components/button.slint";
+import { Sheet, SheetFooter, SheetSide } from "components/sheet.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    property <SheetSide> side;
+
+    VerticalLayout {
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+            spacing: 8px;
+
+            for option in [
+                { label: "Arriba", side: SheetSide.top },
+                { label: "Derecha", side: SheetSide.right },
+                { label: "Abajo", side: SheetSide.bottom },
+                { label: "Izquierda", side: SheetSide.left },
+            ]: Button {
+                text: option.label;
+                variant: ButtonVariant.outline;
+                clicked => {
+                    root.side = option.side;
+                    sheet.open = true;
+                }
+            }
+        }
+    }
+
+    sheet := Sheet {
+        side: root.side;
+        title: "Tu cesta";
+        description: "Dos artículos · 37,90 €";
+        close-label: "Cerrar";
+
+        SheetFooter {
+            Button {
+                text: "Ir a pagar";
+                clicked => { sheet.open = false; }
+            }
+        }
+    }
+}

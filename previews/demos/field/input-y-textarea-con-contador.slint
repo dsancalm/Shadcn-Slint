@@ -1,0 +1,31 @@
+//! title: Input y Textarea con contador
+//! size: 420x290
+import { Field, FieldGroup, FieldLabel, FieldDescription } from "components/field.slint";
+import { Input } from "components/input.slint";
+import { Textarea } from "components/textarea.slint";
+
+export component Example inherits FieldGroup {
+    width: 340px;
+    spacing: 20px;
+
+    Field {
+        spacing: 8px;
+        FieldLabel { text: "Asunto"; }
+        subject := Input {
+            accessible-label: "Asunto";
+            text: "Cambio de fecha de la entrega";
+            invalid: self.text.character-count > 60;
+        }
+        FieldDescription { text: subject.text.character-count + " de 60 caracteres"; }
+    }
+    Field {
+        spacing: 8px;
+        FieldLabel { text: "Mensaje"; }
+        body := Textarea {
+            accessible-label: "Mensaje";
+            placeholder: "Explica qué ha pasado";
+            invalid: self.text.character-count > 500;
+        }
+        FieldDescription { text: "Te quedan " + (500 - body.text.character-count) + " caracteres."; }
+    }
+}

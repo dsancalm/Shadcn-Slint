@@ -1,0 +1,28 @@
+//! title: Solo anterior y siguiente
+//! size: 340x100
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    property <int> page: 2;
+
+    alignment: center;
+    cross-axis-alignment: center;
+    spacing: 8px;
+
+    Button {
+        text: "Anterior";
+        icon: IconPaths.arrow-left;
+        variant: ButtonVariant.outline;
+        enabled: root.page > 1;
+        clicked => { root.page -= 1; }
+    }
+    Button {
+        text: "Siguiente";
+        icon: IconPaths.arrow-right;
+        icon-after: true;
+        variant: ButtonVariant.outline;
+        enabled: root.page < 6;
+        clicked => { root.page += 1; }
+    }
+}

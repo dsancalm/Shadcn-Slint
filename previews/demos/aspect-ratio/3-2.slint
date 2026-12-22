@@ -1,0 +1,21 @@
+//! title: Galería en 3:2
+//! size: 500x240
+import { AspectRatio } from "components/aspect-ratio.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits AspectRatio {
+    width: 240px;
+    ratio: 3 / 2;
+    border-radius: Theme.radius-lg;
+
+    Rectangle {
+        HorizontalLayout {
+            spacing: 4px;
+            for icon[i] in [IconPaths.map-pin, IconPaths.plane]: Rectangle {
+                background: i == 0 ? @linear-gradient(180deg, Theme.chart-1, Theme.chart-3) : @linear-gradient(180deg, Theme.chart-2, Theme.chart-4);
+                Icon { source: icon; size: 32px; color: white; }
+            }
+        }
+    }
+}

@@ -1,0 +1,40 @@
+//! title: Vertical
+//! size: 320x392
+import { Carousel, CarouselItem } from "components/carousel.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Slide inherits Rectangle {
+    in property <string> text;
+
+    border-radius: Theme.radius-xl;
+    border-width: 1px;
+    border-color: Theme.border;
+    background: Theme.card;
+
+    Text {
+        text: root.text;
+        color: Theme.card-foreground;
+        font-size: Theme.text-3xl;
+        font-weight: Theme.font-semibold;
+    }
+}
+
+export component Example inherits Rectangle {
+    width: 220px;
+    height: 240px;
+
+    Carousel {
+        orientation: Orientation.vertical;
+        count: 5;
+        slides-per-view: 2;
+        gap: 12px;
+        label: "Turnos";
+        previous-label: "Anterior";
+        next-label: "Siguiente";
+
+        for hour in ["07:00", "09:00", "11:00", "13:00", "15:00"]: CarouselItem {
+            accessible-label: "Turno de las " + hour;
+            Slide { text: hour; }
+        }
+    }
+}

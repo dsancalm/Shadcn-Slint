@@ -1,0 +1,32 @@
+//! title: Con el enlace del router
+//! size: 420x120
+import { Breadcrumb, BreadcrumbItem } from "components/breadcrumb.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    property <[string]> paths: ["/", "/proyectos", "/proyectos/faro"];
+    // Enlaza `path` con la ruta activa de tu router y `go` con su función de navegar.
+    in-out property <string> path: "/proyectos/faro";
+    callback go(path: string);
+    go(path) => { root.path = path; }
+
+    property <[BreadcrumbItem]> items: path == "/" ? [{ text: "Inicio" }]
+        : path == "/proyectos" ? [{ text: "Inicio" }, { text: "Proyectos" }]
+        : [{ text: "Inicio" }, { text: "Proyectos" }, { text: "Faro" }];
+
+    width: 360px;
+    alignment: center;
+    spacing: 12px;
+
+    Breadcrumb {
+        items: root.items;
+        label: "Ruta";
+        navigate(index) => { root.go(root.paths[index]); }
+    }
+    Text {
+        text: "Ruta activa: " + root.path;
+        color: Theme.muted-foreground;
+        font-family: Theme.font-mono;
+        font-size: Theme.text-xs;
+    }
+}

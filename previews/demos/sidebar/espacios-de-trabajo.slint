@@ -1,0 +1,62 @@
+//! title: Espacios de trabajo y menús
+//! size: 520x440
+//! click: 265,157
+import { Sidebar, MenuOption } from "components/sidebar.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    property <[MenuOption]> menu: [
+        { label: "Renombrar", icon: IconPaths.edit },
+        { label: "Invitar", icon: IconPaths.user-plus },
+        { separator: true },
+        { label: "Salir", icon: IconPaths.log-out, destructive: true },
+    ];
+    in-out property <string> last-action: "Elige una opción en el menú «…» de una fila.";
+
+    width: 456px;
+    height: 376px;
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: Theme.border;
+
+    HorizontalLayout {
+        padding: 1px;
+
+        Sidebar {
+
+            border-top-left-radius: Theme.radius-lg;
+
+            border-bottom-left-radius: Theme.radius-lg;
+            title: "Cooperativa Arce";
+            subtitle: "Plan de equipo";
+            logo: IconPaths.users;
+            groups: [
+                {
+                    label: "Espacios de trabajo",
+                    items: [
+                        { text: "Diseño", icon: IconPaths.palette, badge: "4", actions: root.menu },
+                        { text: "Obra", icon: IconPaths.building, badge: "17", actions: root.menu },
+                        { text: "Contabilidad", icon: IconPaths.calculator, actions: root.menu },
+                        { text: "Reparto", icon: IconPaths.car, badge: "2", actions: root.menu },
+                    ],
+                },
+                {
+                    label: "Personal",
+                    items: [{ text: "Mis tareas", icon: IconPaths.check-circle, badge: "9" }],
+                },
+            ];
+            action-selected(group, item, action) => {
+                root.last-action = self.groups[group].items[item].text + ": " + root.menu[action].label;
+            }
+        }
+        Text {
+            text: root.last-action;
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+            wrap: word-wrap;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+        }
+    }
+}

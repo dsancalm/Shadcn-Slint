@@ -1,0 +1,49 @@
+//! title: Importe con divisa aparte
+//! size: 380x100
+import { IconPaths } from "components/icon-paths.slint";
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { Separator, SeparatorOrientation } from "components/separator.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupInput } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    property <[string]> currencies: ["EUR", "USD", "GBP"];
+    property <int> currency;
+
+    width: 320px;
+    alignment: center;
+
+    InputGroup {
+        focused: amount.has-focus;
+
+        amount := InputGroupInput {
+            input-type: InputType.decimal;
+            placeholder: "0,00";
+            label: "Importe a transferir";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            Separator { orientation: SeparatorOrientation.vertical; height: 16px; y: (parent.height - self.height) / 2; }
+            Rectangle {
+                width: trigger.preferred-width;
+                height: 24px;
+
+                trigger := Button {
+                    height: parent.height;
+                    text: root.currencies[root.currency];
+                    icon: IconPaths.chevron-down;
+                    icon-after: true;
+                    variant: ButtonVariant.ghost;
+                    size: ButtonSize.xs;
+                    accessible-label: "Divisa: " + root.currencies[root.currency];
+                    clicked => { menu.open = true; }
+                }
+                menu := DropdownMenu {
+                    align: OverlayAlign.end;
+                    items: [{ label: "EUR" }, { label: "USD" }, { label: "GBP" }];
+                    selected(index) => { root.currency = index; }
+                }
+            }
+        }
+    }
+}

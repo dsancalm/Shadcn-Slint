@@ -1,0 +1,42 @@
+//! title: Datos de un fichero
+//! size: 320x200
+//! top
+//! hover: 160,42
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Tooltip, TooltipContent, OverlaySide } from "components/tooltip.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Tooltip {
+    Button {
+        text: "presupuesto-2027.xlsx";
+        icon: IconPaths.file;
+        variant: ButtonVariant.ghost;
+    }
+
+    TooltipContent {
+        trigger-hover: root.has-hover;
+        side: OverlaySide.bottom;
+        content-width: 232px;
+
+        for row in [
+            { label: "Tamaño", value: "248 KB" },
+            { label: "Modificado", value: "ayer, 18:32" },
+            { label: "Propietaria", value: "Irene Castaño" },
+            { label: "Versiones", value: "7" },
+        ]: HorizontalLayout {
+            Text {
+                text: row.label;
+                color: Theme.background.transparentize(30%);
+                font-size: Theme.text-xs;
+                horizontal-stretch: 1;
+            }
+            Text {
+                text: row.value;
+                color: Theme.background;
+                font-size: Theme.text-xs;
+                font-weight: Theme.font-medium;
+            }
+        }
+    }
+}

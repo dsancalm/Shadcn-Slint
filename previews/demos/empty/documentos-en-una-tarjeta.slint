@@ -1,0 +1,29 @@
+//! title: Documentos en una Card
+//! size: 500x380
+import { Empty, EmptyHeader, EmptyMedia, EmptyMediaVariant, EmptyTitle, EmptyDescription, EmptyContent } from "components/empty.slint";
+import { Card, CardHeader, CardTitle, CardContent } from "components/card.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Card {
+    callback scan();
+
+    width: 420px;
+
+    CardHeader {
+        CardTitle { text: "Documentos del alquiler"; }
+    }
+    CardContent {
+        Empty {
+            border-width: 1px;
+            EmptyHeader {
+                EmptyMedia { icon: IconPaths.file; variant: EmptyMediaVariant.icon; }
+                EmptyTitle { text: "Ningún documento"; }
+                EmptyDescription { text: "El contrato y los recibos que guardes aparecerán aquí."; }
+            }
+            EmptyContent {
+                Button { text: "Escanear documento"; icon: IconPaths.camera; variant: ButtonVariant.outline; size: ButtonSize.sm; clicked => { root.scan(); } }
+            }
+        }
+    }
+}

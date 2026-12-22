@@ -1,0 +1,18 @@
+//! title: Opcional
+//! size: 360x130
+import { Theme } from "theme/tokens.slint";
+import { Label } from "components/label.slint";
+import { Input } from "components/input.slint";
+
+export component Example inherits VerticalLayout {
+    width: 300px;
+    spacing: 8px;
+
+    HorizontalLayout {
+        spacing: 6px;
+        alignment: start;
+        Label { text: "Segundo apellido"; }
+        Text { text: "(opcional)"; color: Theme.muted-foreground; font-size: Theme.text-sm; }
+    }
+    Input { accessible-label: "Segundo apellido, opcional"; }
+}

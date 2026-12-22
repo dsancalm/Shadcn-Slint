@@ -1,0 +1,31 @@
+//! title: Perfil completo
+//! size: 420x360
+import { Skeleton } from "components/skeleton.slint";
+
+export component Example inherits VerticalLayout {
+    width: 340px;
+    alignment: center;
+    spacing: 20px;
+
+    VerticalLayout {
+        cross-axis-alignment: center;
+        spacing: 10px;
+        Skeleton { width: 88px; height: 88px; border-radius: 44px; }
+        Skeleton { width: 160px; height: 18px; }
+        Skeleton { width: 220px; height: 12px; }
+    }
+    HorizontalLayout {
+        alignment: center;
+        spacing: 32px;
+        for stat in 3: VerticalLayout {
+            spacing: 6px;
+            Skeleton { width: 56px; height: 22px; }
+            Skeleton { width: 56px; height: 10px; }
+        }
+    }
+    HorizontalLayout {
+        spacing: 12px;
+        Skeleton { height: 36px; }
+        Skeleton { height: 36px; }
+    }
+}

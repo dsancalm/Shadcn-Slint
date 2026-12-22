@@ -1,0 +1,38 @@
+//! title: Actualización con versión
+//! size: 600x340
+//! fill
+//! click: 300,170
+import { AlertDialog, ButtonVariant } from "components/alert-dialog.slint";
+import { Badge, BadgeAppearance, BadgeVariant } from "components/badge.slint";
+import { Button } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+        HorizontalLayout {
+            alignment: center;
+            Button {
+                text: "Buscar actualizaciones";
+                variant: ButtonVariant.outline;
+                clicked => { confirm.open = true; }
+            }
+        }
+    }
+
+    confirm := AlertDialog {
+        icon: IconPaths.download;
+        title: "Hay una actualización";
+        description: "Corrige el fallo al imprimir y abre los proyectos grandes en menos tiempo.";
+        cancel-text: "Más tarde";
+        action-text: "Instalar y reiniciar";
+
+        HorizontalLayout {
+            alignment: start;
+            spacing: 8px;
+
+            Badge { text: "Versión 4.2.0"; variant: BadgeVariant.secondary; }
+            Badge { text: "86 MB"; variant: BadgeVariant.outline; }
+        }
+    }
+}

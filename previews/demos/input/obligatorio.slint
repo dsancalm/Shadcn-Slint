@@ -1,0 +1,20 @@
+//! title: Campo obligatorio
+//! size: 340x190
+import { Input } from "components/input.slint";
+import { Button } from "components/button.slint";
+import { Field, FieldLabel } from "components/field.slint";
+
+export component Example inherits Field {
+    width: 280px;
+    alignment: center;
+
+    FieldLabel { text: "Razón social"; required: true; }
+    company := Input {
+        placeholder: "Talleres Ibáñez, S. L.";
+        accessible-label: "Razón social, obligatorio";
+    }
+    Button {
+        text: "Continuar";
+        enabled: company.text != "";
+    }
+}

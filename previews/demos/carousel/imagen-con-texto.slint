@@ -1,0 +1,57 @@
+//! title: Imagen con texto encima
+//! size: 480x300
+import { Carousel, CarouselItem } from "components/carousel.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+// En tu app, cambia el degradado por `Image { source: …; image-fit: cover; }`.
+component Photo inherits Rectangle {
+    in property <int> tone;
+    in property <string> icon;
+
+    border-radius: Theme.radius-lg;
+    background: tone == 0 ? @linear-gradient(135deg, Theme.chart-1, Theme.chart-2)
+        : tone == 1 ? @linear-gradient(135deg, Theme.chart-3, Theme.chart-5)
+        : tone == 2 ? @linear-gradient(135deg, Theme.chart-4, Theme.chart-1)
+        : @linear-gradient(135deg, Theme.chart-2, Theme.chart-3);
+
+    Icon { source: root.icon; size: min(48px, root.height / 2); color: white; }
+}
+
+export component Example inherits Rectangle {
+    width: 320px;
+    height: 220px;
+
+    Carousel {
+        count: 3;
+        label: "Exposiciones";
+        previous-label: "Anterior";
+        next-label: "Siguiente";
+
+        for show[i] in [
+            { title: "Luz del norte", place: "Sala 1, hasta el 14 de marzo" },
+            { title: "Carteles de feria", place: "Sala 2, hasta el 2 de abril" },
+            { title: "Mapas antiguos", place: "Biblioteca, todo el año" },
+        ]: CarouselItem {
+            accessible-label: show.title + ", " + show.place;
+            Photo {
+                tone: i;
+                icon: IconPaths.image;
+                clip: true;
+
+                Rectangle {
+                    y: parent.height - self.height;
+                    height: 110px;
+                    background: @linear-gradient(180deg, black.transparentize(100%), black.transparentize(30%));
+                }
+                VerticalLayout {
+                    padding: 16px;
+                    spacing: 2px;
+                    alignment: end;
+                    Text { text: show.title; color: white; font-size: Theme.text-lg; font-weight: Theme.font-semibold; }
+                    Text { text: show.place; color: white; font-size: Theme.text-sm; }
+                }
+            }
+        }
+    }
+}

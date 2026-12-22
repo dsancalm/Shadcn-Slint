@@ -1,0 +1,28 @@
+//! title: Solo descripción con botones
+//! size: 600x120
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Alert } from "components/alert.slint";
+
+export component Example inherits Alert {
+    in-out property <string> status: "Usamos cookies propias para recordar tus preferencias.";
+
+    width: 540px;
+    description: status;
+    actions-beside: true;
+
+    HorizontalLayout {
+        spacing: 8px;
+
+        Button {
+            text: "Rechazar";
+            size: ButtonSize.sm;
+            variant: ButtonVariant.outline;
+            clicked => { root.status = "Solo guardaremos las imprescindibles."; }
+        }
+        Button {
+            text: "Aceptar";
+            size: ButtonSize.sm;
+            clicked => { root.status = "Preferencias guardadas."; }
+        }
+    }
+}

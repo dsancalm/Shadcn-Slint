@@ -1,0 +1,16 @@
+//! title: Contraseña
+//! size: 340x130
+import { Input } from "components/input.slint";
+import { Field, FieldLabel } from "components/field.slint";
+
+export component Example inherits Field {
+    width: 280px;
+    alignment: center;
+
+    FieldLabel { text: "Contraseña"; }
+    Input {
+        input-type: InputType.password;
+        text: "faro-verde-92";
+        accessible-label: "Contraseña";
+    }
+}

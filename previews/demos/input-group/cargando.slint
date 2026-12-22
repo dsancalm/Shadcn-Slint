@@ -1,0 +1,36 @@
+//! title: Comprobando en curso
+//! size: 380x150
+import { Spinner } from "components/spinner.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupInput, InputGroupText } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    alignment: center;
+
+    spacing: 12px;
+
+    InputGroup {
+        focused: domain.has-focus;
+
+        domain := InputGroupInput {
+            text: "huerta-compartida.es";
+            label: "Dominio";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            Spinner { y: (parent.height - self.height) / 2; label: "Comprobando si está libre"; }
+        }
+    }
+    InputGroup {
+        InputGroupInput {
+            placeholder: "Sincronizando contactos…";
+            enabled: false;
+            label: "Contactos";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            InputGroupText { text: "Un momento"; }
+            Spinner { y: (parent.height - self.height) / 2; label: "Sincronizando"; }
+        }
+    }
+}

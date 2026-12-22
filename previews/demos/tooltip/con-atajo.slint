@@ -1,14 +1,12 @@
 //! title: Con atajo de teclado
-//! size: 260x130
-//! hover: 130,82
+//! size: 260x150
+//! hover: 130,75
 import { Button, ButtonVariant } from "components/button.slint";
 import { Kbd } from "components/kbd.slint";
 import { Tooltip, TooltipContent } from "components/tooltip.slint";
 import { Theme } from "theme/tokens.slint";
 
 export component Example inherits VerticalLayout {
-    padding-top: 40px;
-
     tip := Tooltip {
         Button {
             text: "Guardar";
@@ -27,7 +25,7 @@ export component Example inherits VerticalLayout {
                     font-size: Theme.text-xs;
                     vertical-alignment: center;
                 }
-                Kbd { text: "Ctrl S"; }
+                Kbd { text: "Ctrl S"; background: Theme.background; }
             }
         }
     }

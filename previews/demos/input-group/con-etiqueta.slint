@@ -1,0 +1,23 @@
+//! title: Con etiqueta y descripción
+//! size: 380x170
+import { IconPaths } from "components/icon-paths.slint";
+import { Field, FieldDescription, FieldLabel } from "components/field.slint";
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "components/input-group.slint";
+
+export component Example inherits Field {
+    width: 320px;
+    alignment: center;
+    spacing: 8px;
+
+    FieldLabel { text: "Perfil profesional"; }
+    InputGroup {
+        focused: profile.has-focus;
+
+        InputGroupAddon { InputGroupText { icon: IconPaths.briefcase; } }
+        profile := InputGroupInput {
+            placeholder: "Fontanera autónoma";
+            label: "Perfil profesional";
+        }
+    }
+    FieldDescription { text: "Aparece debajo de tu nombre en los presupuestos."; }
+}

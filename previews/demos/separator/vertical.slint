@@ -1,0 +1,26 @@
+//! title: Separador vertical
+//! size: 340x100
+import { Separator, SeparatorOrientation } from "components/separator.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Entry inherits Text {
+    color: Theme.foreground;
+    font-size: Theme.text-sm;
+    vertical-alignment: center;
+}
+
+export component Example inherits VerticalLayout {
+    alignment: center;
+
+    HorizontalLayout {
+        height: 20px;
+        alignment: center;
+        spacing: 16px;
+
+        Entry { text: "Novedades"; }
+        Separator { orientation: SeparatorOrientation.vertical; }
+        Entry { text: "Guías"; }
+        Separator { orientation: SeparatorOrientation.vertical; }
+        Entry { text: "Contacto"; }
+    }
+}

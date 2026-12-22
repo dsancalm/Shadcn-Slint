@@ -1,0 +1,17 @@
+//! title: Tamaños
+//! size: 280x130
+import { Switch, SwitchSize } from "components/switch.slint";
+
+export component Example inherits VerticalLayout {
+    spacing: 14px;
+
+    Switch {
+        text: "Pequeño (sm)";
+        size: SwitchSize.sm;
+        checked: true;
+    }
+    Switch {
+        text: "Normal (default)";
+        checked: true;
+    }
+}

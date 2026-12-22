@@ -1,0 +1,12 @@
+//! title: Fondo invertido
+//! size: 500x130
+import { Alert, AlertVariant } from "components/alert.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Alert {
+    width: 440px;
+    variant: AlertVariant.invert;
+    icon: IconPaths.wifi;
+    title: "Vuelves a tener conexión";
+    description: "Los cambios pendientes se están subiendo.";
+}

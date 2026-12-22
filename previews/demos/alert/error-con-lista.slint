@@ -1,0 +1,24 @@
+//! title: Error con lista
+//! size: 500x210
+import { Alert, AlertVariant } from "components/alert.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Alert {
+    width: 440px;
+    variant: AlertVariant.destructive;
+    icon: IconPaths.alert-circle;
+    title: "No se ha podido crear la cuenta";
+    description: "Corrige estos campos y vuelve a enviar el formulario:";
+
+    for problem in [
+        "La contraseña necesita al menos 12 caracteres.",
+        "El correo ya está registrado.",
+        "Falta aceptar las condiciones del servicio.",
+    ]: Text {
+        text: "•  " + problem;
+        color: Theme.destructive;
+        font-size: Theme.text-sm;
+        wrap: word-wrap;
+    }
+}

@@ -1,0 +1,16 @@
+//! title: Con descripción
+//! size: 360x160
+import { Input } from "components/input.slint";
+import { Field, FieldDescription, FieldLabel } from "components/field.slint";
+
+export component Example inherits Field {
+    width: 300px;
+    alignment: center;
+
+    FieldLabel { text: "Nombre de usuario"; }
+    Input {
+        placeholder: "marta.ruiz";
+        accessible-label: "Nombre de usuario";
+    }
+    FieldDescription { text: "Es el nombre que verán tus compañeros en los comentarios."; }
+}

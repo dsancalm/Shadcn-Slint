@@ -1,0 +1,56 @@
+//! title: Con menú y avatar
+//! size: 440x237
+//! top
+//! click: 372,66
+import { Card, CardHeader, CardContent } from "components/card.slint";
+import { Avatar } from "components/avatar.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Card {
+    callback action(index: int);
+
+    width: 360px;
+
+    CardHeader {
+        HorizontalLayout {
+            spacing: 12px;
+            Avatar { fallback: "RS"; size: lg; }
+            VerticalLayout {
+                alignment: center;
+                horizontal-stretch: 1;
+                Text { text: "Rubén Sanchís"; color: Theme.card-foreground; font-size: Theme.text-sm; font-weight: Theme.font-medium; }
+                Text { text: "Hace 2 horas"; color: Theme.muted-foreground; font-size: Theme.text-xs; }
+            }
+            Button {
+                width: self.height;
+                icon: IconPaths.more-horizontal;
+                variant: ButtonVariant.ghost;
+                size: ButtonSize.icon-sm;
+                accessible-label: "Opciones de la publicación";
+                clicked => { menu.open = true; }
+
+                menu := DropdownMenu {
+                    align: OverlayAlign.end;
+                    items: [
+                        { label: "Guardar", icon: IconPaths.bookmark },
+                        { label: "Compartir", icon: IconPaths.share },
+                        { separator: true },
+                        { label: "Denunciar", icon: IconPaths.alert-triangle, destructive: true },
+                    ];
+                    selected(index) => { root.action(index); }
+                }
+            }
+        }
+    }
+    CardContent {
+        Text {
+            text: "Ya está abierto el plazo para apuntarse a la ruta del domingo. Salimos a las 9 desde la plaza.";
+            color: Theme.card-foreground;
+            font-size: Theme.text-sm;
+            wrap: word-wrap;
+        }
+    }
+}

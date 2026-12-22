@@ -1,6 +1,6 @@
 //! title: Vista de meses y años
-//! size: 300x360
-//! click: 150,58
+//! size: 312x392
+//! click: 156,60
 import { Calendar, CalendarCaption } from "components/calendar.slint";
 
 // Pulsa la cabecera para ver los meses y púlsala otra vez para ver los años.
@@ -8,6 +8,7 @@ export component Example inherits Calendar {
     caption: CalendarCaption.views;
     week-start: 1;
     month-names: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+    month-short-names: ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
     weekday-names: ["Do", "Lu", "Ma", "Mi", "Ju", "Vi", "Sá"];
     previous-month-label: "Mes anterior";
     next-month-label: "Mes siguiente";

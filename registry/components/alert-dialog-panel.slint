@@ -1,5 +1,6 @@
 // Tarjeta de confirmación sin capa ni montaje (shadcn Alert Dialog): título, descripción,
-// icono opcional y botones Cancelar + Acción. Para el modal completo usa AlertDialog.
+// icono opcional, contenido propio y botones Cancelar + Acción. Para el modal completo usa AlertDialog.
+// Los hijos van pegados a la descripción: dales `padding-top: 16px` con un VerticalLayout.
 
 import { Theme } from "../theme/tokens.slint";
 import { Button, ButtonVariant } from "button.slint";
@@ -14,16 +15,22 @@ export component AlertDialogPanel inherits Rectangle {
     in property <string> description;
     /// Icono opcional en un recuadro de 64px junto al título (un trazo de IconPaths).
     in property <string> icon;
+    /// Color del icono; el recuadro toma ese mismo tono, suave.
+    in property <color> icon-color: Theme.foreground;
     /// `sm`: tarjeta estrecha (320px) con el contenido centrado y los botones a partes iguales.
     in property <AlertDialogSize> size: AlertDialogSize.default;
+    /// Vacío para dejar solo el botón de acción.
     in property <string> cancel-text: "Cancel";
     in property <string> action-text: "Continue";
     /// Variante del botón de acción; `destructive` para borrados.
     in property <ButtonVariant> action-variant: ButtonVariant.default;
+    /// Ponlo a false para escribir tu propio pie como último hijo.
+    in property <bool> show-footer: true;
     callback cancelled();
     callback confirmed();
 
     property <bool> small: size == AlertDialogSize.sm;
+    property <color> media-background: icon-color == Theme.foreground ? Theme.muted : icon-color.transparentize(85%);
 
     preferred-width: small ? 320px : 512px;
     background: Theme.background;
@@ -39,7 +46,6 @@ export component AlertDialogPanel inherits Rectangle {
 
     VerticalLayout {
         padding: 24px;
-        spacing: 16px;
 
         HorizontalLayout {
             spacing: 24px;
@@ -48,11 +54,12 @@ export component AlertDialogPanel inherits Rectangle {
                 width: 64px;
                 height: 64px;
                 border-radius: Theme.radius-md;
-                background: Theme.muted;
+                background: root.media-background;
 
                 Icon {
                     source: root.icon;
                     size: 32px;
+                    color: root.icon-color;
                 }
             }
 
@@ -68,11 +75,12 @@ export component AlertDialogPanel inherits Rectangle {
                         width: 64px;
                         height: 64px;
                         border-radius: Theme.radius-md;
-                        background: Theme.muted;
+                        background: root.media-background;
 
                         Icon {
                             source: root.icon;
                             size: 32px;
+                            color: root.icon-color;
                         }
                     }
                 }
@@ -96,11 +104,14 @@ export component AlertDialogPanel inherits Rectangle {
             }
         }
 
-        if !root.small: HorizontalLayout {
+        @children
+
+        if !root.small && root.show-footer: HorizontalLayout {
+            padding-top: 16px;
             alignment: end;
             spacing: 8px;
 
-            Button {
+            if root.cancel-text != "": Button {
                 text: root.cancel-text;
                 variant: ButtonVariant.outline;
                 clicked => { root.cancelled(); }
@@ -113,10 +124,11 @@ export component AlertDialogPanel inherits Rectangle {
         }
 
         // En `sm` los dos botones se reparten el ancho a partes iguales.
-        if root.small: HorizontalLayout {
+        if root.small && root.show-footer: HorizontalLayout {
+            padding-top: 16px;
             spacing: 8px;
 
-            Button {
+            if root.cancel-text != "": Button {
                 preferred-width: 0;
                 horizontal-stretch: 1;
                 text: root.cancel-text;

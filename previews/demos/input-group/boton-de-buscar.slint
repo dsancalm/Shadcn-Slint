@@ -1,0 +1,31 @@
+//! title: Con botón de buscar
+//! size: 380x140
+import { FieldDescription } from "components/field.slint";
+import { ButtonVariant, InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupButton, InputGroupInput } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    property <string> last;
+
+    width: 320px;
+    alignment: center;
+    spacing: 8px;
+
+    InputGroup {
+        focused: query.has-focus;
+
+        query := InputGroupInput {
+            placeholder: "Número de expediente";
+            label: "Número de expediente";
+            accepted(text) => { root.last = text; }
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            InputGroupButton {
+                text: "Buscar";
+                variant: ButtonVariant.secondary;
+                clicked => { root.last = query.text; }
+            }
+        }
+    }
+    FieldDescription { text: root.last == "" ? "Escribe el número y pulsa Buscar." : "Buscando el expediente " + root.last + "…"; }
+}

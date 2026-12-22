@@ -1,0 +1,24 @@
+//! title: Icono y botón
+//! size: 500x140
+import { Item, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, ItemVariant, ItemMediaVariant } from "components/item.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Item {
+    callback review();
+
+    width: 440px;
+    variant: ItemVariant.outline;
+
+    ItemMedia { variant: ItemMediaVariant.icon; icon: IconPaths.shield; }
+    ItemContent {
+        ItemTitle { text: "Inicio de sesión nuevo"; }
+        ItemDescription { text: "Desde Valencia, hace 20 minutos."; }
+    }
+    ItemActions {
+        VerticalLayout {
+            alignment: center;
+            Button { text: "Revisar"; variant: ButtonVariant.outline; size: ButtonSize.sm; clicked => { root.review(); } }
+        }
+    }
+}

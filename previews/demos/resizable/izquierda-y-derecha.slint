@@ -1,0 +1,37 @@
+//! title: Izquierda y derecha
+//! size: 500x240
+import { Theme } from "theme/tokens.slint";
+import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "components/resizable.slint";
+
+component Label inherits Text {
+    color: Theme.foreground;
+    font-size: Theme.text-sm;
+    horizontal-alignment: center;
+    vertical-alignment: center;
+}
+
+export component Example inherits Rectangle {
+    width: 440px;
+    height: 180px;
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: Theme.border;
+
+    group := ResizablePanelGroup {
+        first := ResizablePanel {
+            default-size: 30;
+            min-size: 20;
+            Label { text: "Índice"; }
+        }
+        ResizableHandle {
+            group-length: group.width;
+            previous <=> first.size;
+            next <=> second.size;
+        }
+        second := ResizablePanel {
+            default-size: 70;
+            min-size: 20;
+            Label { text: "Documento"; }
+        }
+    }
+}

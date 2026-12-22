@@ -1,7 +1,7 @@
 //! title: Aprobar con menú
-//! size: 300x240
+//! size: 284x210
 //! top
-//! click: 204,42
+//! click: 199,42
 import { ButtonGroup } from "components/button-group.slint";
 import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
 import { IconPaths } from "components/icon-paths.slint";
@@ -19,7 +19,7 @@ export component Example inherits Rectangle {
         }
     }
     menu := DropdownMenu {
-        align: OverlayAlign.end;
+        align: OverlayAlign.center;
         min-menu-width: 220px;
         items: [
                 { label: "Aprobar con comentarios", icon: IconPaths.edit },

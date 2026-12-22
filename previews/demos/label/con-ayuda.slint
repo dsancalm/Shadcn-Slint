@@ -1,0 +1,28 @@
+//! title: Con ayuda
+//! size: 480x170
+//! hover: 138,62
+import { Theme } from "theme/tokens.slint";
+import { Label } from "components/label.slint";
+import { Input } from "components/input.slint";
+import { Tooltip } from "components/tooltip.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    width: 300px;
+    spacing: 8px;
+
+    HorizontalLayout {
+        spacing: 6px;
+        alignment: start;
+        Label { text: "IBAN"; }
+        Tooltip {
+            text: "24 caracteres, empieza por ES";
+            Icon { source: IconPaths.help-circle; size: 16px; color: Theme.muted-foreground; }
+        }
+    }
+    Input {
+        accessible-label: "IBAN";
+        placeholder: "ES00 0000 0000 0000 0000 0000";
+    }
+}

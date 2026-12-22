@@ -1,0 +1,17 @@
+//! title: Campo desactivado
+//! size: 340x160
+import { Input } from "components/input.slint";
+import { Field, FieldDescription, FieldLabel } from "components/field.slint";
+
+export component Example inherits Field {
+    width: 280px;
+    alignment: center;
+
+    FieldLabel { text: "Identificador de cliente"; disabled: true; }
+    Input {
+        text: "CLI-20481";
+        enabled: false;
+        accessible-label: "Identificador de cliente";
+    }
+    FieldDescription { text: "Lo asigna el sistema y no se puede cambiar."; }
+}

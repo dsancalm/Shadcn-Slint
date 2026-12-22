@@ -1,0 +1,35 @@
+//! title: Actividad con verbo en color
+//! size: 480x300
+import { Item, ItemMedia, ItemContent, ItemDescription, ItemGroup, ItemSize } from "components/item.slint";
+import { Avatar } from "components/avatar.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Word inherits Text {
+    color: Theme.foreground;
+    font-size: Theme.text-sm;
+}
+
+export component Example inherits ItemGroup {
+    width: 400px;
+
+    for event in [
+        { who: "Irene", initials: "IR", verb: "aprobó", what: "el presupuesto de la feria", when: "Hace 5 minutos", tone: Theme.success },
+        { who: "Marcos", initials: "MA", verb: "comentó", what: "el cartel definitivo", when: "Hace 1 hora", tone: Theme.info },
+        { who: "Paula", initials: "PA", verb: "aplazó", what: "la reunión de proveedores", when: "Ayer a las 18:20", tone: Theme.warning },
+        { who: "Andrés", initials: "AN", verb: "eliminó", what: "un borrador antiguo", when: "El lunes", tone: Theme.destructive },
+    ]: Item {
+        size: ItemSize.sm;
+        accessible-label: event.who + " " + event.verb + " " + event.what;
+        ItemMedia { Avatar { fallback: event.initials; } }
+        ItemContent {
+            HorizontalLayout {
+                spacing: 4px;
+                alignment: start;
+                Word { text: event.who; font-weight: Theme.font-medium; }
+                Word { text: event.verb; color: event.tone; font-weight: Theme.font-medium; }
+                Word { text: event.what; }
+            }
+            ItemDescription { text: event.when; }
+        }
+    }
+}

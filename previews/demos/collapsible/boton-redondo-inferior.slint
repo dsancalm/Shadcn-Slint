@@ -1,0 +1,61 @@
+//! title: Botón redondo en el borde
+//! size: 420x250
+//! top
+//! set: open=true
+import { CollapsibleContent } from "components/collapsible.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Line inherits Text {
+    color: Theme.muted-foreground;
+    font-size: Theme.text-sm;
+}
+
+export component Example inherits VerticalLayout {
+    in-out property <bool> open;
+
+    width: 340px;
+    // Hueco para la mitad del botón que sobresale.
+    padding-bottom: 16px;
+
+    card := Rectangle {
+        border-radius: Theme.radius-xl;
+        border-width: 1px;
+        border-color: Theme.border;
+        background: Theme.card;
+
+        VerticalLayout {
+            padding: 20px;
+            Text { text: "Vuelo Bilbao – Lisboa"; color: Theme.card-foreground; font-size: Theme.text-base; font-weight: Theme.font-semibold; }
+            Line { text: "Viernes 15 de enero, 7:40"; }
+            CollapsibleContent {
+                open: root.open;
+                Line { text: "Embarque a las 7:05 por la puerta B12"; }
+                Line { text: "Asientos 14A y 14B"; }
+                Line { text: "Una maleta de cabina por persona"; }
+            }
+        }
+
+        Rectangle {
+            x: (parent.width - self.width) / 2;
+            y: parent.height - self.height / 2;
+            width: 32px;
+            height: 32px;
+            border-radius: 16px;
+            background: Theme.background;
+
+            Button {
+                width: 32px;
+                border-radius: 16px;
+                variant: ButtonVariant.outline;
+                size: ButtonSize.icon-sm;
+                icon: root.open ? IconPaths.chevron-up : IconPaths.chevron-down;
+                accessible-label: "Detalles del vuelo";
+                accessible-expandable: true;
+                accessible-expanded: root.open;
+                clicked => { root.open = !root.open; }
+            }
+        }
+    }
+}

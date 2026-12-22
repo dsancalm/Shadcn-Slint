@@ -1,0 +1,26 @@
+//! title: Crece solo y cuenta
+//! size: 380x200
+//! top
+import { Textarea } from "components/textarea.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    property <int> limit: 280;
+    property <bool> too-long: post.text.character-count > limit;
+
+    width: 320px;
+    alignment: start;
+    spacing: 6px;
+
+    post := Textarea {
+        text: "Este sábado abrimos el huerto a las visitas. Habrá un taller de compost a las once, reparto de semillas y café para quien madrugue. Trae guantes si quieres echar una mano.";
+        invalid: root.too-long;
+        accessible-label: "Texto de la publicación";
+    }
+    Text {
+        text: post.text.character-count + " / " + root.limit;
+        color: root.too-long ? Theme.destructive : Theme.muted-foreground;
+        font-size: Theme.text-xs;
+        horizontal-alignment: right;
+    }
+}

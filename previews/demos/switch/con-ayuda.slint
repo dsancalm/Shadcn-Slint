@@ -1,0 +1,18 @@
+//! title: Con ayuda
+//! size: 620x140
+//! hover: 430,69
+import { Theme } from "theme/tokens.slint";
+import { Switch } from "components/switch.slint";
+import { Tooltip } from "components/tooltip.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 8px;
+
+    Switch { text: "Actualizaciones automáticas"; checked: true; }
+    Tooltip {
+        text: "Se instalan de noche, con el equipo enchufado";
+        Icon { source: IconPaths.help-circle; size: 16px; color: Theme.muted-foreground; }
+    }
+}

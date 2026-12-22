@@ -1,0 +1,38 @@
+//! title: Arriba y abajo
+//! size: 420x320
+import { Theme } from "theme/tokens.slint";
+import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "components/resizable.slint";
+
+component Label inherits Text {
+    color: Theme.foreground;
+    font-size: Theme.text-sm;
+    horizontal-alignment: center;
+    vertical-alignment: center;
+}
+
+export component Example inherits Rectangle {
+    width: 360px;
+    height: 260px;
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: Theme.border;
+
+    group := ResizablePanelGroup {
+        orientation: Orientation.vertical;
+        first := ResizablePanel {
+            default-size: 65;
+            min-size: 20;
+            Label { text: "Editor"; }
+        }
+        ResizableHandle {
+            group-length: group.height;
+            previous <=> first.size;
+            next <=> second.size;
+        }
+        second := ResizablePanel {
+            default-size: 35;
+            min-size: 20;
+            Label { text: "Consola"; }
+        }
+    }
+}

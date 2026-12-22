@@ -1,0 +1,17 @@
+//! title: Separador de barra
+//! size: 360x80
+import { Breadcrumb } from "components/breadcrumb.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    alignment: center;
+
+    HorizontalLayout {
+        alignment: center;
+        Breadcrumb {
+            separator: IconPaths.slash;
+            items: [{ text: "equipo" }, { text: "web-corporativa" }, { text: "ajustes" }];
+            label: "Ruta";
+        }
+    }
+}

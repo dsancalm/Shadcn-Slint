@@ -1,0 +1,55 @@
+//! title: Edición en línea
+//! size: 420x120
+import { Theme } from "theme/tokens.slint";
+import { Label } from "components/label.slint";
+import { Input } from "components/input.slint";
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    spacing: 8px;
+
+    property <string> name: "Catálogo de primavera";
+    property <bool> editing;
+
+    function save() {
+        root.name = field.text;
+        root.editing = false;
+    }
+
+    Label { text: "Título del documento"; }
+    HorizontalLayout {
+        height: 36px;
+        spacing: 8px;
+
+        if !root.editing: Text {
+            text: root.name;
+            color: Theme.foreground;
+            font-size: Theme.text-sm;
+            vertical-alignment: center;
+            horizontal-stretch: 1;
+        }
+        field := Input {
+            visible: root.editing;
+            width: root.editing ? 276px : 0px;
+            accessible-label: "Título del documento";
+            accepted => { root.save(); }
+        }
+        Button {
+            icon: root.editing ? IconPaths.check : IconPaths.edit;
+            accessible-label: root.editing ? "Guardar el título" : "Editar el título";
+            size: ButtonSize.icon;
+            variant: ButtonVariant.ghost;
+            clicked => {
+                if root.editing {
+                    root.save();
+                } else {
+                    field.text = root.name;
+                    root.editing = true;
+                    field.focus();
+                }
+            }
+        }
+    }
+}

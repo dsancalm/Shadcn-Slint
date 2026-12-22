@@ -12,6 +12,8 @@ export component Switch inherits Rectangle {
     in property <string> text;
     in property <SwitchSize> size: SwitchSize.default;
     in property <bool> enabled: true;
+    /// Color de la pista encendida (`Theme.destructive`, `Theme.success`…).
+    in property <color> accent-color: Theme.primary;
     /// El usuario cambió el estado; recibe el nuevo valor de `checked`.
     callback toggled(checked: bool);
 
@@ -70,7 +72,7 @@ export component Switch inherits Rectangle {
             height: root.track-height;
             y: (parent.height - self.height) / 2;
             border-radius: self.height / 2;
-            background: root.checked ? Theme.primary : Theme.is-dark ? Theme.input.transparentize(20%) : Theme.input;
+            background: root.checked ? root.accent-color : Theme.is-dark ? Theme.input.transparentize(20%) : Theme.input;
             animate background { duration: Theme.duration-fast; easing: ease-out; }
 
             Rectangle {
@@ -78,7 +80,7 @@ export component Switch inherits Rectangle {
                 width: root.thumb-size;
                 height: root.thumb-size;
                 border-radius: self.height / 2;
-                background: !Theme.is-dark ? Theme.background : root.checked ? Theme.primary-foreground : Theme.foreground;
+                background: !Theme.is-dark ? Theme.background : root.checked && root.accent-color == Theme.primary ? Theme.primary-foreground : Theme.foreground;
                 animate x { duration: Theme.duration-fast; easing: ease-out; }
             }
 

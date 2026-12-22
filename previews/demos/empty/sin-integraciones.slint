@@ -1,0 +1,47 @@
+//! title: Sin integraciones
+//! size: 440x380
+import { Empty, EmptyHeader, EmptyContent, EmptyTitle, EmptyDescription } from "components/empty.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Chip inherits Rectangle {
+    in property <string> icon;
+    in property <bool> strong;
+
+    width: 40px;
+    height: 40px;
+    border-radius: 20px;
+    border-width: 1px;
+    border-color: Theme.input;
+    background: strong ? Theme.primary : Theme.background;
+
+    Icon { source: root.icon; size: 18px; color: root.strong ? Theme.primary-foreground : Theme.foreground; }
+}
+
+export component Example inherits Empty {
+    callback browse();
+
+    width: 380px;
+
+    // La app en el centro y, alrededor, lo que se puede conectar.
+    Rectangle {
+        width: 176px;
+        height: 128px;
+
+        Rectangle { x: 36px; y: 63px; width: 104px; height: 1px; background: Theme.input; }
+        Rectangle { x: 87px; y: 28px; width: 1px; height: 72px; background: Theme.input; }
+        Chip { x: 68px; y: 44px; icon: IconPaths.grid; strong: true; }
+        Chip { x: 0; y: 44px; icon: IconPaths.calendar; }
+        Chip { x: 136px; y: 44px; icon: IconPaths.cloud; }
+        Chip { x: 68px; y: -4px; icon: IconPaths.mail; }
+        Chip { x: 68px; y: 92px; icon: IconPaths.database; }
+    }
+    EmptyHeader {
+        EmptyTitle { text: "Nada conectado"; }
+        EmptyDescription { text: "Une tu correo, tu calendario o tu base de datos."; }
+    }
+    EmptyContent {
+        Button { text: "Ver integraciones"; variant: ButtonVariant.outline; size: ButtonSize.sm; clicked => { root.browse(); } }
+    }
+}

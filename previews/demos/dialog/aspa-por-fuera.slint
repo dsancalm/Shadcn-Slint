@@ -1,0 +1,54 @@
+//! title: Aspa por fuera del panel
+//! size: 600x380
+//! fill
+//! click: 300,190
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { DialogPanel } from "components/dialog-panel.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Modal } from "components/popup-helpers.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+
+            Button {
+                text: "Ver novedades";
+                variant: ButtonVariant.outline;
+                clicked => { news.open = true; }
+            }
+        }
+    }
+
+    news := Modal {
+        // El panel y el aspa van juntos en una caja más alta que el panel.
+        TouchArea {
+            width: 400px;
+            height: panel.preferred-height + 48px;
+
+            Button {
+                x: parent.width - self.width;
+                y: 0;
+                width: 36px;
+                icon: IconPaths.x;
+                size: ButtonSize.icon;
+                variant: ButtonVariant.secondary;
+                border-radius: 18px;
+                accessible-label: "Cerrar";
+                clicked => { news.open = false; }
+            }
+
+            panel := DialogPanel {
+                y: 48px;
+                height: self.preferred-height;
+                title: "Novedades de diciembre";
+                description: "Ya puedes programar informes y compartir tableros con personas de fuera.";
+                show-close-button: false;
+            }
+        }
+    }
+}

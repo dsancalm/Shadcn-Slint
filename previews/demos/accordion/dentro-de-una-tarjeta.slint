@@ -1,0 +1,50 @@
+//! title: Dentro de una Card
+//! size: 480x400
+//! top
+import { AccordionItem } from "components/accordion.slint";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "components/card.slint";
+import { Button, ButtonSize } from "components/button.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Answer inherits Text {
+    color: Theme.muted-foreground;
+    font-size: Theme.text-sm;
+    wrap: word-wrap;
+}
+
+export component Example inherits Card {
+    in-out property <int> current: 0;
+    callback open-billing();
+
+    width: 420px;
+
+    CardHeader {
+        CardTitle { text: "Facturación"; }
+        CardDescription { text: "Dudas habituales sobre cobros y facturas."; }
+    }
+    CardContent {
+        AccordionItem {
+            title: "¿Cómo cambio la tarjeta?";
+            open: root.current == 0;
+            toggle => { root.current = root.current == 0 ? -1 : 0; }
+            Answer { text: "Añade la tarjeta nueva en el portal de pagos y márcala como predeterminada."; }
+            HorizontalLayout {
+                alignment: start;
+                Button { text: "Abrir portal de pagos"; size: ButtonSize.sm; clicked => { root.open-billing(); } }
+            }
+        }
+        AccordionItem {
+            title: "¿Cuándo se cobra la cuota?";
+            open: root.current == 1;
+            toggle => { root.current = root.current == 1 ? -1 : 1; }
+            Answer { text: "El día 1 de cada mes."; }
+        }
+        AccordionItem {
+            title: "¿Emitís factura con NIF?";
+            divider: false;
+            open: root.current == 2;
+            toggle => { root.current = root.current == 2 ? -1 : 2; }
+            Answer { text: "Sí. Rellena los datos fiscales antes del siguiente cobro."; }
+        }
+    }
+}

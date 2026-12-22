@@ -1,0 +1,19 @@
+//! title: Con botón de descarga
+//! size: 420x130
+import { Attachment, AttachmentAction } from "components/attachment.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Attachment {
+    callback download();
+
+    width: 340px;
+    title: "certificado-empadronamiento.pdf";
+    description: "PDF · 320 KB";
+    icon: IconPaths.file;
+
+    AttachmentAction {
+        icon: IconPaths.download;
+        label: "Descargar el certificado";
+        clicked => { root.download(); }
+    }
+}

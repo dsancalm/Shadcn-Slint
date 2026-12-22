@@ -1,0 +1,48 @@
+//! title: Estado de los servicios
+//! size: 320x200
+//! top
+//! hover: 160,42
+import { Badge, BadgeSize, BadgeVariant } from "components/badge.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+import { Tooltip, TooltipContent, OverlaySide } from "components/tooltip.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Tooltip {
+    Button {
+        text: "Estado del sistema";
+        variant: ButtonVariant.outline;
+    }
+
+    TooltipContent {
+        trigger-hover: root.has-hover;
+        side: OverlaySide.bottom;
+        content-width: 220px;
+
+        for service in [
+            { name: "Pagos", state: "Operativo", tone: BadgeVariant.success },
+            { name: "Correo", state: "Lento", tone: BadgeVariant.warning },
+            { name: "Exportaciones", state: "Caído", tone: BadgeVariant.destructive },
+        ]: HorizontalLayout {
+            spacing: 16px;
+
+            Text {
+                text: service.name;
+                color: Theme.background;
+                font-size: Theme.text-xs;
+                vertical-alignment: center;
+                horizontal-stretch: 1;
+            }
+            // En oscuro el rojo destructivo es translúcido: necesita fondo oscuro debajo, no la burbuja clara.
+            Rectangle {
+                border-radius: 9px;
+                background: Theme.is-dark ? Theme.background : transparent;
+
+                Badge {
+                    text: service.state;
+                    variant: service.tone;
+                    size: BadgeSize.sm;
+                }
+            }
+        }
+    }
+}

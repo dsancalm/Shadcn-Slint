@@ -1,0 +1,25 @@
+//! title: De colores
+//! size: 380x210
+import { Theme } from "theme/tokens.slint";
+import { Progress } from "components/progress.slint";
+
+component Meter inherits VerticalLayout {
+    in property <string> name;
+    in property <float> value;
+    in property <color> accent-color;
+
+    spacing: 6px;
+
+    Text { text: root.name + " · " + root.value + " %"; color: Theme.foreground; font-size: Theme.text-sm; }
+    Progress { value: root.value; accent-color: root.accent-color; accessible-label: root.name; }
+}
+
+export component Example inherits VerticalLayout {
+    width: 300px;
+    spacing: 14px;
+
+    Meter { name: "Batería"; value: 88; accent-color: Theme.success; }
+    Meter { name: "Memoria"; value: 56; accent-color: Theme.info; }
+    Meter { name: "Disco"; value: 79; accent-color: Theme.warning; }
+    Meter { name: "Cuota del mes"; value: 96; accent-color: Theme.destructive; }
+}

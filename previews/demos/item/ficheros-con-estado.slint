@@ -1,0 +1,30 @@
+//! title: Ficheros con estado
+//! size: 480x300
+import { Item, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, ItemVariant, ItemSize, ItemMediaVariant } from "components/item.slint";
+import { Badge, BadgeVariant, BadgeAppearance } from "components/badge.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    width: 420px;
+    spacing: 8px;
+
+    for file in [
+        { name: "nóminas-diciembre.pdf", size: "1,1 MB", icon: IconPaths.file, status: "Firmado", tone: BadgeVariant.success },
+        { name: "plano-planta-baja.png", size: "4,8 MB", icon: IconPaths.image, status: "En revisión", tone: BadgeVariant.info },
+        { name: "inventario.csv", size: "96 KB", icon: IconPaths.table, status: "Caduca pronto", tone: BadgeVariant.warning },
+    ]: Item {
+        variant: ItemVariant.outline;
+        size: ItemSize.sm;
+        ItemMedia { variant: ItemMediaVariant.icon; icon: file.icon; }
+        ItemContent {
+            ItemTitle { text: file.name; }
+            ItemDescription { text: file.size; }
+        }
+        ItemActions {
+            VerticalLayout {
+                alignment: center;
+                Badge { text: file.status; variant: file.tone; appearance: BadgeAppearance.soft; }
+            }
+        }
+    }
+}

@@ -1,0 +1,15 @@
+//! title: Ruta básica
+//! size: 360x80
+import { Breadcrumb } from "components/breadcrumb.slint";
+
+export component Example inherits VerticalLayout {
+    alignment: center;
+
+    HorizontalLayout {
+        alignment: center;
+        Breadcrumb {
+            items: [{ text: "Tienda" }, { text: "Cocina" }, { text: "Cafeteras" }];
+            label: "Ruta";
+        }
+    }
+}

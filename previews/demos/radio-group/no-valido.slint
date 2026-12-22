@@ -1,0 +1,19 @@
+//! title: No válido
+//! size: 320x170
+import { RadioGroup } from "components/radio-group.slint";
+import { FieldError } from "components/field.slint";
+
+export component Example inherits VerticalLayout {
+    width: 240px;
+    spacing: 12px;
+
+    turno := RadioGroup {
+        accessible-label: "Turno de recogida";
+        options: ["Por la mañana", "Por la tarde"];
+        invalid: self.current-index < 0;
+    }
+    FieldError {
+        height: 20px;
+        text: turno.current-index < 0 ? "Elige un turno de recogida." : "";
+    }
+}

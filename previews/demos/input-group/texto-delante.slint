@@ -1,0 +1,18 @@
+//! title: Texto delante
+//! size: 380x100
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    alignment: center;
+
+    InputGroup {
+        focused: field.has-focus;
+
+        InputGroupAddon { InputGroupText { text: "https://"; } }
+        field := InputGroupInput {
+            placeholder: "mitienda.es";
+            label: "Dominio de la tienda";
+        }
+    }
+}

@@ -1,6 +1,6 @@
 //! title: Enlaces y deshacer
-//! size: 480x200
-import { Marker, MarkerIcon, MarkerContent } from "components/marker.slint";
+//! size: 416x134
+import { Marker, MarkerIcon, MarkerContent, MarkerVariant } from "components/marker.slint";
 import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
 import { IconPaths } from "components/icon-paths.slint";
 
@@ -8,10 +8,11 @@ export component Example inherits VerticalLayout {
     property <bool> archivada: true;
     property <bool> detalle;
 
-    width: 432px;
+    width: 352px;
     spacing: 12px;
 
     Marker {
+        variant: MarkerVariant.border;
         MarkerIcon { source: IconPaths.archive; }
         MarkerContent { text: root.archivada ? "Has archivado «Viaje a Oporto»" : "«Viaje a Oporto» vuelve a la bandeja"; }
         Button {
@@ -22,6 +23,7 @@ export component Example inherits VerticalLayout {
         }
     }
     Marker {
+        variant: MarkerVariant.border;
         MarkerIcon { source: IconPaths.edit; }
         MarkerContent { text: "Marta cambió el presupuesto"; }
         Button {

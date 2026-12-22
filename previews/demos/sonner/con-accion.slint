@@ -1,0 +1,35 @@
+//! title: Con acción
+//! size: 720x260
+//! fill
+//! click: 360,130
+import { Button, ButtonVariant } from "components/button.slint";
+import { Toaster, SonnerToast } from "components/sonner.slint";
+
+export component Example inherits Rectangle {
+    property <[SonnerToast]> toasts: [];
+
+    function notify() {
+        root.toasts.push({ title: "Conversación archivada", action: "Deshacer" });
+    }
+
+    VerticalLayout {
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+            spacing: 8px;
+
+            Button {
+                text: "Archivar conversación";
+                variant: ButtonVariant.outline;
+                clicked => { root.notify(); }
+            }
+        }
+    }
+
+    Toaster {
+        toasts: root.toasts;
+        action-clicked(index) => { root.toasts.push({ title: "Conversación recuperada" }); }
+        dismissed(index) => { root.toasts.remove(index); }
+    }
+}

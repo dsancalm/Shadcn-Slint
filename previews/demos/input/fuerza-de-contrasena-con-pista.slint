@@ -1,0 +1,52 @@
+//! title: Fuerza de contraseña con pista
+//! size: 360x210
+import { Input } from "components/input.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Field, FieldLabel } from "components/field.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Rule inherits HorizontalLayout {
+    in property <string> text;
+    in property <bool> met;
+    spacing: 8px;
+    accessible-role: AccessibleRole.text;
+    accessible-label: text + (met ? ": cumplido" : ": pendiente");
+
+    Icon {
+        source: root.met ? IconPaths.check : IconPaths.x;
+        size: 14px;
+        color: root.met ? Theme.success : Theme.muted-foreground;
+    }
+    Text {
+        text: root.text;
+        color: root.met ? Theme.success : Theme.muted-foreground;
+        font-size: Theme.text-xs;
+        accessible-role: none;
+    }
+}
+
+export component Example inherits Field {
+    width: 300px;
+    alignment: center;
+    spacing: 8px;
+
+    FieldLabel { text: "Contraseña nueva"; }
+    password := Input {
+        input-type: InputType.password;
+        text: "Monte2";
+        accessible-label: "Contraseña nueva";
+    }
+    Rule {
+        text: "Ocho caracteres como mínimo";
+        met: password.text.character-count >= 8;
+    }
+    Rule {
+        text: "Alguna letra mayúscula";
+        met: password.text.to-lowercase() != password.text;
+    }
+    Rule {
+        text: "Algún símbolo (- _ . ! ?)";
+        met: password.text.replace-all("-", "").replace-all("_", "").replace-all(".", "").replace-all("!", "").replace-all("?", "") != password.text;
+    }
+}

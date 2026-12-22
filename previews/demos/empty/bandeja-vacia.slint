@@ -1,0 +1,20 @@
+//! title: Bandeja vacía
+//! size: 440x260
+import { Empty, EmptyHeader, EmptyMedia, EmptyMediaVariant, EmptyContent, EmptyTitle, EmptyDescription } from "components/empty.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Empty {
+    callback refresh();
+
+    width: 380px;
+
+    EmptyHeader {
+        EmptyMedia { icon: IconPaths.inbox; variant: EmptyMediaVariant.icon; }
+        EmptyTitle { text: "Todo leído"; }
+        EmptyDescription { text: "No te queda ningún mensaje por abrir."; }
+    }
+    EmptyContent {
+        Button { text: "Buscar correo nuevo"; icon: IconPaths.refresh; variant: ButtonVariant.ghost; size: ButtonSize.sm; clicked => { root.refresh(); } }
+    }
+}

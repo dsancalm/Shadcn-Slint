@@ -1,0 +1,79 @@
+//! title: Pedidos con filtro de estado
+//! size: 440x190
+//! top
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+import { Badge, BadgeAppearance, BadgeVariant } from "components/badge.slint";
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupInput, InputGroupText } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    property <[string]> states: ["Todos", "Enviado", "Pendiente"];
+    property <int> filter;
+    property <[{ id: string, state: string }]> orders: [
+        { id: "Pedido 1042 · Sillas plegables", state: "Enviado" },
+        { id: "Pedido 1043 · Lámpara de pie", state: "Pendiente" },
+        { id: "Pedido 1044 · Mantel de lino", state: "Enviado" },
+    ];
+
+    width: 380px;
+    alignment: start;
+    spacing: 8px;
+
+    InputGroup {
+        focused: query.has-focus;
+
+        InputGroupAddon { InputGroupText { icon: IconPaths.search; } }
+        query := InputGroupInput {
+            placeholder: "Buscar pedidos";
+            label: "Buscar pedidos";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            Rectangle {
+                width: trigger.preferred-width;
+                height: 24px;
+
+                trigger := Button {
+                    height: parent.height;
+                    text: root.states[root.filter];
+                    icon: IconPaths.filter;
+                    variant: ButtonVariant.outline;
+                    size: ButtonSize.xs;
+                    accessible-label: "Estado: " + root.states[root.filter];
+                    clicked => { menu.open = true; }
+                }
+                menu := DropdownMenu {
+                    align: OverlayAlign.end;
+                    items: [{ label: "Todos" }, { label: "Enviado" }, { label: "Pendiente" }];
+                    selected(index) => { root.filter = index; }
+                }
+            }
+        }
+    }
+    VerticalLayout {
+        for order in root.orders: VerticalLayout {
+            if (root.filter == 0 || order.state == root.states[root.filter])
+                && (query.text == "" || order.id.to-lowercase().replace-all(query.text.to-lowercase(), "") != order.id.to-lowercase()): HorizontalLayout {
+                height: 30px;
+                padding-top: 4px;
+                padding-bottom: 4px;
+                spacing: 8px;
+
+                Text {
+                    text: order.id;
+                    color: Theme.foreground;
+                    font-size: Theme.text-sm;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                }
+                Badge {
+                    text: order.state;
+                    variant: order.state == "Enviado" ? BadgeVariant.success : BadgeVariant.warning;
+                    appearance: BadgeAppearance.soft;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,13 @@
+//! title: Área de texto básica
+//! size: 380x130
+import { Textarea } from "components/textarea.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    alignment: center;
+
+    Textarea {
+        placeholder: "Escribe aquí las instrucciones de entrega.";
+        accessible-label: "Instrucciones de entrega";
+    }
+}

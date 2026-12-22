@@ -1,0 +1,37 @@
+//! title: Una diapositiva
+//! size: 440x240
+import { Carousel, CarouselItem } from "components/carousel.slint";
+import { Theme } from "theme/tokens.slint";
+
+component Slide inherits Rectangle {
+    in property <string> text;
+
+    border-radius: Theme.radius-xl;
+    border-width: 1px;
+    border-color: Theme.border;
+    background: Theme.card;
+
+    Text {
+        text: root.text;
+        color: Theme.card-foreground;
+        font-size: Theme.text-3xl;
+        font-weight: Theme.font-semibold;
+    }
+}
+
+export component Example inherits Rectangle {
+    width: 280px;
+    height: 160px;
+
+    Carousel {
+        count: 4;
+        label: "Trimestres";
+        previous-label: "Anterior";
+        next-label: "Siguiente";
+
+        for quarter in ["T1", "T2", "T3", "T4"]: CarouselItem {
+            accessible-label: quarter;
+            Slide { text: quarter; }
+        }
+    }
+}

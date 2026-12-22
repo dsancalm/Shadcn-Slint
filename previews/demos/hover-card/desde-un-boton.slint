@@ -1,0 +1,31 @@
+//! title: Desde un botón
+//! size: 320x200
+//! top
+//! hover: 160,42
+import { Button, ButtonVariant } from "components/button.slint";
+import { HoverCardTrigger, HoverCardContent } from "components/hover-card.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HoverCardTrigger {
+    Button {
+        text: "Atajos del editor";
+        variant: ButtonVariant.outline;
+    }
+
+    HoverCardContent {
+        trigger-hover: root.has-hover;
+
+        Text {
+            text: "Atajos del editor";
+            color: Theme.popover-foreground;
+            font-size: Theme.text-sm;
+            font-weight: Theme.font-semibold;
+        }
+        Text {
+            text: "Pulsa Ctrl K para buscar cualquier orden sin apartar las manos del teclado.";
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+            wrap: word-wrap;
+        }
+    }
+}

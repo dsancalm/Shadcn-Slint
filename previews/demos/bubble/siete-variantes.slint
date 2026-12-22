@@ -1,5 +1,5 @@
 //! title: Las siete variantes
-//! size: 504x408
+//! size: 504x352
 import { Bubble, BubbleVariant } from "components/bubble.slint";
 import { Theme } from "theme/tokens.slint";
 
@@ -17,6 +17,11 @@ export component Example inherits VerticalLayout {
         { nombre: "destructive", texto: "No se pudo confirmar la cita.", variante: BubbleVariant.destructive },
     ]: HorizontalLayout {
         spacing: 12px;
+        Bubble {
+            text: muestra.texto;
+            variant: muestra.variante;
+            horizontal-stretch: 1;
+        }
         Text {
             width: 84px;
             text: muestra.nombre;
@@ -24,11 +29,7 @@ export component Example inherits VerticalLayout {
             font-size: Theme.text-xs;
             font-family: Theme.font-mono;
             vertical-alignment: center;
-        }
-        Bubble {
-            text: muestra.texto;
-            variant: muestra.variante;
-            horizontal-stretch: 1;
+            horizontal-alignment: right;
         }
     }
 }

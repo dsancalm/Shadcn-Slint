@@ -1,0 +1,19 @@
+//! title: Con título y descripción
+//! size: 380x200
+import { RadioGroup } from "components/radio-group.slint";
+import { FieldSet, FieldLegend } from "components/field.slint";
+
+export component Example inherits FieldSet {
+    width: 320px;
+    spacing: 16px;
+
+    FieldLegend {
+        text: "Formato de exportación";
+        description: "Se aplica a todos los informes que descargues.";
+    }
+    RadioGroup {
+        accessible-label: "Formato de exportación";
+        options: ["PDF", "Hoja de cálculo", "Texto separado por comas"];
+        current-index: 0;
+    }
+}

@@ -1,0 +1,21 @@
+//! title: Con descripción
+//! size: 400x130
+import { Switch } from "components/switch.slint";
+import { HorizontalField, FieldContent, FieldTitle, FieldDescription } from "components/field.slint";
+
+export component Example inherits HorizontalField {
+    width: 340px;
+    spacing: 24px;
+
+    FieldContent {
+        FieldTitle { text: "Confirmación de lectura"; }
+        FieldDescription { text: "Los demás verán cuándo has abierto sus mensajes."; }
+    }
+    VerticalLayout {
+        alignment: start;
+        Switch {
+            checked: true;
+            accessible-label: "Confirmación de lectura";
+        }
+    }
+}

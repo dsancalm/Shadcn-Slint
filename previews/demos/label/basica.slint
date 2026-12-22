@@ -1,0 +1,15 @@
+//! title: Básica
+//! size: 360x130
+import { Label } from "components/label.slint";
+import { Input } from "components/input.slint";
+
+export component Example inherits VerticalLayout {
+    width: 300px;
+    spacing: 8px;
+
+    Label { text: "Nombre del proyecto"; }
+    Input {
+        accessible-label: "Nombre del proyecto";
+        placeholder: "Reforma de la oficina";
+    }
+}

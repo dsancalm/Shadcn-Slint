@@ -1,0 +1,33 @@
+//! title: Estado de servicios en un marco
+//! size: 500x270
+import { Alert, AlertVariant } from "components/alert.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    width: 440px;
+    border-width: 1px;
+    border-color: Theme.border;
+    border-radius: Theme.radius-xl;
+
+    VerticalLayout {
+        padding: 12px;
+        spacing: 8px;
+
+        Text {
+            text: "Estado de los servicios";
+            color: Theme.foreground;
+            font-size: Theme.text-sm;
+            font-weight: Theme.font-semibold;
+        }
+        for service in [
+            { title: "API: operativa", icon: IconPaths.check-circle, variant: AlertVariant.success },
+            { title: "Webhooks: con retrasos", icon: IconPaths.alert-triangle, variant: AlertVariant.warning },
+            { title: "Búsqueda: fuera de servicio", icon: IconPaths.octagon-x, variant: AlertVariant.destructive },
+        ]: Alert {
+            icon: service.icon;
+            title: service.title;
+            variant: service.variant;
+        }
+    }
+}

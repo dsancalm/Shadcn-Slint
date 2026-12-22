@@ -1,0 +1,16 @@
+//! title: Desactivado
+//! size: 360x110
+import { Slider } from "components/slider.slint";
+import { Label } from "components/label.slint";
+
+export component Example inherits VerticalLayout {
+    width: 300px;
+    spacing: 12px;
+
+    Label { text: "Velocidad del ventilador (automática)"; disabled: true; }
+    Slider {
+        accessible-label: "Velocidad del ventilador";
+        value: 65;
+        enabled: false;
+    }
+}

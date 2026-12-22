@@ -1,0 +1,19 @@
+//! title: Icono delante
+//! size: 380x100
+import { IconPaths } from "components/icon-paths.slint";
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    alignment: center;
+
+    InputGroup {
+        focused: field.has-focus;
+
+        InputGroupAddon { InputGroupText { icon: IconPaths.mail; } }
+        field := InputGroupInput {
+            placeholder: "tu@correo.es";
+            label: "Correo electrónico";
+        }
+    }
+}

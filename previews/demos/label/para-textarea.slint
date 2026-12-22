@@ -1,0 +1,15 @@
+//! title: Para Textarea
+//! size: 380x160
+import { Label } from "components/label.slint";
+import { Textarea } from "components/textarea.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    spacing: 8px;
+
+    Label { text: "Comentario para el equipo"; }
+    Textarea {
+        accessible-label: "Comentario para el equipo";
+        placeholder: "Qué ha cambiado y qué falta por revisar";
+    }
+}

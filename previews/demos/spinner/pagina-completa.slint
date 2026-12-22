@@ -1,0 +1,22 @@
+//! title: Página completa
+//! size: 480x320
+//! fill
+import { Spinner } from "components/spinner.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    background: Theme.background;
+
+    VerticalLayout {
+        alignment: center;
+        cross-axis-alignment: center;
+        spacing: 12px;
+
+        Spinner { size: 40px; color: Theme.primary; label: "Cargando la aplicación"; }
+        Text {
+            text: "Cargando tu espacio de trabajo";
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+        }
+    }
+}

@@ -1,0 +1,49 @@
+//! title: Prefijo telefónico en menú
+//! size: 380x220
+//! top
+//! click: 60,50
+import { IconPaths } from "components/icon-paths.slint";
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { DropdownMenu, OverlayAlign } from "components/dropdown-menu.slint";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    property <[string]> prefixes: ["+34", "+33", "+351"];
+    property <int> country;
+
+    width: 320px;
+    alignment: start;
+
+    InputGroup {
+        focused: phone.has-focus;
+
+        InputGroupAddon {
+            Rectangle {
+                width: trigger.preferred-width;
+                height: 24px;
+
+                trigger := Button {
+                    height: parent.height;
+                    text: root.prefixes[root.country];
+                    icon: IconPaths.chevron-down;
+                    icon-after: true;
+                    variant: ButtonVariant.ghost;
+                    size: ButtonSize.xs;
+                    accessible-label: "Prefijo " + root.prefixes[root.country];
+                    clicked => { menu.open = true; }
+                }
+                menu := DropdownMenu {
+                    align: OverlayAlign.start;
+                    min-menu-width: 160px;
+                    items: [{ label: "España  +34" }, { label: "Francia  +33" }, { label: "Portugal  +351" }];
+                    selected(index) => { root.country = index; }
+                }
+            }
+        }
+        phone := InputGroupInput {
+            input-type: InputType.number;
+            placeholder: "600 000 000";
+            label: "Teléfono";
+        }
+    }
+}

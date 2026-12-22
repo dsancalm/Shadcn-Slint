@@ -1,0 +1,21 @@
+//! title: Card cargando
+//! size: 380x310
+import { Skeleton } from "components/skeleton.slint";
+import { Card, CardContent, CardFooter } from "components/card.slint";
+
+export component Example inherits Card {
+    width: 320px;
+
+    CardContent {
+        spacing: 8px;
+        Skeleton { width: 160px; height: 18px; }
+        Skeleton { width: 240px; height: 14px; }
+    }
+    CardContent {
+        Skeleton { height: 72px; }
+    }
+    CardFooter {
+        Skeleton { width: 96px; height: 36px; }
+        Skeleton { width: 80px; height: 36px; }
+    }
+}

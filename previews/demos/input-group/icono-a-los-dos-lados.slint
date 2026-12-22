@@ -1,0 +1,23 @@
+//! title: Icono a los dos lados
+//! size: 380x100
+import { IconPaths } from "components/icon-paths.slint";
+import { InputGroup, InputGroupAddon, InputGroupAddonAlign, InputGroupInput, InputGroupText } from "components/input-group.slint";
+
+export component Example inherits VerticalLayout {
+    width: 320px;
+    alignment: center;
+
+    InputGroup {
+        focused: field.has-focus;
+
+        InputGroupAddon { InputGroupText { icon: IconPaths.map-pin; } }
+        field := InputGroupInput {
+            placeholder: "Calle y número";
+            label: "Dirección de entrega";
+        }
+        InputGroupAddon {
+            align: InputGroupAddonAlign.inline-end;
+            InputGroupText { icon: IconPaths.search; }
+        }
+    }
+}

@@ -1,0 +1,17 @@
+//! title: Con puntos suspensivos
+//! size: 440x100
+import { Pagination } from "components/pagination.slint";
+
+export component Example inherits VerticalLayout {
+    alignment: center;
+
+    Pagination {
+        total-pages: 40;
+        current-page: 18;
+        previous-text: "";
+        next-text: "";
+        previous-label: "Página anterior";
+        next-label: "Página siguiente";
+        label: "Paginación";
+    }
+}

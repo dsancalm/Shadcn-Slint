@@ -1,0 +1,27 @@
+//! title: Botón que pasa a cargando
+//! size: 340x100
+//! set: saving=true
+import { Button } from "components/button.slint";
+
+export component Example inherits VerticalLayout {
+    in-out property <bool> saving;
+
+    alignment: center;
+
+    HorizontalLayout {
+        alignment: center;
+        Button {
+            text: root.saving ? "Guardando…" : "Guardar cambios";
+            loading: root.saving;
+            loading-label: "Guardando";
+            clicked => { root.saving = true; }
+        }
+    }
+
+    // Aquí iría la respuesta de tu aplicación.
+    Timer {
+        interval: 4s;
+        running: root.saving;
+        triggered => { root.saving = false; }
+    }
+}

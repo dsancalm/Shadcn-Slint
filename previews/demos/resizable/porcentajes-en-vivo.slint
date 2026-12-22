@@ -1,0 +1,52 @@
+//! title: Porcentajes en vivo
+//! size: 480x240
+import { Theme } from "theme/tokens.slint";
+import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "components/resizable.slint";
+
+component Label inherits Text {
+    color: Theme.foreground;
+    font-size: Theme.text-sm;
+    horizontal-alignment: center;
+    vertical-alignment: center;
+}
+
+component Figure inherits Label {
+    font-size: Theme.text-2xl;
+    font-weight: Theme.font-semibold;
+}
+
+export component Example inherits Rectangle {
+    width: 420px;
+    height: 180px;
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: Theme.border;
+
+    group := ResizablePanelGroup {
+        first := ResizablePanel {
+            default-size: 35;
+            min-size: 15;
+            VerticalLayout {
+                alignment: center;
+                Figure { text: round(first.size.value) + " %"; }
+                Label { text: "Presupuesto"; }
+            }
+        }
+        ResizableHandle {
+            with-handle: true;
+            step: 5;
+            group-length: group.width;
+            previous <=> first.size;
+            next <=> second.size;
+        }
+        second := ResizablePanel {
+            default-size: 65;
+            min-size: 15;
+            VerticalLayout {
+                alignment: center;
+                Figure { text: round(second.size.value) + " %"; }
+                Label { text: "Factura"; }
+            }
+        }
+    }
+}

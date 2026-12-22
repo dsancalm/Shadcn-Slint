@@ -1,0 +1,48 @@
+//! title: Integraciones conectadas
+//! size: 500x300
+import { Item, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, ItemGroup, ItemSeparator, ItemMediaVariant } from "components/item.slint";
+import { Badge, BadgeVariant, BadgeAppearance } from "components/badge.slint";
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+struct Integration { name: string, detail: string, icon: string, connected: bool }
+
+export component Example inherits ItemGroup {
+    in-out property <[Integration]> integrations: [
+        { name: "Correo", detail: "Envía las facturas", icon: IconPaths.mail, connected: true },
+        { name: "Banco", detail: "Concilia los cobros", icon: IconPaths.building, connected: true },
+        { name: "Almacenamiento", detail: "Guarda los justificantes", icon: IconPaths.cloud },
+    ];
+
+    width: 440px;
+
+    for service[i] in root.integrations: VerticalLayout {
+        if i > 0: ItemSeparator { }
+        Item {
+            ItemMedia { variant: ItemMediaVariant.icon; icon: service.icon; }
+            ItemContent {
+                ItemTitle { text: service.name; }
+                ItemDescription { text: service.detail; }
+            }
+            ItemActions {
+                VerticalLayout {
+                    alignment: center;
+                    Badge {
+                        text: service.connected ? "Conectado" : "Sin conectar";
+                        variant: service.connected ? BadgeVariant.success : BadgeVariant.secondary;
+                        appearance: BadgeAppearance.soft;
+                    }
+                }
+                VerticalLayout {
+                    alignment: center;
+                    Button {
+                        text: service.connected ? "Quitar" : "Conectar";
+                        variant: service.connected ? ButtonVariant.ghost : ButtonVariant.outline;
+                        size: ButtonSize.sm;
+                        clicked => { service.connected = !service.connected; }
+                    }
+                }
+            }
+        }
+    }
+}

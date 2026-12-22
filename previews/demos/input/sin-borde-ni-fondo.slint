@@ -1,0 +1,24 @@
+//! title: Sin borde ni fondo
+//! size: 380x180
+import { Input, InputVariant } from "components/input.slint";
+import { Card, CardContent } from "components/card.slint";
+import { Separator } from "components/separator.slint";
+
+export component Example inherits Card {
+    width: 320px;
+
+    CardContent {
+        spacing: 4px;
+        Input {
+            variant: InputVariant.ghost;
+            text: "Ideas para la reunión";
+            accessible-label: "Título de la nota";
+        }
+        Separator { }
+        Input {
+            variant: InputVariant.ghost;
+            placeholder: "Escribe el primer punto…";
+            accessible-label: "Primer punto";
+        }
+    }
+}

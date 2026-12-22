@@ -1,0 +1,57 @@
+//! title: Anidado con tiradores animados
+//! size: 520x340
+//! hover: 312,183
+import { Theme } from "theme/tokens.slint";
+import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "components/resizable.slint";
+
+component Label inherits Text {
+    color: Theme.foreground;
+    font-size: Theme.text-sm;
+    horizontal-alignment: center;
+    vertical-alignment: center;
+}
+
+export component Example inherits Rectangle {
+    width: 460px;
+    height: 280px;
+    border-radius: Theme.radius-lg;
+    border-width: 1px;
+    border-color: Theme.border;
+
+    group := ResizablePanelGroup {
+        left := ResizablePanel {
+            default-size: 30;
+            min-size: 20;
+            Label { text: "Proyecto"; }
+        }
+        ResizableHandle {
+            pill: true;
+            group-length: group.width;
+            previous <=> left.size;
+            next <=> right.size;
+        }
+        right := ResizablePanel {
+            default-size: 70;
+            min-size: 20;
+            column := ResizablePanelGroup {
+                orientation: Orientation.vertical;
+                top := ResizablePanel {
+                    default-size: 55;
+                    min-size: 20;
+                    Label { text: "Código"; }
+                }
+                ResizableHandle {
+                    pill: true;
+                    group-length: column.height;
+                    previous <=> top.size;
+                    next <=> bottom.size;
+                }
+                bottom := ResizablePanel {
+                    default-size: 45;
+                    min-size: 20;
+                    Label { text: "Terminal"; }
+                }
+            }
+        }
+    }
+}

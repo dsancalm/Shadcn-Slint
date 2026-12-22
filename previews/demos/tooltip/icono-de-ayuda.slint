@@ -1,0 +1,30 @@
+//! title: Desde un icono de ayuda
+//! size: 400x130
+//! hover: 270,65
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Tooltip } from "components/tooltip.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 6px;
+
+    Text {
+        text: "Coste por usuario";
+        color: Theme.foreground;
+        font-size: Theme.text-sm;
+        font-weight: Theme.font-medium;
+        vertical-alignment: center;
+    }
+
+    Tooltip {
+        text: "Se calcula el día 1 de cada mes";
+
+        Icon {
+            source: IconPaths.help-circle;
+            color: Theme.muted-foreground;
+            accessible-role: image;
+            accessible-label: "Cómo se calcula el coste";
+        }
+    }
+}

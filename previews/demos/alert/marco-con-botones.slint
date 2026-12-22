@@ -1,0 +1,44 @@
+//! title: En un marco con dos botones
+//! size: 500x210
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Alert } from "components/alert.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    in-out property <string> status: "Marta Gil quiere unirse a «Proyecto Faro».";
+
+    width: 440px;
+    border-width: 1px;
+    border-color: Theme.border;
+    border-radius: Theme.radius-xl;
+    background: Theme.muted;
+
+    VerticalLayout {
+        padding: 8px;
+
+        Alert {
+            icon: IconPaths.user-plus;
+            title: "Petición pendiente";
+            description: root.status;
+
+            HorizontalLayout {
+                alignment: start;
+                spacing: 8px;
+                padding-top: 8px;
+
+                Button {
+                    text: "Aprobar";
+                    size: ButtonSize.sm;
+                    clicked => { root.status = "Marta Gil ya forma parte del proyecto."; }
+                }
+                Button {
+                    text: "Denegar";
+                    size: ButtonSize.sm;
+                    variant: ButtonVariant.outline;
+                    clicked => { root.status = "Has denegado la petición."; }
+                }
+            }
+        }
+    }
+}

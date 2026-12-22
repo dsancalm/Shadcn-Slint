@@ -1,0 +1,38 @@
+//! title: Imagen que se amplía
+//! size: 400x340
+//! hover: 200,110
+import { Card, CardHeader, CardTitle, CardDescription } from "components/card.slint";
+import { Icon, IconPaths } from "components/icon.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Card {
+    width: 320px;
+    top-space: 0;
+
+    Rectangle {
+        height: 176px;
+        border-top-left-radius: Theme.radius-xl;
+        border-top-right-radius: Theme.radius-xl;
+        clip: true;
+
+        hover := TouchArea { }
+
+        Rectangle {
+            width: parent.width * (hover.has-hover ? 112% : 100%);
+            height: parent.height * (hover.has-hover ? 112% : 100%);
+            background: @linear-gradient(135deg, Theme.chart-1, Theme.chart-2);
+            animate width, height { duration: Theme.duration-normal; easing: ease-out; }
+
+            Icon {
+                source: IconPaths.map-pin;
+                size: hover.has-hover ? 48px : 40px;
+                color: white;
+                animate size { duration: Theme.duration-normal; easing: ease-out; }
+            }
+        }
+    }
+    CardHeader {
+        CardTitle { text: "Ruta por las Médulas"; }
+        CardDescription { text: "11 km, dificultad media"; }
+    }
+}

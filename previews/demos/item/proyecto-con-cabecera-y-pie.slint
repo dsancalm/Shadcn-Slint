@@ -1,0 +1,32 @@
+//! title: Proyecto con cabecera y pie
+//! size: 440x260
+import { Item, ItemContent, ItemTitle, ItemDescription, ItemHeader, ItemFooter, ItemVariant } from "components/item.slint";
+import { Avatar, AvatarGroup } from "components/avatar.slint";
+import { Badge, BadgeVariant, BadgeAppearance } from "components/badge.slint";
+import { Progress } from "components/progress.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Item {
+    width: 380px;
+    variant: ItemVariant.outline;
+
+    VerticalLayout {
+        spacing: 12px;
+
+        ItemHeader {
+            Text { text: "Obra civil"; color: Theme.muted-foreground; font-size: Theme.text-xs; vertical-alignment: center; }
+            Badge { text: "En plazo"; variant: BadgeVariant.success; appearance: BadgeAppearance.soft; }
+        }
+        ItemContent {
+            ItemTitle { text: "Reforma de la biblioteca"; }
+            ItemDescription { text: "Cambio de suelo, iluminación y mostrador de préstamo."; }
+        }
+        Progress { value: 68; accessible-label: "Avance del proyecto"; }
+        ItemFooter {
+            AvatarGroup {
+                for initials in ["PG", "MR", "CV"]: Avatar { fallback: initials; ring: true; }
+            }
+            Text { text: "Entrega el 12 de marzo"; color: Theme.muted-foreground; font-size: Theme.text-xs; vertical-alignment: center; }
+        }
+    }
+}

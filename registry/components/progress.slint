@@ -6,6 +6,8 @@ export component Progress inherits Rectangle {
     /// Valor actual, entre 0 y `max`.
     in property <float> value;
     in property <float> max: 100;
+    /// Color del relleno; el carril usa el mismo, atenuado.
+    in property <color> accent-color: Theme.primary;
 
     property <float> ratio: max > 0 ? clamp(value / max, 0, 1) : 0;
 
@@ -13,7 +15,7 @@ export component Progress inherits Rectangle {
     horizontal-stretch: 1;
     border-radius: self.height / 2;
     clip: true;
-    background: Theme.primary.transparentize(80%);
+    background: accent-color.transparentize(80%);
     accessible-role: progress-indicator;
     accessible-value: round(ratio * 100) + " %";
     accessible-value-minimum: 0;
@@ -23,7 +25,7 @@ export component Progress inherits Rectangle {
         x: 0;
         width: parent.width * root.ratio;
         height: parent.height;
-        background: Theme.primary;
+        background: root.accent-color;
         animate width { duration: Theme.duration-normal; easing: ease-out; }
     }
 }
