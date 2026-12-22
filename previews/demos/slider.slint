@@ -28,7 +28,7 @@ export component SliderDemo inherits VerticalLayout {
         HorizontalLayout {
             Label { text: "Temperatura"; }
             Text {
-                text: temperature.value;
+                text: temperature.value.to-fixed(1).replace-all(".", ",");
                 color: Theme.muted-foreground;
                 font-size: Theme.text-sm;
                 horizontal-alignment: right;
