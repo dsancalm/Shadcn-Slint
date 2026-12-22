@@ -1,0 +1,60 @@
+//! title: Interruptores y volumen
+//! size: 400x330
+//! top
+//! click: 200,42
+import { Button, ButtonVariant } from "components/button.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Popover } from "components/popover.slint";
+import { Separator } from "components/separator.slint";
+import { Slider } from "components/slider.slint";
+import { Switch } from "components/switch.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Button {
+    text: "Sonido";
+    icon: IconPaths.volume;
+    variant: ButtonVariant.outline;
+    clicked => { panel.open = true; }
+
+    panel := Popover {
+        for option in [
+            { label: "Avisos sonoros", on: true },
+            { label: "Sonido al escribir", on: false },
+        ]: HorizontalLayout {
+            Text {
+                text: option.label;
+                color: Theme.popover-foreground;
+                font-size: Theme.text-sm;
+                vertical-alignment: center;
+                horizontal-stretch: 1;
+            }
+            Switch {
+                checked: option.on;
+                accessible-label: option.label;
+            }
+        }
+        Separator { }
+        VerticalLayout {
+            spacing: 8px;
+
+            HorizontalLayout {
+                Text {
+                    text: "Volumen";
+                    color: Theme.popover-foreground;
+                    font-size: Theme.text-sm;
+                    horizontal-stretch: 1;
+                }
+                Text {
+                    text: round(volume.value) + " %";
+                    color: Theme.muted-foreground;
+                    font-size: Theme.text-sm;
+                }
+            }
+            volume := Slider {
+                value: 60;
+                accessible-label: "Volumen";
+            }
+        }
+    }
+}

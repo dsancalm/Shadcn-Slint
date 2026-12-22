@@ -1,0 +1,44 @@
+//! title: Función Pro con enlace
+//! size: 320x180
+//! top
+//! hover: 160,42
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Tooltip, TooltipContent, TooltipLink, OverlaySide } from "components/tooltip.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Tooltip {
+    callback upgrade();
+
+    Button {
+        text: "Exportar a PDF";
+        icon: IconPaths.lock;
+        variant: ButtonVariant.outline;
+    }
+
+    TooltipContent {
+        trigger-hover: root.has-hover;
+        side: OverlaySide.bottom;
+        content-width: 216px;
+
+        Text {
+            text: "Disponible en el plan Pro";
+            color: Theme.background;
+            font-size: Theme.text-xs;
+            font-weight: Theme.font-semibold;
+        }
+        Text {
+            text: "Exporta sin límite y con tu propio logotipo.";
+            color: Theme.background.transparentize(20%);
+            font-size: Theme.text-xs;
+            wrap: word-wrap;
+        }
+        HorizontalLayout {
+            alignment: start;
+            TooltipLink {
+                text: "Ver los planes";
+                clicked => { root.upgrade(); }
+            }
+        }
+    }
+}

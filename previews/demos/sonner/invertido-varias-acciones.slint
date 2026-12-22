@@ -1,0 +1,60 @@
+//! title: Invertido, varias acciones
+//! size: 720x340
+//! fill
+//! click: 70,42
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+import { Toaster, SonnerCard } from "components/sonner.slint";
+
+export component Example inherits Rectangle {
+    property <string> status: "3 archivos cambiados en dos sitios";
+
+    VerticalLayout {
+        padding: 24px;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+            spacing: 8px;
+
+            Button {
+                text: "Sincronizar";
+                variant: ButtonVariant.outline;
+                clicked => { card.open = true; }
+            }
+        }
+    }
+
+    Toaster {
+        card := SonnerCard {
+            invert: true;
+            close-button: true;
+            close-label: "Cerrar";
+            accessible-label: "Conflicto de sincronización";
+
+            Text {
+                text: root.status;
+                color: card.content-color;
+                font-size: Theme.text-sm;
+                font-weight: Theme.font-medium;
+                wrap: word-wrap;
+            }
+            VerticalLayout {
+                spacing: 6px;
+
+                for option in [
+                    { label: "Conservar mis cambios", icon: IconPaths.laptop },
+                    { label: "Usar la versión del servidor", icon: IconPaths.cloud },
+                    { label: "Comparar uno a uno", icon: IconPaths.columns },
+                ]: Button {
+                    text: option.label;
+                    icon: option.icon;
+                    size: ButtonSize.sm;
+                    variant: ButtonVariant.secondary;
+                    clicked => { root.status = "Elegido: " + option.label; }
+                }
+            }
+        }
+    }
+}

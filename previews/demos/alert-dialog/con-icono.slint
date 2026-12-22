@@ -1,0 +1,29 @@
+//! title: Con icono
+//! size: 600x320
+//! fill
+//! click: 300,160
+import { AlertDialog, ButtonVariant } from "components/alert-dialog.slint";
+import { Button } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+        HorizontalLayout {
+            alignment: center;
+            Button {
+                text: "Copia de seguridad";
+                variant: ButtonVariant.outline;
+                clicked => { confirm.open = true; }
+            }
+        }
+    }
+
+    confirm := AlertDialog {
+        icon: IconPaths.cloud;
+        title: "¿Activar la copia en la nube?";
+        description: "Tus documentos se subirán cada noche a una carpeta privada.";
+        cancel-text: "Ahora no";
+        action-text: "Activar";
+    }
+}

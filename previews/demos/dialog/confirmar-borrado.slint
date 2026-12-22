@@ -1,0 +1,49 @@
+//! title: Confirmar borrado
+//! size: 600x420
+//! fill
+//! click: 300,210
+import { Button, ButtonVariant } from "components/button.slint";
+import { Dialog, DialogFooter } from "components/dialog.slint";
+import { Input } from "components/input.slint";
+import { Label } from "components/label.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+
+            Button {
+                text: "Borrar proyecto";
+                variant: ButtonVariant.outline;
+                clicked => { dialog.open = true; }
+            }
+        }
+    }
+
+    dialog := Dialog {
+        title: "Borrar el proyecto «Faro»";
+        description: "Se borrarán sus tareas y archivos. Escribe FARO para confirmarlo.";
+        max-panel-width: 420px;
+        close-label: "Cerrar";
+
+        confirmation := Input {
+            placeholder: "FARO";
+            accessible-label: "Escribe FARO para confirmar";
+        }
+        DialogFooter {
+            Button {
+                text: "Cancelar";
+                variant: ButtonVariant.outline;
+                clicked => { dialog.open = false; }
+            }
+            Button {
+                text: "Borrar proyecto";
+                variant: ButtonVariant.destructive;
+                enabled: confirmation.text == "FARO";
+                clicked => { dialog.open = false; }
+            }
+        }
+    }
+}

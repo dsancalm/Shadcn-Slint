@@ -1,0 +1,67 @@
+//! title: Dentro de un diálogo
+//! size: 560x380
+//! fill
+//! click: 280,190
+//! hover: 114,195
+import { Avatar, AvatarSize } from "components/avatar.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+import { Dialog, DialogFooter } from "components/dialog.slint";
+import { HoverCardTrigger, HoverCardContent, OverlaySide, OverlayAlign } from "components/hover-card.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+        HorizontalLayout {
+            alignment: center;
+            Button {
+                text: "Ver responsable";
+                variant: ButtonVariant.outline;
+                clicked => { dialog.open = true; }
+            }
+        }
+    }
+
+    dialog := Dialog {
+        title: "Migración del servidor";
+        description: "Pasa el ratón por la persona responsable.";
+        max-panel-width: 420px;
+
+        HorizontalLayout {
+            alignment: start;
+
+            card := HoverCardTrigger {
+                Avatar {
+                    fallback: "HG";
+                    alt: "Hugo Galán";
+                    size: AvatarSize.lg;
+                }
+
+                HoverCardContent {
+                    trigger-hover: card.has-hover;
+                    side: OverlaySide.right;
+                    align: OverlayAlign.end;
+
+                    Text {
+                        text: "Hugo Galán";
+                        color: Theme.popover-foreground;
+                        font-size: Theme.text-sm;
+                        font-weight: Theme.font-semibold;
+                    }
+                    Text {
+                        text: "Sistemas · de guardia hasta el viernes";
+                        color: Theme.muted-foreground;
+                        font-size: Theme.text-sm;
+                        wrap: word-wrap;
+                    }
+                }
+            }
+        }
+        DialogFooter {
+            Button {
+                text: "Cerrar";
+                clicked => { dialog.open = false; }
+            }
+        }
+    }
+}

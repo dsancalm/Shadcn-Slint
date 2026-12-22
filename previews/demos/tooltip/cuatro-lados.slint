@@ -1,0 +1,24 @@
+//! title: Los cuatro lados
+//! size: 460x200
+//! hover: 91,100
+import { Button, ButtonVariant } from "components/button.slint";
+import { Tooltip, OverlaySide } from "components/tooltip.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 8px;
+
+    for option in [
+        { label: "Arriba", tip: "Aparece arriba", side: OverlaySide.top },
+        { label: "Abajo", tip: "Aparece abajo", side: OverlaySide.bottom },
+        { label: "Izquierda", tip: "Aparece a la izquierda", side: OverlaySide.left },
+        { label: "Derecha", tip: "Aparece a la derecha", side: OverlaySide.right },
+    ]: Tooltip {
+        text: option.tip;
+        side: option.side;
+
+        Button {
+            text: option.label;
+            variant: ButtonVariant.outline;
+        }
+    }
+}

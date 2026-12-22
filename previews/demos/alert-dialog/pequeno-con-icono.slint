@@ -1,0 +1,30 @@
+//! title: Pequeño con icono
+//! size: 400x400
+//! fill
+//! click: 200,200
+import { AlertDialog, AlertDialogSize, ButtonVariant } from "components/alert-dialog.slint";
+import { Button } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+        HorizontalLayout {
+            alignment: center;
+            Button {
+                text: "Iniciar reparto";
+                variant: ButtonVariant.outline;
+                clicked => { confirm.open = true; }
+            }
+        }
+    }
+
+    confirm := AlertDialog {
+        size: AlertDialogSize.sm;
+        icon: IconPaths.map-pin;
+        title: "¿Compartir tu ubicación?";
+        description: "Solo mientras dure el reparto.";
+        cancel-text: "No";
+        action-text: "Compartir";
+    }
+}

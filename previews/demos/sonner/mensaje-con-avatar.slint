@@ -1,0 +1,74 @@
+//! title: Mensaje con avatar y botones
+//! size: 720x300
+//! fill
+//! click: 90,42
+import { Avatar } from "components/avatar.slint";
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Theme } from "theme/tokens.slint";
+import { Toaster, SonnerCard } from "components/sonner.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        padding: 24px;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+            spacing: 8px;
+
+            Button {
+                text: "Simular mensaje";
+                variant: ButtonVariant.outline;
+                clicked => { card.open = true; }
+            }
+        }
+    }
+
+    Toaster {
+        card := SonnerCard {
+            accessible-label: "Mensaje de Elena Prieto";
+
+            HorizontalLayout {
+                spacing: 12px;
+
+                VerticalLayout {
+                    alignment: start;
+                    Avatar { fallback: "EP"; alt: "Elena Prieto"; }
+                }
+                VerticalLayout {
+                    spacing: 2px;
+
+                    Text {
+                        text: "Elena Prieto";
+                        color: card.content-color;
+                        font-size: Theme.text-sm;
+                        font-weight: Theme.font-medium;
+                    }
+                    Text {
+                        text: "Ya he subido los planos. ¿Les echas un vistazo?";
+                        color: card.muted-color;
+                        font-size: Theme.text-sm;
+                        wrap: word-wrap;
+                    }
+                    HorizontalLayout {
+                        alignment: start;
+                        spacing: 8px;
+                        padding-top: 8px;
+
+                        Button {
+                            text: "Responder";
+                            size: ButtonSize.sm;
+                            clicked => { card.close(); }
+                        }
+                        Button {
+                            text: "Más tarde";
+                            size: ButtonSize.sm;
+                            variant: ButtonVariant.outline;
+                            clicked => { card.close(); }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

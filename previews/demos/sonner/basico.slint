@@ -1,0 +1,34 @@
+//! title: Básico
+//! size: 720x260
+//! fill
+//! click: 360,130
+import { Button, ButtonVariant } from "components/button.slint";
+import { Toaster, SonnerToast } from "components/sonner.slint";
+
+export component Example inherits Rectangle {
+    property <[SonnerToast]> toasts: [];
+
+    function notify() {
+        root.toasts.push({ title: "Borrador guardado" });
+    }
+
+    VerticalLayout {
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+            spacing: 8px;
+
+            Button {
+                text: "Guardar borrador";
+                variant: ButtonVariant.outline;
+                clicked => { root.notify(); }
+            }
+        }
+    }
+
+    Toaster {
+        toasts: root.toasts;
+        dismissed(index) => { root.toasts.remove(index); }
+    }
+}

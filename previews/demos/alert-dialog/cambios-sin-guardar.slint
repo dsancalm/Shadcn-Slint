@@ -1,0 +1,54 @@
+//! title: Cambios sin guardar
+//! size: 600x380
+//! fill
+//! click: 300,190
+import { AlertDialog, ButtonVariant } from "components/alert-dialog.slint";
+import { Button } from "components/button.slint";
+import { ButtonSize } from "components/button.slint";
+import { Checkbox } from "components/checkbox.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+        HorizontalLayout {
+            alignment: center;
+            Button {
+                text: "Cerrar documento";
+                variant: ButtonVariant.outline;
+                clicked => { confirm.open = true; }
+            }
+        }
+    }
+
+    confirm := AlertDialog {
+        icon: IconPaths.alert-triangle;
+        icon-color: Theme.warning;
+        title: "Hay cambios sin guardar";
+        description: "Si cierras ahora se perderá lo que has escrito desde las 11:42.";
+        show-footer: false;
+
+        Checkbox { text: "Guardar siempre al cerrar"; }
+
+        HorizontalLayout {
+            spacing: 8px;
+
+            Button {
+                text: "Descartar";
+                variant: ButtonVariant.ghost;
+                clicked => { confirm.open = false; }
+            }
+            Rectangle { }
+            Button {
+                text: "Seguir editando";
+                variant: ButtonVariant.outline;
+                clicked => { confirm.open = false; }
+            }
+            Button {
+                text: "Guardar y cerrar";
+                clicked => { confirm.open = false; }
+            }
+        }
+    }
+}

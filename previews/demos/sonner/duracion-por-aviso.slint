@@ -1,0 +1,48 @@
+//! title: Duración por aviso
+//! size: 720x270
+//! fill
+//! click: 470,135
+//! hover: 560,220
+import { Button, ButtonVariant } from "components/button.slint";
+import { Toaster, SonnerToast } from "components/sonner.slint";
+
+export component Example inherits Rectangle {
+    property <[SonnerToast]> toasts: [];
+
+    function notify(title: string, duration: duration) {
+        root.toasts.push({ title: title, duration: duration });
+    }
+
+    VerticalLayout {
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+            spacing: 8px;
+
+            Button {
+                text: "2 segundos";
+                variant: ButtonVariant.outline;
+                clicked => { root.notify("Me voy en 2 segundos", 2s); }
+            }
+            Button {
+                text: "10 segundos";
+                variant: ButtonVariant.outline;
+                clicked => { root.notify("Me voy en 10 segundos", 10s); }
+            }
+            Button {
+                text: "Fijo";
+                variant: ButtonVariant.outline;
+                // Una duración negativa deja el aviso hasta que se cierra a mano.
+                clicked => { root.notify("No me cierro solo", -1s); }
+            }
+        }
+    }
+
+    Toaster {
+        toasts: root.toasts;
+        close-button: true;
+        close-label: "Cerrar";
+        dismissed(index) => { root.toasts.remove(index); }
+    }
+}

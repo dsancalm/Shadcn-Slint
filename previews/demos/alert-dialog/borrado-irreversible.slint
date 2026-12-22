@@ -1,0 +1,32 @@
+//! title: Borrado irreversible
+//! size: 600x340
+//! fill
+//! click: 300,170
+import { AlertDialog, ButtonVariant } from "components/alert-dialog.slint";
+import { Button } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+        HorizontalLayout {
+            alignment: center;
+            Button {
+                text: "Borrar carpeta";
+                variant: ButtonVariant.outline;
+                clicked => { confirm.open = true; }
+            }
+        }
+    }
+
+    confirm := AlertDialog {
+        icon: IconPaths.trash;
+        icon-color: Theme.destructive;
+        title: "¿Borrar «Informes 2025»?";
+        description: "Se eliminarán la carpeta y sus 48 archivos para todo el equipo. No podrás recuperarlos.";
+        cancel-text: "Conservar";
+        action-text: "Borrar para siempre";
+        action-variant: ButtonVariant.destructive;
+    }
+}

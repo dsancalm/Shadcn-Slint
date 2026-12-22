@@ -1,0 +1,51 @@
+//! title: Aviso que se actualiza
+//! size: 720x260
+//! fill
+//! click: 360,130
+//! click: 360,130
+//! click: 360,130
+//! hover: 560,210
+import { Button, ButtonVariant } from "components/button.slint";
+import { Toaster, SonnerToast, SonnerType } from "components/sonner.slint";
+
+export component Example inherits Rectangle {
+    property <int> uploaded;
+    property <[SonnerToast]> toasts: [];
+
+    function upload() {
+        root.uploaded = min(root.uploaded + 1, 8);
+        let toast = {
+            type: root.uploaded == 8 ? SonnerType.success : SonnerType.info,
+            title: root.uploaded + " de 8 fotos subidas",
+            duration: -1s,
+        };
+        if root.toasts.length == 0 {
+            root.toasts.push(toast);
+        } else {
+            // Cambiar la fila actualiza el aviso en su sitio.
+            root.toasts[0] = toast;
+        }
+    }
+
+    VerticalLayout {
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+            spacing: 8px;
+
+            Button {
+                text: "Subir otra foto";
+                variant: ButtonVariant.outline;
+                clicked => { root.upload(); }
+            }
+        }
+    }
+
+    Toaster {
+        toasts: root.toasts;
+        close-button: true;
+        close-label: "Cerrar";
+        dismissed(index) => { root.toasts.remove(index); }
+    }
+}

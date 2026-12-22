@@ -1,0 +1,33 @@
+//! title: Novedad con aspa y enlace
+//! size: 500x170
+import { Alert, AlertLink, AlertVariant } from "components/alert.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits VerticalLayout {
+    in-out property <bool> visible-news: true;
+    callback open-changelog();
+
+    width: 440px;
+    min-height: 100px;
+    alignment: center;
+
+    if root.visible-news: Alert {
+        variant: AlertVariant.info;
+        icon: IconPaths.sparkle;
+        title: "Ya puedes exportar a CSV";
+        description: "Lo tienes en el menú de cada tabla.";
+        show-close-button: true;
+        close-label: "Descartar novedad";
+        close-requested => { root.visible-news = false; }
+
+        HorizontalLayout {
+            alignment: start;
+            padding-top: 4px;
+
+            AlertLink {
+                text: "Ver todos los cambios";
+                clicked => { root.open-changelog(); }
+            }
+        }
+    }
+}

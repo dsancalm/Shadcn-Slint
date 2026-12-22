@@ -211,7 +211,7 @@
     "alert-dialog-panel": {
       "type": "registry:ui",
       "title": "Alert Dialog Panel",
-      "description": "Tarjeta de confirmación sin capa: título, descripción, icono opcional y botones Cancelar + Acción (variante configurable), en tamaño normal o sm centrado.",
+      "description": "Tarjeta de confirmación sin capa: título, descripción, icono opcional con color, contenido propio y botones Cancelar + Acción (variante configurable) o tu propio pie, en tamaño normal o sm centrado.",
       "category": "overlay",
       "files": [
         "components/alert-dialog-panel.slint"
@@ -234,12 +234,13 @@
     "alert-dialog": {
       "type": "registry:ui",
       "title": "Alert Dialog",
-      "description": "Modal de confirmación que exige respuesta: pulsar el fondo no lo cierra y Escape equivale a Cancelar; foco atrapado.",
+      "description": "Modal de confirmación que exige respuesta: pulsar el fondo no lo cierra y Escape equivale a Cancelar; foco atrapado. Admite icono de color, contenido propio y tu propio pie.",
       "category": "overlay",
       "files": [
         "components/alert-dialog.slint"
       ],
       "requires": [
+        "theme",
         "popup-helpers",
         "alert-dialog-panel"
       ],
@@ -310,11 +311,12 @@
       ],
       "requires": [
         "theme",
+        "focus-ring",
         "popup-helpers"
       ],
       "a11y": {
-        "focusable": false,
-        "keyboard": [],
+        "focusable": true,
+        "keyboard": ["Tab", "Enter", "Space"],
         "focusTrap": false,
         "escapeDismiss": false
       }
@@ -509,16 +511,18 @@
     "alert": {
       "type": "registry:ui",
       "title": "Alert",
-      "description": "Aviso en línea con borde: icono, título y descripción, en variante default o destructive; el contenido extra que añadas va debajo de la descripción. Se anuncia como región viva.",
+      "description": "Aviso en línea con borde: icono, título y descripción, en variantes default, destructive, success, warning, info e invert (fondo invertido); el contenido extra va debajo de la descripción o al lado, y puede llevar aspa y enlace. Se anuncia como región viva.",
       "category": "feedback",
       "files": [
         "components/alert.slint"
       ],
       "requires": [
         "theme",
-        "icon"
+        "icon",
+        "popup-helpers",
+        "tooltip"
       ],
-      "a11y": { "focusable": false, "keyboard": [], "focusTrap": false, "escapeDismiss": false }
+      "a11y": { "focusable": true, "keyboard": ["Tab", "Enter", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
     "textarea": {
       "type": "registry:ui",
@@ -835,7 +839,7 @@
     "hover-card": {
       "type": "registry:ui",
       "title": "Hover Card",
-      "description": "Tarjeta flotante con contenido libre que aparece al dejar el ratón sobre un enlace, con retardos de apertura y cierre, y sigue abierta mientras el ratón está encima.",
+      "description": "Tarjeta flotante con contenido libre que aparece al dejar el ratón sobre un enlace o, con HoverCardTrigger y HoverCardContent, sobre cualquier elemento. Tiene retardos de apertura y cierre y sigue abierta mientras el ratón está encima.",
       "category": "overlay",
       "files": [
         "components/hover-card.slint"
@@ -1506,7 +1510,7 @@
     "sonner": {
       "type": "registry:ui",
       "title": "Sonner",
-      "description": "Pila de notificaciones al estilo sonner (default, success, info, warning, error, loading) con título, descripción, acción y posición, que salen de un modelo. La pila se despliega al pasar el ratón; cada aviso entra deslizándose, se cierra solo, con su botón o con Escape, y se desvanece. Los lectores de pantalla los anuncian.",
+      "description": "Pila de notificaciones al estilo sonner (default, success, info, warning, error, loading) con título, descripción, botones de acción y cancelar, icono, color, duración y fondo invertido por aviso, que salen de un modelo. Con SonnerCard apilas avisos con contenido propio. La pila se despliega al pasar el ratón; cada aviso entra deslizándose, se cierra solo, con su botón o con Escape, y se desvanece. Los lectores de pantalla los anuncian.",
       "category": "feedback",
       "files": [
         "components/sonner.slint"

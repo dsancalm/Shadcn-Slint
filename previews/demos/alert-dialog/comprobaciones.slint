@@ -1,0 +1,52 @@
+//! title: Comprobaciones antes de publicar
+//! size: 600x420
+//! fill
+//! click: 300,210
+import { AlertDialog, ButtonVariant } from "components/alert-dialog.slint";
+import { Badge, BadgeAppearance, BadgeVariant } from "components/badge.slint";
+import { Button } from "components/button.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+        HorizontalLayout {
+            alignment: center;
+            Button {
+                text: "Publicar";
+                variant: ButtonVariant.outline;
+                clicked => { confirm.open = true; }
+            }
+        }
+    }
+
+    confirm := AlertDialog {
+        title: "¿Publicar la versión 2.3?";
+        description: "Esto es lo que hemos revisado:";
+        cancel-text: "Volver";
+        action-text: "Publicar igualmente";
+
+        VerticalLayout {
+            spacing: 12px;
+
+            for check in [
+                { name: "Pruebas automáticas", state: "Correcto", tone: BadgeVariant.success },
+                { name: "Traducciones", state: "Faltan 3", tone: BadgeVariant.warning },
+                { name: "Enlaces rotos", state: "2 errores", tone: BadgeVariant.destructive },
+            ]: HorizontalLayout {
+                Text {
+                    text: check.name;
+                    color: Theme.foreground;
+                    font-size: Theme.text-sm;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                }
+                Badge {
+                    text: check.state;
+                    variant: check.tone;
+                    appearance: BadgeAppearance.soft;
+                }
+            }
+        }
+    }
+}

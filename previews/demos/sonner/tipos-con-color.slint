@@ -1,0 +1,43 @@
+//! title: Tipos con icono de color
+//! size: 720x380
+//! fill
+//! click: 100,42
+import { Button, ButtonVariant } from "components/button.slint";
+import { Theme } from "theme/tokens.slint";
+import { Toaster, SonnerToast, SonnerType } from "components/sonner.slint";
+
+export component Example inherits Rectangle {
+    property <[SonnerToast]> toasts: [];
+
+    function notify() {
+        root.toasts = [
+            { type: SonnerType.success, color: Theme.success, title: "Copia terminada" },
+            { type: SonnerType.info, color: Theme.info, title: "Hay un informe nuevo" },
+            { type: SonnerType.warning, color: Theme.warning, title: "Quedan 2 licencias" },
+            { type: SonnerType.error, color: Theme.destructive, title: "No se ha podido sincronizar" },
+        ];
+    }
+
+    VerticalLayout {
+        padding: 24px;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+            spacing: 8px;
+
+            Button {
+                text: "Ver los cuatro";
+                variant: ButtonVariant.outline;
+                clicked => { root.notify(); }
+            }
+        }
+    }
+
+    Toaster {
+        toasts: root.toasts;
+        expand: true;
+        visible-toasts: 4;
+        dismissed(index) => { root.toasts.remove(index); }
+    }
+}

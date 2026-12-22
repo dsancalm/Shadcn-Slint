@@ -1,0 +1,34 @@
+//! title: Éxito con casilla
+//! size: 600x380
+//! fill
+//! click: 300,190
+import { AlertDialog, ButtonVariant } from "components/alert-dialog.slint";
+import { Button } from "components/button.slint";
+import { Checkbox } from "components/checkbox.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+        HorizontalLayout {
+            alignment: center;
+            Button {
+                text: "Enviar pedido";
+                variant: ButtonVariant.outline;
+                clicked => { confirm.open = true; }
+            }
+        }
+    }
+
+    confirm := AlertDialog {
+        icon: IconPaths.check-circle;
+        icon-color: Theme.success;
+        title: "Pedido enviado";
+        description: "Recibirás el número de seguimiento por correo en unos minutos.";
+        cancel-text: "";
+        action-text: "Entendido";
+
+        Checkbox { text: "No volver a mostrar este mensaje"; }
+    }
+}

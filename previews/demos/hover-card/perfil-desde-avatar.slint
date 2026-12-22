@@ -1,0 +1,53 @@
+//! title: Perfil desde un avatar
+//! size: 360x260
+//! top
+//! hover: 180,44
+import { Avatar, AvatarSize } from "components/avatar.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+import { HoverCardTrigger, HoverCardContent } from "components/hover-card.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HoverCardTrigger {
+    in-out property <bool> following;
+
+    Avatar {
+        fallback: "CR";
+        alt: "Carla Ruiz";
+        size: AvatarSize.lg;
+    }
+
+    HoverCardContent {
+        trigger-hover: root.has-hover;
+        content-width: 288px;
+
+        HorizontalLayout {
+            spacing: 12px;
+
+            VerticalLayout {
+                alignment: start;
+                Avatar { fallback: "CR"; alt: "Carla Ruiz"; }
+            }
+            VerticalLayout {
+                spacing: 2px;
+
+                Text {
+                    text: "Carla Ruiz";
+                    color: Theme.popover-foreground;
+                    font-size: Theme.text-sm;
+                    font-weight: Theme.font-semibold;
+                }
+                Text {
+                    text: "Ingeniera de datos en Valencia";
+                    color: Theme.muted-foreground;
+                    font-size: Theme.text-sm;
+                    wrap: word-wrap;
+                }
+            }
+        }
+        Button {
+            text: root.following ? "Siguiendo" : "Seguir";
+            variant: root.following ? ButtonVariant.outline : ButtonVariant.default;
+            clicked => { root.following = !root.following; }
+        }
+    }
+}

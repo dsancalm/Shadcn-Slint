@@ -1,0 +1,43 @@
+//! title: Desde arriba
+//! size: 720x420
+//! fill
+//! click: 360,210
+import { Button, ButtonVariant } from "components/button.slint";
+import { Drawer, DrawerContent, DrawerDirection, DrawerHeader, DrawerTitle, DrawerDescription, DrawerFooter } from "components/drawer.slint";
+import { Input } from "components/input.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+
+            Button {
+                text: "Buscar";
+                variant: ButtonVariant.outline;
+                clicked => { drawer.open = true; }
+            }
+        }
+    }
+
+    drawer := Drawer {
+        title: "Buscar recetas";
+        direction: DrawerDirection.top;
+
+        DrawerContent {
+            DrawerHeader {
+                DrawerTitle { text: "Buscar recetas"; }
+                DrawerDescription { text: "Por nombre o por ingrediente."; }
+            }
+            DrawerFooter {
+                query := Input {
+                    placeholder: "Calabacín, lentejas…";
+                    accessible-label: "Buscar recetas";
+                    accepted => { drawer.open = false; }
+                }
+                Button { text: "Buscar"; clicked => { drawer.open = false; } }
+            }
+        }
+    }
+}

@@ -1,0 +1,77 @@
+//! title: Cookies con interruptores
+//! size: 600x520
+//! fill
+//! click: 300,260
+import { Button, ButtonVariant } from "components/button.slint";
+import { Dialog, DialogFooter } from "components/dialog.slint";
+import { Separator } from "components/separator.slint";
+import { Switch } from "components/switch.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+
+            Button {
+                text: "Configurar cookies";
+                variant: ButtonVariant.outline;
+                clicked => { dialog.open = true; }
+            }
+        }
+    }
+
+    dialog := Dialog {
+        title: "Preferencias de cookies";
+        description: "Elige qué datos podemos guardar en este equipo.";
+        max-panel-width: 440px;
+        close-label: "Cerrar";
+
+        for cookie in [
+            { name: "Necesarias", detail: "Inicio de sesión y seguridad.", locked: true },
+            { name: "Analíticas", detail: "Qué pantallas se usan más.", locked: false },
+            { name: "Publicidad", detail: "Anuncios según tus visitas.", locked: false },
+        ]: HorizontalLayout {
+            spacing: 16px;
+
+            VerticalLayout {
+                spacing: 2px;
+                horizontal-stretch: 1;
+
+                Text {
+                    text: cookie.name;
+                    color: Theme.foreground;
+                    font-size: Theme.text-sm;
+                    font-weight: Theme.font-medium;
+                }
+                Text {
+                    text: cookie.detail;
+                    color: Theme.muted-foreground;
+                    font-size: Theme.text-sm;
+                }
+            }
+            VerticalLayout {
+                alignment: center;
+
+                Switch {
+                    checked: cookie.locked;
+                    enabled: !cookie.locked;
+                    accessible-label: cookie.name;
+                }
+            }
+        }
+        DialogFooter {
+            Button {
+                text: "Solo las necesarias";
+                variant: ButtonVariant.outline;
+                clicked => { dialog.open = false; }
+            }
+            Button {
+                text: "Guardar selección";
+                clicked => { dialog.open = false; }
+            }
+        }
+    }
+}

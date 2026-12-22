@@ -1,0 +1,87 @@
+//! title: Invertido, sesión que caduca
+//! size: 720x300
+//! fill
+//! click: 90,42
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+import { Toaster, SonnerCard } from "components/sonner.slint";
+
+export component Example inherits Rectangle {
+    property <int> seconds: 60;
+
+    Timer {
+        interval: 1s;
+        running: card.open && root.seconds > 0;
+        triggered => { root.seconds -= 1; }
+    }
+
+    VerticalLayout {
+        padding: 24px;
+        alignment: start;
+
+        HorizontalLayout {
+            alignment: start;
+            spacing: 8px;
+
+            Button {
+                text: "Simular inactividad";
+                variant: ButtonVariant.outline;
+                clicked => {
+                    root.seconds = 60;
+                    card.open = true;
+                }
+            }
+        }
+    }
+
+    Toaster {
+        card := SonnerCard {
+            invert: true;
+            accessible-label: "La sesión está a punto de caducar";
+
+            HorizontalLayout {
+                spacing: 12px;
+
+                Icon {
+                    source: IconPaths.clock;
+                    color: card.content-color;
+                }
+                VerticalLayout {
+                    spacing: 2px;
+
+                    Text {
+                        text: "Tu sesión caduca en " + root.seconds + " s";
+                        color: card.content-color;
+                        font-size: Theme.text-sm;
+                        font-weight: Theme.font-medium;
+                    }
+                    Text {
+                        text: "Perderás los cambios sin guardar.";
+                        color: card.muted-color;
+                        font-size: Theme.text-sm;
+                        wrap: word-wrap;
+                    }
+                }
+            }
+            HorizontalLayout {
+                alignment: end;
+                spacing: 8px;
+
+                Button {
+                    text: "Salir ahora";
+                    size: ButtonSize.sm;
+                    variant: ButtonVariant.secondary;
+                    clicked => { card.close(); }
+                }
+                Button {
+                    text: "Seguir conectado";
+                    size: ButtonSize.sm;
+                    variant: ButtonVariant.secondary;
+                    clicked => { card.close(); }
+                }
+            }
+        }
+    }
+}

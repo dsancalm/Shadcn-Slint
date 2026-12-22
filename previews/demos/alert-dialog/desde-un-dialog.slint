@@ -1,0 +1,57 @@
+//! title: Desde un diálogo
+//! size: 640x420
+//! fill
+//! click: 320,210
+//! click: 157,283
+import { AlertDialog, AlertDialogSize, ButtonVariant } from "components/alert-dialog.slint";
+import { Button } from "components/button.slint";
+import { Dialog, DialogFooter } from "components/dialog.slint";
+import { Input } from "components/input.slint";
+
+export component Example inherits Rectangle {
+    VerticalLayout {
+        alignment: center;
+        HorizontalLayout {
+            alignment: center;
+            Button {
+                text: "Editar etiqueta";
+                variant: ButtonVariant.outline;
+                clicked => { editor.open = true; }
+            }
+        }
+    }
+
+    editor := Dialog {
+        title: "Editar etiqueta";
+        description: "El nombre cambia en todas las tareas que la usan.";
+        max-panel-width: 420px;
+
+        Input {
+            text: "Urgente";
+            accessible-label: "Nombre de la etiqueta";
+        }
+        DialogFooter {
+            alignment: space-between;
+
+            Button {
+                text: "Eliminar";
+                variant: ButtonVariant.ghost;
+                clicked => { confirm.open = true; }
+            }
+            Button {
+                text: "Guardar";
+                clicked => { editor.open = false; }
+            }
+        }
+    }
+
+    confirm := AlertDialog {
+        size: AlertDialogSize.sm;
+        title: "¿Eliminar «Urgente»?";
+        description: "La quitaremos de 14 tareas.";
+        cancel-text: "Cancelar";
+        action-text: "Eliminar";
+        action-variant: ButtonVariant.destructive;
+        confirmed => { editor.open = false; }
+    }
+}

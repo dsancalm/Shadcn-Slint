@@ -1,0 +1,24 @@
+//! title: Oferta en fondo invertido
+//! size: 600x140
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Alert, AlertVariant } from "components/alert.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Alert {
+    in-out property <bool> claimed;
+
+    width: 540px;
+    variant: AlertVariant.invert;
+    icon: IconPaths.gift;
+    title: claimed ? "Descuento aplicado" : "30 % en el plan anual";
+    description: claimed ? "Lo verás en tu próxima factura." : "Disponible hasta el 31 de diciembre.";
+    actions-beside: true;
+
+    Button {
+        text: "Aprovechar";
+        size: ButtonSize.sm;
+        variant: ButtonVariant.secondary;
+        enabled: !root.claimed;
+        clicked => { root.claimed = true; }
+    }
+}
