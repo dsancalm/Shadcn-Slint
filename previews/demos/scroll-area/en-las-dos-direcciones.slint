@@ -1,0 +1,37 @@
+//! title: En las dos direcciones
+//! size: 420x300
+import { ScrollArea, ScrollAreaOrientation } from "components/scroll-area.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits ScrollArea {
+    width: 340px;
+    height: 220px;
+    orientation: ScrollAreaOrientation.both;
+    border-radius: Theme.radius-md;
+    border-width: 1px;
+    border-color: Theme.border;
+
+    VerticalLayout {
+        padding: 16px;
+        spacing: 14px;
+        for row in [
+            ["Sala", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes"],
+            ["Norte", "Diseño", "Libre", "Ventas", "Libre", "Cierre"],
+            ["Sur", "Libre", "Formación", "Formación", "Soporte", "Libre"],
+            ["Patio", "Libre", "Libre", "Comida", "Libre", "Visita"],
+            ["Estudio", "Grabación", "Grabación", "Libre", "Edición", "Libre"],
+            ["Azotea", "Libre", "Yoga", "Libre", "Yoga", "Libre"],
+            ["Taller", "Montaje", "Montaje", "Pintura", "Secado", "Entrega"],
+            ["Archivo", "Libre", "Inventario", "Libre", "Libre", "Libre"],
+        ]: HorizontalLayout {
+            spacing: 16px;
+            for cell[column] in row: Text {
+                width: 90px;
+                text: cell;
+                color: column == 0 ? Theme.foreground : Theme.muted-foreground;
+                font-size: Theme.text-sm;
+                font-weight: column == 0 ? Theme.font-medium : Theme.font-normal;
+            }
+        }
+    }
+}
