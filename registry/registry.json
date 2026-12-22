@@ -36,7 +36,7 @@
     "button": {
       "type": "registry:ui",
       "title": "Button",
-      "description": "Botón con las variantes de shadcn (default, secondary, destructive, outline, ghost, link), tamaños xs/sm/lg e icono, icono delante o detrás del texto, estado de carga, anillo de foco y Enter/Espacio. ContentButton añade contenido propio: avatar, punto, recuento, atajo o dos líneas.",
+      "description": "Botón con las variantes de shadcn (default, secondary, destructive, outline, ghost, link), tamaños xs/sm/lg e icono, icono delante o detrás del texto, estado de carga y de no válido, anillo de foco y Enter/Espacio. ContentButton añade contenido propio: avatar, punto, recuento, atajo o dos líneas.",
       "category": "actions",
       "files": [
         "components/button.slint"
@@ -518,7 +518,7 @@
     "toggle": {
       "type": "registry:ui",
       "title": "Toggle",
-      "description": "Botón de dos estados con texto y/o icono, variantes default y outline y tamaños sm, default y lg; Enter o Espacio lo alternan. Exporta también ToggleItem, su aspecto sin foco propio, que reutiliza ToggleGroup.",
+      "description": "Botón de dos estados con texto y/o icono, variantes default y outline y tamaños sm, default y lg, icono que se rellena al pulsar, badge y punto de color; Enter o Espacio lo alternan. Exporta también ToggleItem, su aspecto sin foco propio, que reutiliza ToggleGroup.",
       "category": "form",
       "files": [
         "components/toggle.slint"
@@ -526,21 +526,24 @@
       "requires": [
         "theme",
         "focus-ring",
-        "icon"
+        "icon",
+        "badge"
       ],
       "a11y": { "focusable": true, "keyboard": ["Enter", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
     "toggle-group": {
       "type": "registry:ui",
       "title": "Toggle Group",
-      "description": "Fila de toggles definida por un modelo de items (texto, icono), de selección única o múltiple, unidos o separados, con las variantes y tamaños de Toggle; una sola parada de Tab con flechas.",
+      "description": "Fila o columna de toggles definida por un modelo de items (texto, icono, badge, punto, ayuda), de selección única o múltiple, unidos o separados, con las variantes y tamaños de Toggle; una sola parada de Tab con flechas.",
       "category": "form",
       "files": [
         "components/toggle-group.slint"
       ],
       "requires": [
         "theme",
-        "toggle"
+        "toggle",
+        "badge",
+        "tooltip"
       ],
       "a11y": { "focusable": true, "keyboard": ["Arrow keys", "Home", "End", "Enter", "Space"], "focusTrap": false, "escapeDismiss": false }
     },
@@ -1072,14 +1075,15 @@
     "button-group": {
       "type": "registry:ui",
       "title": "Button Group",
-      "description": "Botones (Button) unidos en fila o columna a partir de un modelo de items, con esquinas redondeadas solo en los extremos y línea separadora en las variantes sin borde.",
+      "description": "Botones (Button) unidos en fila o columna a partir de un modelo de items, con item activo o desactivado y línea separadora en las variantes sin borde. ButtonGroupText añade texto, recuentos o avatares a un grupo montado a mano.",
       "category": "actions",
       "files": [
         "components/button-group.slint"
       ],
       "requires": [
         "theme",
-        "button"
+        "button",
+        "icon"
       ],
       "a11y": { "focusable": true, "keyboard": ["Tab", "Enter", "Space"], "focusTrap": false, "escapeDismiss": false }
     },

@@ -1,12 +1,16 @@
-// Fila de toggles unidos, de selección única o múltiple, con los estilos de Toggle.
+// Fila o columna de toggles unidos, de selección única o múltiple, con los estilos de Toggle.
 // Es una sola parada de Tab: las flechas mueven el foco entre items y Enter o Espacio los alternan.
 
 import { Theme } from "../theme/tokens.slint";
 import { ToggleVariant, ToggleSize, ToggleItem } from "toggle.slint";
+import { BadgeVariant } from "badge.slint";
+import { Tooltip, OverlaySide } from "tooltip.slint";
 
-export { ToggleVariant, ToggleSize }
+export { ToggleVariant, ToggleSize, BadgeVariant }
 
 export enum ToggleGroupType { single, multiple }
+
+export enum ToggleGroupOrientation { horizontal, vertical }
 
 export struct ToggleGroupItem {
     text: string,
@@ -14,6 +18,13 @@ export struct ToggleGroupItem {
     icon: string,
     /// Nombre accesible; necesario si el item solo lleva icono.
     label: string,
+    /// Etiqueta pequeña detrás del texto, en el tono `badge-variant`.
+    badge: string,
+    badge-variant: BadgeVariant,
+    /// Punto de color detrás del texto; di qué significa en `tooltip` o `label`.
+    dot-color: color,
+    /// Ayuda que sale al pasar el ratón o al enfocar la opción con el teclado.
+    tooltip: string,
 }
 
 export component ToggleGroup inherits Rectangle {
@@ -29,11 +40,13 @@ export component ToggleGroup inherits Rectangle {
     in property <ToggleSize> size: ToggleSize.default;
     /// Separación entre items; con 0 (por defecto) se unen y solo los extremos llevan esquinas redondeadas.
     in property <length> spacing: 0;
+    in property <ToggleGroupOrientation> orientation: ToggleGroupOrientation.horizontal;
     in property <bool> enabled: true;
     /// El usuario alternó el item `index`; `checked` es su nuevo estado.
     callback toggled(index: int, checked: bool);
 
     property <bool> multiple: type == ToggleGroupType.multiple;
+    property <bool> vertical: orientation == ToggleGroupOrientation.vertical;
     property <int> focus-index;
     property <bool> keyboard-focus;
 
@@ -89,29 +102,47 @@ export component ToggleGroup inherits Rectangle {
         }
     }
 
+    // El layout exterior deja la rejilla a su tamaño aunque sobre ancho.
     HorizontalLayout {
-        // Unidos y con borde, se solapan 1px para no duplicar la línea entre items.
-        spacing: root.spacing > 0 ? root.spacing : root.variant == ToggleVariant.outline ? -1px : 0;
         alignment: start;
 
-        for item[i] in root.items: ToggleItem {
-            property <bool> joined: root.spacing == 0;
+        GridLayout {
+            // Unidos y con borde, se solapan 1px para no duplicar la línea entre items.
+            spacing: root.spacing > 0 ? root.spacing : root.variant == ToggleVariant.outline ? -1px : 0;
 
-            text: item.text;
-            icon: item.icon;
-            checked: root.is-on(i);
-            variant: root.variant;
-            size: root.size;
-            enabled: root.enabled;
-            show-focus: focus.has-focus && root.keyboard-focus && i == root.focus-index;
-            border-top-left-radius: !self.joined || i == 0 ? Theme.radius-md : 0;
-            border-bottom-left-radius: !self.joined || i == 0 ? Theme.radius-md : 0;
-            border-top-right-radius: !self.joined || i == root.items.length - 1 ? Theme.radius-md : 0;
-            border-bottom-right-radius: !self.joined || i == root.items.length - 1 ? Theme.radius-md : 0;
-            accessible-label: item.label != "" ? item.label : item.text;
-            clicked => {
-                focus.focus();
-                root.toggle(i);
+            for item[i] in root.items: tip := Tooltip {
+                row: root.vertical ? i : 0;
+                col: root.vertical ? 0 : i;
+                text: item.tooltip;
+                side: root.vertical ? OverlaySide.right : OverlaySide.top;
+
+                ToggleItem {
+                    property <bool> joined: root.spacing == 0;
+                    property <bool> first: !joined || i == 0;
+                    property <bool> last: !joined || i == root.items.length - 1;
+
+                    text: item.text;
+                    icon: item.icon;
+                    badge: item.badge;
+                    badge-variant: item.badge-variant;
+                    dot-color: item.dot-color;
+                    checked: root.is-on(i);
+                    variant: root.variant;
+                    size: root.size;
+                    enabled: root.enabled;
+                    show-focus: focus.has-focus && root.keyboard-focus && i == root.focus-index;
+                    changed show-focus => { tip.open = self.show-focus; }
+                    border-top-left-radius: self.first ? Theme.radius-md : 0;
+                    border-top-right-radius: (root.vertical ? self.first : self.last) ? Theme.radius-md : 0;
+                    border-bottom-left-radius: (root.vertical ? self.last : self.first) ? Theme.radius-md : 0;
+                    border-bottom-right-radius: self.last ? Theme.radius-md : 0;
+                    accessible-label: (item.label != "" ? item.label : item.text) + (item.badge != "" ? ", " + item.badge : "");
+                    accessible-description: item.tooltip;
+                    clicked => {
+                        focus.focus();
+                        root.toggle(i);
+                    }
+                }
             }
         }
     }
