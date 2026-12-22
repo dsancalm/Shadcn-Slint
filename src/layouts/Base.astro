@@ -233,7 +233,7 @@ const jsonLd = {
       document.fonts.ready.then(syncTabs); // widths change once the web font is in
       addEventListener("resize", syncTabs);
 
-      // copy buttons: the code block's raw source, or an explicit data-copy
+      // copy buttons: the raw source of their code block or example, or an explicit data-copy
       const copyStatus = document.getElementById("copy-status")!;
       for (const btn of document.querySelectorAll<HTMLButtonElement>(".copy-btn")) {
         // both labels share one grid cell: the button keeps its width when the label swaps
@@ -247,7 +247,7 @@ const jsonLd = {
         btn.replaceChildren(idle, done);
         let reset = 0;
         btn.addEventListener("click", async () => {
-          const text = btn.dataset.copy ?? btn.closest(".code")?.querySelector("template")?.content.textContent ?? "";
+          const text = btn.dataset.copy ?? btn.closest(".code, .example")?.querySelector("template")?.content.textContent ?? "";
           await navigator.clipboard.writeText(text);
           btn.classList.add("copied");
           copyStatus.textContent = "";
@@ -343,17 +343,6 @@ const jsonLd = {
         if (e.key === "Escape") { e.preventDefault(); dialog.close(); }
       });
       dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
-
-      // cards: a light that follows the pointer
-      if (matchMedia("(hover: hover)").matches) {
-        document.addEventListener("pointermove", (e) => {
-          const card = (e.target as Element).closest<HTMLElement>(".card-link");
-          if (!card) return;
-          const r = card.getBoundingClientRect();
-          card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-          card.style.setProperty("--my", `${e.clientY - r.top}px`);
-        });
-      }
 
       // previews still on their way fade in when they land instead of popping in
       for (const img of document.querySelectorAll<HTMLImageElement>(".thumb img")) {
