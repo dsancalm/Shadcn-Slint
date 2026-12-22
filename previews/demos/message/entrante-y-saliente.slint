@@ -1,0 +1,23 @@
+//! title: Entrante y saliente
+//! size: 528x192
+import { Message, MessageAlign, MessageContent } from "components/message.slint";
+import { Bubble, BubbleAlign, BubbleVariant } from "components/bubble.slint";
+
+export component Example inherits VerticalLayout {
+    width: 464px;
+    spacing: 16px;
+
+    Message {
+        avatar: "RV";
+        MessageContent {
+            Bubble { text: "¿Te queda algo de la tarta de ayer?"; variant: BubbleVariant.muted; }
+        }
+    }
+    Message {
+        align: MessageAlign.end;
+        avatar: "TÚ";
+        MessageContent {
+            Bubble { text: "Dos trozos. Te guardo uno."; align: BubbleAlign.end; }
+        }
+    }
+}
