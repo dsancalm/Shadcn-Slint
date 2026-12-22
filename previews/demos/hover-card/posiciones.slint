@@ -1,0 +1,36 @@
+//! title: Posiciones
+//! size: 640x280
+//! hover: 180,140
+import { Button, ButtonVariant } from "components/button.slint";
+import { HoverCardTrigger, HoverCardContent, OverlaySide } from "components/hover-card.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 8px;
+
+    for option in [
+        { label: "Arriba", side: OverlaySide.top },
+        { label: "Abajo", side: OverlaySide.bottom },
+        { label: "Izquierda", side: OverlaySide.left },
+        { label: "Derecha", side: OverlaySide.right },
+    ]: card := HoverCardTrigger {
+        Button {
+            text: option.label;
+            variant: ButtonVariant.outline;
+        }
+
+        HoverCardContent {
+            trigger-hover: card.has-hover;
+            side: option.side;
+            content-width: 180px;
+
+            Text {
+                text: "Tarjeta en posición «" + option.label + "».";
+                color: Theme.popover-foreground;
+                font-size: Theme.text-sm;
+                horizontal-alignment: center;
+                wrap: word-wrap;
+            }
+        }
+    }
+}

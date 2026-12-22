@@ -1,0 +1,43 @@
+//! title: Hora relativa con reloj
+//! size: 340x210
+//! top
+//! hover: 170,42
+import { Button, ButtonVariant } from "components/button.slint";
+import { HoverCardTrigger, HoverCardContent } from "components/hover-card.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HoverCardTrigger {
+    Button {
+        text: "hace 3 horas";
+        icon: IconPaths.clock;
+        variant: ButtonVariant.ghost;
+    }
+
+    HoverCardContent {
+        trigger-hover: root.has-hover;
+        content-width: 280px;
+
+        for row in [
+            { zone: "Madrid", time: "22 dic, 09:14" },
+            { zone: "Ciudad de México", time: "22 dic, 02:14" },
+            { zone: "UTC", time: "22 dic, 08:14" },
+        ]: HorizontalLayout {
+            spacing: 16px;
+
+            Text {
+                text: row.zone;
+                color: Theme.muted-foreground;
+                font-size: Theme.text-sm;
+                horizontal-stretch: 1;
+            }
+            Text {
+                text: row.time;
+                color: Theme.popover-foreground;
+                font-size: Theme.text-sm;
+                font-family: Theme.font-mono;
+            }
+        }
+    }
+}

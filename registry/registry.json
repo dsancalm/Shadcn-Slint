@@ -808,7 +808,7 @@
     "hover-card": {
       "type": "registry:ui",
       "title": "Hover Card",
-      "description": "Tarjeta flotante con contenido libre que aparece al dejar el ratón sobre un enlace, con retardos de apertura y cierre, y sigue abierta mientras el ratón está encima.",
+      "description": "Tarjeta flotante con contenido libre que aparece al dejar el ratón sobre un enlace o, con HoverCardTrigger y HoverCardContent, sobre cualquier elemento. Tiene retardos de apertura y cierre y sigue abierta mientras el ratón está encima.",
       "category": "overlay",
       "files": [
         "components/hover-card.slint"

@@ -1,0 +1,47 @@
+//! title: Con icono
+//! size: 340x190
+//! top
+//! hover: 170,42
+import { Button, ButtonVariant } from "components/button.slint";
+import { HoverCardTrigger, HoverCardContent } from "components/hover-card.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HoverCardTrigger {
+    Button {
+        text: "Cifrado activado";
+        variant: ButtonVariant.secondary;
+    }
+
+    HoverCardContent {
+        trigger-hover: root.has-hover;
+        content-width: 280px;
+
+        HorizontalLayout {
+            spacing: 12px;
+
+            VerticalLayout {
+                alignment: start;
+                Rectangle {
+                    width: 36px;
+                    height: 36px;
+                    border-radius: Theme.radius-md;
+                    background: Theme.success.transparentize(85%);
+
+                    Icon {
+                        source: IconPaths.shield;
+                        size: 18px;
+                        color: Theme.success;
+                    }
+                }
+            }
+            Text {
+                text: "Solo las personas de esta conversación pueden leer los mensajes.";
+                color: Theme.popover-foreground;
+                font-size: Theme.text-sm;
+                wrap: word-wrap;
+            }
+        }
+    }
+}

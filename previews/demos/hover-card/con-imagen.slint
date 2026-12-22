@@ -1,0 +1,46 @@
+//! title: Con imagen
+//! size: 340x290
+//! top
+//! hover: 170,42
+import { Button, ButtonVariant } from "components/button.slint";
+import { HoverCardTrigger, HoverCardContent } from "components/hover-card.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HoverCardTrigger {
+    Button {
+        text: "Casa rural El Molino";
+        variant: ButtonVariant.outline;
+    }
+
+    HoverCardContent {
+        trigger-hover: root.has-hover;
+
+        // Sustituye este bloque por tu Image.
+        Rectangle {
+            height: 112px;
+            border-radius: Theme.radius-sm;
+            background: @linear-gradient(135deg, Theme.chart-2 0%, Theme.chart-1 100%);
+
+            Icon {
+                source: IconPaths.image;
+                size: 28px;
+                color: Theme.background;
+                accessible-role: image;
+                accessible-label: "Fachada de la casa";
+            }
+        }
+        Text {
+            text: "Casa rural El Molino";
+            color: Theme.popover-foreground;
+            font-size: Theme.text-sm;
+            font-weight: Theme.font-semibold;
+        }
+        Text {
+            text: "Teruel · 6 plazas · desde 95 € la noche";
+            color: Theme.muted-foreground;
+            font-size: Theme.text-xs;
+        }
+    }
+}
