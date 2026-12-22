@@ -4,85 +4,63 @@ import CodeBlock from "../components/CodeBlock.astro";
 import Thumb from "../components/Thumb.astro";
 import { url } from "../lib/url.mjs";
 import { curlInstall } from "../lib/install.mjs";
-import { byName, uiComponents, blocks, itemPath, installedPath, installPaths, theme } from "../lib/registry.mjs";
+import { byName, componentGroups, uiComponents, blocks, itemPath, installedPath, installPaths, theme } from "../lib/registry.mjs";
 
 const pick = (names: string[]) => names.map((n) => byName[n]).filter(Boolean);
 const featured = pick(["card", "data-table", "command", "calendar", "select", "dialog", "tabs", "accordion"]);
 const featuredBlocks = pick(["dashboard", "login", "pricing", "settings"]);
-const half = Math.ceil(uiComponents.length / 2);
-const rows = [uiComponents.slice(0, half), uiComponents.slice(half)];
-const headline = "Componentes para Slint al estilo shadcn/ui".split(" ");
 const themeCmd = curlInstall(theme.files.map((f) => f.path));
 ---
 <Base title="shadcn-slint">
-  <div class="landing-top">
-    <section class="hero">
-      <a class="announce" href={url("docs/components/")} aria-label={`${uiComponents.length} componentes y ${blocks.length} bloques · licencia MIT-0`}>
-        <span><span class="count" style={`min-width:${String(uiComponents.length).length}ch`}>{uiComponents.length}</span> componentes y <span class="count" style={`min-width:${String(blocks.length).length}ch`}>{blocks.length}</span> bloques · licencia MIT-0</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+  <section class="hero">
+    <h1>Componentes para Slint al estilo shadcn/ui</h1>
+    <p>Copias los ficheros en tu proyecto de <a href="https://slint.dev">Slint</a> y los cambias como quieras. No hay paquete que instalar, y con la licencia MIT-0 ni siquiera tienes que decir de dónde salen.</p>
+    <div class="btn-row">
+      <a class="btn primary" href={url("docs/installation/")}>
+        Empezar
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
       </a>
-      <h1>{headline.map((word, i) => <><span class="word" style={`--i:${i}`}>{word}</span>{" "}</>)}</h1>
-      <p>Copias los ficheros en tu proyecto de <a href="https://slint.dev">Slint</a> y los cambias como quieras. No hay paquete que instalar, y con la licencia MIT-0 ni siquiera tienes que decir de dónde salen.</p>
-      <div class="btn-row">
-        <a class="btn primary" href={url("docs/installation/")}>
-          Empezar
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-        </a>
-        <a class="btn" href={url("docs/components/")}>Ver componentes</a>
-      </div>
-    </section>
+      <a class="btn" href={url("docs/components/")}>Ver componentes</a>
+    </div>
+  </section>
 
-    <section class="stage" data-stage aria-label="Demostración: el comando que instala cada componente y cómo se ve">
-      <div class="stage-frame">
-        <div class="stage-bar">
-          <span class="prompt" aria-hidden="true">#</span>
-          <code class="stage-cmd">instala <span data-stage-name>{featured[0].name}</span> y sus dependencias en ui/<span class="caret" aria-hidden="true"></span></code>
-          <code class="stage-path">{installedPath(featured[0].files[0].path)}</code>
-          <button class="copy-btn" type="button" data-copy={curlInstall(installPaths(featured[0].name))}>Copiar comando</button>
-        </div>
-        <div class="stage-view">
+  <section class="stage" data-stage aria-label="Demostración: cómo se ve cada componente y el comando que lo instala">
+    <div class="stage-frame">
+      <div class="stage-bar">
+        <code class="stage-path">{installedPath(featured[0].files[0].path)}</code>
+        <button class="copy-btn" type="button" data-copy={curlInstall(installPaths(featured[0].name))}>Copiar comando</button>
+      </div>
+      <div class="stage-view">
+        {featured.map((c: any, i) => (
+          <a class:list={["stage-shot", { active: i === 0 }]} href={url(itemPath(c))} aria-label={`Ver ${c.title}`}>
+            <Thumb name={c.name} title={c.title} />
+          </a>
+        ))}
+      </div>
+      <div class="stage-foot">
+        <div class="stage-chips">
           {featured.map((c: any, i) => (
-            <a class:list={["stage-shot", { active: i === 0 }]} href={url(itemPath(c))} aria-label={`Ver ${c.title}`}>
-              <Thumb name={c.name} title={c.title} />
-            </a>
+            <button type="button" aria-pressed={i === 0 ? "true" : "false"} data-path={installedPath(c.files[0].path)} data-copy={curlInstall(installPaths(c.name))}>{c.title}</button>
           ))}
         </div>
-        <div class="stage-foot">
-          <div class="stage-chips">
-            {featured.map((c: any, i) => (
-              <button type="button" aria-pressed={i === 0 ? "true" : "false"} data-name={c.name} data-path={installedPath(c.files[0].path)} data-copy={curlInstall(installPaths(c.name))}>{c.title}</button>
-            ))}
-          </div>
-          <button class="motion-toggle" type="button" aria-pressed="false" data-motion>Pausar animación</button>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <section>
-    <div class="landing-section" style="padding-bottom:0">
-      <div class="section-head">
-        <div>
-          <h2>Los {uiComponents.length} componentes</h2>
-          <p>Las miniaturas son capturas hechas con el motor de Slint. Pulsa una para ver su código y su API.</p>
-        </div>
-        <div class="btn-row">
-          <button class="icon-btn motion-toggle" type="button" aria-pressed="false" aria-label="Pausar animación" title="Pausar animación" data-motion>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="pause" d="M9 5v14M15 5v14" /><path class="play" d="M8 5.5v13l10.5-6.5Z" /></svg>
-          </button>
-          <a class="btn" href={url("docs/components/")}>Ver todos</a>
-        </div>
+        <button class="motion-toggle" type="button" aria-pressed="false" data-motion>Pausar animación</button>
       </div>
     </div>
-    <div class="marquee" data-marquee>
-      {rows.map((row, r) => (
-        <div class:list={["marquee-track", { rev: r === 1 }]}>
-          {[false, true].map((copy) => row.map((c: any) => (
-            <a class="card-link tile" href={url(itemPath(c))} aria-hidden={copy ? "true" : undefined} tabindex={copy ? -1 : undefined}>
-              <div class="thumb"><Thumb name={c.name} title={c.title} /></div>
-              <div class="body"><strong>{c.title}</strong></div>
-            </a>
-          )))}
+  </section>
+
+  <section class="landing-section">
+    <div class="section-head">
+      <div>
+        <h2>Los {uiComponents.length} componentes</h2>
+        <p>Cada página tiene la captura hecha con el motor de Slint, el código y la API.</p>
+      </div>
+      <a class="btn" href={url("docs/components/")}>Ver con capturas</a>
+    </div>
+    <div class="catalog">
+      {componentGroups.filter((g) => g.category !== "internal").map((g) => (
+        <div>
+          <h3>{g.label}</h3>
+          <ul>{g.items.map((c) => <li><a href={url(itemPath(c))}>{c.title}</a></li>)}</ul>
         </div>
       ))}
     </div>
@@ -139,53 +117,19 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
 <script>
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // The entrance (headline, numbers) plays on the first visit of the session only.
-  const seen = document.documentElement.classList.contains("hero-seen");
+  // The entrance plays on the first visit of the session only.
   sessionStorage.setItem("hero-seen", "1");
 
-  // The announce numbers count up once, on arrival.
-  if (!calm && !seen) for (const el of document.querySelectorAll<HTMLElement>(".announce .count")) {
-    const end = Number(el.textContent);
-    const start = performance.now() + 250;
-    const tick = (now: number) => {
-      const k = Math.min(Math.max((now - start) / 900, 0), 1);
-      el.textContent = String(Math.round(end * (1 - (1 - k) ** 3)));
-      if (k < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }
-
-  // The hero light leans toward the pointer, eased so it trails behind it.
-  if (!calm && matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    const top = document.querySelector<HTMLElement>(".landing-top")!;
-    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
-    const step = () => {
-      x += (tx - x) * 0.06;
-      y += (ty - y) * 0.06;
-      top.style.setProperty("--lx", `${x.toFixed(1)}px`);
-      top.style.setProperty("--ly", `${y.toFixed(1)}px`);
-      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(step) : 0;
-    };
-    const aim = (ax: number, ay: number) => { tx = ax; ty = ay; if (!raf) raf = requestAnimationFrame(step); };
-    top.addEventListener("pointermove", (e) => {
-      const r = top.getBoundingClientRect();
-      if (document.documentElement.hasAttribute("data-paused")) return aim(0, 0); // "Pausar animación" stills it too
-      aim((e.clientX - r.left - r.width / 2) * 0.15, (e.clientY - r.top - r.height / 3) * 0.15);
-    });
-    top.addEventListener("pointerleave", () => aim(0, 0));
-  }
-
-  // Rows and loops rest while they are off screen.
+  // The demo rests while it is off screen.
   const idle = new IntersectionObserver((entries) => {
     for (const e of entries) e.target.toggleAttribute("data-idle", !e.isIntersecting);
   });
-  document.querySelectorAll("[data-marquee], [data-stage]").forEach((el) => idle.observe(el));
 
-  // Stage: the command types the next component's name and its render lands.
+  // Stage: the next component's render lands, next to the file that installs it.
   const stage = document.querySelector<HTMLElement>("[data-stage]")!;
   const chips = [...stage.querySelectorAll<HTMLButtonElement>(".stage-chips button")];
   const shots = stage.querySelectorAll<HTMLElement>(".stage-shot");
-  const nameEl = stage.querySelector<HTMLElement>("[data-stage-name]")!;
+  idle.observe(stage);
   const pathEl = stage.querySelector<HTMLElement>(".stage-path")!;
   const copyBtn = stage.querySelector<HTMLButtonElement>(".copy-btn")!;
   // the chip row fades at its right edge only while more of it is out of view
@@ -212,13 +156,12 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
 
   const show = (i: number) => {
     current = i;
-    const { name, path } = chips[i].dataset;
+    const { path } = chips[i].dataset;
     chips.forEach((c, j) => c.setAttribute("aria-pressed", String(j === i)));
     pill();
     const box = chips[i].parentElement!; // keep the current chip in view on narrow screens
     box.scrollTo({ left: chips[i].offsetLeft - (box.clientWidth - chips[i].offsetWidth) / 2, behavior: calm ? "auto" : "smooth" });
     shots.forEach((s, j) => s.classList.toggle("active", j === i));
-    nameEl.textContent = name!;
     pathEl.textContent = path!;
     copyBtn.dataset.copy = chips[i].dataset.copy;
   };
@@ -227,31 +170,20 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
     stage.classList.add("playing");
     while (true) {
       await wait(DWELL);
-      const next = (current + 1) % chips.length;
-      const name = chips[next].dataset.name!;
-      while (id === run && nameEl.textContent) { nameEl.textContent = nameEl.textContent.slice(0, -1); await wait(22); }
-      for (const ch of name) { if (id !== run) break; nameEl.textContent += ch; await wait(55); }
       if (id !== run) return;
-      show(next);
+      show((current + 1) % chips.length);
     }
   };
   const stop = () => { run++; clearTimeout(timer); stage.classList.remove("playing"); };
 
   // WCAG 2.2.2: anything that moves on its own for more than 5 s can be paused.
-  // One state for the whole page; each control sits next to what it stops.
-  const motion = document.querySelectorAll<HTMLButtonElement>("[data-motion]");
+  const motion = stage.querySelector<HTMLButtonElement>("[data-motion]")!;
   let paused = false;
-  motion.forEach((btn) => {
-    btn.hidden = calm; // with reduced motion nothing moves
-    btn.addEventListener("click", () => {
-      paused = !paused;
-      document.documentElement.toggleAttribute("data-paused", paused);
-      motion.forEach((b) => {
-        b.setAttribute("aria-pressed", String(paused));
-        if (b.title) b.title = paused ? "Reanudar animación" : "Pausar animación";
-      });
-      update();
-    });
+  motion.hidden = calm; // with reduced motion nothing moves
+  motion.addEventListener("click", () => {
+    paused = !paused;
+    motion.setAttribute("aria-pressed", String(paused));
+    update();
   });
 
   // It only plays while nobody is using it and it is on screen.
