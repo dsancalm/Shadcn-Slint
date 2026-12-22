@@ -1,0 +1,60 @@
+//! title: Cabecera de color y botones
+//! size: 400x300
+//! top
+//! click: 200,42
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+import { Popover } from "components/popover.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Button {
+    text: "Invitación";
+    variant: ButtonVariant.outline;
+    clicked => { panel.open = true; }
+
+    panel := Popover {
+        Rectangle {
+            border-radius: Theme.radius-sm;
+            background: Theme.primary;
+
+            VerticalLayout {
+                padding: 12px;
+                spacing: 2px;
+
+                Text {
+                    text: "Cena de equipo";
+                    color: Theme.primary-foreground;
+                    font-size: Theme.text-base;
+                    font-weight: Theme.font-semibold;
+                }
+                Text {
+                    text: "Viernes 8 de enero, 21:00";
+                    color: Theme.primary-foreground;
+                    font-size: Theme.text-sm;
+                }
+            }
+        }
+        Text {
+            text: "Confirma antes del miércoles para reservar mesa.";
+            color: Theme.muted-foreground;
+            font-size: Theme.text-sm;
+            wrap: word-wrap;
+        }
+        HorizontalLayout {
+            alignment: end;
+            spacing: 8px;
+
+            Button {
+                text: "No puedo";
+                size: ButtonSize.sm;
+                variant: ButtonVariant.outline;
+                clicked => { panel.open = false; }
+            }
+            Button {
+                text: "Voy";
+                size: ButtonSize.sm;
+                clicked => { panel.open = false; }
+            }
+        }
+    }
+}

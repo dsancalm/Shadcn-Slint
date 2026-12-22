@@ -1,0 +1,34 @@
+//! title: Cuatro lados
+//! size: 720x280
+//! click: 220,140
+import { Button, ButtonVariant } from "components/button.slint";
+import { Popover, OverlaySide } from "components/popover.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 8px;
+
+    for option in [
+        { label: "Arriba", side: OverlaySide.top },
+        { label: "Derecha", side: OverlaySide.right },
+        { label: "Abajo", side: OverlaySide.bottom },
+        { label: "Izquierda", side: OverlaySide.left },
+    ]: Button {
+        text: option.label;
+        variant: ButtonVariant.outline;
+        clicked => { panel.open = true; }
+
+        panel := Popover {
+            side: option.side;
+            content-width: 168px;
+
+            Text {
+                text: "Panel en posición «" + option.label + "»";
+                color: Theme.popover-foreground;
+                font-size: Theme.text-sm;
+                horizontal-alignment: center;
+                wrap: word-wrap;
+            }
+        }
+    }
+}

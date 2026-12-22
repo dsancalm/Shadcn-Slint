@@ -1,0 +1,76 @@
+//! title: Visita guiada
+//! size: 440x270
+//! top
+//! click: 220,42
+import { Button, ButtonSize, ButtonVariant } from "components/button.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+import { Popover } from "components/popover.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Button {
+    in-out property <int> step: 0;
+    property <[{ title: string, body: string }]> steps: [
+        { title: "Crea un proyecto", body: "Agrupa las tareas de un mismo cliente o entrega." },
+        { title: "Invita a tu equipo", body: "Comparte el enlace o escribe sus correos." },
+        { title: "Pon fechas", body: "Las verás también en la vista de calendario." },
+    ];
+
+    text: "Enseñar la app";
+    variant: ButtonVariant.outline;
+    clicked => { panel.open = true; }
+
+    panel := Popover {
+        Text {
+            text: "Paso " + (root.step + 1) + " de " + root.steps.length;
+            color: Theme.muted-foreground;
+            font-size: Theme.text-xs;
+        }
+        VerticalLayout {
+            spacing: 4px;
+
+            Text {
+                text: root.steps[root.step].title;
+                color: Theme.popover-foreground;
+                font-size: Theme.text-sm;
+                font-weight: Theme.font-medium;
+            }
+            Text {
+                text: root.steps[root.step].body;
+                height: 36px;
+                color: Theme.muted-foreground;
+                font-size: Theme.text-sm;
+                wrap: word-wrap;
+            }
+        }
+        HorizontalLayout {
+            spacing: 8px;
+
+            Button {
+                text: "Saltar";
+                size: ButtonSize.sm;
+                variant: ButtonVariant.ghost;
+                clicked => { panel.open = false; }
+            }
+            Rectangle { }
+            Button {
+                text: "Anterior";
+                size: ButtonSize.sm;
+                variant: ButtonVariant.outline;
+                enabled: root.step > 0;
+                clicked => { root.step -= 1; }
+            }
+            Button {
+                text: root.step == root.steps.length - 1 ? "Terminar" : "Siguiente";
+                size: ButtonSize.sm;
+                clicked => {
+                    if root.step == root.steps.length - 1 {
+                        root.step = 0;
+                        panel.open = false;
+                    } else {
+                        root.step += 1;
+                    }
+                }
+            }
+        }
+    }
+}

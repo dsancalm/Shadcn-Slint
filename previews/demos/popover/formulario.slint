@@ -1,0 +1,53 @@
+//! title: Formulario
+//! size: 400x390
+//! top
+//! click: 200,42
+import { Button, ButtonVariant } from "components/button.slint";
+import { Input } from "components/input.slint";
+import { Label } from "components/label.slint";
+import { Popover } from "components/popover.slint";
+import { Textarea } from "components/textarea.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Button {
+    text: "Enviar comentarios";
+    variant: ButtonVariant.outline;
+    clicked => { panel.open = true; }
+
+    panel := Popover {
+        VerticalLayout {
+            spacing: 4px;
+
+            Text {
+                text: "¿Qué mejorarías?";
+                color: Theme.popover-foreground;
+                font-size: Theme.text-sm;
+                font-weight: Theme.font-medium;
+            }
+            Text {
+                text: "Leemos todos los mensajes.";
+                color: Theme.muted-foreground;
+                font-size: Theme.text-sm;
+                wrap: word-wrap;
+            }
+        }
+        VerticalLayout {
+            spacing: 8px;
+
+            Label { text: "Correo"; }
+            Input {
+                placeholder: "tu@correo.es";
+                accessible-label: "Correo";
+            }
+        }
+        message := Textarea {
+            placeholder: "Escribe tu mensaje";
+            accessible-label: "Mensaje";
+        }
+        Button {
+            text: "Enviar";
+            enabled: message.text != "";
+            clicked => { panel.open = false; }
+        }
+    }
+}

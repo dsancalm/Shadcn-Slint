@@ -1,0 +1,73 @@
+//! title: Dentro de un diálogo
+//! size: 640x500
+//! fill
+//! click: 320,250
+//! click: 191,269
+import { Button, ButtonVariant } from "components/button.slint";
+import { Dialog, DialogFooter } from "components/dialog.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Input } from "components/input.slint";
+import { Popover } from "components/popover.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Rectangle {
+    in-out property <string> due: "Sin fecha";
+
+    VerticalLayout {
+        alignment: center;
+
+        HorizontalLayout {
+            alignment: center;
+
+            Button {
+                text: "Nueva tarea";
+                variant: ButtonVariant.outline;
+                clicked => { dialog.open = true; }
+            }
+        }
+    }
+
+    dialog := Dialog {
+        title: "Nueva tarea";
+        max-panel-width: 420px;
+        close-label: "Cerrar";
+
+        Input {
+            placeholder: "¿Qué hay que hacer?";
+            accessible-label: "Tarea";
+        }
+        HorizontalLayout {
+            alignment: start;
+
+            Button {
+                text: root.due;
+                icon: IconPaths.calendar;
+                variant: ButtonVariant.outline;
+                clicked => { dates.open = true; }
+
+                dates := Popover {
+                    content-width: 200px;
+
+                    VerticalLayout {
+                        spacing: 4px;
+
+                        for day in ["Hoy", "Mañana", "El viernes", "Sin fecha"]: Button {
+                            text: day;
+                            variant: ButtonVariant.ghost;
+                            clicked => {
+                                root.due = day;
+                                dates.open = false;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        DialogFooter {
+            Button {
+                text: "Crear tarea";
+                clicked => { dialog.open = false; }
+            }
+        }
+    }
+}
