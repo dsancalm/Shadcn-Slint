@@ -1,0 +1,15 @@
+//! title: Básico
+//! size: 280x220
+//! top
+//! click: 140,42
+import { NativeSelect } from "components/native-select.slint";
+
+export component Example inherits NativeSelect {
+    label: "Repetir";
+    options: [
+        { value: "nunca", label: "No se repite" },
+        { value: "dia", label: "Cada día" },
+        { value: "semana", label: "Cada semana" },
+        { value: "mes", label: "Cada mes" },
+    ];
+}
