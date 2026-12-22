@@ -1,0 +1,60 @@
+//! title: Progreso por segmentos
+//! size: 448x304
+import {
+    Questionnaire, QuestionnaireItem, QuestionnaireChoices,
+    QuestionnaireActions, QuestionnairePrevious, QuestionnaireNext,
+} from "components/questionnaire.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits Questionnaire {
+    property <int> paso: 1;
+    property <int> eleccion: -1;
+
+    width: 384px;
+
+    Rectangle {
+        height: 6px;
+        accessible-role: progress-indicator;
+        accessible-label: "Progreso";
+        accessible-value: "Paso " + (root.paso + 1) + " de 5";
+        HorizontalLayout {
+            spacing: 4px;
+            for i in 5: Rectangle {
+                border-radius: 3px;
+                background: i <= root.paso ? Theme.primary : Theme.muted;
+                animate background { duration: Theme.duration-normal; }
+            }
+        }
+    }
+
+    QuestionnaireItem {
+        title: ["Elige un tamaño", "Elige la masa", "Elige la salsa", "Elige el queso", "Elige cuándo"][root.paso];
+        QuestionnaireChoices {
+            selected-index <=> root.eleccion;
+            choices: root.paso == 0 ? [{ label: "Mediana" }, { label: "Familiar" }]
+                : root.paso == 1 ? [{ label: "Fina" }, { label: "Esponjosa" }]
+                : root.paso == 2 ? [{ label: "Tomate" }, { label: "Barbacoa" }]
+                : root.paso == 3 ? [{ label: "Mozzarella" }, { label: "Cuatro quesos" }]
+                : [{ label: "Lo antes posible" }, { label: "A las nueve" }];
+        }
+    }
+
+    QuestionnaireActions {
+        QuestionnairePrevious {
+            text: "Atrás";
+            enabled: root.paso > 0;
+            clicked => {
+                root.paso -= 1;
+                root.eleccion = -1;
+            }
+        }
+        QuestionnaireNext {
+            text: root.paso < 4 ? "Siguiente" : "Pedir";
+            enabled: root.eleccion >= 0;
+            clicked => {
+                root.paso = mod(root.paso + 1, 5);
+                root.eleccion = -1;
+            }
+        }
+    }
+}
