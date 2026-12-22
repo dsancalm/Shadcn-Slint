@@ -1,0 +1,15 @@
+//! title: Contorno con avatar
+//! size: 280x100
+import { ContentButton, ButtonVariant } from "components/button.slint";
+import { Avatar } from "components/avatar.slint";
+
+export component Example inherits ContentButton {
+    text: "Asignar a Diego Rey";
+    variant: ButtonVariant.outline;
+
+    Avatar {
+        box-size: 24px;
+        fallback: "DR";
+        alt: "";
+    }
+}

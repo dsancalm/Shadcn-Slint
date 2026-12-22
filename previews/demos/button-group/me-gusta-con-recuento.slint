@@ -1,0 +1,28 @@
+//! title: Me gusta con recuento
+//! size: 280x100
+import { ButtonGroupText } from "components/button-group.slint";
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    property <bool> marcado;
+
+    spacing: -1px;
+    alignment: center;
+
+    Button {
+        text: "Me gusta";
+        icon: IconPaths.heart;
+        variant: ButtonVariant.outline;
+        accessible-checkable: true;
+        accessible-checked: root.marcado;
+        clicked => { root.marcado = !root.marcado; }
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    ButtonGroupText {
+        text: root.marcado ? "58" : "57";
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+}

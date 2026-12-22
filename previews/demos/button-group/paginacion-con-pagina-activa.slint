@@ -1,0 +1,19 @@
+//! title: Paginación con página activa
+//! size: 380x100
+import { ButtonGroup, ButtonVariant } from "components/button-group.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits ButtonGroup {
+    property <int> pagina: 2;
+
+    active-index: pagina;
+    active-variant: ButtonVariant.default;
+    items: [
+        { icon: IconPaths.chevron-left, label: "Página anterior" },
+        { text: "1" }, { text: "2" }, { text: "3" }, { text: "4" }, { text: "5" },
+        { icon: IconPaths.chevron-right, label: "Página siguiente" },
+    ];
+    clicked(index) => {
+        self.pagina = index == 0 ? max(1, self.pagina - 1) : index == 6 ? min(5, self.pagina + 1) : index;
+    }
+}

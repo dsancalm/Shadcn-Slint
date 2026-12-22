@@ -1,0 +1,11 @@
+//! title: Destructivo con icono detrás
+//! size: 240x100
+import { Button, ButtonVariant } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    text: "Cerrar sesión";
+    icon: IconPaths.log-out;
+    icon-after: true;
+    variant: ButtonVariant.destructive;
+}

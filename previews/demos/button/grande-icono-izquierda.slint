@@ -1,0 +1,10 @@
+//! title: Grande con icono delante
+//! size: 240x100
+import { Button, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    text: "Iniciar reunión";
+    icon: IconPaths.video;
+    size: ButtonSize.lg;
+}

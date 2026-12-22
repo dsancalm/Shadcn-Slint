@@ -1,0 +1,28 @@
+//! title: Paginación con textos
+//! size: 460x140
+import { ButtonGroup } from "components/button-group.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    property <int> pagina: 3;
+
+    spacing: 12px;
+    alignment: center;
+
+    HorizontalLayout {
+        alignment: center;
+
+        ButtonGroup {
+            items: [{ text: "Primera" }, { text: "Anterior" }, { text: "Siguiente" }, { text: "Última" }];
+            clicked(index) => {
+                root.pagina = index == 0 ? 1 : index == 1 ? max(1, root.pagina - 1) : index == 2 ? min(12, root.pagina + 1) : 12;
+            }
+        }
+    }
+    Text {
+        text: "Página " + root.pagina + " de 12";
+        color: Theme.muted-foreground;
+        font-size: Theme.text-sm;
+        horizontal-alignment: center;
+    }
+}

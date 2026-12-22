@@ -77,6 +77,8 @@ export component Button inherits Rectangle {
     in property <bool> loading;
     /// Lo que anuncia el lector de pantalla mientras carga.
     in property <string> loading-label: "Cargando";
+    /// Marca el botón como no válido (`aria-invalid`): borde y anillo de foco destructivos. Explica el fallo en `accessible-description`.
+    in property <bool> invalid;
     out property <bool> pressed: touch.pressed;
     /// Color del texto y los iconos del botón, para lo que pongas dentro.
     out property <color> content-color: fg;
@@ -111,8 +113,8 @@ export component Button inherits Rectangle {
         : variant == ButtonVariant.outline ? (hovered ? Theme.accent : Theme.is-dark ? Theme.input.transparentize(70%) : Theme.background)
         : variant == ButtonVariant.ghost ? (hovered ? Theme.accent : transparent)
         : transparent;
-    border-width: variant == ButtonVariant.outline ? 1px : 0;
-    border-color: Theme.input;
+    border-width: variant == ButtonVariant.outline || invalid ? 1px : 0;
+    border-color: invalid ? Theme.destructive : Theme.input;
 
     accessible-role: button;
     accessible-label: text;
@@ -163,6 +165,7 @@ export component Button inherits Rectangle {
     FocusRing {
         active: focus.has-focus && root.keyboard-focus;
         radius: root.border-radius;
+        color: root.invalid ? Theme.destructive.transparentize(Theme.is-dark ? 60% : 80%) : Theme.ring.transparentize(50%);
     }
 }
 

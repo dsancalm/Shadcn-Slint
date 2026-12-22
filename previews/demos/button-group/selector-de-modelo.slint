@@ -1,0 +1,15 @@
+//! title: Modelo con badges y ayuda
+//! size: 600x220
+//! hover: 270,109
+import { ToggleGroup, BadgeVariant, ToggleGroupOrientation, ToggleVariant } from "components/toggle-group.slint";
+
+export component Example inherits ToggleGroup {
+    orientation: ToggleGroupOrientation.vertical;
+    variant: ToggleVariant.outline;
+    current-index: 0;
+    items: [
+        { text: "Rápido", badge: "Gratis", badge-variant: BadgeVariant.success, tooltip: "Respuestas cortas en segundos" },
+        { text: "Equilibrado", badge: "Nuevo", badge-variant: BadgeVariant.info, tooltip: "Para el trabajo del día a día" },
+        { text: "Razonamiento", badge: "Más lento", badge-variant: BadgeVariant.warning, tooltip: "Piensa antes de contestar" },
+    ];
+}

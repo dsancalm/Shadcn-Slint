@@ -1,0 +1,31 @@
+//! title: Alineación del párrafo
+//! size: 360x180
+import { ToggleGroup } from "components/toggle-group.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits VerticalLayout {
+    width: 280px;
+    spacing: 16px;
+    alignment: center;
+
+    HorizontalLayout {
+        alignment: center;
+
+        alineacion := ToggleGroup {
+            items: [
+                { icon: IconPaths.align-left, label: "Izquierda" },
+                { icon: IconPaths.align-center, label: "Centro" },
+                { icon: IconPaths.align-right, label: "Derecha" },
+            ];
+            current-index: 1;
+            toggled(index) => { self.current-index = index; }
+        }
+    }
+    Text {
+        text: "Nos vemos el martes a las diez.";
+        color: Theme.foreground;
+        font-size: Theme.text-sm;
+        horizontal-alignment: alineacion.current-index == 0 ? left : alineacion.current-index == 1 ? center : right;
+    }
+}

@@ -1,0 +1,38 @@
+//! title: Controles de reproducción
+//! size: 260x100
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    property <bool> sonando;
+
+    spacing: -1px;
+    alignment: center;
+
+    Button {
+        icon: IconPaths.skip-back;
+        accessible-label: "Pista anterior";
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon-lg;
+        border-radius: self.height / 2;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    Button {
+        icon: root.sonando ? IconPaths.pause : IconPaths.play;
+        accessible-label: root.sonando ? "Pausar" : "Reproducir";
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon-lg;
+        border-radius: 0;
+        clicked => { root.sonando = !root.sonando; }
+    }
+    Button {
+        icon: IconPaths.skip-forward;
+        accessible-label: "Pista siguiente";
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon-lg;
+        border-radius: self.height / 2;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+}

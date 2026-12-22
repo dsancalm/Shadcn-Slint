@@ -1,0 +1,11 @@
+//! title: Icono pequeño
+//! size: 110x90
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits Button {
+    icon: IconPaths.edit;
+    size: ButtonSize.icon-sm;
+    variant: ButtonVariant.outline;
+    accessible-label: "Editar nombre";
+}

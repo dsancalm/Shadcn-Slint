@@ -1,0 +1,39 @@
+//! title: Filtro, búsqueda y limpiar
+//! size: 380x100
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { Input } from "components/input.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: -1px;
+    alignment: center;
+
+    Button {
+        icon: IconPaths.filter;
+        accessible-label: "Filtrar pedidos";
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    busqueda := Input {
+        width: 220px;
+        text: "Zaragoza";
+        placeholder: "Buscar pedidos";
+        accessible-label: "Buscar pedidos";
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    Button {
+        icon: IconPaths.x;
+        accessible-label: "Limpiar la búsqueda";
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon;
+        enabled: busqueda.text != "";
+        clicked => { busqueda.text = ""; }
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+}

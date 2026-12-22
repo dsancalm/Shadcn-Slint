@@ -1,0 +1,43 @@
+//! title: Zoom con porcentaje
+//! size: 300x100
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    property <int> zoom: 100;
+
+    spacing: -1px;
+    alignment: center;
+
+    Button {
+        icon: IconPaths.minus;
+        accessible-label: "Reducir";
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon;
+        enabled: root.zoom > 25;
+        clicked => { root.zoom -= 25; }
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    Button {
+        text: root.zoom + " %";
+        accessible-label: "Zoom al " + root.zoom + " %, volver al 100 %";
+        variant: ButtonVariant.outline;
+        width: 80px;
+        clicked => { root.zoom = 100; }
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    Button {
+        icon: IconPaths.plus;
+        accessible-label: "Ampliar";
+        variant: ButtonVariant.outline;
+        size: ButtonSize.icon;
+        enabled: root.zoom < 200;
+        clicked => { root.zoom += 25; }
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+}

@@ -1,0 +1,30 @@
+//! title: Reacciones con recuento
+//! size: 300x100
+import { Toggle, ToggleVariant } from "components/toggle.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+export component Example inherits HorizontalLayout {
+    spacing: 8px;
+    alignment: center;
+
+    Toggle {
+        text: self.checked ? "9" : "8";
+        icon: IconPaths.smile;
+        accessible-label: "Divertido, " + self.text;
+        variant: ToggleVariant.outline;
+    }
+    Toggle {
+        text: self.checked ? "24" : "23";
+        icon: IconPaths.heart;
+        accessible-label: "Me encanta, " + self.text;
+        fill-when-checked: true;
+        variant: ToggleVariant.outline;
+        checked: true;
+    }
+    Toggle {
+        text: self.checked ? "4" : "3";
+        icon: IconPaths.zap;
+        accessible-label: "Sorprendente, " + self.text;
+        variant: ToggleVariant.outline;
+    }
+}

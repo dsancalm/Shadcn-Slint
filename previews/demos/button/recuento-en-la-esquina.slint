@@ -1,0 +1,27 @@
+//! title: Recuento sobre la esquina
+//! size: 200x100
+import { Button, ButtonVariant } from "components/button.slint";
+import { Badge, BadgeVariant, BadgeSize } from "components/badge.slint";
+
+export component Example inherits Rectangle {
+    property <int> sin-leer: 4;
+
+    width: button.preferred-width;
+    height: button.height;
+
+    button := Button {
+        text: "Mensajes";
+        variant: ButtonVariant.outline;
+        accessible-description: root.sin-leer + " sin leer";
+        clicked => { root.sin-leer = 0; }
+    }
+    if root.sin-leer > 0: Badge {
+        x: parent.width - self.width / 2 - 4px;
+        y: -self.height / 2;
+        width: self.preferred-width;
+        height: self.preferred-height;
+        text: root.sin-leer;
+        variant: BadgeVariant.destructive;
+        size: BadgeSize.sm;
+    }
+}

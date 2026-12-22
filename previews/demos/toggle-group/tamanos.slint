@@ -1,0 +1,19 @@
+//! title: Tres tamaños
+//! size: 320x220
+import { ToggleGroup, ToggleVariant, ToggleSize } from "components/toggle-group.slint";
+
+export component Example inherits VerticalLayout {
+    spacing: 16px;
+    alignment: center;
+
+    for tamano in [ToggleSize.sm, ToggleSize.default, ToggleSize.lg]: HorizontalLayout {
+        alignment: center;
+
+        ToggleGroup {
+            size: tamano;
+            variant: ToggleVariant.outline;
+            items: [{ text: "Izquierda" }, { text: "Centro" }, { text: "Derecha" }];
+            current-index: 1;
+        }
+    }
+}

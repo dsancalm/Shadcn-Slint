@@ -1,0 +1,39 @@
+//! title: Copiar con solo icono
+//! size: 360x100
+import { Button, ButtonVariant, ButtonSize } from "components/button.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component Example inherits HorizontalLayout {
+    property <bool> copiado;
+
+    spacing: 12px;
+    alignment: center;
+
+    clave := TextInput {
+        text: "sk_prueba_7Fq2x9";
+        read-only: true;
+        color: Theme.foreground;
+        font-family: Theme.font-mono;
+        font-size: Theme.text-sm;
+        vertical-alignment: center;
+    }
+
+    Button {
+        icon: root.copiado ? IconPaths.check : IconPaths.copy;
+        accessible-label: root.copiado ? "Clave copiada" : "Copiar clave";
+        variant: ButtonVariant.ghost;
+        size: ButtonSize.icon-sm;
+        clicked => {
+            clave.select-all();
+            clave.copy();
+            root.copiado = true;
+        }
+
+        Timer {
+            interval: 2s;
+            running: root.copiado;
+            triggered => { root.copiado = false; }
+        }
+    }
+}

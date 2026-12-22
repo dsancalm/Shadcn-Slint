@@ -1,0 +1,23 @@
+//! title: Tipo de orden con ayuda
+//! size: 420x130
+//! hover: 224,81
+import { ToggleGroup, ToggleVariant } from "components/toggle-group.slint";
+
+export component Example inherits VerticalLayout {
+    padding-top: 32px;
+    alignment: center;
+
+    HorizontalLayout {
+        alignment: center;
+
+        ToggleGroup {
+            variant: ToggleVariant.outline;
+            current-index: 0;
+            items: [
+                { text: "Mercado", tooltip: "Se ejecuta ya, al precio actual" },
+                { text: "Límite", tooltip: "Solo al precio que fijes o mejor" },
+                { text: "Stop", tooltip: "Se activa al llegar al precio de corte" },
+            ];
+        }
+    }
+}

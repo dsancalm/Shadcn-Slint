@@ -1,0 +1,15 @@
+//! title: Elegir el tema
+//! size: 280x100
+import { ToggleGroup, ToggleVariant } from "components/toggle-group.slint";
+import { IconPaths } from "components/icon-paths.slint";
+import { Theme, ThemeMode } from "theme/tokens.slint";
+
+export component Example inherits ToggleGroup {
+    variant: ToggleVariant.outline;
+    items: [{ text: "Claro", icon: IconPaths.sun }, { text: "Oscuro", icon: IconPaths.moon }];
+    current-index: Theme.is-dark ? 1 : 0;
+    toggled(index) => {
+        Theme.mode = index == 1 ? ThemeMode.dark : ThemeMode.light;
+        self.current-index = index;
+    }
+}
