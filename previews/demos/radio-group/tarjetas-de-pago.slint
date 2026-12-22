@@ -1,0 +1,41 @@
+//! title: Tarjetas de pago
+//! size: 400x300
+import { Theme } from "theme/tokens.slint";
+import { RadioGroup, RadioGroupItem, RadioGroupState } from "components/radio-group.slint";
+
+component Network inherits Rectangle {
+    in property <string> letter;
+
+    width: 40px;
+    height: 28px;
+    border-radius: Theme.radius-sm;
+    background: Theme.muted;
+
+    Text { text: root.letter; color: Theme.foreground; font-size: Theme.text-sm; font-weight: Theme.font-bold; }
+}
+
+export component Example inherits RadioGroup {
+    property <RadioGroupState> method: { current: 0, count: 3 };
+
+    width: 340px;
+    accessible-label: "Forma de pago";
+
+    RadioGroupItem {
+        group <=> root.method; value: 0; card: true; indicator-after: true;
+        text: "Terminada en 4242";
+        description: "Caduca 11/28";
+        Network { letter: "V"; }
+    }
+    RadioGroupItem {
+        group <=> root.method; value: 1; card: true; indicator-after: true;
+        text: "Terminada en 0815";
+        description: "Caduca 04/27";
+        Network { letter: "M"; }
+    }
+    RadioGroupItem {
+        group <=> root.method; value: 2; card: true; indicator-after: true;
+        text: "Domiciliación";
+        description: "Cuenta acabada en 77";
+        Network { letter: "B"; }
+    }
+}

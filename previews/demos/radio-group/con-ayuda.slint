@@ -1,0 +1,35 @@
+//! title: Con ayuda
+//! size: 460x190
+//! hover: 332,66
+import { Theme } from "theme/tokens.slint";
+import { RadioGroup, RadioGroupItem, RadioGroupState } from "components/radio-group.slint";
+import { Tooltip } from "components/tooltip.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+component Help inherits Tooltip {
+    Icon { source: IconPaths.help-circle; size: 16px; color: Theme.muted-foreground; }
+}
+
+export component Example inherits RadioGroup {
+    property <RadioGroupState> visibility: { current: 0, count: 3 };
+
+    width: 220px;
+    accessible-label: "Visibilidad del repositorio";
+
+    RadioGroupItem {
+        group <=> root.visibility; value: 0; children-after: true;
+        text: "Privado";
+        Help { text: "Solo lo ve tu equipo"; }
+    }
+    RadioGroupItem {
+        group <=> root.visibility; value: 1; children-after: true;
+        text: "Interno";
+        Help { text: "Lo ve toda la empresa"; }
+    }
+    RadioGroupItem {
+        group <=> root.visibility; value: 2; children-after: true;
+        text: "Público";
+        Help { text: "Lo ve cualquiera"; }
+    }
+}

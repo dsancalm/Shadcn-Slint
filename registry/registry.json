@@ -421,14 +421,15 @@
     "radio-group": {
       "type": "registry:ui",
       "title": "Radio Group",
-      "description": "Grupo de selección única a partir de una lista de textos, vertical u horizontal; una sola parada de Tab en la que las flechas mueven la selección.",
+      "description": "Grupo de selección única: una lista de textos, o piezas RadioGroupItem con descripción, icono, tarjeta y contenido propio. Una sola parada de Tab en la que las flechas mueven la selección.",
       "category": "form",
       "files": [
         "components/radio-group.slint"
       ],
       "requires": [
         "theme",
-        "focus-ring"
+        "focus-ring",
+        "icon"
       ],
       "a11y": { "focusable": true, "keyboard": ["Arrow keys", "Space"], "focusTrap": false, "escapeDismiss": false }
     },

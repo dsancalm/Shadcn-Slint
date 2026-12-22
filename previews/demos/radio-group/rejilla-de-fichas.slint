@@ -1,0 +1,57 @@
+//! title: Rejilla de fichas
+//! size: 400x270
+import { Theme } from "theme/tokens.slint";
+import { RadioGroup, RadioGroupItem, RadioGroupState } from "components/radio-group.slint";
+import { Icon } from "components/icon.slint";
+import { IconPaths } from "components/icon-paths.slint";
+
+component Tile inherits VerticalLayout {
+    in property <string> icon;
+    in property <string> text;
+
+    horizontal-stretch: 1;
+    spacing: 8px;
+
+    HorizontalLayout {
+        alignment: center;
+        Icon { source: root.icon; size: 24px; color: Theme.foreground; }
+    }
+    Text {
+        text: root.text;
+        color: Theme.foreground;
+        font-size: Theme.text-sm;
+        horizontal-alignment: center;
+    }
+}
+
+export component Example inherits RadioGroup {
+    property <RadioGroupState> device: { current: 0, count: 4 };
+
+    width: 320px;
+    accessible-label: "Dispositivo principal";
+
+    GridLayout {
+        spacing: 12px;
+
+        RadioGroupItem {
+            row: 0; col: 0;
+            group <=> root.device; value: 0; card: true; indicator: false; accessible-label: "Portátil";
+            Tile { icon: IconPaths.laptop; text: "Portátil"; }
+        }
+        RadioGroupItem {
+            row: 0; col: 1;
+            group <=> root.device; value: 1; card: true; indicator: false; accessible-label: "Sobremesa";
+            Tile { icon: IconPaths.monitor; text: "Sobremesa"; }
+        }
+        RadioGroupItem {
+            row: 1; col: 0;
+            group <=> root.device; value: 2; card: true; indicator: false; accessible-label: "Teléfono";
+            Tile { icon: IconPaths.smartphone; text: "Teléfono"; }
+        }
+        RadioGroupItem {
+            row: 1; col: 1;
+            group <=> root.device; value: 3; card: true; indicator: false; accessible-label: "Servidor";
+            Tile { icon: IconPaths.server; text: "Servidor"; }
+        }
+    }
+}
