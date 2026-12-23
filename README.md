@@ -95,7 +95,7 @@ La web sí distribuye cosas de terceros: dos fuentes y el motor del playground, 
 | Avisos de terceros, sacados de `package-lock.json`, del JavaScript que empaqueta Vite y de `playground/Cargo.lock` | `scripts/build-notices.mjs` (`npm run notices`, tras el build) |
 | CI y despliegue a GitHub Pages | `.github/workflows/pages.yml` |
 | Actualizaciones automáticas (npm, cargo, Actions) | `.github/dependabot.yml` |
-| Versión, notas y borrador de cada release | `.github/workflows/release.yml`, `scripts/release.mjs` |
+| Versión, notas y publicación de cada release | `.github/workflows/release.yml`, `scripts/release.mjs` |
 
 ### Directivas de las demos
 
@@ -142,9 +142,9 @@ Requiere una vez: **Settings → Pages → Source: GitHub Actions**.
 
 Se versionan los `.slint` de `registry/`, que es lo que se copia. Los cambios que solo tocan la web, las demos o la CI no generan release.
 
-Cuando la CI de `main` acaba en verde, `.github/workflows/release.yml` prepara un borrador con la versión, las notas y `shadcn-slint.zip` (la carpeta `ui/` completa y la licencia). Si ya hay un borrador sin publicar, lo pone al día; los retoques hechos a mano en él se pierden. El tag se crea al publicarlo.
+Cuando la CI de `main` acaba en verde, `.github/workflows/release.yml` publica una pre-release con el tag, las notas y `shadcn-slint.zip` (la carpeta `ui/` completa y la licencia). Pasarla a final se hace a mano: edita la release y desmarca «Set as a pre-release».
 
-La versión sale de los títulos de los PR que tocaron esos ficheros desde la última release. Si fusionas con squash, deja el título del PR como título del commit.
+La versión sale de los títulos de los PR que tocaron esos ficheros desde la última versión publicada, sea pre-release o final. Si fusionas con squash, deja el título del PR como título del commit.
 
 | Título del PR | Versión |
 |---|---|
