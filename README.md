@@ -1,7 +1,5 @@
 <p><img src=".github/assets/banner.png" alt="shadcn-slint: Slint UI components, shadcn/ui style" width="1344"></p>
 
-<p><img src=".github/assets/logo.svg" alt="Logo de shadcn-slint: una S geométrica dentro de un marco cuadrado" height="96"></p>
-
 # shadcn-slint
 
 Componentes de interfaz para [Slint](https://slint.dev) al estilo de [shadcn/ui](https://ui.shadcn.com) que copias en tu proyecto y cambias como quieras.
