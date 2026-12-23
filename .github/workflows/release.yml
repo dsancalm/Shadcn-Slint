@@ -1,0 +1,57 @@
+name: Borrador de release
+
+# Corre cuando la web de main termina en verde, así que lo que entra en la
+# release ya compila. Publicar el borrador es lo que crea el tag.
+on:
+  workflow_run:
+    workflows: [Web en GitHub Pages]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  draft:
+    # Solo el último commit de main: si main ya avanzó, lo hará su propia ejecución.
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event != 'pull_request' &&
+      github.event.workflow_run.head_sha == github.sha
+    concurrency: release
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Versión y notas
+        id: next
+        # Al relanzar una ejecución antigua, main ya va por delante: no se toca el borrador.
+        # Se pregunta al remoto porque checkout deja origin/main en el commit de la ejecución.
+        run: |
+          main=$(git ls-remote origin refs/heads/main)
+          if [[ $main == "$GITHUB_SHA"* ]]; then
+            node scripts/release.mjs "$RUNNER_TEMP/notas.md" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Crear el borrador o poner al día el que haya
+        if: steps.next.outputs.tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.next.outputs.tag }}
+        run: |
+          git archive --format=zip -o shadcn-slint.zip \
+            --prefix="shadcn-slint-$TAG/" --add-file=LICENSE \
+            --prefix="shadcn-slint-$TAG/ui/" HEAD:registry theme components blocks
+          draft=$(gh release list --json isDraft,tagName --jq 'map(select(.isDraft))[0].tagName // empty')
+          if [ -n "$draft" ]; then
+            gh release edit "$draft" --tag "$TAG" --title "$TAG" --target "$GITHUB_SHA" --notes-file "$RUNNER_TEMP/notas.md"
+            gh release upload "$TAG" shadcn-slint.zip --clobber
+          else
+            gh release create "$TAG" shadcn-slint.zip --draft --title "$TAG" --target "$GITHUB_SHA" --notes-file "$RUNNER_TEMP/notas.md"
+          fi
