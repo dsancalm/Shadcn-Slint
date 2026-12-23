@@ -2,6 +2,7 @@
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
 import "../styles/global.css";
+import LogoMark from "../components/LogoMark.astro";
 import { url, absoluteUrl, repo } from "../lib/url.mjs";
 import { items, docsPages, isBlock, itemPath } from "../lib/registry.mjs";
 
@@ -84,7 +85,8 @@ const jsonLd = {
         <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Menú" aria-expanded="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16" /><path d="M4 12h16" /><path d="M4 18h16" /></svg>
         </button>
-        <a class="logo" href={url()}><span class="logo-mark">S</span><span>shadcn-slint</span></a>
+        {/* aria-label: narrow screens hide the text */}
+        <a class="logo" href={url()} aria-label={siteName}><LogoMark /><span>shadcn-slint</span></a>
         <nav class="main-nav">
           <a href={url("docs/")} aria-current={current === "docs" ? "page" : undefined}>Docs</a>
           <a href={url("docs/components/")} aria-current={current === "components" ? "page" : undefined}>Componentes</a>
@@ -118,7 +120,7 @@ const jsonLd = {
     <footer class="site-footer">
       <div class="inner">
         <div class="footer-brand">
-          <a class="logo" href={url()}><span class="logo-mark">S</span><span>shadcn-slint</span></a>
+          <a class="logo" href={url()}><LogoMark /><span>shadcn-slint</span></a>
           <p>Componentes Slint con licencia <a href={`${repo}/blob/main/LICENSE`}>MIT-0</a>: úsalos como quieras, sin atribución.</p>
         </div>
         <nav class="footer-nav" aria-label="Pie de página">
