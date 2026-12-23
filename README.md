@@ -1,12 +1,6 @@
-<p><picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
-  <img src=".github/assets/banner-light.svg" alt="shadcn-slint: componentes de Slint que copias y cambias" width="1280">
-</picture></p>
+<p><img src=".github/assets/banner.png" alt="shadcn-slint: Slint UI components, shadcn/ui style" width="1344"></p>
 
-<p><picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-animado-dark.svg">
-  <img src=".github/assets/logo-animado-light.svg" alt="Logo de shadcn-slint: una S hecha con piezas de interfaz" height="96">
-</picture></p>
+<p><img src=".github/assets/logo.svg" alt="Logo de shadcn-slint: una S geométrica dentro de un marco cuadrado" height="96"></p>
 
 # shadcn-slint
 
