@@ -1,3 +1,13 @@
+<p><picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
+  <img src=".github/assets/banner-light.svg" alt="shadcn-slint: componentes de Slint que copias y cambias" width="1280">
+</picture></p>
+
+<p><picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-animado-dark.svg">
+  <img src=".github/assets/logo-animado-light.svg" alt="Logo de shadcn-slint: una S hecha con piezas de interfaz" height="96">
+</picture></p>
+
 # shadcn-slint
 
 Componentes de interfaz para [Slint](https://slint.dev) al estilo de [shadcn/ui](https://ui.shadcn.com), y su web de documentación. No se instala como dependencia: copias los ficheros `.slint` en tu proyecto y los cambias como quieras.
