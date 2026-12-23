@@ -68,6 +68,10 @@ jobs:
       - name: Construir la web y el registro
         run: npm run build
 
+      # Si falla (p. ej. en un PR de Dependabot), ejecuta `npx astro build && npm run notices` en su rama y sube el fichero.
+      - name: Comprobar que THIRD-PARTY-NOTICES.md está al día
+        run: npm run notices && git diff --exit-code --stat THIRD-PARTY-NOTICES.md
+
       - name: Chromium para la comprobación de accesibilidad
         run: npx playwright install --with-deps chromium
 

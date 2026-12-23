@@ -1,18 +1,68 @@
 # shadcn-slint
 
-Componentes de interfaz para [Slint](https://slint.dev) al estilo de [shadcn/ui](https://ui.shadcn.com), y su web de documentación. No se instala como dependencia: copias los ficheros `.slint` en tu proyecto y los cambias como quieras.
+Componentes de interfaz para [Slint](https://slint.dev) al estilo de [shadcn/ui](https://ui.shadcn.com) que copias en tu proyecto y cambias como quieras.
+
+[![CI](https://img.shields.io/github/actions/workflow/status/dsancalm/Shadcn-Slint/pages.yml?branch=main&label=CI)](https://github.com/dsancalm/Shadcn-Slint/actions/workflows/pages.yml)
+[![Licencia](https://img.shields.io/github/license/dsancalm/Shadcn-Slint?label=licencia)](LICENSE)
 
 **Web:** https://dsancalm.github.io/Shadcn-Slint/
 
-Cada componente y bloque tiene:
+## Instalación
+
+Necesitas un proyecto con Slint 1.19 o posterior. No hay paquete ni CLI: descargas los ficheros `.slint` en tu carpeta `ui/`. Para Button, desde la raíz del proyecto:
+
+```bash
+base=https://dsancalm.github.io/Shadcn-Slint/r/files
+for f in theme/palette.slint \
+         theme/tokens.slint \
+         components/focus-ring.slint \
+         components/icon-paths.slint \
+         components/icon.slint \
+         components/spinner.slint \
+         components/button.slint; do
+  [ -e "ui/$f" ] || curl -fsSL --create-dirs -o "ui/$f" "$base/$f"
+done
+```
+
+La [ficha de cada componente](https://dsancalm.github.io/Shadcn-Slint/docs/components/) trae su comando, que descarga también el tema y las dependencias, y el código completo por si prefieres copiarlo a mano.
+
+## Uso
+
+En `ui/app.slint`:
+
+```slint
+import { Button, ButtonVariant } from "components/button.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component AppWindow inherits Window {
+    background: Theme.background;
+    default-font-family: Theme.font-sans;
+
+    VerticalLayout {
+        padding: 24px;
+        alignment: start;
+        Button {
+            text: "Guardar";
+            variant: ButtonVariant.outline;
+            clicked => { debug("guardado"); }
+        }
+    }
+}
+```
+
+Cada ficha tiene además:
 
 - **Vista previa** renderizada con el motor real de Slint (claro y oscuro) y el código de la demo.
-- **Instalación** con un comando `curl` que descarga el tema, el componente y sus dependencias, o el código completo para copiarlo a mano.
-- **Uso**, **API** (propiedades, callbacks, enums y structs extraídos del código) y **accesibilidad**.
+- **API**: propiedades, callbacks, enums y structs, extraídos del código.
+- **Accesibilidad**: foco, teclado y cierre con Escape.
+
+El código de las demos se puede cambiar y probar en el [playground](https://dsancalm.github.io/Shadcn-Slint/playground/).
 
 ## Licencia
 
-[MIT-0](LICENSE): úsalo, cópialo, modifícalo y redistribúyelo como quieras, sin atribución. Todo el código se escribió desde cero para este repo ([ADR 3](docs/adr/0003-reescritura-en-sala-limpia.md)).
+[MIT-0](LICENSE): úsalo, cópialo, modifícalo y redistribúyelo como quieras, sin atribución. Los componentes se escribieron desde cero para este repo ([ADR 3](docs/adr/0003-reescritura-en-sala-limpia.md)).
+
+La web sí distribuye cosas de terceros: dos fuentes y el motor del playground, que va con GPL-3.0. Sus licencias están en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## Cómo funciona
 
@@ -32,7 +82,8 @@ Cada componente y bloque tiene:
 | Comprobación de accesibilidad WCAG 2.2 AA con axe-core en tema claro y oscuro | `scripts/check-a11y.mjs` (`npm run check-a11y`, tras el build) |
 | Playground: intérprete de Slint compilado a WebAssembly (crate propia) | `playground/src/lib.rs` |
 | Playground: página, editor y lógica (`npm test` prueba la lógica) | `src/pages/playground/`, `src/scripts/playground*.js` |
-| Despliegue a GitHub Pages | `.github/workflows/pages.yml` |
+| Avisos de terceros, sacados de `package-lock.json`, del JavaScript que empaqueta Vite y de `playground/Cargo.lock` | `scripts/build-notices.mjs` (`npm run notices`, tras el build) |
+| CI y despliegue a GitHub Pages | `.github/workflows/pages.yml` |
 | Actualizaciones automáticas (npm, cargo, Actions) | `.github/dependabot.yml` |
 
 ### Directivas de las demos
@@ -56,19 +107,22 @@ Requisitos: Node 22.23+, Rust estable, la fuente Inter y las cabeceras de fontco
 ```bash
 npm ci
 npm run previews   # renderiza public/previews/*.png (todas las demos)
-npm run playground # motor del playground en public/wasm (necesita el target wasm32-unknown-unknown, wasm-bindgen-cli de la misma versión que playground/Cargo.lock y cargo-about)
+npm run playground # motor del playground en public/wasm (necesita el target wasm32-unknown-unknown y wasm-bindgen-cli de la misma versión que playground/Cargo.lock)
 npm run dev        # http://localhost:4321/Shadcn-Slint/
-npm run build      # registro en public/r + web estática y versión para IA en dist/
+npm run build      # registro en public/r + web estática y versión para IA en dist/ (necesita las previews)
 npx playwright install chromium   # una vez (o CHROMIUM_PATH=<ruta> para usar uno ya instalado)
 npm run check-a11y # axe-core sobre todas las páginas de dist/
+npm run notices    # regenera THIRD-PARTY-NOTICES.md tras el build (necesita cargo-about 0.9.3)
 ```
 
 Para renderizar solo algunas demos: `npm run previews -- button card` (o `button/` para todos los ejemplos de Button).
 
-El playground (`/playground/`) compila en el navegador el código del editor con el intérprete de Slint. Envuelve la demo en una ventana con el tema (como el renderizador de previews), resuelve los `import` contra los ficheros crudos del registro publicados en `/r/files/` y respeta las directivas `fill` y `top`. El binario WebAssembly incluye Slint, que se distribuye aquí bajo GPL-3.0: su código es `playground/` más las crates de Slint fijadas en `playground/Cargo.lock`, y `npm run playground` genera con `cargo about` (`playground/about.toml`, `playground/about.hbs`) el aviso `public/wasm/LICENCIAS.html` con el texto de la GPL-3.0 y las licencias de todas las dependencias. `npm run check-playground` abre cada ejemplo en Chromium después del build (en CI también) y falla si alguno no compila. Los límites (un solo fichero, sin código nativo detrás, WebGL, fuente Inter, canvas sin lector de pantalla) están explicados en la propia página.
+El playground (`/playground/`) compila en el navegador el código del editor con el intérprete de Slint. Envuelve la demo en una ventana con el tema (como el renderizador de previews), resuelve los `import` contra los ficheros crudos del registro publicados en `/r/files/` y respeta las directivas `fill` y `top`. El binario WebAssembly incluye Slint, que se distribuye aquí bajo GPL-3.0: su código es `playground/` más las crates de Slint fijadas en `playground/Cargo.lock`. `npm run check-playground` abre cada ejemplo en Chromium después del build (en CI también) y falla si alguno no compila. Los límites (un solo fichero, sin código nativo detrás, WebGL, fuente Inter, canvas sin lector de pantalla) están explicados en la propia página.
 
 ## Publicación
 
 El workflow despliega en cada push a `main` (y se puede lanzar a mano). En los pull requests solo construye, así cualquier cambio comprueba que todas las demos compilan y se renderizan.
+
+La CI falla si `THIRD-PARTY-NOTICES.md` no coincide con los lockfiles. Le pasará a los PR de Dependabot que suban una fuente o una crate del playground: ejecuta `npx astro build && npm run notices` en su rama y sube el fichero.
 
 Requiere una vez: **Settings → Pages → Source: GitHub Actions**.

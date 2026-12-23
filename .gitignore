@@ -3,6 +3,7 @@ dist/
 .astro/
 previews/target/
 playground/target/
+.codebase-memory/
 
 # Generados en el build (npm run previews / npm run build)
 public/previews/
