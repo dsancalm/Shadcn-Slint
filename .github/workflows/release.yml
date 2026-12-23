@@ -32,8 +32,10 @@ jobs:
       - name: Versión y notas
         id: next
         # Al relanzar una ejecución antigua, main ya va por delante: no se toca el borrador.
+        # Se pregunta al remoto porque checkout deja origin/main en el commit de la ejecución.
         run: |
-          if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
+          main=$(git ls-remote origin refs/heads/main)
+          if [[ $main == "$GITHUB_SHA"* ]]; then
             node scripts/release.mjs "$RUNNER_TEMP/notas.md" >> "$GITHUB_OUTPUT"
           fi
 
