@@ -29,26 +29,41 @@ const scripts = json("dist/.vite/license.json").map(({ name, version, identifier
 
 const about = JSON.parse(execFileSync("cargo", ["about", "generate", "--manifest-path", "playground/Cargo.toml", "--locked", "--fail", "--format", "json"], { encoding: "utf8", maxBuffer: 2 ** 28, stdio: ["ignore", "pipe", "inherit"] }));
 const own = "shadcn-slint-playground";
-// When a crate's license file has extra text (libm, chrono), cargo about doesn't recognize it and falls
-// back to the empty template, without the holders. Those crates get the files they ship instead.
-const ownFiles = ({ manifest_path }) => {
-  const dir = path.dirname(manifest_path);
-  return readdirSync(dir, { withFileTypes: true }).filter((f) => f.isFile() && /^(licen[cs]e|copying)/i.test(f.name)).map((f) => read(path.join(dir, f.name)).trim()).join("\n\n");
-};
 const licenses = about.licenses
-  .flatMap((l) => {
-    if (!l.text.includes("<copyright holders>")) return [l];
-    const [shipped, bare] = [true, false].map((has) => l.used_by.filter((u) => Boolean(ownFiles(u.crate)) === has));
-    return [...shipped.map((u) => ({ name: `${l.name}, según ${u.crate.name}`, text: ownFiles(u.crate), used_by: [u] })), { ...l, used_by: bare }];
-  })
   .map((l) => ({ ...l, crates: l.used_by.map((u) => `${u.crate.name} ${u.crate.version}`).filter((c) => !c.startsWith(`${own} `)).sort() }))
   .filter((l) => l.crates.length);
+// Without a file it recognizes, cargo about falls back to a template that names nobody.
+const unnamed = licenses.filter((l) => !l.source_path && l.text.includes("<copyright holders>")).flatMap((l) => l.crates);
+if (unnamed.length) throw new Error(`Sin titular en su licencia: ${unnamed.join(", ")}. Añade su fichero en playground/about.toml ([crate.clarify])`);
 const crates = about.crates.filter((c) => c.package.name !== own).map(({ package: { name, version, authors, repository }, license }) => {
   const used = licenses.filter((l) => l.crates.includes(`${name} ${version}`));
   const found = used.flatMap((l) => holders(l.text));
   const people = authors.map((a) => a.replace(/\s*<.*>/, "")).join(", ");
   return { name, version, license, copyright: found.join("; ") || people || "Su licencia no nombra a ningún titular", url: repository ?? `https://crates.io/crates/${name}` };
 });
+
+// What some crates embed from others: no tool reports it, their own repository does
+// (https://github.com/slint-ui/slint/blob/master/REUSE.toml for Slint).
+const crate = (name) => {
+  const found = about.crates.map((c) => c.package).filter((p) => p.name === name);
+  return { version: `en ${name} ${found.map((p) => p.version).join(" y ")}`, dir: path.dirname(found[0].manifest_path) };
+};
+const compiler = crate("i-slint-compiler");
+const glyphs = crate("read-fonts");
+const icons = readdirSync(path.join(compiler.dir, "widgets"), { recursive: true }).filter((f) => f.endsWith(".svg")).map((f) => path.dirname(f));
+const known = ["common", "cosmic", "cupertino", "fluent", "material", "qt"];
+if ([...new Set(icons)].sort().join() !== known.join()) throw new Error("Slint ha cambiado las carpetas de iconos de sus widgets: revisa su REUSE.toml y la lista de abajo");
+const embedded = [
+  { name: "Inter", version: crate("i-slint-common").version, license: "OFL-1.1-RFN", copyright: "Copyright 2020 The Inter Project Authors", url: "https://github.com/rsms/inter" },
+  { name: "Fluent UI System Icons", version: compiler.version, license: "MIT", copyright: "Copyright (c) 2020 Microsoft Corporation", url: "https://github.com/microsoft/fluentui-system-icons" },
+  { name: "Material Icons", version: compiler.version, license: "Apache-2.0", copyright: "Material Icons", url: "https://github.com/material-icons/material-icons" },
+  { name: "Cosmic Icons", version: compiler.version, license: "CC-BY-SA-4.0", copyright: "System76", url: "https://github.com/pop-os/cosmic-icons" },
+  { name: "Logo «Made with Slint»", version: compiler.version, license: "CC-BY-ND-4.0", copyright: "Copyright © SixtyFPS GmbH", url: "https://github.com/slint-ui/slint/tree/master/logo" },
+  { name: "Adobe Glyph List", version: glyphs.version, license: "BSD-3-Clause", copyright: "Copyright 2002-2019 Adobe", url: "https://github.com/adobe-type-tools/agl-aglfn" },
+  { name: "Biblioteca estándar de Rust", version: "la de la compilación", license: "MIT OR Apache-2.0", copyright: "The Rust Project Contributors", url: "https://github.com/rust-lang/rust" },
+];
+const mit = read(path.join(compiler.dir, "LICENSES", "MIT.txt")).replace(/^Copyright .*$/m, embedded[1].copyright);
+const agl = read(path.join(glyphs.dir, "data", "glyphlist.txt")).match(/^(#.*\n)+/)[0].replace(/^# ?/gm, "");
 
 const cell = (text) => text.replace(/[|<>]/g, (c) => ({ "|": "\\|", "<": "&lt;", ">": "&gt;" })[c]);
 const table = (entries) => [
@@ -77,10 +92,23 @@ ${scripts.length ? `${table(scripts)}\n\n${texts(scripts)}` : "El JavaScript que
 
 ## Motor del playground (WebAssembly)
 
-\`shadcn_slint_playground_bg.wasm\` enlaza el intérprete de Slint y las crates de la tabla. De las licencias de Slint usamos la GPL-3.0, así que el fichero, como conjunto, se distribuye con GPL-3.0. Su código fuente es la carpeta [\`playground/\`](https://github.com/dsancalm/Shadcn-Slint/tree/main/playground) más las versiones fijadas en \`playground/Cargo.lock\`. También incluye:
+\`shadcn_slint_playground_bg.wasm\` enlaza el intérprete de Slint y las crates de la segunda tabla. De las licencias de Slint usamos la GPL-3.0, así que el programa, como conjunto, se distribuye con GPL-3.0. Los recursos de la primera tabla conservan su licencia. Su código fuente es la carpeta [\`playground/\`](https://github.com/dsancalm/Shadcn-Slint/tree/main/playground) más las versiones fijadas en \`playground/Cargo.lock\`.
 
-- La fuente Inter, dentro de la crate \`i-slint-common\`: Copyright 2020 The Inter Project Authors, OFL-1.1-RFN. El texto de la licencia es el mismo que el de arriba.
-- La biblioteca estándar de [Rust](https://github.com/rust-lang/rust): MIT OR Apache-2.0, The Rust Project Contributors.
+### Lo que llevan dentro algunas crates
+
+${table(embedded)}
+
+Los iconos y el logo van tal como los publica Slint. El texto de la OFL está arriba y el de la Apache 2.0, abajo; los de Creative Commons, en [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/legalcode) y [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/legalcode).
+
+#### Fluent UI System Icons (MIT)
+
+${fence(mit)}
+
+#### Adobe Glyph List (BSD-3-Clause)
+
+${fence(agl)}
+
+### Crates
 
 ${table(crates)}
 
