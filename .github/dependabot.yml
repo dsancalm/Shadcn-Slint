@@ -8,6 +8,8 @@ updates:
       day: monday
       time: "07:00"
       timezone: Europe/Madrid
+    commit-message:
+      prefix: chore
     open-pull-requests-limit: 10
     groups:
       astro:
@@ -22,6 +24,8 @@ updates:
       day: monday
       time: "07:00"
       timezone: Europe/Madrid
+    commit-message:
+      prefix: chore
     groups:
       slint:
         patterns: ["slint", "slint-*", "i-slint-*"]
@@ -35,3 +39,5 @@ updates:
       day: monday
       time: "07:00"
       timezone: Europe/Madrid
+    commit-message:
+      prefix: ci
