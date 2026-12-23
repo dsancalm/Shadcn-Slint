@@ -20,6 +20,10 @@ test("la versión sube según el cambio más grande que llega a quien copia", ()
   assert.equal(nextVersion("v1.2.3", ["feat: x", "refactor(button)!: y"]), "v2.0.0");
 });
 
+test("el ! avisa de que rompe con cualquier tipo, también con los que no usa el repo", () => {
+  for (const title of ["perf!: x", "Feat!: x", "revert(table)!: x"]) assert.equal(nextVersion("v1.2.3", [title]), "v2.0.0", title);
+});
+
 test("en 0.x un cambio que rompe no salta a 1.0.0: eso lo decide una persona", () => {
   assert.equal(nextVersion("v0.4.1", ["fix!: x"]), "v0.5.0");
 });

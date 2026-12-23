@@ -1,8 +1,8 @@
 // Version and notes of a release, from the titles of the pull requests merged since the last one.
 import { repo } from "./url.mjs";
 
-// Known types only: «Tema: color de tema» is a title, not a type.
-const TITLE = /^(feat|fix|docs|refactor|test|ci|chore)(?:\([^)]*\))?(!)?: (.+)$/;
+const TITLE = /^(\w+)(?:\([^)]*\))?(!)?: (.+)$/;
+const TYPES = ["feat", "fix", "docs", "refactor", "test", "ci", "chore"];
 
 /** Pull request titles (with their number) from `git log --first-parent --format=%s%x1f%b%x1e`. */
 export function titlesFrom(log) {
@@ -16,8 +16,12 @@ export function titlesFrom(log) {
 }
 
 const parse = (title) => {
-  const [, type, breaking, text] = title.match(TITLE) ?? [null, null, null, title];
-  return { text, group: breaking ? "breaking" : type === "feat" || type === "fix" ? type : "other" };
+  const [, word, breaking, text] = title.match(TITLE) ?? [];
+  if (breaking) return { text, group: "breaking" };
+  const type = word?.toLowerCase();
+  // Known types only: «Tema: color de tema» is a title, not a type.
+  if (!TYPES.includes(type)) return { text: title, group: "other" };
+  return { text, group: type === "feat" || type === "fix" ? type : "other" };
 };
 
 /** The version after `last` (a tag, or undefined before the first release). In 0.x a breaking change bumps the minor. */

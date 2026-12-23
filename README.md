@@ -76,16 +76,16 @@ Requiere una vez: **Settings → Pages → Source: GitHub Actions**.
 
 ## Releases
 
-Se versiona `registry/`, que es lo que se copia. Los cambios que solo tocan la web, las demos o la CI no generan release.
+Se versionan los `.slint` de `registry/`, que es lo que se copia. Los cambios que solo tocan la web, las demos o la CI no generan release.
 
 Cuando la CI de `main` acaba en verde, `.github/workflows/release.yml` prepara un borrador con la versión, las notas y `shadcn-slint.zip` (la carpeta `ui/` completa y la licencia). Si ya hay un borrador sin publicar, lo pone al día; los retoques hechos a mano en él se pierden. El tag se crea al publicarlo.
 
-La versión sale de los títulos de los PR que tocaron `registry/` desde la última release:
+La versión sale de los títulos de los PR que tocaron esos ficheros desde la última release. Si fusionas con squash, deja el título del PR como título del commit.
 
 | Título del PR | Versión |
 |---|---|
-| `feat!: …`, `fix!: …` (rompe lo que ya usaba alguien) | mayor; en 0.x, menor |
+| Con `!`: `feat!: …`, `fix!: …` (rompe lo que ya usaba alguien) | mayor; en 0.x, menor |
 | `feat: …` | menor |
 | Cualquier otro | parche |
 
-La primera es `v0.1.0`. Para pasar a `v1.0.0`, cambia el tag del borrador al publicarlo.
+La primera es `v0.1.0`. De 0.x no se pasa sola a `v1.0.0`: cuando la API se dé por estable, un PR quita esa excepción de `nextVersion` en `src/lib/release.mjs` y el siguiente cambio con `!` será la `v1.0.0`.
