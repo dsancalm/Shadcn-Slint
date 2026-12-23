@@ -1,7 +1,7 @@
-name: Borrador de release
+name: Pre-release
 
 # Corre cuando la web de main termina en verde, así que lo que entra en la
-# release ya compila. Publicar el borrador es lo que crea el tag.
+# release ya compila. Publicarla crea el tag; pasarla a final es cosa de una persona.
 on:
   workflow_run:
     workflows: [Web en GitHub Pages]
@@ -10,7 +10,7 @@ on:
 permissions: {}
 
 jobs:
-  draft:
+  prerelease:
     # Solo el último commit de main: si main ya avanzó, lo hará su propia ejecución.
     if: >-
       github.event.workflow_run.conclusion == 'success' &&
@@ -31,7 +31,7 @@ jobs:
 
       - name: Versión y notas
         id: next
-        # Al relanzar una ejecución antigua, main ya va por delante: no se toca el borrador.
+        # Al relanzar una ejecución antigua, main ya va por delante: no se publica nada.
         # Se pregunta al remoto porque checkout deja origin/main en el commit de la ejecución.
         run: |
           main=$(git ls-remote origin refs/heads/main)
@@ -39,7 +39,7 @@ jobs:
             node scripts/release.mjs "$RUNNER_TEMP/notas.md" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Crear el borrador o poner al día el que haya
+      - name: Publicar la pre-release
         if: steps.next.outputs.tag
         env:
           GH_TOKEN: ${{ github.token }}
@@ -48,10 +48,7 @@ jobs:
           git archive --format=zip -o shadcn-slint.zip \
             --prefix="shadcn-slint-$TAG/" --add-file=LICENSE \
             --prefix="shadcn-slint-$TAG/ui/" HEAD:registry theme components blocks
-          draft=$(gh release list --json isDraft,tagName --jq 'map(select(.isDraft))[0].tagName // empty')
-          if [ -n "$draft" ]; then
-            gh release edit "$draft" --tag "$TAG" --title "$TAG" --target "$GITHUB_SHA" --notes-file "$RUNNER_TEMP/notas.md"
-            gh release upload "$TAG" shadcn-slint.zip --clobber
-          else
-            gh release create "$TAG" shadcn-slint.zip --draft --title "$TAG" --target "$GITHUB_SHA" --notes-file "$RUNNER_TEMP/notas.md"
-          fi
+          # Un borrador de esta versión es un resto sin publicar: se rehace entero.
+          draft=$(gh release list --json isDraft,tagName --jq '.[] | select(.isDraft and .tagName == env.TAG) | .tagName')
+          if [ -n "$draft" ]; then gh release delete "$TAG" --yes; fi
+          gh release create "$TAG" shadcn-slint.zip --prerelease --title "$TAG" --target "$GITHUB_SHA" --notes-file "$RUNNER_TEMP/notas.md"
