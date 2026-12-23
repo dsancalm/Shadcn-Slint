@@ -43,7 +43,8 @@ const crates = about.crates.filter((c) => c.package.name !== own).map(({ package
 });
 
 // What some crates embed from others: no tool reports it, their own repository does
-// (https://github.com/slint-ui/slint/blob/master/REUSE.toml for Slint).
+// (https://github.com/slint-ui/slint/blob/master/REUSE.toml for Slint). Its logo, in
+// widgets/common, is not listed: scripts/strip-slint-logo.mjs takes it out.
 const crate = (name) => {
   const found = about.crates.map((c) => c.package).filter((p) => p.name === name);
   return { version: `en ${name} ${found.map((p) => p.version).join(" y ")}`, dir: path.dirname(found[0].manifest_path) };
@@ -58,7 +59,6 @@ const embedded = [
   { name: "Fluent UI System Icons", version: compiler.version, license: "MIT", copyright: "Copyright (c) 2020 Microsoft Corporation", url: "https://github.com/microsoft/fluentui-system-icons" },
   { name: "Material Icons", version: compiler.version, license: "Apache-2.0", copyright: "Material Icons", url: "https://github.com/material-icons/material-icons" },
   { name: "Cosmic Icons", version: compiler.version, license: "CC-BY-SA-4.0", copyright: "System76", url: "https://github.com/pop-os/cosmic-icons" },
-  { name: "Logo «Made with Slint»", version: compiler.version, license: "CC-BY-ND-4.0", copyright: "Copyright © SixtyFPS GmbH", url: "https://github.com/slint-ui/slint/tree/master/logo" },
   { name: "Adobe Glyph List", version: glyphs.version, license: "BSD-3-Clause", copyright: "Copyright 2002-2019 Adobe", url: "https://github.com/adobe-type-tools/agl-aglfn" },
   { name: "Biblioteca estándar de Rust", version: "la de la compilación", license: "MIT OR Apache-2.0", copyright: "The Rust Project Contributors", url: "https://github.com/rust-lang/rust" },
 ];
@@ -98,7 +98,7 @@ ${scripts.length ? `${table(scripts)}\n\n${texts(scripts)}` : "El JavaScript que
 
 ${table(embedded)}
 
-Los iconos y el logo van tal como los publica Slint. El texto de la OFL está arriba y el de la Apache 2.0, abajo; los de Creative Commons, en [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/legalcode) y [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/legalcode).
+Los iconos van tal como los publica Slint. El texto de la OFL está arriba, el de la Apache 2.0, abajo, y el de la CC BY-SA 4.0, en [creativecommons.org](https://creativecommons.org/licenses/by-sa/4.0/legalcode). El logo «Made with Slint» que trae Slint no se distribuye: se quita al compilar.
 
 #### Fluent UI System Icons (MIT)
 

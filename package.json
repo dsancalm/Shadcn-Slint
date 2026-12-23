@@ -5,7 +5,7 @@
   "description": "Componentes de interfaz para Slint al estilo de shadcn/ui, y su web de documentación",
   "scripts": {
     "previews": "cargo run --release --locked --manifest-path previews/Cargo.toml -- registry previews/demos public/previews",
-    "playground": "cargo build --release --locked --target wasm32-unknown-unknown --manifest-path playground/Cargo.toml && wasm-bindgen --target web --no-typescript --out-dir public/wasm playground/target/wasm32-unknown-unknown/release/shadcn_slint_playground.wasm",
+    "playground": "cargo build --release --locked --target wasm32-unknown-unknown --manifest-path playground/Cargo.toml && wasm-bindgen --target web --no-typescript --out-dir public/wasm playground/target/wasm32-unknown-unknown/release/shadcn_slint_playground.wasm && node scripts/strip-slint-logo.mjs",
     "registry": "node scripts/build-registry.mjs",
     "dev": "astro dev",
     "build": "npm run registry && astro build && cp THIRD-PARTY-NOTICES.md dist/THIRD-PARTY-NOTICES.txt && node scripts/build-llms.mjs",

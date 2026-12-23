@@ -223,11 +223,10 @@ El JavaScript que llega al navegador es todo de este repositorio.
 | [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons) | en i-slint-compiler 1.19.1 | MIT | Copyright (c) 2020 Microsoft Corporation |
 | [Material Icons](https://github.com/material-icons/material-icons) | en i-slint-compiler 1.19.1 | Apache-2.0 | Material Icons |
 | [Cosmic Icons](https://github.com/pop-os/cosmic-icons) | en i-slint-compiler 1.19.1 | CC-BY-SA-4.0 | System76 |
-| [Logo «Made with Slint»](https://github.com/slint-ui/slint/tree/master/logo) | en i-slint-compiler 1.19.1 | CC-BY-ND-4.0 | Copyright © SixtyFPS GmbH |
 | [Adobe Glyph List](https://github.com/adobe-type-tools/agl-aglfn) | en read-fonts 0.41.0 y 0.47.0 | BSD-3-Clause | Copyright 2002-2019 Adobe |
 | [Biblioteca estándar de Rust](https://github.com/rust-lang/rust) | la de la compilación | MIT OR Apache-2.0 | The Rust Project Contributors |
 
-Los iconos y el logo van tal como los publica Slint. El texto de la OFL está arriba y el de la Apache 2.0, abajo; los de Creative Commons, en [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/legalcode) y [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/legalcode).
+Los iconos van tal como los publica Slint. El texto de la OFL está arriba, el de la Apache 2.0, abajo, y el de la CC BY-SA 4.0, en [creativecommons.org](https://creativecommons.org/licenses/by-sa/4.0/legalcode). El logo «Made with Slint» que trae Slint no se distribuye: se quita al compilar.
 
 #### Fluent UI System Icons (MIT)
 
