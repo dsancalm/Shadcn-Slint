@@ -4,14 +4,14 @@
 // report skips, so they come from package-lock.json. The playground's crates come
 // from `cargo about`, which reads playground/Cargo.lock (settings in about.toml).
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const read = (file) => readFileSync(file, "utf8");
 const json = (file) => JSON.parse(read(file));
 
 /** Copyright lines of a license text: skips its templates (`Copyright <year>`) and the GPL's own. */
-const holders = (text) => [...new Set((text.match(/^\s*Copyright (?:\([cC]\)|©)?[ \d,–-]*\p{L}.*$/gmu) ?? []).map((line) => line.trim()))]
+const holders = (text) => [...new Set((text.match(/^[\s*]*Copyright (?!Holder|notices)(?:\([cC]\)|©)?[ \d,–-]*\p{L}.*$/gmu) ?? []).map((line) => line.replace(/^[\s*]+|(?: or)?\s*$/g, "")))]
   .filter((line) => !line.includes("Free Software Foundation"));
 
 const lock = json("package-lock.json").packages;
@@ -29,14 +29,25 @@ const scripts = json("dist/.vite/license.json").map(({ name, version, identifier
 
 const about = JSON.parse(execFileSync("cargo", ["about", "generate", "--manifest-path", "playground/Cargo.toml", "--locked", "--fail", "--format", "json"], { encoding: "utf8", maxBuffer: 2 ** 28, stdio: ["ignore", "pipe", "inherit"] }));
 const own = "shadcn-slint-playground";
+// When a crate's license file has extra text (libm, chrono), cargo about doesn't recognize it and falls
+// back to the empty template, without the holders. Those crates get the files they ship instead.
+const ownFiles = ({ manifest_path }) => {
+  const dir = path.dirname(manifest_path);
+  return readdirSync(dir, { withFileTypes: true }).filter((f) => f.isFile() && /^(licen[cs]e|copying)/i.test(f.name)).map((f) => read(path.join(dir, f.name)).trim()).join("\n\n");
+};
 const licenses = about.licenses
+  .flatMap((l) => {
+    if (!l.text.includes("<copyright holders>")) return [l];
+    const [shipped, bare] = [true, false].map((has) => l.used_by.filter((u) => Boolean(ownFiles(u.crate)) === has));
+    return [...shipped.map((u) => ({ name: `${l.name}, según ${u.crate.name}`, text: ownFiles(u.crate), used_by: [u] })), { ...l, used_by: bare }];
+  })
   .map((l) => ({ ...l, crates: l.used_by.map((u) => `${u.crate.name} ${u.crate.version}`).filter((c) => !c.startsWith(`${own} `)).sort() }))
   .filter((l) => l.crates.length);
 const crates = about.crates.filter((c) => c.package.name !== own).map(({ package: { name, version, authors, repository }, license }) => {
   const used = licenses.filter((l) => l.crates.includes(`${name} ${version}`));
   const found = used.flatMap((l) => holders(l.text));
   const people = authors.map((a) => a.replace(/\s*<.*>/, "")).join(", ");
-  return { name, version, license, copyright: found.join("; ") || people || `Autores de ${name}`, url: repository ?? `https://crates.io/crates/${name}` };
+  return { name, version, license, copyright: found.join("; ") || people || "Su licencia no nombra a ningún titular", url: repository ?? `https://crates.io/crates/${name}` };
 });
 
 const cell = (text) => text.replace(/[|<>]/g, (c) => ({ "|": "\\|", "<": "&lt;", ">": "&gt;" })[c]);
