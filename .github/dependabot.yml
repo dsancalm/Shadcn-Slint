@@ -12,8 +12,8 @@ updates:
       prefix: chore
     open-pull-requests-limit: 10
     groups:
-      astro:
-        patterns: ["astro", "@astrojs/*", "shiki", "@shikijs/*"]
+      menores-y-parches:
+        patterns: ["*"]
         update-types: [minor, patch]
 
   # Renderizador de previews y motor del playground (Slint): suben juntos.
@@ -27,10 +27,12 @@ updates:
     commit-message:
       prefix: chore
     groups:
-      slint:
+      menores-y-parches:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      slint-mayor:
         patterns: ["slint", "slint-*", "i-slint-*"]
-      wasm-bindgen:
-        patterns: ["wasm-bindgen*", "js-sys", "web-sys"]
+        update-types: [major]
 
   - package-ecosystem: github-actions
     directory: /
@@ -41,3 +43,7 @@ updates:
       timezone: Europe/Madrid
     commit-message:
       prefix: ci
+    groups:
+      menores-y-parches:
+        patterns: ["*"]
+        update-types: [minor, patch]
