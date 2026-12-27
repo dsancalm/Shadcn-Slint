@@ -1,7 +1,5 @@
 # Desarrollo
 
-Cómo está montado el repositorio, cómo se trabaja en local y cómo se publica.
-
 ## Cómo funciona
 
 | Pieza | Dónde |
@@ -57,21 +55,25 @@ npm run notices    # regenera THIRD-PARTY-NOTICES.md tras el build (necesita car
 
 Para renderizar solo algunas demos: `npm run previews -- button card` (o `button/` para todos los ejemplos de Button).
 
-El playground (`/playground/`) compila en el navegador el código del editor con el intérprete de Slint. Envuelve la demo en una ventana con el tema (como el renderizador de previews), resuelve los `import` contra los ficheros crudos del registro publicados en `/r/files/` y respeta las directivas `fill` y `top`. El binario WebAssembly incluye Slint, que se distribuye aquí bajo GPL-3.0: su código es `playground/` más las crates de Slint fijadas en `playground/Cargo.lock`. `scripts/strip-slint-logo.mjs` borra del binario el logo «Made with Slint», que tiene otra licencia. `npm run check-playground` abre cada ejemplo en Chromium después del build (en CI también) y falla si alguno no compila. Los límites (un solo fichero, sin código nativo detrás, WebGL, fuente Inter, canvas sin lector de pantalla) están explicados en la propia página.
+El playground (`/playground/`) compila en el navegador el código del editor con el intérprete de Slint. Envuelve la demo en una ventana con el tema (como el renderizador de previews), resuelve los `import` contra los ficheros crudos del registro publicados en `/r/files/` y respeta las directivas `fill` y `top`. Los límites (un solo fichero, sin código nativo detrás, WebGL, fuente Inter, canvas sin lector de pantalla) están explicados en la propia página.
+
+El binario WebAssembly incluye Slint, que se distribuye aquí bajo GPL-3.0. Su código es `playground/` más las crates de Slint fijadas en `playground/Cargo.lock`. `scripts/strip-slint-logo.mjs` borra del binario el logo «Made with Slint», que tiene otra licencia.
+
+`npm run check-playground` abre cada ejemplo en Chromium después del build (en CI también) y falla si alguno no compila.
 
 ## Publicación
 
-El workflow despliega en cada push a `main` (y se puede lanzar a mano). En los pull requests solo pasa el lint y construye, así cualquier cambio comprueba que todas las demos compilan y se renderizan.
+El workflow despliega en cada push a `main` (y se puede lanzar a mano). En los pull requests pasa el lint y construye la web sin desplegarla, así que con cada cambio se comprueba que todas las demos compilan y se renderizan.
 
 La CI falla si `THIRD-PARTY-NOTICES.md` no coincide con los lockfiles. Le pasará a los PR de Dependabot que suban una fuente o una crate del playground: ejecuta `npx astro build && npm run notices` en su rama y sube el fichero.
 
-Requiere una vez: **Settings → Pages → Source: GitHub Actions**.
+La primera vez hay que elegir GitHub Actions en **Settings → Pages → Source**.
 
 ## Releases
 
 Se versionan los `.slint` de `registry/`, que es lo que se copia. Los cambios que solo tocan la web, las demos o la CI no generan release.
 
-Cuando la CI de `main` acaba en verde, `.github/workflows/release.yml` publica una pre-release con el tag, las notas y `shadcn-slint.zip` (la carpeta `ui/` completa y la licencia). Pasarla a final se hace a mano: edita la release y desmarca «Set as a pre-release».
+Cuando la CI de `main` acaba en verde, `.github/workflows/release.yml` publica una pre-release con el tag, las notas y `shadcn-slint.zip` (la carpeta `ui/` completa y la licencia). Para pasarla a final, edita la release a mano y quítale la marca de pre-release.
 
 La versión sale de los títulos de los PR que tocaron esos ficheros desde la última versión publicada, sea pre-release o final. Si fusionas con squash, deja el título del PR como título del commit.
 
