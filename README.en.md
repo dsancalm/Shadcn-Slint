@@ -1,0 +1,87 @@
+<p><img src=".github/assets/banner.png" alt="shadcn-slint: Slint UI components, shadcn/ui style" width="1344"></p>
+
+# shadcn-slint
+
+[Español](README.md) · **English**
+
+UI components for [Slint](https://slint.dev), in the style of [shadcn/ui](https://ui.shadcn.com), that you copy into your project and change as you like.
+
+[![CI](https://img.shields.io/github/actions/workflow/status/dsancalm/Shadcn-Slint/pages.yml?branch=main&label=CI)](https://github.com/dsancalm/Shadcn-Slint/actions/workflows/pages.yml)
+[![License](https://img.shields.io/github/license/dsancalm/Shadcn-Slint?label=license)](LICENSE)
+
+**Website (in Spanish):** https://dsancalm.github.io/Shadcn-Slint/
+
+## What it solves
+
+shadcn/ui is made for React. Here you have its components written in Slint, with its names and variants, to use in a desktop or embedded application.
+
+Besides the [components](https://dsancalm.github.io/Shadcn-Slint/docs/components/), there are [complete screens](https://dsancalm.github.io/Shadcn-Slint/docs/blocks/) built with them (login, pricing, settings and others) and a [theme](https://dsancalm.github.io/Shadcn-Slint/docs/theming/) with the shadcn/ui tokens, light and dark modes, and colors you choose with a property.
+
+Each component page has:
+
+- **Preview** rendered with the real Slint engine (light and dark) and the code of the demo.
+- **API**: properties, callbacks, enums and structs, extracted from the code.
+- **Accessibility**: focus, keyboard and closing with Escape.
+
+You can edit the code of the demos and try it in the [playground](https://dsancalm.github.io/Shadcn-Slint/playground/).
+
+## Installation
+
+You need a project with Slint 1.19 or later. There is no package or CLI: you download the `.slint` files into your `ui/` folder. For Button, from the root of the project:
+
+```bash
+base=https://dsancalm.github.io/Shadcn-Slint/r/files
+for f in theme/palette.slint \
+         theme/tokens.slint \
+         components/focus-ring.slint \
+         components/icon-paths.slint \
+         components/icon.slint \
+         components/spinner.slint \
+         components/button.slint; do
+  [ -e "ui/$f" ] || curl -fsSL --create-dirs -o "ui/$f" "$base/$f"
+done
+```
+
+Each [component page](https://dsancalm.github.io/Shadcn-Slint/docs/components/) has its own command, which also downloads the theme and the dependencies, and the full code in case you prefer to copy it by hand.
+
+## Usage
+
+In `ui/app.slint`:
+
+```slint
+import { Button, ButtonVariant } from "components/button.slint";
+import { Theme } from "theme/tokens.slint";
+
+export component AppWindow inherits Window {
+    background: Theme.background;
+    default-font-family: Theme.font-sans;
+
+    VerticalLayout {
+        padding: 24px;
+        alignment: start;
+        Button {
+            text: "Save";
+            variant: ButtonVariant.outline;
+            clicked => { debug("saved"); }
+        }
+    }
+}
+```
+
+## Documentation
+
+The [website](https://dsancalm.github.io/Shadcn-Slint/docs/) explains how to install and use the components. The documentation for working on this repository is in [docs/](docs/README.md): local development, architecture, conventions and releases. Both are in Spanish.
+
+## Help
+
+If something fails or you have a question, [open an issue](https://github.com/dsancalm/Shadcn-Slint/issues). Say which component it is, your Slint version and the minimal code that shows the problem.
+
+## Contributing
+
+Contributions are welcome. Before opening a pull request, read the [contribution guide](.github/CONTRIBUTING.md) and the [code of conduct](.github/CODE_OF_CONDUCT.md), both in Spanish.
+
+## License
+
+[MIT-0](LICENSE): use it, copy it, modify it and redistribute it as you like, without attribution. The components were written from scratch for this repo ([ADR 3](docs/adr/0003-reescritura-en-sala-limpia.md), in Spanish).
+
+The website does distribute third-party material: two fonts and the playground engine, which is under GPL-3.0. The code of conduct is an adaptation of the Contributor Covenant and is under CC BY-SA 4.0. The licenses are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

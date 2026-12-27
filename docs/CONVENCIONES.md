@@ -90,9 +90,23 @@ FocusRing { active: focus.has-focus && root.keyboard-focus; radius: root.border-
 
 ## Demos y previews
 
-- `previews/demos/<nombre>.slint` exporta un componente y empieza con directivas `//!` (`size`, `top`, `fill`, `set`, `click`, `rclick`, `hover`, `key`; ver README). Con `key` puedes comprobar el teclado en una demo de prueba (por ejemplo `//! key: Tab` muestra el anillo de foco).
+- `previews/demos/<nombre>.slint` exporta un componente y empieza con directivas `//!` (`size`, `top`, `fill`, `set`, `click`, `rclick`, `hover`, `key`; ver [Directivas](#directivas)). Con `key` puedes comprobar el teclado en una demo de prueba (por ejemplo `//! key: Tab` muestra el anillo de foco).
 - Se renderiza con `./previews/target/release/previews registry previews/demos public/previews <nombre>…` (o `npm run previews -- <nombre>`). Revisa **las dos** capturas (`-dark` y `-light`): sin texto cortado, sin solapes, alineación como en shadcn.
 - La demo es lo que la web enseña como ejemplo de uso: código limpio, textos en castellano, sin trucos solo para la captura (para eso están las directivas).
+
+### Directivas
+
+Las primeras líneas `//!` de cada demo controlan la captura y no aparecen en la web:
+
+```slint
+//! title: Con icono  título del ejemplo en la web (solo en los ejemplos, obligatorio)
+//! size: 720x320     tamaño del lienzo en px lógicos
+//! top               coloca la demo arriba (deja sitio a un popup)
+//! fill              la demo ocupa todo el lienzo (diálogos, sheets)
+//! set: open=true    binding aplicado solo en la captura
+//! click: 360,42     clic izquierdo (abre popups); también rclick y hover
+//! key: Tab          pulsa una tecla (Tab, Enter, Space, Escape, Up, Down, Left, Right, Home, End, PageUp, PageDown o un carácter)
+```
 
 ## Ejemplos
 

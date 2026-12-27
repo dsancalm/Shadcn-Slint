@@ -62,6 +62,10 @@ const embedded = [
   { name: "Adobe Glyph List", version: glyphs.version, license: "BSD-3-Clause", copyright: "Copyright 2002-2019 Adobe", url: "https://github.com/adobe-type-tools/agl-aglfn" },
   { name: "Biblioteca estándar de Rust", version: "la de la compilación", license: "MIT OR Apache-2.0", copyright: "The Rust Project Contributors", url: "https://github.com/rust-lang/rust" },
 ];
+// Not shipped by the website, but copied into the repository.
+const documents = [
+  { name: "Contributor Covenant", version: "3.0", license: "CC-BY-SA-4.0", copyright: "Organization for Ethical Source", url: "https://www.contributor-covenant.org/version/3/0/" },
+];
 const mit = read(path.join(compiler.dir, "LICENSES", "MIT.txt")).replace(/^Copyright .*$/m, embedded[1].copyright);
 const agl = read(path.join(glyphs.dir, "data", "glyphlist.txt")).match(/^(#.*\n)+/)[0].replace(/^# ?/gm, "");
 
@@ -78,7 +82,7 @@ writeFileSync("THIRD-PARTY-NOTICES.md", `# Avisos de terceros
 
 <!-- Generado con \`npm run notices\`. No lo edites a mano. -->
 
-Lo que la web de shadcn-slint distribuye y no es nuestro. Los componentes de \`registry/\` no llevan nada de terceros: puedes copiarlos sin este fichero. Tampoco están aquí las herramientas que solo se usan para construir la web, porque no se distribuyen.
+Lo que la web de shadcn-slint distribuye y no es nuestro. Los componentes de \`registry/\` no llevan nada de terceros: puedes copiarlos sin este fichero. Al final están los textos de otros que hay en el repositorio. No aparecen las herramientas que solo se usan para construir la web, porque no se distribuyen.
 
 ## Fuentes de la web
 
@@ -113,5 +117,11 @@ ${fence(agl)}
 ${table(crates)}
 
 ${licenses.map((l) => `### ${l.name}\n\nCrates: ${l.crates.join(", ")}.\n\n${fence(l.text)}`).join("\n\n")}
+
+## Textos del repositorio
+
+${table(documents)}
+
+El código de conducta (\`.github/CODE_OF_CONDUCT.md\`) es una adaptación y conserva esa licencia: si lo copias o lo cambias, cita el original y publícalo con CC BY-SA 4.0. Su texto está en [creativecommons.org](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
 `);
 console.log(`THIRD-PARTY-NOTICES.md: ${fonts.length} fuentes, ${scripts.length} paquetes de JavaScript y ${crates.length} crates.`);
