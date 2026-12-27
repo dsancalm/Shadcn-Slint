@@ -36,12 +36,16 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
+          components: clippy
 
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: |
             previews
             playground
+
+      - name: Lint (oxlint y clippy)
+        run: npm run lint
 
       - name: Tests de la lógica del playground
         run: npm test

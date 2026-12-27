@@ -79,7 +79,7 @@ try {
       await img.decode();
       const ctx = new OffscreenCanvas(1, 1).getContext("2d");
       ctx.drawImage(img, 0, 0);
-      return [...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)].map((v) => v.toString(16).padStart(2, "0")).join("");
+      return Array.from(ctx.getImageData(0, 0, 1, 1).data.slice(0, 3), (v) => v.toString(16).padStart(2, "0")).join("");
     }, `data:image/png;base64,${png.toString("base64")}`);
   };
   await page.waitForTimeout(300);
