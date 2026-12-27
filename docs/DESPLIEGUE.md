@@ -6,7 +6,7 @@ En un fork hay que activarlo una vez: **Settings → Pages → Source: GitHub Ac
 
 ## Si falla la comprobación de licencias
 
-La CI falla si `THIRD-PARTY-NOTICES.md` no coincide con los lockfiles. Le pasará a los PR de Dependabot que suban una fuente o una crate del playground. Se arregla ejecutando este comando en su rama y subiendo el fichero:
+La CI falla si `THIRD-PARTY-NOTICES.md` no coincide con los lockfiles. Le pasará a los PR de Dependabot que suban una fuente o una crate del playground. Se arregla ejecutando este comando en su rama y subiendo el fichero. Necesita `cargo-about` (ver [Requisitos](DESARROLLO.md#requisitos)):
 
 ```bash
 npx astro build && npm run notices
