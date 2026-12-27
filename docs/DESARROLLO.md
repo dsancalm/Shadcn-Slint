@@ -71,9 +71,9 @@ La primera vez hay que elegir GitHub Actions en **Settings → Pages → Source*
 
 ## Releases
 
-Se versionan los `.slint` de `registry/`, que es lo que se copia. Los cambios que solo tocan la web, las demos o la CI no generan release.
+Se versionan los `.slint` de `registry/`, que es lo que se copia. Los cambios que solo tocan la web, las demos o la CI no generan release, aunque el PR sea `feat` o `fix`.
 
-Cuando la CI de `main` acaba en verde, `.github/workflows/release.yml` publica una pre-release con el tag, las notas y `shadcn-slint.zip` (la carpeta `ui/` completa y la licencia). Para pasarla a final, edita la release a mano y quítale la marca de pre-release.
+Cuando la CI de `main` acaba en verde y hay una versión nueva según la tabla, `.github/workflows/release.yml` publica una pre-release con el tag, las notas y `shadcn-slint.zip` (la carpeta `ui/` completa y la licencia). Para pasarla a final, edita la release a mano y quítale la marca de pre-release.
 
 La versión sale de los títulos de los PR que tocaron esos ficheros desde la última versión publicada, sea pre-release o final. Si fusionas con squash, deja el título del PR como título del commit.
 
@@ -81,6 +81,9 @@ La versión sale de los títulos de los PR que tocaron esos ficheros desde la ú
 |---|---|
 | Con `!`: `feat!: …`, `fix!: …` (rompe lo que ya usaba alguien) | mayor; en 0.x, menor |
 | `feat: …` | menor |
-| Cualquier otro | parche |
+| `fix: …` | parche |
+| Cualquier otro, o sin tipo | no publica |
+
+Los cambios que no publican salen en la siguiente versión y aparecen en sus notas, en «Otros cambios». El botón de revertir de GitHub crea un PR sin tipo: si quieres que la reversión se publique, ponle `fix: …` en el título.
 
 La primera es `v0.1.0`. De 0.x no se pasa sola a `v1.0.0`: cuando la API se dé por estable, un PR quita esa excepción de `nextVersion` en `src/lib/release.mjs` y el siguiente cambio con `!` será la `v1.0.0`.
