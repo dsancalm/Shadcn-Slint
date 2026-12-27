@@ -15,12 +15,12 @@ En este documento se recogen las reglas para escribir o cambiar un componente de
 ```
 registry/
   registry.json            # índice de items (lo lee la web)
-  theme/palette.slint      # escalas de color (no lo importes desde componentes)
+  theme/palette.slint      # escalas de color (no se importa desde los componentes)
   theme/tokens.slint       # global Theme
   components/<nombre>.slint
   blocks/<nombre>.slint
 previews/demos/<nombre>.slint   # una demo por item, obligatoria
-previews/demos/<nombre>/<slug>.slint   # ejemplos del item, los que quieras
+previews/demos/<nombre>/<slug>.slint   # ejemplos del item, tantos como hagan falta
 ```
 
 - Cada item es un fichero con el mismo nombre (kebab-case) que su clave en `registry.json`.
@@ -91,7 +91,7 @@ FocusRing { active: focus.has-focus && root.keyboard-focus; radius: root.border-
 ## Demos y previews
 
 - `previews/demos/<nombre>.slint` exporta un componente y empieza con directivas `//!` (`size`, `top`, `fill`, `set`, `click`, `rclick`, `hover`, `key`; ver README). Con `key` puedes comprobar el teclado en una demo de prueba (por ejemplo `//! key: Tab` muestra el anillo de foco).
-- La demo se renderiza con `npm run previews -- <nombre>` o, si el renderizador ya está compilado, con `./previews/target/release/previews registry previews/demos public/previews <nombre>…`. Se revisan **las dos** capturas (`-dark` y `-light`) para comprobar que no hay texto cortado ni solapes y que la alineación es la de shadcn.
+- Se renderiza con `./previews/target/release/previews registry previews/demos public/previews <nombre>…` (o `npm run previews -- <nombre>`). Revisa **las dos** capturas (`-dark` y `-light`): sin texto cortado, sin solapes, alineación como en shadcn.
 - La web muestra la demo como ejemplo de uso, así que el código tiene que ser limpio y los textos, en castellano. Lo que solo haga falta para la captura se pone en las directivas.
 
 ## Ejemplos

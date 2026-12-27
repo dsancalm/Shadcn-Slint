@@ -334,8 +334,8 @@ export component QuestionnaireError inherits Text {
     wrap: word-wrap;
 }
 
-// Fila de acciones: QuestionnairePrevious a la izquierda (ocupa el hueco libre; desactívalo en el primer paso
-// en lugar de quitarlo) y QuestionnaireSkip y QuestionnaireNext/Submit a la derecha.
+// Fila de acciones, con QuestionnairePrevious a la izquierda y QuestionnaireSkip y QuestionnaireNext/Submit a la
+// derecha. QuestionnairePrevious ocupa el hueco libre, así que en el primer paso desactívalo en lugar de quitarlo.
 export component QuestionnaireActions inherits HorizontalLayout {
     spacing: 8px;
     min-height: 32px;

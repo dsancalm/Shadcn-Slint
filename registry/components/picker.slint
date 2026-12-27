@@ -83,7 +83,7 @@ export component PickerList inherits Rectangle {
     property <int> total: count + 1;
     property <length> max-list-height: 264px;
     // Slint no tiene bucles. Estos layouts invisibles recorren las filas (el min-width de una
-    // columna es el máximo de las suyas) para encontrar la fila navegable primera, última, siguiente o anterior.
+    // columna es el mayor de los de sus filas) para encontrar la fila navegable primera, última, siguiente o anterior.
     property <int> first-found: first-scan.min-width == 0 ? -1 : total - round(first-scan.min-width / 1px);
     property <int> current: highlight >= 0 && navigable(highlight) ? highlight : first-found;
     property <int> next-found: next-scan.min-width == 0 ? -1 : total - round(next-scan.min-width / 1px);

@@ -1,7 +1,7 @@
 // Abre dist/playground/ en Chrome y comprueba que cada ejemplo compila y se pinta en el
 // navegador con los ficheros publicados en dist/r/files. Falla si alguno no lo hace.
 // Uso: node scripts/check-playground.mjs  (CHROMIUM_PATH=<ruta> para usar un Chromium ya instalado,
-// como check-a11y; si no, el de Playwright: npx playwright install chromium)
+// como check-a11y. Si no, se usa el de Playwright, que se instala con npx playwright install chromium)
 import { chromium } from "playwright";
 import { items } from "../src/lib/registry.mjs";
 import { playgroundCode } from "../src/scripts/playground-core.js";

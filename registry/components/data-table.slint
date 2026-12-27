@@ -22,7 +22,7 @@ export component DataTable inherits VerticalLayout {
     in property <[string]> footer;
     /// Filas por página (0 = sin paginar).
     in property <int> page-size: 10;
-    /// Paginación en el servidor: número de páginas; los datos son solo los de la página actual (0 = en el cliente).
+    /// Número de páginas cuando se pagina en el servidor. En ese caso los datos son solo los de la página actual (0 = se pagina en el cliente).
     in property <int> page-count;
     /// Página visible, empezando en 1.
     in-out property <int> current-page: 1;

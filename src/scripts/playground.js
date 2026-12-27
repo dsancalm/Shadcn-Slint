@@ -187,7 +187,7 @@ export async function createPlayground(root) {
     source.setSelectionRange(offset, offset);
   }
 
-  // Editor: se ejecuta al dejar de escribir; Tab sangra salvo justo después de Esc.
+  // El editor se ejecuta al dejar de escribir. Tab sangra, salvo justo después de Esc.
   let timer;
   let escaped = false;
   source.addEventListener("input", () => {
