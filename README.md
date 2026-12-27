@@ -13,17 +13,13 @@ UI components for [Slint](https://slint.dev), in the style of [shadcn/ui](https:
 
 ## What it solves
 
-shadcn/ui is made for React. Here you have its components written in Slint, with its names and variants, to use in a desktop or embedded application.
+shadcn/ui is made for React. These are its components written in Slint, with the same names and variants, for desktop and embedded applications.
 
-Besides the [components](https://dsancalm.github.io/Shadcn-Slint/docs/components/), there are [complete screens](https://dsancalm.github.io/Shadcn-Slint/docs/blocks/) built with them (login, pricing, settings and others) and a [theme](https://dsancalm.github.io/Shadcn-Slint/docs/theming/) with the shadcn/ui tokens, light and dark modes, and colors you choose with a property.
+As well as the [components](https://dsancalm.github.io/Shadcn-Slint/docs/components/), there are [complete screens](https://dsancalm.github.io/Shadcn-Slint/docs/blocks/) built with them (login, pricing, settings and others) and a [theme](https://dsancalm.github.io/Shadcn-Slint/docs/theming/) with the shadcn/ui tokens, light and dark modes, and colors you choose with a property.
 
-Each component page has:
+Each component page shows a preview in light and dark, rendered with the real Slint engine, and the code of the demo. It also has the API (properties, callbacks, enums and structs), taken from the code itself, and accessibility notes on focus, the keyboard and closing with Escape.
 
-- **Preview** rendered with the real Slint engine (light and dark) and the code of the demo.
-- **API**: properties, callbacks, enums and structs, extracted from the code.
-- **Accessibility**: focus, keyboard and closing with Escape.
-
-You can edit the code of the demos and try it in the [playground](https://dsancalm.github.io/Shadcn-Slint/playground/).
+You can edit the demo code and try it in the [playground](https://dsancalm.github.io/Shadcn-Slint/playground/).
 
 ## Installation
 
@@ -42,7 +38,7 @@ for f in theme/palette.slint \
 done
 ```
 
-Each [component page](https://dsancalm.github.io/Shadcn-Slint/docs/components/) has its own command, which also downloads the theme and the dependencies, and the full code in case you prefer to copy it by hand.
+Each [component page](https://dsancalm.github.io/Shadcn-Slint/docs/components/) has its own command, which also downloads the theme and the dependencies, and the full code if you would rather copy it by hand.
 
 ## Usage
 
@@ -78,7 +74,7 @@ The [website](https://dsancalm.github.io/Shadcn-Slint/docs/) explains how to ins
 
 ## Help
 
-If something fails or you have a question, [open an issue](https://github.com/dsancalm/Shadcn-Slint/issues). Say which component it is, your Slint version and the minimal code that shows the problem.
+If something fails or you have a question, [open an issue](https://github.com/dsancalm/Shadcn-Slint/issues). Say which component it is, which Slint version you use and the smallest piece of code that shows the problem.
 
 ## Contributing
 

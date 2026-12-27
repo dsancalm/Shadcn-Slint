@@ -17,11 +17,7 @@ shadcn/ui está hecho para React. Aquí tienes sus componentes escritos en Slint
 
 Además de los [componentes](https://dsancalm.github.io/Shadcn-Slint/docs/components/), hay [pantallas completas](https://dsancalm.github.io/Shadcn-Slint/docs/blocks/) montadas con ellos (login, precios, ajustes y otras) y un [tema](https://dsancalm.github.io/Shadcn-Slint/docs/theming/) con los tokens de shadcn/ui, modo claro y oscuro, y colores que se eligen con una propiedad.
 
-La ficha de cada componente tiene:
-
-- **Vista previa** renderizada con el motor real de Slint (claro y oscuro) y el código de la demo.
-- **API**: propiedades, callbacks, enums y structs, extraídos del código.
-- **Accesibilidad**: foco, teclado y cierre con Escape.
+En la ficha de cada componente está la vista previa, en claro y en oscuro, renderizada con el motor real de Slint, y el código de la demo. También tienes la API (propiedades, callbacks, enums y structs), que sale del propio código, y las notas de accesibilidad sobre el foco, el teclado y el cierre con Escape.
 
 El código de las demos se puede cambiar y probar en el [playground](https://dsancalm.github.io/Shadcn-Slint/playground/).
 
