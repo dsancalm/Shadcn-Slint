@@ -90,7 +90,7 @@ FocusRing { active: focus.has-focus && root.keyboard-focus; radius: root.border-
 
 ## Demos y previews
 
-- `previews/demos/<nombre>.slint` exporta un componente y empieza con directivas `//!` (`size`, `top`, `fill`, `set`, `click`, `rclick`, `hover`, `key`; ver README). Con `key` puedes comprobar el teclado en una demo de prueba (por ejemplo `//! key: Tab` muestra el anillo de foco).
+- `previews/demos/<nombre>.slint` exporta un componente y empieza con directivas `//!` (`size`, `top`, `fill`, `set`, `click`, `rclick`, `hover`, `key`; ver [Directivas de las demos](DESARROLLO.md#directivas-de-las-demos)). Con `key` puedes comprobar el teclado en una demo de prueba (por ejemplo `//! key: Tab` muestra el anillo de foco).
 - Se renderiza con `./previews/target/release/previews registry previews/demos public/previews <nombre>…` (o `npm run previews -- <nombre>`). Revisa **las dos** capturas (`-dark` y `-light`): sin texto cortado, sin solapes, alineación como en shadcn.
 - La demo es lo que la web enseña como ejemplo de uso: código limpio, textos en castellano, sin trucos solo para la captura (para eso están las directivas).
 
