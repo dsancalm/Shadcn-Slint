@@ -90,8 +90,8 @@ FocusRing { active: focus.has-focus && root.keyboard-focus; radius: root.border-
 
 ## Demos y previews
 
-- `previews/demos/<nombre>.slint` exporta un componente y empieza con directivas `//!` (`size`, `top`, `fill`, `set`, `click`, `rclick`, `hover`, `key`; ver [Directivas de las demos](DESARROLLO.md#directivas-de-las-demos)). Con `key` puedes comprobar el teclado en una demo de prueba (por ejemplo `//! key: Tab` muestra el anillo de foco).
-- Se renderiza con `./previews/target/release/previews registry previews/demos public/previews <nombre>…` (o `npm run previews -- <nombre>`). Revisa **las dos** capturas (`-dark` y `-light`): sin texto cortado, sin solapes, alineación como en shadcn.
+- `previews/demos/<nombre>.slint` exporta un componente y empieza con directivas `//!` (`size`, `top`, `fill`, `set`, `click`, `rclick`, `hover`, `key`; ver [Directivas de las demos](DESARROLLO.md#directivas-de-las-demos)). Con `key` se puede comprobar el teclado en una demo de prueba (por ejemplo `//! key: Tab` muestra el anillo de foco).
+- Se renderiza con `./previews/target/release/previews registry previews/demos public/previews <nombre>…` (o `npm run previews -- <nombre>`). Se revisan **las dos** capturas (`-dark` y `-light`): no debe haber texto cortado ni solapes, y la alineación debe ser la de shadcn.
 - La web muestra la demo como ejemplo de uso, así que el código tiene que ser limpio y los textos, en castellano. Lo que solo haga falta para la captura se pone en las directivas.
 
 ## Ejemplos
@@ -108,7 +108,7 @@ Estas reglas se aplican a la web, las descripciones de `registry.json`, los come
 
 El estilo es el de una documentación técnica sobria: frases completas que describen qué es cada cosa, para qué sirve y cómo se usa.
 
-- La documentación del repositorio y los comentarios del código interno (web, scripts, tests y renderizador) se escriben en forma impersonal («se copia», «se puede usar»). La web, los comentarios de `registry/` y los de las demos los lee quien usa los componentes, por lo que tutean y usan verbos normales: copia, pega, cambia, pulsa.
+- Las convenciones, las decisiones de diseño, el glosario y los comentarios del código interno (web, scripts, tests y renderizador) se escriben en forma impersonal («se copia», «se puede usar»). La web, los README, [Desarrollo](DESARROLLO.md) y los comentarios de `registry/` y de las demos dan instrucciones a quien los lee, por lo que tutean y usan verbos normales: copia, pega, cambia, pulsa.
 - Se evitan las frases de anuncio y palabras como «bonito», «potente», «listo para» o «sin esfuerzo».
 - No se niega algo que nadie ha dicho («no es X, es Y»). Si la diferencia importa, se explica una vez.
 - Las enumeraciones llevan los elementos que hagan falta, sin completar tres por costumbre. El final de un párrafo no repite lo que ya se ha dicho.
