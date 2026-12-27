@@ -10,7 +10,7 @@ updates:
       timezone: Europe/Madrid
     commit-message:
       prefix: chore
-    open-pull-requests-limit: 10
+    open-pull-requests-limit: 20
     groups:
       menores-y-parches:
         patterns: ["*"]
@@ -26,6 +26,7 @@ updates:
       timezone: Europe/Madrid
     commit-message:
       prefix: chore
+    open-pull-requests-limit: 20
     groups:
       menores-y-parches:
         patterns: ["*"]
@@ -43,6 +44,7 @@ updates:
       timezone: Europe/Madrid
     commit-message:
       prefix: ci
+    open-pull-requests-limit: 20
     groups:
       menores-y-parches:
         patterns: ["*"]
