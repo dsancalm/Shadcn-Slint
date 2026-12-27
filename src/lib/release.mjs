@@ -24,14 +24,14 @@ const parse = (title) => {
   return { text, group: type === "feat" || type === "fix" ? type : "other" };
 };
 
-/** The version after `last` (a tag, or undefined before the first release). In 0.x a breaking change bumps the minor. */
+/** The version after `last` (a tag, or undefined before the first release). In 0.x a breaking change bumps the minor. Undefined if nothing is breaking, feat or fix: those changes wait for the next version. */
 export function nextVersion(last, titles) {
   if (!last) return "v0.1.0";
   const [major, minor, patch] = last.slice(1).split(".").map(Number);
   const groups = new Set(titles.map((t) => parse(t).group));
   if (groups.has("breaking") && major > 0) return `v${major + 1}.0.0`;
   if (groups.has("breaking") || groups.has("feat")) return `v${major}.${minor + 1}.0`;
-  return `v${major}.${minor}.${patch + 1}`;
+  if (groups.has("fix")) return `v${major}.${minor}.${patch + 1}`;
 }
 
 const HEADINGS = { breaking: "Cambios que rompen", feat: "Novedades", fix: "Arreglos", other: "Otros cambios" };
