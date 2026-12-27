@@ -10,7 +10,7 @@ Gracias por querer mejorar shadcn-slint. Esta guía explica cómo avisar de un p
 - El código mínimo con el que pasa.
 - Qué esperabas y qué ocurre. Si es un problema visual, añade una captura.
 
-Si es un fallo de seguridad, no abras una issue: [avisa en privado](https://github.com/dsancalm/Shadcn-Slint/security/advisories/new).
+Los problemas de seguridad también van por issue.
 
 Si quieres añadir un componente o cambiar una API, abre la issue antes de escribir el código. Así se decide si encaja antes de que le dediques tiempo.
 
