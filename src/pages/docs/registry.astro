@@ -13,7 +13,7 @@ const example = { button: registryIndex.components.button };
   <h2 id="ficheros">Ficheros</h2>
   <p>Cada fichero del registro está en <code>/r/files/&lt;ruta&gt;</code>, con la misma estructura que debe tener tu carpeta <code>ui/</code>:</p>
   <CodeBlock lang="bash" code={`curl -fsSL --create-dirs -o ui/components/button.slint ${absoluteUrl("r/files/components/button.slint")}`} />
-  <p>Las páginas de cada componente generan el comando completo, con el tema y las dependencias.</p>
+  <p>En la página de cada componente está el comando completo, que incluye el tema y las dependencias.</p>
 
   <h2 id="items">Items en JSON</h2>
   <p>Cada item está también en <code>/r/&lt;nombre&gt;.json</code> con la forma de un <a href="https://ui.shadcn.com/docs/registry/registry-item-json">item de registro de shadcn/ui</a>: <code>name</code>, <code>type</code>, <code>title</code>, <code>description</code>, <code>registryDependencies</code> (las URL de los items de los que depende), <code>files</code> (con <code>path</code>, <code>target</code> y el <code>content</code> completo) y en <code>meta.a11y</code> su contrato de accesibilidad. Sirve para scripts, generadores y agentes de IA.</p>
@@ -24,5 +24,5 @@ const example = { button: registryIndex.components.button };
   <CodeBlock lang="json" title="registry/registry.json (extracto)" code={JSON.stringify(example, null, 2)} />
 
   <h2 id="contribuir">Añadir un componente</h2>
-  <p>Un componente es un fichero en <code>registry/components/</code>, su entrada en <code>registry/registry.json</code> y una demo en <code>previews/demos/</code>. Las reglas están en <a href={`${repo}/blob/main/docs/CONVENCIONES.md`}>docs/CONVENCIONES.md</a>; el build de la web falla si falta alguna pieza.</p>
+  <p>Un componente es un fichero en <code>registry/components/</code>, su entrada en <code>registry/registry.json</code> y una demo en <code>previews/demos/</code>. Las reglas están en <a href={`${repo}/blob/main/docs/CONVENCIONES.md`}>docs/CONVENCIONES.md</a>. El build de la web falla si falta alguna pieza.</p>
 </Docs>

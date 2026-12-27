@@ -44,7 +44,7 @@ export function releaseNotes({ last, version, titles, slintVersion }) {
     return lines.length ? [`## ${heading}\n\n${lines.join("\n")}`] : [];
   });
   return [
-    `Descarga \`shadcn-slint.zip\` y copia su carpeta \`ui/\` en tu proyecto. Necesita Slint ${slintVersion}. Si ya tienes componentes cambiados por ti, compara antes de sobrescribirlos.`,
+    `Descarga \`shadcn-slint.zip\` y copia su carpeta \`ui/\` en tu proyecto. Necesita Slint ${slintVersion}. Si has modificado algún componente, compáralo antes de sobrescribirlo.`,
     ...sections,
     ...(last ? [`[Todos los cambios en el código](${repo}/compare/${last}...${version})`] : []),
   ].join("\n\n") + "\n";

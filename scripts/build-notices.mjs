@@ -1,4 +1,4 @@
-// Writes THIRD-PARTY-NOTICES.md: everything of others that the website ships.
+// Writes THIRD-PARTY-NOTICES.md: all the third-party material that the website ships.
 // Run it after `astro build`: Vite's license report (astro.config.mjs) says which
 // npm packages end up in the browser's JavaScript. Fonts are CSS, which that
 // report skips, so they come from package-lock.json. The playground's crates come

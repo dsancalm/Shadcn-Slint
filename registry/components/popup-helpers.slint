@@ -379,8 +379,8 @@ component MenuColumn inherits PopoverSurface {
     callback row-hovered(index: int);
 
     property <int> count: options.length;
-    // Slint no tiene bucles: estos layouts invisibles hacen de reducción (min-width de una
-    // columna = máximo de sus filas) para encontrar la opción navegable siguiente o anterior.
+    // Slint no tiene bucles. Estos layouts invisibles recorren las filas (el min-width de una
+    // columna es el máximo de las suyas) para encontrar la opción navegable siguiente o anterior.
     property <int> next-score: round(next-scan.min-width / 1px);
     property <int> prev-score: round(prev-scan.min-width / 1px);
     property <int> next-index: next-score == 0 ? -1 : next-score > count ? 2 * count - next-score : count - next-score;

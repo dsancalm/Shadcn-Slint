@@ -15,7 +15,7 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
 <Base title="shadcn-slint">
   <section class="hero">
     <h1>Componentes para Slint al estilo shadcn/ui</h1>
-    <p>Copias los ficheros en tu proyecto de <a href="https://slint.dev">Slint</a> y los cambias como quieras. No hay paquete que instalar, y con la licencia MIT-0 ni siquiera tienes que decir de dónde salen.</p>
+    <p>Son ficheros que copias en tu proyecto de <a href="https://slint.dev">Slint</a> y cambias como quieras. No hay ningún paquete que instalar y la licencia MIT-0 te permite usarlos sin decir de dónde salen.</p>
     <div class="btn-row">
       <a class="btn primary" href={url("docs/installation/")}>
         Empezar
@@ -53,7 +53,7 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
     <div class="section-head">
       <div>
         <h2>Los {uiComponents.length} componentes</h2>
-        <p>Cada página tiene la captura hecha con el motor de Slint, el código y la API.</p>
+        <p>La página de cada componente incluye una captura hecha con el motor de Slint, el código y la API.</p>
       </div>
       <div class="btn-row">
         <a class="btn" href={url("docs/components/")}>Ver con capturas</a>
@@ -74,7 +74,7 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
     <div class="section-head">
       <div>
         <h2>Pantallas completas</h2>
-        <p>Login, precios, dashboard, ajustes y más, montados con los mismos componentes. Instala uno y cambia los datos de ejemplo por los tuyos.</p>
+        <p>Hay pantallas de login, precios, dashboard, ajustes y otras, montadas con los mismos componentes. Instala una y cambia los datos de ejemplo por los tuyos.</p>
       </div>
       <a class="btn" href={url("docs/blocks/")}>Ver los {blocks.length} bloques</a>
     </div>
@@ -92,7 +92,7 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
     <div class="section-head">
       <div>
         <h2>Cómo llevarlos a tu app</h2>
-        <p>Solo necesitas <code>curl</code>. También puedes copiar el código a mano.</p>
+        <p>Puedes descargarlos con <code>curl</code> o copiar el código a mano.</p>
       </div>
     </div>
     <div class="steps">
@@ -103,7 +103,7 @@ const themeCmd = curlInstall(theme.files.map((f) => f.path));
       </div>
       <div class="step">
         <h3>Añade componentes</h3>
-        <p>Cada página trae el comando que descarga el componente con sus dependencias, o su código para copiarlo a mano.</p>
+        <p>Cada página trae el comando que descarga el componente con sus dependencias y también el código, por si prefieres copiarlo a mano.</p>
         <CodeBlock lang="bash" code={curlInstall(installPaths("button").slice(theme.files.length))} />
       </div>
       <div class="step">

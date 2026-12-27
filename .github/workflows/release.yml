@@ -1,7 +1,7 @@
 name: Pre-release
 
 # Corre cuando la web de main termina en verde, así que lo que entra en la
-# release ya compila. Publicarla crea el tag; pasarla a final es cosa de una persona.
+# release ya compila. Publicarla crea el tag; pasarla a final se hace a mano.
 on:
   workflow_run:
     workflows: [Web en GitHub Pages]

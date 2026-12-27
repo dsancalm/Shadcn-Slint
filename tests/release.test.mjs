@@ -1,5 +1,5 @@
 // La versión le dice a quien ya copió los componentes si actualizar le va a romper algo.
-// Si se calcula mal, un cambio incompatible sale como un arreglo. Ejecuta: npm test
+// Si se calcula mal, un cambio incompatible sale como un arreglo. Se ejecuta con npm test.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { nextVersion, releaseNotes, titlesFrom } from "../src/lib/release.mjs";

@@ -73,7 +73,7 @@ export async function createPlayground(root) {
     await engine.default();
   } catch (e) {
     console.error(e);
-    placeholder.textContent = "No se ha podido cargar el motor de Slint. Si estás en local, genera el WASM con «npm run playground».";
+    placeholder.textContent = "No se ha podido cargar el motor de Slint. Si trabajas en local, genera el WASM con «npm run playground».";
     setStatus("Sin motor de Slint.", "error");
     return;
   }

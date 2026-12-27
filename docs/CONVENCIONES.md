@@ -1,13 +1,13 @@
 # Convenciones de los componentes
 
-Reglas para escribir o cambiar un componente de `registry/`. El código de referencia es `registry/components/button.slint`.
+En este documento se recogen las reglas para escribir o cambiar un componente de `registry/`. Como código de referencia se utiliza `registry/components/button.slint`.
 
 ## Origen del código (sala limpia)
 
 - Todo el código es propio y se publica con licencia MIT-0 (ver `docs/adr/0002-licencia-mit-0.md`).
-- **No abras el código de otras librerías de componentes Slint** (incluido el paquete npm que documentaba antes esta web) ni el historial de git de este repo anterior a la reescritura. No copies código de los widgets de Slint (`std-widgets`), que tienen otra licencia.
-- Los casos de los ejemplos salen de una lista escrita con nuestras palabras a partir de demos públicas de otras colecciones para React. Quien escribe el ejemplo trabaja desde esa lista y no abre su código.
-- Sí puedes consultar: la documentación y el aspecto de [ui.shadcn.com](https://ui.shadcn.com) y su repo (medidas, variantes, comportamiento), las pautas WAI-ARIA y la documentación de Slint.
+- **No se abre el código de otras librerías de componentes Slint**, incluido el paquete npm que documentaba antes esta web, ni el historial de git de este repo anterior a la reescritura. Tampoco se copia código de los widgets de Slint (`std-widgets`), que tienen otra licencia.
+- Los casos de los ejemplos salen de una lista escrita con palabras propias a partir de demos públicas de otras colecciones para React. Quien escribe un ejemplo trabaja desde esa lista y no abre el código de esas demos.
+- Se pueden consultar la documentación y el aspecto de [ui.shadcn.com](https://ui.shadcn.com) y su repo (medidas, variantes, comportamiento), las pautas WAI-ARIA y la documentación de Slint.
 - Ningún fichero lleva cabecera de licencia ni nombre de autor.
 
 ## Estructura
@@ -23,8 +23,8 @@ previews/demos/<nombre>.slint   # una demo por item, obligatoria
 previews/demos/<nombre>/<slug>.slint   # ejemplos del item, los que quieras
 ```
 
-- Un item = un fichero, con el mismo nombre (kebab-case) que su clave en `registry.json`.
-- Imports **relativos**: desde un componente `"../theme/tokens.slint"` y `"button.slint"`; desde un bloque `"../components/card.slint"`. El usuario copia `theme/`, `components/` y `blocks/` dentro de su carpeta `ui/` y los imports siguen funcionando.
+- Cada item es un fichero con el mismo nombre (kebab-case) que su clave en `registry.json`.
+- Los imports son **relativos**: desde un componente se escribe `"../theme/tokens.slint"` o `"button.slint"`, y desde un bloque, `"../components/card.slint"`. De este modo siguen funcionando cuando el usuario copia `theme/`, `components/` y `blocks/` dentro de su carpeta `ui/`.
 - Las demos se escriben como si fueran el `ui/app.slint` del usuario: `import { Button } from "components/button.slint";`.
 
 ## Entrada en `registry.json`
@@ -41,27 +41,27 @@ previews/demos/<nombre>/<slug>.slint   # ejemplos del item, los que quieras
 }
 ```
 
-`requires` lista solo las importaciones directas (la web resuelve el resto). `a11y` describe el comportamiento real del componente; teclas con su nombre en inglés (`Enter`, `Space`, `Escape`, `Tab`, `Arrow keys`, `Home`, `End`, `PageUp`, `PageDown`, `Backspace`, `text entry`).
+En `requires` se indican solo las importaciones directas, porque la web resuelve el resto. En `a11y` se describe el comportamiento real del componente, con las teclas por su nombre en inglés (`Enter`, `Space`, `Escape`, `Tab`, `Arrow keys`, `Home`, `End`, `PageUp`, `PageDown`, `Backspace`, `text entry`).
 
 ## API
 
-- Nombres de shadcn/ui: componentes en PascalCase (`Card`, `CardHeader`, `CardTitle`…), enums `<Componente>Variant` y `<Componente>Size` con los valores de shadcn (`default`, `secondary`, `destructive`, `outline`, `ghost`, `link`; `default`, `sm`, `lg`, `icon`…). Exporta enums y structs desde el mismo fichero que el componente.
-- Propiedades: `in` para configuración, `in-out` para estado que el usuario puede controlar (`checked`, `value`, `open`, `current-index`), `out` para estado derivado. Callbacks en pasado o imperativo como en Slint (`clicked`, `toggled(bool)`, `changed(value)`, `selected(index)`, `accepted(text)`).
-- Documenta cada propiedad no obvia con `///` (la web la muestra en la tabla de API) y abre el fichero con un comentario `//` de una o dos líneas que diga qué es.
-- Textos visibles por defecto en castellano solo en las demos; en los componentes, sin textos fijos salvo los imprescindibles (que serán propiedades).
-- Nada de estado global oculto: datos y modelos entran por propiedades (`[string]`, `[struct]`).
+- Se usan los nombres de shadcn/ui: componentes en PascalCase (`Card`, `CardHeader`, `CardTitle`…), enums `<Componente>Variant` y `<Componente>Size` con los valores de shadcn (`default`, `secondary`, `destructive`, `outline`, `ghost`, `link`; `default`, `sm`, `lg`, `icon`…). Los enums y structs se exportan desde el mismo fichero que el componente.
+- Las propiedades son `in` para la configuración, `in-out` para el estado que el usuario puede controlar (`checked`, `value`, `open`, `current-index`) y `out` para el estado derivado. Los callbacks se nombran en pasado o en imperativo, como en Slint (`clicked`, `toggled(bool)`, `changed(value)`, `selected(index)`, `accepted(text)`).
+- Cada propiedad que no sea obvia se documenta con `///`, que la web muestra en la tabla de API. El fichero empieza con un comentario `//` de una o dos líneas que dice qué es.
+- Los textos visibles en castellano van solo en las demos. Los componentes no llevan textos fijos, salvo los imprescindibles, que se declaran como propiedades.
+- No se guarda estado global oculto. Los datos y modelos entran por propiedades (`[string]`, `[struct]`).
 
 ## Tema
 
-- Colores, radios, tipografía y duraciones solo desde `Theme` (`Theme.primary`, `Theme.border`, `Theme.radius-md`, `Theme.text-sm`, `Theme.font-medium`, `Theme.duration-fast`). Nada de colores sueltos salvo `transparent`; para tonos usa `.transparentize()` / `.darker()` sobre un token.
-- Medidas de shadcn traducidas a px (1 unidad de Tailwind = 4px): `h-9` = 36px, `px-4` = 16px, `rounded-md` = `Theme.radius-md`, `text-sm` = `Theme.text-sm`.
-- No fijes `font-family` en los componentes: la aplica la ventana del usuario (`default-font-family: Theme.font-sans`).
-  Única excepción: el texto que representa código o datos tabulares de ancho fijo (bloques de código, atajos, cifras alineadas) usa `font-family: Theme.font-mono`.
+- Los colores, radios, tipografía y duraciones se toman solo de `Theme` (`Theme.primary`, `Theme.border`, `Theme.radius-md`, `Theme.text-sm`, `Theme.font-medium`, `Theme.duration-fast`). El único color suelto que se admite es `transparent`. Para obtener otros tonos se aplica `.transparentize()` o `.darker()` a un token.
+- Las medidas de shadcn se traducen a px (1 unidad de Tailwind = 4px): `h-9` = 36px, `px-4` = 16px, `rounded-md` = `Theme.radius-md`, `text-sm` = `Theme.text-sm`.
+- Los componentes no fijan `font-family`, porque la aplica la ventana del usuario (`default-font-family: Theme.font-sans`).
+  La única excepción es el texto que representa código o datos tabulares de ancho fijo (bloques de código, atajos, cifras alineadas), que usa `font-family: Theme.font-mono`.
 
 ## Interacción y accesibilidad
 
 - Todo control interactivo tiene: `FocusScope` con `enabled`, anillo con `FocusRing` (solo con foco de teclado), `TouchArea` con `mouse-cursor: pointer`, estado `enabled` que baja la opacidad al 50 %, y `accessible-role`, `accessible-label`, `accessible-enabled` y, si aplica, `accessible-checked`, `accessible-value`, `accessible-action-default`.
-- Patrón de foco visible (copia de `button.slint`):
+- El foco visible sigue este patrón, copiado de `button.slint`:
 
 ```slint
 property <bool> keyboard-focus;
@@ -74,43 +74,45 @@ focus := FocusScope {
 FocusRing { active: focus.has-focus && root.keyboard-focus; radius: root.border-radius; }
 ```
 
-- `FocusRing` va como último hijo de un elemento que **no** sea un layout (ocupa su tamaño). Si el componente raíz es un layout, envuelve el control en un `Rectangle`.
-- `forward-focus` deja que quien usa el control lo enfoque con `control.focus()`, y entonces se ve el anillo. Si el control se enfoca a sí mismo al hacer clic, pon `root.keyboard-focus = false;` justo después de `focus.focus();`.
-- Al volver a la ventana (`window-activation`) o cerrar un popup (`popup-activation`) el anillo queda como estaba: por eso esos motivos no tocan `keyboard-focus` y no se borra en `focus-lost`.
-- Teclado según WAI-ARIA: Enter/Espacio activan, flechas mueven en grupos, Escape cierra superposiciones, Home/End en listas.
+- `FocusRing` va como último hijo de un elemento que **no** sea un layout, ya que ocupa su tamaño. Si el componente raíz es un layout, el control se envuelve en un `Rectangle`.
+- `forward-focus` permite enfocar el control desde fuera con `control.focus()`, y en ese caso se ve el anillo. Si el control se enfoca a sí mismo al hacer clic, se añade `root.keyboard-focus = false;` justo después de `focus.focus();`.
+- Al volver a la ventana (`window-activation`) o cerrar un popup (`popup-activation`), el anillo queda como estaba. Por eso esos motivos no cambian `keyboard-focus`, que tampoco se borra en `focus-lost`.
+- El teclado sigue las pautas WAI-ARIA: Enter y Espacio activan, las flechas mueven dentro de un grupo, Escape cierra las superposiciones y Home y End van a los extremos de una lista.
 - Todo texto que se oiga o se lea es una propiedad, también las descripciones accesibles («page», «today»…).
-- Mantener pulsado Enter o Espacio activa una sola vez: `if !event.repeat { root.clicked(); }` y después `return accept;`.
-- Popups: `PopupWindow` con `close-policy` adecuada; un diálogo modal atrapa el foco y se cierra con Escape.
-- Animaciones con `animate … { duration: Theme.duration-fast; easing: ease-out; }`; nada que dependa de temporizadores para verse bien en una captura estática.
+- Al mantener pulsado Enter o Espacio, el control se activa una sola vez. Para ello se escribe `if !event.repeat { root.clicked(); }` y después `return accept;`.
+- Los popups usan `PopupWindow` con la `close-policy` adecuada. Un diálogo modal atrapa el foco y se cierra con Escape.
+- Las animaciones se escriben con `animate … { duration: Theme.duration-fast; easing: ease-out; }`. El componente no puede depender de un temporizador para verse bien en una captura estática.
 
 ## Iconos
 
-- `Icon { source: IconPaths.check; size: 16px; color: …; }`. Si falta un trazo, añádelo a `registry/components/icon-paths.slint` dibujado por ti en la cuadrícula de 24×24 (no copies paths de Lucide ni de otro set).
-- Cada icono nuevo se añade también a la demo `previews/demos/icon-paths.slint` (el catálogo de iconos); el build falla si falta.
+- Los iconos se pintan con `Icon { source: IconPaths.check; size: 16px; color: …; }`. Si falta un trazo, se dibuja a mano en la cuadrícula de 24×24 y se añade a `registry/components/icon-paths.slint`. No se copian paths de Lucide ni de otro set.
+- Cada icono nuevo se añade también a la demo `previews/demos/icon-paths.slint`, que es el catálogo de iconos. Si falta, el build falla.
 
 ## Demos y previews
 
 - `previews/demos/<nombre>.slint` exporta un componente y empieza con directivas `//!` (`size`, `top`, `fill`, `set`, `click`, `rclick`, `hover`, `key`; ver README). Con `key` puedes comprobar el teclado en una demo de prueba (por ejemplo `//! key: Tab` muestra el anillo de foco).
-- Se renderiza con `./previews/target/release/previews registry previews/demos public/previews <nombre>…` (o `npm run previews -- <nombre>`). Revisa **las dos** capturas (`-dark` y `-light`): sin texto cortado, sin solapes, alineación como en shadcn.
-- La demo es lo que la web enseña como ejemplo de uso: código limpio, textos en castellano, sin trucos solo para la captura (para eso están las directivas).
+- La demo se renderiza con `npm run previews -- <nombre>` o, si el renderizador ya está compilado, con `./previews/target/release/previews registry previews/demos public/previews <nombre>…`. Se revisan **las dos** capturas (`-dark` y `-light`) para comprobar que no hay texto cortado ni solapes y que la alineación es la de shadcn.
+- La web muestra la demo como ejemplo de uso, así que el código tiene que ser limpio y los textos, en castellano. Lo que solo haga falta para la captura se pone en las directivas.
 
 ## Ejemplos
 
 - Cada ejemplo enseña un caso concreto: `previews/demos/<item>/<slug>.slint`, con el slug en castellano, en kebab-case y sin tildes. Salen en `/docs/components/<item>/examples/`.
-- La primera línea es `//! title: Icono a la derecha` (de dos a seis palabras, sin punto final) y la segunda, `//! size:` ajustado al contenido. Sin `title` el build falla.
-- Es código para copiar: corto, con textos creíbles y sin nada que solo sirva para la captura. Lo que parece interactivo tiene que funcionar.
-- Sin fotos ni logotipos de marcas: iniciales, o un icono de `IconPaths`.
+- La primera línea es `//! title: Icono a la derecha`, de dos a seis palabras y sin punto final. La segunda es `//! size:`, ajustado al contenido. Sin `title` el build falla.
+- El ejemplo está pensado para copiarlo, por lo que es corto, lleva textos creíbles y no incluye nada que solo sirva para la captura. Lo que parece interactivo tiene que funcionar.
+- No se usan fotos ni logotipos de marcas. En su lugar se ponen iniciales o un icono de `IconPaths`.
 - `npm run previews -- button/` pinta todos los ejemplos de Button y `npm run previews -- button/icono-a-la-derecha`, uno.
 
 ## Textos
 
-Vale para la web, las descripciones de `registry.json`, los comentarios `///` y la documentación.
+Estas reglas se aplican a la web, las descripciones de `registry.json`, los comentarios del código y la documentación.
 
-- Ve directo a lo que hace o a lo que tiene que hacer quien lee. Tutea y usa frases cortas con verbos normales: copia, pega, cambia, pulsa.
-- Di qué es y qué hace. Nada de «bonito», «potente», «listo para», «sin esfuerzo» ni frases de anuncio.
-- Sin «no es X, es Y» ni «sin X ni Y» cuando nadie ha dicho X. Si la diferencia importa, cuéntala una vez.
-- Sin listas de tres por costumbre («accesibles, personalizables y libres») ni remates que repiten la frase anterior.
-- Usa los dos puntos y las rayas solo cuando unen dos ideas.
-- La negrita, solo para lo que hay que ver de un vistazo. Los encabezados dicen lo que hay debajo.
-- Nombres de componentes, propiedades y comandos tal cual, en inglés. En la documentación y los `///`, entre comillas invertidas; en las descripciones de `registry.json`, sin ellas, porque la web las muestra como texto plano.
-- Ortografía y tildes correctas siempre.
+El estilo es el de una documentación técnica sobria: frases completas que describen qué es cada cosa, para qué sirve y cómo se usa.
+
+- La documentación del repositorio y los comentarios del código interno (web, scripts, tests y renderizador) se escriben en forma impersonal («se copia», «se puede usar»). La web, los comentarios de `registry/` y los de las demos los lee quien usa los componentes, por lo que tutean y usan verbos normales: copia, pega, cambia, pulsa.
+- Se evitan las frases de anuncio y palabras como «bonito», «potente», «listo para» o «sin esfuerzo».
+- No se niega algo que nadie ha dicho («no es X, es Y»). Si la diferencia importa, se explica una vez.
+- Las enumeraciones llevan los elementos que hagan falta, sin completar tres por costumbre. El final de un párrafo no repite lo que ya se ha dicho.
+- Los dos puntos, los puntos y coma y las rayas no sustituyen a un verbo ni a un punto. Si una descripción encadena varios, se parte en frases.
+- La negrita se reserva para lo que hay que ver de un vistazo. Los encabezados dicen lo que hay debajo.
+- Los nombres de componentes, propiedades y comandos se dejan tal cual, en inglés. En la documentación y los `///` van entre comillas invertidas. En las descripciones de `registry.json` van sin ellas, porque la web las muestra como texto plano.
+- La ortografía y las tildes tienen que ser correctas siempre.

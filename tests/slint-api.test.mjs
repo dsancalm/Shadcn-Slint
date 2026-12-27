@@ -1,5 +1,5 @@
-// La tabla «API» de cada página sale de este parser: si se rompe, la web enseña
-// «Sin propiedades públicas» sin que falle el build. Ejecuta: npm test
+// La tabla «API» de cada página sale de este parser. Si se rompe, la web enseña
+// «Sin propiedades públicas» sin que falle el build. Se ejecuta con npm test.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { byName } from "../src/lib/registry.mjs";
