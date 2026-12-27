@@ -2,7 +2,7 @@
 
 <!-- Generado con `npm run notices`. No lo edites a mano. -->
 
-Lo que la web de shadcn-slint distribuye y no es nuestro. Los componentes de `registry/` no llevan nada de terceros: puedes copiarlos sin este fichero. Tampoco están aquí las herramientas que solo se usan para construir la web, porque no se distribuyen.
+Lo que la web de shadcn-slint distribuye y no es nuestro. Los componentes de `registry/` no llevan nada de terceros: puedes copiarlos sin este fichero. Al final están los textos de otros que hay en el repositorio. No aparecen las herramientas que solo se usan para construir la web, porque no se distribuyen.
 
 ## Fuentes de la web
 
@@ -3862,3 +3862,11 @@ the following restrictions:
 
 3. This notice may not be removed or altered from any source distribution.
 ````
+
+## Textos del repositorio
+
+| Nombre | Versión | Licencia (SPDX) | Copyright |
+|---|---|---|---|
+| [Contributor Covenant](https://www.contributor-covenant.org/version/3/0/) | 3.0 | CC-BY-SA-4.0 | Organization for Ethical Source |
+
+El código de conducta (`.github/CODE_OF_CONDUCT.md`) es una adaptación y conserva esa licencia: si lo copias o lo cambias, cita el original y publícalo con CC BY-SA 4.0. Su texto está en [creativecommons.org](https://creativecommons.org/licenses/by-sa/4.0/legalcode).
