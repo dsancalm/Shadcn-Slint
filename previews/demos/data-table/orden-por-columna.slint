@@ -17,7 +17,7 @@ export component Example inherits VerticalLayout {
             { title: "Producto", sortable: true },
             { title: "Precio", width: 120px, sortable: true, align: TextHorizontalAlignment.right },
         ];
-        // Slint no ordena modelos: aquí cada orden está escrito; en una app, ordena tu modelo en `sort-changed`.
+        // Slint no ordena modelos, así que aquí cada orden está escrito. En una app, ordena tu modelo en `sort-changed`.
         cells: self.sort-column == 0
             ? (self.sort-ascending ? [root.monitor, root.raton, root.silla, root.teclado]
                 : [root.teclado, root.silla, root.raton, root.monitor])

@@ -26,7 +26,7 @@ const slintCrate = slintVersion.replace(/^>=\s*/, "");
   <h2 id="anadir">Añadir componentes</h2>
   <p>Cada página de componente trae su comando, que descarga también sus dependencias. Por ejemplo, Button:</p>
   <CodeBlock lang="bash" code={curlInstall(installPaths("button").slice(theme.files.length))} />
-  <p>El resultado es una carpeta <code>ui/</code> con <code>theme/</code> y <code>components/</code>. Los ficheros se importan entre sí con rutas relativas: mantén esa estructura.</p>
+  <p>El resultado es una carpeta <code>ui/</code> con <code>theme/</code> y <code>components/</code>. Mantén esa estructura, porque los ficheros se importan entre sí con rutas relativas.</p>
 
   <h2 id="usar">Usarlos</h2>
   <CodeBlock title="ui/app.slint" code={`import { Button, ButtonVariant } from "components/button.slint";

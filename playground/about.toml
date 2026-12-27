@@ -7,7 +7,7 @@ ignore-dev-dependencies = true
 
 # Crates con un fichero de licencia que cargo about no reconoce, o que no lo traen y hay que leerlo
 # de su repositorio. Sin esto saldría la plantilla de la MIT sin titulares. Si una versión nueva
-# cambia el fichero, `npm run notices` falla: revísalo y actualiza el checksum.
+# cambia el fichero, `npm run notices` falla y hay que revisarlo y actualizar el checksum.
 [chrono.clarify]
 license = "MIT OR Apache-2.0"
 [[chrono.clarify.files]]

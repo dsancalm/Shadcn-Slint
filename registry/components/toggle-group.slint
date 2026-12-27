@@ -133,7 +133,7 @@ export component ToggleGroup inherits Rectangle {
                     checked: root.is-on(i);
                     variant: root.variant;
                     size: root.size;
-                    // En columna, el texto necesita más aire a los lados.
+                    // En columna, el texto necesita más espacio a los lados.
                     pad-x: root.vertical ? 12px : root.size == ToggleSize.sm ? 6px : root.size == ToggleSize.lg ? 10px : 8px;
                     enabled: root.enabled;
                     show-focus: focus.has-focus && root.keyboard-focus && i == root.focus-index;

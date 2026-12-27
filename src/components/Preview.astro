@@ -24,7 +24,7 @@ const size = previewSize(name);
         <div class="placeholder">Falta la imagen: genera las previews con <code>npm run previews</code>.</div>
       )}
     </div>
-    {size && <p class="preview-note">Captura del motor de Slint con el código de la pestaña «Código». El tema de la web decide si la ves en claro o en oscuro.</p>}
+    {size && <p class="preview-note">Captura hecha con el motor de Slint a partir del código de la pestaña «Código». Se ve en claro o en oscuro según el tema de la web.</p>}
   </div>
   <div role="tabpanel" data-panel="code" hidden>
     <CodeBlock code={demo} title={`ui/${name}-demo.slint`} />

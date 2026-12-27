@@ -301,7 +301,7 @@ export component ChartContainer inherits Rectangle {
     /// Primera categoría que es previsión: desde ahí se raya el fondo. -1 = ninguna.
     in property <int> forecast-from: -1;
     in property <ChartTooltipIndicator> indicator: ChartTooltipIndicator.dot;
-    /// Categoría resaltada: la que está bajo el puntero o la elegida con las flechas; -1 si ninguna.
+    /// Categoría resaltada, que es la que está bajo el puntero o la elegida con las flechas. Vale -1 si no hay ninguna.
     out property <int> active-index: hover-index >= 0 ? hover-index : focus.has-focus && keyboard-focus ? key-index : -1;
 
     property <int> count: labels.length;
@@ -689,7 +689,7 @@ export component PieChart inherits Rectangle {
     in property <string> label;
     in property <bool> enabled: true;
     in property <[ChartSeries]> series;
-    /// Hueco central como fracción del radio: 0 es una tarta; 0.6, un dónut.
+    /// Hueco central como fracción del radio. Con 0 sale una tarta y con 0.6, un dónut.
     in property <float> inner-radius: 0;
     /// Porción destacada (se fija con clic, Enter o Espacio); -1 = ninguna.
     in-out property <int> selected-index <=> frame.selected-index;

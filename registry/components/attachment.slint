@@ -172,7 +172,7 @@ export component Attachment inherits Rectangle {
     in property <image> image;
     in property <AttachmentSize> size: AttachmentSize.default;
     in property <AttachmentOrientation> orientation: AttachmentOrientation.horizontal;
-    /// idle muestra un borde discontinuo; uploading y processing, un indicador; error tiñe de rojo.
+    /// `idle` muestra un borde discontinuo, `uploading` y `processing` muestran un indicador y `error` tiñe de rojo.
     in property <AttachmentState> state: AttachmentState.done;
 
     property <bool> vertical: orientation == AttachmentOrientation.vertical;

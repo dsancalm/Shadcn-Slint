@@ -91,11 +91,11 @@ const groups = ["Componentes", "Bloques"].map((g) => ({ label: g, items: example
     <details class="pg-note">
       <summary>Límites del playground</summary>
       <ul>
-        <li>Solo se edita un fichero, <code>ui/app.slint</code>; los <code>import</code> llegan a <code>theme/</code>, <code>components/</code> y <code>blocks/</code> del registro, no a ficheros propios.</li>
-        <li>Es solo la interfaz: no hay código de Rust, C++, JavaScript ni Python detrás, así que los callbacks hacen únicamente lo que escribas en Slint.</li>
+        <li>Solo puedes editar un fichero, <code>ui/app.slint</code>. Los <code>import</code> llegan a <code>theme/</code>, <code>components/</code> y <code>blocks/</code> del registro, pero no a ficheros propios.</li>
+        <li>Solo se ejecuta la interfaz. No hay código de Rust, C++, JavaScript ni Python detrás, así que los callbacks hacen únicamente lo que escribas en Slint.</li>
         <li>Necesita WebGL y descarga el motor (unos 3 MB comprimidos) la primera vez.</li>
-        <li>El texto se dibuja con la Inter que trae Slint; una fuente monoespaciada (<code>Theme.font-mono</code>) se verá con Inter.</li>
-        <li>Se pinta en un <code>&lt;canvas&gt;</code>: los lectores de pantalla no leen sus controles como en una app nativa. El componente recibe todas las teclas; <kbd>Esc</kbd> y <kbd>Tab</kbd> salen de él.</li>
+        <li>El texto se dibuja con la fuente Inter que trae Slint, también el que pide una fuente monoespaciada (<code>Theme.font-mono</code>).</li>
+        <li>El resultado se pinta en un <code>&lt;canvas&gt;</code>, así que los lectores de pantalla no leen sus controles como en una app nativa. El componente recibe todas las teclas. Para salir de él, pulsa <kbd>Esc</kbd> y después <kbd>Tab</kbd>.</li>
         <li>Si tu componente hereda de <code>Window</code>, se compila tal cual y solo sigue el tema de la web si exporta <code>Theme</code>.</li>
       </ul>
     </details>

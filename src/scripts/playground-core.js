@@ -47,8 +47,8 @@ export component PlaygroundWindow inherits Window {
 }
 
 /**
- * Código de una demo tal como lo enseña el editor: de las directivas `//!` solo quedan `fill`
- * y `top`, que deciden cómo se coloca; las demás solo sirven para la captura.
+ * Código de una demo tal como lo enseña el editor. De las directivas `//!` solo quedan `fill`
+ * y `top`, que deciden cómo se coloca, porque las demás solo sirven para la captura.
  */
 export const playgroundCode = (source) =>
   source.split("\n").filter((l) => !l.startsWith("//!") || /^\/\/! *(fill|top) *$/.test(l)).join("\n").trim() + "\n";

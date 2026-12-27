@@ -1,4 +1,4 @@
-// Lógica del playground que no necesita navegador. Ejecuta: npm test
+// Lógica del playground que no necesita navegador. Se ejecuta con npm test.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { APP, WRAPPER, entryFor, exampleUrl, playgroundCode, registryUrl, visibleDiagnostics, encodeShare, decodeShare } from "../src/scripts/playground-core.js";
