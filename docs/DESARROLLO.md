@@ -45,6 +45,7 @@ Requisitos: Node 22.23+, Rust estable, la fuente Inter y las cabeceras de fontco
 npm ci
 npm run previews   # renderiza public/previews/*.png (todas las demos)
 npm run playground # motor del playground en public/wasm (necesita el target wasm32-unknown-unknown y wasm-bindgen-cli de la misma versión que playground/Cargo.lock)
+npm run registry   # registro en public/r (lo necesitan el playground y las descargas de la web)
 npm run dev        # http://localhost:4321/Shadcn-Slint/
 npm run lint       # oxlint en el JavaScript y las páginas de Astro, clippy en las dos crates de Rust (necesita el target wasm32-unknown-unknown)
 npm run build      # registro en public/r + web estática y versión para IA en dist/ (necesita las previews)

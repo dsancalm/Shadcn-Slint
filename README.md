@@ -66,11 +66,7 @@ export component AppWindow inherits Window {
 
 ## Documentation
 
-The [website](https://dsancalm.github.io/Shadcn-Slint/docs/) explains how to install and use the components. To work on this repository (all in Spanish):
-
-- [Development](docs/DESARROLLO.md): how it is built, local development, deployment and releases.
-- [Conventions](docs/CONVENCIONES.md): rules for writing components, demos and examples.
-- [Design decisions](docs/adr/) and [glossary](CONTEXT.md).
+The [website](https://dsancalm.github.io/Shadcn-Slint/docs/) explains how to install and use the components. To work on this repository, see the [documentation index](docs/README.md).
 
 ## Help
 
@@ -78,7 +74,7 @@ If something fails or you have a question, [open an issue](https://github.com/ds
 
 ## Contributing
 
-Contributions are welcome. Before opening a pull request, read the [conventions](docs/CONVENCIONES.md) and check your change locally as explained in [Development](docs/DESARROLLO.md#desarrollo-local), both in Spanish.
+Contributions are welcome. Before opening a pull request, read the [contributing guide](.github/CONTRIBUTING.md) and the [code of conduct](.github/CODE_OF_CONDUCT.md).
 
 ## License
 
